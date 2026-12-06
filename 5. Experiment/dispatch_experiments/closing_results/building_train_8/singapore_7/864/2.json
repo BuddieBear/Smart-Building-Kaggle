@@ -1,0 +1,21 @@
+{
+  "scenario": "building_train_8/singapore_7",
+  "policy": "ClosingDispatch",
+  "steps": 864,
+  "reward": -4.957740168087184,
+  "opening_worst_zone_K": [
+    0.102264404296875,
+    0.155303955078125
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 97.82156857848167,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.23759087336611628
+  },
+  "finished": false,
+  "person_hours": 742.9999999999975,
+  "outside_person_hours": 1.0,
+  "person_degree_hours": 0.39626566569010413,
+  "closing_steps": 2
+}

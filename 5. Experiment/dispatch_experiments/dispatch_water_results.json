@@ -1,0 +1,66 @@
+[
+  {
+    "scenario": "building_train_7/fairbanks_7",
+    "policy": "GroupPolicy",
+    "steps": 864,
+    "reward": -4.504131123343541,
+    "opening_worst_zone_K": [
+      0.0,
+      0.41888427734375
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 6.194780694320798,
+      "natural_gas_energy_cost": 31.90926604269771,
+      "normalized_productivity_regret": -0.00930277505540289
+    }
+  },
+  {
+    "scenario": "building_train_7/fairbanks_7",
+    "policy": "CoolerWater",
+    "steps": 864,
+    "reward": -4.470284186238132,
+    "opening_worst_zone_K": [
+      0.0,
+      0.41815185546875
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 6.2808085130527616,
+      "natural_gas_energy_cost": 31.6229091717978,
+      "normalized_productivity_regret": -0.009296671487390995
+    }
+  },
+  {
+    "scenario": "building_train_7/singapore_6",
+    "policy": "GroupPolicy",
+    "steps": 864,
+    "reward": -3.408303240314126,
+    "opening_worst_zone_K": [
+      0.250823974609375,
+      0.220123291015625
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 90.9465904533863,
+      "natural_gas_energy_cost": 0.0,
+      "normalized_productivity_regret": -6.306966042757267e-06
+    }
+  },
+  {
+    "scenario": "building_train_7/singapore_6",
+    "policy": "CoolerWater",
+    "steps": 864,
+    "reward": -3.408303240314126,
+    "opening_worst_zone_K": [
+      0.250823974609375,
+      0.220123291015625
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 90.9465904533863,
+      "natural_gas_energy_cost": 0.0,
+      "normalized_productivity_regret": -6.306966042757267e-06
+    }
+  }
+]

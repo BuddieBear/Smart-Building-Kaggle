@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_7/fairbanks_7",
+  "policy": "SatWaterTwoSided",
+  "steps": 864,
+  "reward": -4.489280439094728,
+  "score": 0.005195926434137416,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 6.257601255550981,
+    "natural_gas_energy_cost": 31.385569156496786,
+    "normalized_productivity_regret": -0.08214172420412069
+  },
+  "person_hours": 481.9166666666269,
+  "outside_person_hours": 2.4166666666666665,
+  "person_degree_hours": 0.08846537272135417
+}

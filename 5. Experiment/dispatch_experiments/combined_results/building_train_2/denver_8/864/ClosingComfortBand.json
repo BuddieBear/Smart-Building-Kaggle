@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "ClosingComfortBand",
+  "steps": 864,
+  "reward": -5.36757374471199,
+  "score": 0.0062124696119351735,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 18.0647352039814,
+    "natural_gas_energy_cost": 94.86434236064088,
+    "normalized_productivity_regret": -0.0026954402201226912
+  },
+  "person_hours": 2265.0833333335013,
+  "outside_person_hours": 6.166666666666661,
+  "person_degree_hours": 0.08988698323567706
+}

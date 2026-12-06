@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "AirflowSatWater",
+  "steps": 864,
+  "reward": -0.25690801658493,
+  "score": 0.00029734724141774305,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 7.1730230785906315,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.00013183372993808007
+  },
+  "person_hours": 1033.6666666666465,
+  "outside_person_hours": 0.9999999999999999,
+  "person_degree_hours": 0.0032653808593749996
+}

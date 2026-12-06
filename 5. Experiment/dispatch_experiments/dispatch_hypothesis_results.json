@@ -1,0 +1,92 @@
+[
+  {
+    "scenario": "building_train_1/atlanta_2",
+    "policy": "GroupPolicy",
+    "steps": 576,
+    "reward": -0.17445200186921284,
+    "opening_worst_zone_K": [
+      0.09088134765625
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_1/atlanta_2",
+    "policy": "LaterRamp",
+    "steps": 576,
+    "reward": -0.16613731581310276,
+    "opening_worst_zone_K": [
+      0.48101806640625
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_1/atlanta_2",
+    "policy": "NarrowMargin",
+    "steps": 576,
+    "reward": -0.16402546815515961,
+    "opening_worst_zone_K": [
+      0.140869140625
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "policy": "GroupPolicy",
+    "steps": 576,
+    "reward": -10.114329988522513,
+    "opening_worst_zone_K": [
+      2.997894287109375
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "policy": "LaterRamp",
+    "steps": 576,
+    "reward": -9.878283586855105,
+    "opening_worst_zone_K": [
+      3.3341064453125
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "policy": "NarrowMargin",
+    "steps": 576,
+    "reward": -10.05230302268319,
+    "opening_worst_zone_K": [
+      3.019134521484375
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_1/singapore_8",
+    "policy": "GroupPolicy",
+    "steps": 576,
+    "reward": -2.010191520676017,
+    "opening_worst_zone_K": [
+      0.0
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_1/singapore_8",
+    "policy": "LaterRamp",
+    "steps": 576,
+    "reward": -1.9966590905096382,
+    "opening_worst_zone_K": [
+      0.163299560546875
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_1/singapore_8",
+    "policy": "NarrowMargin",
+    "steps": 576,
+    "reward": -1.992855183314532,
+    "opening_worst_zone_K": [
+      0.031402587890625
+    ],
+    "guarded": 0
+  }
+]

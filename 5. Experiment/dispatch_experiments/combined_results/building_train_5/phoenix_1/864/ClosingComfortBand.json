@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_5/phoenix_1",
+  "policy": "ClosingComfortBand",
+  "steps": 864,
+  "reward": -1.3152194201247767,
+  "score": 0.0015222446992184916,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 12.482500026002526,
+    "natural_gas_energy_cost": 20.10692326829303,
+    "normalized_productivity_regret": -0.00886931943136915
+  },
+  "person_hours": 2128.416666666754,
+  "outside_person_hours": 3.9166666666666656,
+  "person_degree_hours": 0.25520324707031244
+}

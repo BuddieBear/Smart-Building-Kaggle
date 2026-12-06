@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "version": "per_ahu",
+  "steps": 8640,
+  "score": 0.003992552758136383,
+  "total_reward": -34.49565583029835,
+  "extension_flag_steps": 0,
+  "occupancy_hash": "8daaabc54442c46dbe030e9738b1abcf1939e24b0b6dfa11dbd6f2d22b0703ca",
+  "normalized_productivity_regret": -0.7036738897934356,
+  "normalized_energy_cost": 52.28270186964437,
+  "normalized_carbon_emission": 118.08455584121111
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_7245/singapore_5",
+  "policy": "SatWaterTwoSided",
+  "steps": 864,
+  "reward": -6.672452120110393,
+  "score": 0.007722745509387029,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 447.66373270750046,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.001404361119114128
+  },
+  "person_hours": 2517.50000000005,
+  "outside_person_hours": 7.9166666666666705,
+  "person_degree_hours": 0.08217875162760416
+}

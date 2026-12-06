@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_5/phoenix_1",
+  "policy": "AirflowArrival",
+  "steps": 864,
+  "reward": -1.308030986256199,
+  "score": 0.0015139247526113413,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 12.230343151837587,
+    "natural_gas_energy_cost": 20.054842243378516,
+    "normalized_productivity_regret": -0.009009477324070758
+  },
+  "person_hours": 2128.416666666754,
+  "outside_person_hours": 4.833333333333332,
+  "person_degree_hours": 0.2474772135416667
+}

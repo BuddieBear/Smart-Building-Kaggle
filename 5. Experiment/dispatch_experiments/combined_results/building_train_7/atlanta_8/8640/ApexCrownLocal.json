@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_7/atlanta_8",
+  "policy": "ApexCrownLocal",
+  "steps": 8640,
+  "reward": -51.938503468529234,
+  "score": 0.006011400864413105,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 77.70105696097016,
+    "natural_gas_energy_cost": 408.98357096669497,
+    "normalized_productivity_regret": -3.6090145788069776
+  },
+  "person_hours": 4652.08333333429,
+  "outside_person_hours": 64.25000000000071,
+  "person_degree_hours": 6.026598612467446
+}

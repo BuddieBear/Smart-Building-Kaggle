@@ -1,0 +1,21 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "policy": "ClosingDispatch",
+  "steps": 864,
+  "reward": -9.698789161629975,
+  "opening_worst_zone_K": [
+    0.2044677734375,
+    0.263763427734375
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 254.21137285232544,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.3834632933139801
+  },
+  "finished": false,
+  "person_hours": 1033.6666666666465,
+  "outside_person_hours": 1.0,
+  "person_degree_hours": 0.929639180501302,
+  "closing_steps": 2
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "scenario": "building_train_2/denver_8",
+    "policy": "GroupPolicy",
+    "steps": 2016,
+    "reward": -9.54321186504967,
+    "opening_worst_zone_K": [
+      0.0,
+      0.039703369140625,
+      0.223724365234375,
+      0.541046142578125,
+      0.496612548828125
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 36.2338494900614,
+      "natural_gas_energy_cost": 167.29379874811275,
+      "normalized_productivity_regret": -0.004843768184741748
+    }
+  },
+  {
+    "scenario": "building_train_2/denver_8",
+    "policy": "HeatingEconomy",
+    "steps": 2016,
+    "reward": -9.498575003446604,
+    "opening_worst_zone_K": [
+      0.0,
+      0.04327392578125,
+      0.228057861328125,
+      0.552459716796875,
+      0.496826171875
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 36.48913639970124,
+      "natural_gas_energy_cost": 166.23574145569,
+      "normalized_productivity_regret": -0.011790743877895693
+    }
+  }
+]

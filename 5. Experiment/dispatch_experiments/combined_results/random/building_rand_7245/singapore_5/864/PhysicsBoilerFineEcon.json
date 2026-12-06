@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_7245/singapore_5",
+  "policy": "PhysicsBoilerFineEcon",
+  "steps": 864,
+  "reward": -6.699311115778983,
+  "score": 0.007753832309929378,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 449.5071132183075,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.00016513061837031273
+  },
+  "person_hours": 2517.50000000005,
+  "outside_person_hours": 0.41666666666666663,
+  "person_degree_hours": 0.009462992350260416
+}

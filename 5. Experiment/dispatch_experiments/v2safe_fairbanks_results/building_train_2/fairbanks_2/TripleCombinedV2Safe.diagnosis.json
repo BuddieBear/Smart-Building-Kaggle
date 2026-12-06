@@ -1,0 +1,939 @@
+{
+  "opening": 6.0,
+  "cold_pdh": 15.733126322428385,
+  "hot_pdh": 0.0,
+  "per_hour": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 3.1045608520507812,
+    "7": 0.3912734985351563,
+    "8": 0.02585601806640625,
+    "9": 0.0027058919270833335,
+    "10": 0.0019276936848958333,
+    "11": 0.0048980712890625,
+    "12": 0.008015950520833334,
+    "13": 0.6434351603190104,
+    "14": 1.9243443806966147,
+    "15": 2.1684977213541665,
+    "16": 2.5261154174804688,
+    "17": 2.8080902099609375,
+    "18": 2.1234054565429688,
+    "19": 0.0,
+    "20": 0.0,
+    "21": 0.0,
+    "22": 0.0,
+    "23": 0.0
+  },
+  "per_day": {
+    "2023-02-12": 0.0,
+    "2023-02-13": 1.787623087565104,
+    "2023-02-14": 1.7929204305013022,
+    "2023-02-15": 0.1595637003580729,
+    "2023-02-16": 0.060239156087239586,
+    "2023-02-17": 0.2228546142578125,
+    "2023-02-18": 0.0,
+    "2023-02-19": 0.0,
+    "2023-02-20": 0.0,
+    "2023-02-21": 0.09731292724609374,
+    "2023-02-22": 0.050699869791666664,
+    "2023-02-23": 0.053949991861979164,
+    "2023-02-24": 0.06408945719401042,
+    "2023-02-25": 0.0,
+    "2023-02-26": 0.0,
+    "2023-02-27": 0.15722147623697919,
+    "2023-02-28": 0.11089833577473958,
+    "2023-03-01": 0.057474772135416664,
+    "2023-03-02": 0.18704986572265625,
+    "2023-03-03": 0.13910420735677084,
+    "2023-03-04": 0.0,
+    "2023-03-05": 0.0,
+    "2023-03-06": 0.13010406494140628,
+    "2023-03-07": 0.05997212727864584,
+    "2023-03-08": 0.049540201822916664,
+    "2023-03-09": 10.337315877278645,
+    "2023-03-10": 0.05803426106770833,
+    "2023-03-11": 0.0,
+    "2023-03-12": 0.0,
+    "2023-03-13": 0.15715789794921875,
+    "2023-03-14": 0.0
+  },
+  "zones": [
+    {
+      "zone": "room_7",
+      "ahu": "ahu_2",
+      "cold_pdh": 10.27368418375651,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 10.227350870768229
+    },
+    {
+      "zone": "room_84",
+      "ahu": "ahu_9",
+      "cold_pdh": 1.8647918701171875,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_26",
+      "ahu": "ahu_4",
+      "cold_pdh": 1.5653355916341145,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_85",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.1720733642578125,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_42",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.14681498209635419,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_40",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.12446339925130208,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_6",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.12264251708984376,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_1",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.11502583821614584,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_5",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.11462656656901042,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_9",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.09622446695963541,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_19",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.08451588948567709,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_44",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.08252970377604167,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_27",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.08234405517578125,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_83",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.06856282552083334,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_82",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.06844584147135417,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_31",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.06479899088541667,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_36",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.054613749186197914,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_47",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.05452728271484375,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_8",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.053586324055989586,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_43",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.05229695638020833,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_48",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.05106608072916667,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_37",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.04846954345703125,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_46",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.0383453369140625,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_13",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.03463999430338542,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_39",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.03350321451822917,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_78",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.033116658528645836,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_38",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.030672709147135418,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_45",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.028826395670572918,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_49",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.0287933349609375,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_73",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.026334126790364582,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_2",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.025492350260416664,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_51",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.015408833821614584,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_54",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.015370686848958334,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_41",
+      "ahu": "ahu_5",
+      "cold_pdh": 0.011474609375,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_3",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.011019388834635418,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_66",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.008845011393229168,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_23",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.007476806640625,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_57",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.007253011067708333,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_79",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.006047566731770832,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_81",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.004613240559895833,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_16",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.002593994140625,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_80",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.0015207926432291665,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_77",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.00033823649088541663,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_4",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_10",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_11",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_12",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_14",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_15",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_17",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_18",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_20",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_21",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_22",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_24",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_25",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_28",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_29",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_30",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_32",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_33",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_34",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_35",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_50",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_52",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_53",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_55",
+      "ahu": "ahu_6",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_56",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_58",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_59",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_60",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_61",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_62",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_63",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_64",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_65",
+      "ahu": "ahu_7",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_67",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_68",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_69",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_70",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_71",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_72",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_74",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_75",
+      "ahu": "ahu_8",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    },
+    {
+      "zone": "room_76",
+      "ahu": "ahu_9",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0,
+      "cold_pdh_while_marked_empty": 0.0
+    }
+  ],
+  "arrival_events": [
+    {
+      "zone": "room_26",
+      "arrival": "2023-02-13 06:00:00",
+      "first_hour_cold_pdh": 1.532958984375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 165,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_84",
+      "arrival": "2023-02-14 06:00:00",
+      "first_hour_cold_pdh": 1.5024744669596355,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 140,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_84",
+      "arrival": "2023-02-13 07:00:00",
+      "first_hour_cold_pdh": 0.09257253011067709,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 225,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_84",
+      "arrival": "2023-02-15 06:05:00",
+      "first_hour_cold_pdh": 0.035420735677083336,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 175,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_42",
+      "arrival": "2023-02-21 06:25:00",
+      "first_hour_cold_pdh": 0.0152130126953125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.34579843282699585
+    },
+    {
+      "zone": "room_5",
+      "arrival": "2023-02-21 06:25:00",
+      "first_hour_cold_pdh": 0.014475504557291666,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.3373190760612488
+    },
+    {
+      "zone": "room_9",
+      "arrival": "2023-03-06 06:45:00",
+      "first_hour_cold_pdh": 0.005060831705729167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.4962005019187927
+    },
+    {
+      "zone": "room_19",
+      "arrival": "2023-02-22 06:05:00",
+      "first_hour_cold_pdh": 0.004608154296875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 105,
+      "max_valve_prior_hour": 0.3709123730659485
+    },
+    {
+      "zone": "room_26",
+      "arrival": "2023-03-13 06:30:00",
+      "first_hour_cold_pdh": 0.0042724609375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_44",
+      "arrival": "2023-02-21 06:10:00",
+      "first_hour_cold_pdh": 0.00382232666015625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.4201545715332031
+    },
+    {
+      "zone": "room_85",
+      "arrival": "2023-03-06 06:15:00",
+      "first_hour_cold_pdh": 0.0036875406901041665,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.4882327616214752
+    },
+    {
+      "zone": "room_26",
+      "arrival": "2023-02-27 06:25:00",
+      "first_hour_cold_pdh": 0.0035985310872395835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_78",
+      "arrival": "2023-02-27 07:35:00",
+      "first_hour_cold_pdh": 0.0028533935546875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.26674410700798035
+    },
+    {
+      "zone": "room_19",
+      "arrival": "2023-02-27 07:20:00",
+      "first_hour_cold_pdh": 0.00284576416015625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.35245978832244873
+    },
+    {
+      "zone": "room_9",
+      "arrival": "2023-03-13 07:40:00",
+      "first_hour_cold_pdh": 0.0027669270833333335,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.46063506603240967
+    },
+    {
+      "zone": "room_85",
+      "arrival": "2023-02-21 06:10:00",
+      "first_hour_cold_pdh": 0.0026448567708333335,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 355,
+      "max_valve_prior_hour": 0.48763516545295715
+    },
+    {
+      "zone": "room_7",
+      "arrival": "2023-03-07 06:10:00",
+      "first_hour_cold_pdh": 0.0026372273763020835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 130,
+      "max_valve_prior_hour": 0.37884828448295593
+    },
+    {
+      "zone": "room_7",
+      "arrival": "2023-02-21 06:00:00",
+      "first_hour_cold_pdh": 0.0025151570638020835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 355,
+      "max_valve_prior_hour": 0.3421053886413574
+    },
+    {
+      "zone": "room_43",
+      "arrival": "2023-03-06 06:50:00",
+      "first_hour_cold_pdh": 0.0024541219075520835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.5291543006896973
+    },
+    {
+      "zone": "room_49",
+      "arrival": "2023-02-16 06:00:00",
+      "first_hour_cold_pdh": 0.0016657511393229167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 170,
+      "max_valve_prior_hour": 0.7388461828231812
+    },
+    {
+      "zone": "room_57",
+      "arrival": "2023-02-13 06:00:00",
+      "first_hour_cold_pdh": 0.0010859171549479167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 165,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_1",
+      "arrival": "2023-03-13 06:50:00",
+      "first_hour_cold_pdh": 0.0009180704752604166,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.4460526704788208
+    },
+    {
+      "zone": "room_84",
+      "arrival": "2023-03-13 06:25:00",
+      "first_hour_cold_pdh": 0.0009104410807291666,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_9",
+      "arrival": "2023-02-27 06:50:00",
+      "first_hour_cold_pdh": 0.0007807413736979166,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.45786577463150024
+    },
+    {
+      "zone": "room_51",
+      "arrival": "2023-02-27 07:10:00",
+      "first_hour_cold_pdh": 0.0007197062174479167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.286685973405838
+    },
+    {
+      "zone": "room_49",
+      "arrival": "2023-02-27 07:05:00",
+      "first_hour_cold_pdh": 0.00060272216796875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.7913188934326172
+    },
+    {
+      "zone": "room_40",
+      "arrival": "2023-03-06 07:25:00",
+      "first_hour_cold_pdh": 0.0005035400390625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.4855840802192688
+    },
+    {
+      "zone": "room_49",
+      "arrival": "2023-03-06 06:15:00",
+      "first_hour_cold_pdh": 0.00029754638671875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.7951428890228271
+    },
+    {
+      "zone": "room_5",
+      "arrival": "2023-02-27 06:30:00",
+      "first_hour_cold_pdh": 0.00019582112630208334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.3286028802394867
+    },
+    {
+      "zone": "room_54",
+      "arrival": "2023-02-27 07:10:00",
+      "first_hour_cold_pdh": 0.00017038981119791668,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.3744462728500366
+    },
+    {
+      "zone": "room_82",
+      "arrival": "2023-03-13 10:50:00",
+      "first_hour_cold_pdh": 0.00016530354817708334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.1493321657180786
+    },
+    {
+      "zone": "room_8",
+      "arrival": "2023-03-13 07:25:00",
+      "first_hour_cold_pdh": 4.8319498697916664e-05,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.2182534635066986
+    }
+  ],
+  "cold_pdh_fraction": {
+    "actual_valve_ge_95": 0.2160306033265568,
+    "command_ge_95": 0.2160306033265568,
+    "actual_coil_on": 0.413731991684497,
+    "prior_hour_no_heat": 0.5167230608111155,
+    "prior_hour_heat_at_least_45min": 0.3723020562297007,
+    "valve_ge_95_and_pump_ge_19": 0.21461300437709946,
+    "commanded_water_ge_345": 0.22304020178074355
+  },
+  "worst_interval": {
+    "time": "2023-02-13 06:10:00",
+    "zone": "room_26",
+    "ahu": "ahu_4",
+    "people": 2.0,
+    "cold_K": 1.53985595703125,
+    "hot_K": 0.0,
+    "actual_valve": 1.0,
+    "reheat_W": 38290.89453125,
+    "prior_hour_heat_minutes": 60
+  }
+}

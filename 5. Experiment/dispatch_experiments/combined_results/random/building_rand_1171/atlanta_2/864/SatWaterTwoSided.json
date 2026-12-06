@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1171/atlanta_2",
+  "policy": "SatWaterTwoSided",
+  "steps": 864,
+  "reward": -2.1722105976878083,
+  "score": 0.002514132636212741,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 87.21941731334664,
+    "natural_gas_energy_cost": 0.19666187890106812,
+    "normalized_productivity_regret": -0.12630550189572887
+  },
+  "person_hours": 544.916666666635,
+  "outside_person_hours": 13.666666666666694,
+  "person_degree_hours": 1.6001230875651042
+}

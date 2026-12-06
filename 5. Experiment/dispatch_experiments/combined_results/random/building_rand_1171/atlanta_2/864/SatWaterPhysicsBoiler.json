@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1171/atlanta_2",
+  "policy": "SatWaterPhysicsBoiler",
+  "steps": 864,
+  "reward": -2.172415706641914,
+  "score": 0.0025143700308355482,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 87.23558793938719,
+    "natural_gas_energy_cost": 0.19371463466086425,
+    "normalized_productivity_regret": -0.12638229482439556
+  },
+  "person_hours": 544.916666666635,
+  "outside_person_hours": 13.666666666666694,
+  "person_degree_hours": 1.6009953816731766
+}

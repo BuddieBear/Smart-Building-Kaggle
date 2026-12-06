@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_8/fairbanks_8",
+  "version": "shared",
+  "steps": 8640,
+  "score": 0.020271708349245847,
+  "total_reward": -175.1475601374841,
+  "extension_flag_steps": 912,
+  "occupancy_hash": "7fa3cdd79e8b7367861760d69d642941d9bb638e650a4113471565b531957c09",
+  "normalized_productivity_regret": -0.8189158681505688,
+  "normalized_energy_cost": 233.91450179519597,
+  "normalized_carbon_emission": 639.366551412284
+}

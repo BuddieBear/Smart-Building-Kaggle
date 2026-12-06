@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "V2SafePressureAware",
+  "steps": 8640,
+  "reward": -359.12182272961945,
+  "score": 0.04156502577889114,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 308.9782984126359,
+    "natural_gas_energy_cost": 3206.4251663830364,
+    "normalized_productivity_regret": -2.8092774820717636
+  },
+  "person_hours": 9672.166666666082,
+  "outside_person_hours": 75.1666666666667,
+  "person_degree_hours": 29.123959859212217
+}

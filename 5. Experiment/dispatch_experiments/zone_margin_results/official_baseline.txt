@@ -1,0 +1,48 @@
+
+=== baseline: LEADERBOARD SCORE = 0.00665 over 30 scenarios  (lower is better) ===
+
+reference baselines on the same scenarios (same metric, lower is better):
+  pid_water  0.05414
+  fixed_setpoint 0.06592
+  pid        0.06736
+  bang_bang  0.22520
+
+-- diagnostic only, NOT the metric (the leaderboard never groups) --
+weather            n     mean      min      max  best baseline
+fairbanks_4        1  0.00109  0.00109  0.00109  fixed_setpoint
+phoenix_8          1  0.00120  0.00120  0.00120  fixed_setpoint
+fairbanks_5        1  0.00134  0.00134  0.00134  pid_water
+denver_7           1  0.00151  0.00151  0.00151  pid_water
+phoenix_1          1  0.00194  0.00194  0.00194  pid_water
+atlanta_2          1  0.00267  0.00267  0.00267  pid_water
+atlanta_3          1  0.00274  0.00274  0.00274  pid_water
+denver_6           1  0.00297  0.00297  0.00297  pid_water
+denver_3           1  0.00333  0.00333  0.00333  pid_water
+denver_8           1  0.00364  0.00364  0.00364  pid_water
+atlanta_1          1  0.00399  0.00399  0.00399  pid_water
+atlanta_6          1  0.00402  0.00402  0.00402  fixed_setpoint
+denver_5           1  0.00415  0.00415  0.00415  pid_water
+denver_2           1  0.00461  0.00461  0.00461  pid_water
+singapore_1        1  0.00461  0.00461  0.00461  fixed_setpoint
+singapore_7        1  0.00518  0.00518  0.00518  fixed_setpoint
+singapore_4        1  0.00524  0.00524  0.00524  fixed_setpoint
+phoenix_3          1  0.00535  0.00535  0.00535  pid_water
+singapore_6        1  0.00537  0.00537  0.00537  fixed_setpoint
+atlanta_8          1  0.00578  0.00578  0.00578  pid_water
+singapore_8        1  0.00611  0.00611  0.00611  fixed_setpoint
+atlanta_5          1  0.00620  0.00620  0.00620  fixed_setpoint
+singapore_3        1  0.00646  0.00646  0.00646  fixed_setpoint
+fairbanks_7        1  0.00703  0.00703  0.00703  pid_water
+phoenix_6          1  0.00704  0.00704  0.00704  pid_water
+phoenix_4          1  0.00937  0.00937  0.00937  pid_water
+fairbanks_2        1  0.01026  0.01026  0.01026  pid_water
+phoenix_5          1  0.01410  0.01410  0.01410  fixed_setpoint
+fairbanks_8        1  0.02027  0.02027  0.02027  pid_water
+fairbanks_1        1  0.04184  0.04184  0.04184  fixed_setpoint
+
+worst 5 scenarios (largest score):
+  building_train_1/fairbanks_1     score  0.04184  return     -361.5  best baseline fixed_setpoint
+  building_train_8/fairbanks_8     score  0.02027  return     -175.2  best baseline pid_water
+  building_train_1/phoenix_5       score  0.01410  return     -121.9  best baseline fixed_setpoint
+  building_train_2/fairbanks_2     score  0.01026  return      -88.7  best baseline pid_water
+  building_train_8/phoenix_4       score  0.00937  return      -80.9  best baseline pid_water

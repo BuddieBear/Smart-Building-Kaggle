@@ -1,0 +1,25 @@
+name: building_rand_1039
+seed: 1039
+floor_plan:
+  width: 495
+  height: 348
+  num_floors: 4
+  min_room_size: 33
+  max_room_size: 44
+  building_shape: composite
+  shape_ratio: 0.3079404451556167
+  composite_coverage: 0.8257891592338643
+  composite_style: architectural
+ahu:
+  num_ahus: 6
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 1
+materials:
+  exterior_cv_conductivity: 0.3
+  exterior_cv_density: 1495.8471
+  interior_mass_cv_density: 22.4855
+  interior_wall_cv_conductivity: 0.5433
+  interior_wall_cv_density: 697.1897
+  exterior_cv_heat_capacity: 980.5747

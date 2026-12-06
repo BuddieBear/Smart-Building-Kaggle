@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1111/phoenix_2",
+  "policy": "SatWaterPhysicsBoiler",
+  "steps": 864,
+  "reward": -4.264471558766672,
+  "score": 0.00493573097079476,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 210.272840321064,
+    "natural_gas_energy_cost": 0.03108258917927742,
+    "normalized_productivity_regret": -0.007968527996808916
+  },
+  "person_hours": 498.99999999995634,
+  "outside_person_hours": 6.583333333333327,
+  "person_degree_hours": 0.09138743082682296
+}

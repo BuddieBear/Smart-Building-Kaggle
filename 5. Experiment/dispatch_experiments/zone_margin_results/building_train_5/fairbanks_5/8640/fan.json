@@ -1,0 +1,40 @@
+{
+  "scenario": "building_train_5/fairbanks_5",
+  "policy": "FlowPreservingReset",
+  "steps": 8640,
+  "reward": -11.536499072302831,
+  "opening_worst_zone_K": [
+    0.2430419921875,
+    0.13671875,
+    0.0,
+    0.0,
+    0.0,
+    0.048431396484375,
+    0.0,
+    0.0733642578125,
+    0.0,
+    0.1026611328125,
+    0.072998046875,
+    0.0,
+    0.18328857421875,
+    0.022308349609375,
+    0.00836181640625,
+    0.71710205078125,
+    0.1756591796875,
+    0.005523681640625,
+    0.01263427734375,
+    0.042205810546875,
+    0.25543212890625
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 595.8676369870082,
+    "natural_gas_energy_cost": 8.597870293742744,
+    "normalized_productivity_regret": -0.01657955036205294
+  },
+  "finished": false,
+  "person_hours": 20106.91666666752,
+  "outside_person_hours": 9.333333333333337,
+  "person_degree_hours": 0.3015314737955728,
+  "variant": "fan"
+}

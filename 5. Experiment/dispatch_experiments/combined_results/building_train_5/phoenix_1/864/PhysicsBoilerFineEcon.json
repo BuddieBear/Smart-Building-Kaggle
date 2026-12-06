@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_5/phoenix_1",
+  "policy": "PhysicsBoilerFineEcon",
+  "steps": 864,
+  "reward": -1.262289128751945,
+  "score": 0.001460982787907344,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 12.67681653983891,
+    "natural_gas_energy_cost": 19.095061592801358,
+    "normalized_productivity_regret": -0.008881968582500122
+  },
+  "person_hours": 2128.416666666754,
+  "outside_person_hours": 3.9166666666666656,
+  "person_degree_hours": 0.25301106770833326
+}

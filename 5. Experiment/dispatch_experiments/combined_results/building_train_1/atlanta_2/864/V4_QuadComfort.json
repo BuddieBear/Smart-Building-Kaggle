@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "V4_QuadComfort",
+  "steps": 864,
+  "reward": -0.25629148160805926,
+  "score": 0.00029663365926858713,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 7.149315776769072,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.00047091250416997354
+  },
+  "person_hours": 1033.6666666666465,
+  "outside_person_hours": 1.5,
+  "person_degree_hours": 0.011924743652343748
+}

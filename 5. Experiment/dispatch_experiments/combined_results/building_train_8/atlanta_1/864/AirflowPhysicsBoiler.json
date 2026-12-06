@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "AirflowPhysicsBoiler",
+  "steps": 864,
+  "reward": -3.153910721623106,
+  "score": 0.0036503596315082243,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 4.415228995028883,
+    "natural_gas_energy_cost": 20.327672939922195,
+    "normalized_productivity_regret": -0.0011384393105799973
+  },
+  "person_hours": 742.9999999999975,
+  "outside_person_hours": 1.0,
+  "person_degree_hours": 0.012547810872395832
+}

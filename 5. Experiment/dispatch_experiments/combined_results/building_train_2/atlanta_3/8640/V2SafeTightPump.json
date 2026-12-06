@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/atlanta_3",
+  "policy": "V2SafeTightPump",
+  "steps": 8640,
+  "reward": -23.554885763978746,
+  "score": 0.002726259926386429,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1419.6688781585544,
+    "natural_gas_energy_cost": 7.298142351613933,
+    "normalized_productivity_regret": -0.004055528874630454
+  },
+  "person_hours": 23375.33333332769,
+  "outside_person_hours": 6.583333333333335,
+  "person_degree_hours": 0.11398315429687501
+}

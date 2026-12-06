@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_5/denver_3",
+  "policy": "HE_Q90Gated",
+  "steps": 8640,
+  "reward": -28.804719088930142,
+  "score": 0.0033338795241817294,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 180.35391609137878,
+    "natural_gas_energy_cost": 386.36446414736565,
+    "normalized_productivity_regret": -0.5352591573170571
+  },
+  "person_hours": 22247.833333333438,
+  "outside_person_hours": 104.4999999999998,
+  "person_degree_hours": 7.6995900472005205
+}

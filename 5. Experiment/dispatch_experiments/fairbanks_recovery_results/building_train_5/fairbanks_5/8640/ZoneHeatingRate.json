@@ -1,0 +1,40 @@
+{
+  "scenario": "building_train_5/fairbanks_5",
+  "policy": "ZoneHeatingRate",
+  "steps": 8640,
+  "reward": -11.538874073194165,
+  "opening_worst_zone_K": [
+    0.2430419921875,
+    0.13671875,
+    0.0,
+    0.0,
+    0.0,
+    0.048431396484375,
+    0.0,
+    0.0733642578125,
+    0.0,
+    0.04254150390625,
+    0.073699951171875,
+    0.0,
+    0.18353271484375,
+    0.02239990234375,
+    0.0084228515625,
+    0.363250732421875,
+    0.17535400390625,
+    0.007965087890625,
+    0.0120849609375,
+    0.035797119140625,
+    0.148345947265625
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 595.6892072972842,
+    "natural_gas_energy_cost": 8.733473131840583,
+    "normalized_productivity_regret": -0.008715050409819014
+  },
+  "finished": false,
+  "person_hours": 20106.91666666752,
+  "outside_person_hours": 8.750000000000002,
+  "person_degree_hours": 0.22171274820963544,
+  "method": "ZoneHeatingRate"
+}

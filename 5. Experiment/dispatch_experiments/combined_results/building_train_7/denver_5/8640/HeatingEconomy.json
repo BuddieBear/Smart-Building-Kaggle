@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "policy": "HeatingEconomy",
+  "steps": 8640,
+  "reward": -35.8413677627168,
+  "score": 0.004148306454018148,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 955.0655051378999,
+    "natural_gas_energy_cost": 2.5162821139056177,
+    "normalized_productivity_regret": -0.5831062379232037
+  },
+  "person_hours": 4652.08333333429,
+  "outside_person_hours": 18.833333333333336,
+  "person_degree_hours": 3.49139912923177
+}

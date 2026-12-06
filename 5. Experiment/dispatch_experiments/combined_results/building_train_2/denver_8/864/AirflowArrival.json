@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "AirflowArrival",
+  "steps": 864,
+  "reward": -5.323058661095274,
+  "score": 0.006160947524415827,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 17.939560011029243,
+    "natural_gas_energy_cost": 94.09315661049914,
+    "normalized_productivity_regret": -0.0026987745989117684
+  },
+  "person_hours": 2265.0833333335013,
+  "outside_person_hours": 6.166666666666661,
+  "person_degree_hours": 0.08997853597005205
+}

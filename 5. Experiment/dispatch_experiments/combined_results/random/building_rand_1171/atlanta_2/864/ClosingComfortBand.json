@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1171/atlanta_2",
+  "policy": "ClosingComfortBand",
+  "steps": 864,
+  "reward": -2.151483317647944,
+  "score": 0.002490142728759195,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 87.49855313100852,
+    "natural_gas_energy_cost": 0.20592593040782958,
+    "normalized_productivity_regret": -0.07736308841595019
+  },
+  "person_hours": 544.916666666635,
+  "outside_person_hours": 7.749999999999989,
+  "person_degree_hours": 0.9871520996093749
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_6776/phoenix_7",
+  "policy": "HeatingEconomy",
+  "steps": 8640,
+  "reward": -36.26431141991634,
+  "score": 0.0041972582661940205,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 2949.809693403542,
+    "natural_gas_energy_cost": 13.191042143298546,
+    "normalized_productivity_regret": -0.027609736437625543
+  },
+  "person_hours": 15388.91666670711,
+  "outside_person_hours": 1.7499999999999993,
+  "person_degree_hours": 0.08010609944661458
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1111/phoenix_2",
+  "policy": "AirflowPhysicsBoiler",
+  "steps": 864,
+  "reward": -4.282994348672219,
+  "score": 0.00495716938503729,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 211.4200528236106,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.0031784946677362313
+  },
+  "person_hours": 498.99999999995634,
+  "outside_person_hours": 1.4999999999999996,
+  "person_degree_hours": 0.03201802571614583
+}

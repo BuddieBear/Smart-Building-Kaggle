@@ -1,0 +1,94 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "version": "arrival",
+  "steps": 8640,
+  "score": 0.003986124865519758,
+  "total_reward": -34.44011883809071,
+  "extension_flag_steps": 0,
+  "occupancy_hash": "8daaabc54442c46dbe030e9738b1abcf1939e24b0b6dfa11dbd6f2d22b0703ca",
+  "normalized_productivity_regret": -0.7333896774944719,
+  "normalized_energy_cost": 52.17438553940519,
+  "normalized_carbon_emission": 117.82603960156848,
+  "arrival_log": [
+    {
+      "due": 288,
+      "arrival": 289,
+      "started": {},
+      "heat": {},
+      "ready_since": {},
+      "errors": {},
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "due": 2304,
+      "arrival": 2306,
+      "started": {
+        "1": 2285,
+        "2": 2285
+      },
+      "heat": {
+        "1": 2285,
+        "2": 2285
+      },
+      "ready_since": {
+        "1": 2301,
+        "2": 2303
+      },
+      "errors": {
+        "1": -5,
+        "2": -3
+      },
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "due": 4320,
+      "arrival": 4321,
+      "started": {
+        "0": 4296,
+        "2": 4302,
+        "1": 4303
+      },
+      "heat": {
+        "0": 4296,
+        "2": 4302,
+        "1": 4303
+      },
+      "ready_since": {
+        "0": 4318,
+        "2": 4319,
+        "1": 4319
+      },
+      "errors": {
+        "0": -3,
+        "2": -2,
+        "1": -2
+      },
+      "offsets": [
+        0.0,
+        -0.20833333333333334,
+        -0.125
+      ]
+    },
+    {
+      "due": 6336,
+      "arrival": 6337,
+      "started": {},
+      "heat": {},
+      "ready_since": {},
+      "errors": {},
+      "offsets": [
+        -0.125,
+        -0.2916666666666667,
+        -0.20833333333333331
+      ]
+    }
+  ]
+}

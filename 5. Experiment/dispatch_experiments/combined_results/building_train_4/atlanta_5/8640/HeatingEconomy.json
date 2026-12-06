@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_4/atlanta_5",
+  "policy": "HeatingEconomy",
+  "steps": 8640,
+  "reward": -53.5659460738334,
+  "score": 0.0061997622770640515,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 2156.7452538348734,
+    "natural_gas_energy_cost": 0.48858898672187934,
+    "normalized_productivity_regret": -0.008323423784304396
+  },
+  "person_hours": 7469.333333324041,
+  "outside_person_hours": 1.2499999999999998,
+  "person_degree_hours": 0.021748860677083332
+}

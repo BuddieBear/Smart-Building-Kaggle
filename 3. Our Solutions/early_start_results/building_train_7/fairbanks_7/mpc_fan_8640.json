@@ -1,0 +1,14 @@
+{
+  "scenario": "building_train_7/fairbanks_7",
+  "version": "mpc_fan",
+  "steps": 8640,
+  "score": 0.007231333103578032,
+  "total_reward": -62.47871801491419,
+  "extension_flag_steps": 0,
+  "occupancy_hash": "ee281eb2a9c7e99491c45ad0fec284568763c135fdaa03de245e081a6fe03b82",
+  "normalized_productivity_regret": -2.074977041831346,
+  "normalized_energy_cost": 80.19200896053735,
+  "normalized_carbon_emission": 225.9766501999111,
+  "active_fan_plans": 13590,
+  "pressure_resets": 0
+}

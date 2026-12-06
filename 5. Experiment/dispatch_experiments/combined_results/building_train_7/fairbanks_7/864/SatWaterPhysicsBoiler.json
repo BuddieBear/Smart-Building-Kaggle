@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_7/fairbanks_7",
+  "policy": "SatWaterPhysicsBoiler",
+  "steps": 864,
+  "reward": -4.429382044172598,
+  "score": 0.005126599588162729,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 6.672129011712968,
+    "natural_gas_energy_cost": 30.864970237889793,
+    "normalized_productivity_regret": -0.08214304717694176
+  },
+  "person_hours": 481.9166666666269,
+  "outside_person_hours": 2.4166666666666665,
+  "person_degree_hours": 0.08846537272135416
+}

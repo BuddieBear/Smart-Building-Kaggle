@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "AirflowPhysicsBoiler",
+  "steps": 864,
+  "reward": -5.34985082860976,
+  "score": 0.006191956977557593,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 19.614428209140897,
+    "natural_gas_energy_cost": 94.05961707097595,
+    "normalized_productivity_regret": -0.002694365573233881
+  },
+  "person_hours": 2265.0833333335013,
+  "outside_person_hours": 6.166666666666661,
+  "person_degree_hours": 0.08979288736979166
+}

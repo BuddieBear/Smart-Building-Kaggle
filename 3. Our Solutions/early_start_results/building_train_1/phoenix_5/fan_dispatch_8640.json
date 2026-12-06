@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "version": "fan_dispatch",
+  "steps": 8640,
+  "score": 0.014151274883894345,
+  "total_reward": -122.26701499684714,
+  "extension_flag_steps": 0,
+  "occupancy_hash": "be29e311a1194dd8090ca13f2c796393c94c055fb1090dd4266166ef0cf49014",
+  "normalized_productivity_regret": -0.3887624995645069,
+  "normalized_energy_cost": 496.10692272527376,
+  "normalized_carbon_emission": 114.06186446543143
+}

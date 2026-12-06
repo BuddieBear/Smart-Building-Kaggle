@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_7482/denver_3",
+  "policy": "SatWaterPhysicsBoiler",
+  "steps": 864,
+  "reward": -2.0185664894233923,
+  "score": 0.0023363038072030003,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 71.1873660478741,
+    "natural_gas_energy_cost": 18.957472777634393,
+    "normalized_productivity_regret": -0.001321003456013159
+  },
+  "person_hours": 2490.0000000000277,
+  "outside_person_hours": 5.583333333333335,
+  "person_degree_hours": 0.06034342447916666
+}

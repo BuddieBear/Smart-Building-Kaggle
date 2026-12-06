@@ -1,0 +1,21 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "ClosingDispatch",
+  "steps": 864,
+  "reward": -17.265997220005374,
+  "opening_worst_zone_K": [
+    0.126739501953125,
+    0.361968994140625
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 12.846450214274228,
+    "natural_gas_energy_cost": 155.3053681034362,
+    "normalized_productivity_regret": -0.0005616225251401374
+  },
+  "finished": false,
+  "person_hours": 522.8333333333251,
+  "outside_person_hours": 1.4999999999999996,
+  "person_degree_hours": 0.010561625162760414,
+  "closing_steps": 1
+}

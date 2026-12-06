@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "version": "per_ahu",
+  "steps": 8640,
+  "score": 0.04169532546142599,
+  "total_reward": -360.2476119867206,
+  "extension_flag_steps": 1114,
+  "occupancy_hash": "19598d3c5fcace3a86a8190568b24a87780200fbcf21c1e887e99a972975b3de",
+  "normalized_productivity_regret": -4.151053479403004,
+  "normalized_energy_cost": 511.7614655991638,
+  "normalized_carbon_emission": 1277.0234350944156
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "policy": "GroupPolicy",
+    "steps": 2304,
+    "reward": -32.44087312746706,
+    "opening_worst_zone_K": [
+      2.997894287109375,
+      2.797332763671875,
+      0.968292236328125,
+      0.180450439453125,
+      0.20318603515625
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "policy": "EarlierRecovery",
+    "steps": 2304,
+    "reward": -32.57085737249872,
+    "opening_worst_zone_K": [
+      0.7296142578125,
+      1.957061767578125,
+      0.804595947265625,
+      0.183013916015625,
+      0.130950927734375
+    ],
+    "guarded": 0
+  }
+]

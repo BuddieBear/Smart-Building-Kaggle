@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_7/fairbanks_7",
+  "policy": "AirflowPhysicsBoiler",
+  "steps": 864,
+  "reward": -4.442473620061719,
+  "score": 0.005141751875071434,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 7.112985597923398,
+    "natural_gas_energy_cost": 30.84909613218042,
+    "normalized_productivity_regret": -0.08250834223872516
+  },
+  "person_hours": 481.9166666666269,
+  "outside_person_hours": 2.4166666666666665,
+  "person_degree_hours": 0.08880869547526042
+}

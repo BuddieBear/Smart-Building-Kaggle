@@ -1,0 +1,246 @@
+{
+  "steps_per_case": 8640,
+  "seed": 42,
+  "score": "absolute mean step reward, averaged equally over scenarios",
+  "comfort_penalty": "magnitude of cumulative normalized productivity regret, averaged equally over scenarios",
+  "scenarios": {
+    "building_train_1/fairbanks_1": {
+      "extension_steps": 1120,
+      "occupancy_hash": "19598d3c5fcace3a86a8190568b24a87780200fbcf21c1e887e99a972975b3de",
+      "metrics": {
+        "MPC residual + fan reset": {
+          "score": 0.04217161286108051,
+          "comfort_penalty": 14.805145470692452
+        },
+        "Early Start": {
+          "score": 0.041705493862484753,
+          "comfort_penalty": 4.130439687074272
+        },
+        "Airflow-corrected Early Start": {
+          "score": 0.04160575030387429,
+          "comfort_penalty": 4.0749039436500425
+        },
+        "Combined Early Start": {
+          "score": 0.04161337335786491,
+          "comfort_penalty": 4.058051895524386
+        },
+        "Early Start + fan dispatch": {
+          "score": 0.04165322791051983,
+          "comfort_penalty": 4.362325582005269
+        },
+        "Heating Economy": {
+          "score": 0.041839460901650014,
+          "comfort_penalty": 4.536668149159993
+        },
+        "Fan Reset": {
+          "score": 0.04179030365969202,
+          "comfort_penalty": 4.53669649573618
+        },
+        "Heat-balance baseline": {
+          "score": 0.04188808916820579,
+          "comfort_penalty": 4.343298907579083
+        }
+      }
+    },
+    "building_train_1/phoenix_5": {
+      "extension_steps": 0,
+      "occupancy_hash": "be29e311a1194dd8090ca13f2c796393c94c055fb1090dd4266166ef0cf49014",
+      "metrics": {
+        "MPC residual + fan reset": {
+          "score": 0.014155241480824332,
+          "comfort_penalty": 0.34820541364143764
+        },
+        "Early Start": {
+          "score": 0.014155240843557395,
+          "comfort_penalty": 0.3481978040047693
+        },
+        "Airflow-corrected Early Start": {
+          "score": 0.01415180226344664,
+          "comfort_penalty": 0.3480763716389106
+        },
+        "Combined Early Start": {
+          "score": 0.01415180226344664,
+          "comfort_penalty": 0.3480763716389106
+        },
+        "Early Start + fan dispatch": {
+          "score": 0.014151274883894345,
+          "comfort_penalty": 0.3887624995645069
+        },
+        "Heating Economy": {
+          "score": 0.014104172054579034,
+          "comfort_penalty": 0.4654314784002054
+        },
+        "Fan Reset": {
+          "score": 0.01408685185866758,
+          "comfort_penalty": 0.4654577858182165
+        },
+        "Heat-balance baseline": {
+          "score": 0.014104172054579034,
+          "comfort_penalty": 0.4654314784002054
+        }
+      }
+    },
+    "building_train_4/denver_2": {
+      "extension_steps": 0,
+      "occupancy_hash": "57546923f748f61da5d1e57f4c8f3d01937c791164e5f9295f55bfeccd65f4a9",
+      "metrics": {
+        "Early Start": {
+          "score": 0.004714071490005583,
+          "comfort_penalty": 0.9679123414897788
+        },
+        "Airflow-corrected Early Start": {
+          "score": 0.004732443176352458,
+          "comfort_penalty": 0.9601328341352939
+        },
+        "Combined Early Start": {
+          "score": 0.004732443176352458,
+          "comfort_penalty": 0.9601328341352939
+        },
+        "Early Start + fan dispatch": {
+          "score": 0.004698289887510938,
+          "comfort_penalty": 0.959657266899427
+        },
+        "Heating Economy": {
+          "score": 0.004608826829720177,
+          "comfort_penalty": 0.05503050839581647
+        },
+        "Fan Reset": {
+          "score": 0.004605502918072775,
+          "comfort_penalty": 0.05129543860493868
+        },
+        "Heat-balance baseline": {
+          "score": 0.004646315346790457,
+          "comfort_penalty": 0.04544198376424902
+        }
+      }
+    },
+    "building_train_7/fairbanks_7": {
+      "extension_steps": 0,
+      "occupancy_hash": "ee281eb2a9c7e99491c45ad0fec284568763c135fdaa03de245e081a6fe03b82",
+      "metrics": {
+        "MPC residual + fan reset": {
+          "score": 0.007231333103578032,
+          "comfort_penalty": 2.074977041831346
+        },
+        "Early Start": {
+          "score": 0.007231336975869622,
+          "comfort_penalty": 2.074966304569955
+        },
+        "Airflow-corrected Early Start": {
+          "score": 0.007239006435626531,
+          "comfort_penalty": 2.1171456555535997
+        },
+        "Combined Early Start": {
+          "score": 0.00724240193777169,
+          "comfort_penalty": 2.0592039056590465
+        },
+        "Early Start + fan dispatch": {
+          "score": 0.007219114481862292,
+          "comfort_penalty": 2.0634376471699625
+        },
+        "Heating Economy": {
+          "score": 0.007032845689415505,
+          "comfort_penalty": 0.25847038318931936
+        },
+        "Fan Reset": {
+          "score": 0.0070263142282514035,
+          "comfort_penalty": 0.2586930220168142
+        }
+      }
+    },
+    "building_train_8/atlanta_1": {
+      "extension_steps": 0,
+      "occupancy_hash": "8daaabc54442c46dbe030e9738b1abcf1939e24b0b6dfa11dbd6f2d22b0703ca",
+      "metrics": {
+        "MPC residual + fan reset": {
+          "score": 0.003992551461407891,
+          "comfort_penalty": 0.7036701104617578
+        },
+        "Early Start": {
+          "score": 0.003992552758136383,
+          "comfort_penalty": 0.7036738897934356
+        },
+        "Airflow-corrected Early Start": {
+          "score": 0.004009171354159157,
+          "comfort_penalty": 0.7590942652420267
+        },
+        "Combined Early Start": {
+          "score": 0.0040132720314356145,
+          "comfort_penalty": 0.7240106714718308
+        },
+        "Early Start + fan dispatch": {
+          "score": 0.003988575244860234,
+          "comfort_penalty": 0.7031598586550274
+        },
+        "Heating Economy": {
+          "score": 0.00398820506197471,
+          "comfort_penalty": 0.12938396727668078
+        },
+        "Fan Reset": {
+          "score": 0.00398558420910949,
+          "comfort_penalty": 0.1294075748414798
+        }
+      }
+    },
+    "building_train_8/fairbanks_8": {
+      "extension_steps": 912,
+      "occupancy_hash": "7fa3cdd79e8b7367861760d69d642941d9bb638e650a4113471565b531957c09",
+      "metrics": {
+        "MPC residual + fan reset": {
+          "score": 0.020330642609624867,
+          "comfort_penalty": 1.9822181998063826
+        },
+        "Early Start": {
+          "score": 0.020271708349245847,
+          "comfort_penalty": 0.8189158681505688
+        },
+        "Airflow-corrected Early Start": {
+          "score": 0.02024859742591616,
+          "comfort_penalty": 0.9298581936780579
+        },
+        "Combined Early Start": {
+          "score": 0.020259275117063293,
+          "comfort_penalty": 0.8101223586954234
+        },
+        "Early Start + fan dispatch": {
+          "score": 0.02025994408089631,
+          "comfort_penalty": 0.80870804862451
+        },
+        "Heating Economy": {
+          "score": 0.020273934112256704,
+          "comfort_penalty": 0.5328059683715765
+        },
+        "Fan Reset": {
+          "score": 0.02024884228122843,
+          "comfort_penalty": 0.5327829371158543
+        }
+      }
+    }
+  },
+  "mean": {
+    "Airflow-corrected Early Start": {
+      "score": 0.015331128493229205,
+      "comfort_penalty": 1.5315352106496551
+    },
+    "Combined Early Start": {
+      "score": 0.015335427980655769,
+      "comfort_penalty": 1.4932663395208152
+    },
+    "Early Start": {
+      "score": 0.015345067379883264,
+      "comfort_penalty": 1.5073509825137965
+    },
+    "Early Start + fan dispatch": {
+      "score": 0.015328404414923991,
+      "comfort_penalty": 1.5476751504864505
+    },
+    "Fan Reset": {
+      "score": 0.015290566525836949,
+      "comfort_penalty": 0.9957222090222473
+    },
+    "Heating Economy": {
+      "score": 0.015307907441599357,
+      "comfort_penalty": 0.9962984091322653
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1171/atlanta_2",
+  "policy": "TripleCombinedV2Safe",
+  "steps": 864,
+  "reward": -2.1358072852672194,
+  "score": 0.0024719991727629852,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 87.51397920260206,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.07954351234457135
+  },
+  "person_hours": 544.916666666635,
+  "outside_person_hours": 7.416666666666657,
+  "person_degree_hours": 1.0491129557291663
+}

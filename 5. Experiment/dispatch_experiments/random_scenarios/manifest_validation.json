@@ -1,0 +1,32 @@
+[
+  {
+    "case": "random/building_rand_1457/fairbanks_8",
+    "seed": 1457,
+    "station": "fairbanks",
+    "weather": "fairbanks_8"
+  },
+  {
+    "case": "random/building_rand_7158/denver_5",
+    "seed": 7158,
+    "station": "denver",
+    "weather": "denver_5"
+  },
+  {
+    "case": "random/building_rand_5739/atlanta_4",
+    "seed": 5739,
+    "station": "atlanta",
+    "weather": "atlanta_4"
+  },
+  {
+    "case": "random/building_rand_6776/phoenix_7",
+    "seed": 6776,
+    "station": "phoenix",
+    "weather": "phoenix_7"
+  },
+  {
+    "case": "random/building_rand_1337/singapore_1",
+    "seed": 1337,
+    "station": "singapore",
+    "weather": "singapore_1"
+  }
+]

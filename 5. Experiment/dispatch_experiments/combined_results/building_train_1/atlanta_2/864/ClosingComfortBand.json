@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "ClosingComfortBand",
+  "steps": 864,
+  "reward": -0.33497042348608375,
+  "score": 0.00038769724940518953,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 7.346102211857215,
+    "natural_gas_energy_cost": 0.5808033759240061,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 1033.6666666666465,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0
+}

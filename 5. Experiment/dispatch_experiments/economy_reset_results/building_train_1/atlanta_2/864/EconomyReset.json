@@ -1,0 +1,20 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "EconomyReset",
+  "steps": 864,
+  "reward": -0.25713604919292266,
+  "opening_worst_zone_K": [
+    0.090850830078125,
+    0.0
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 7.179489332716912,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.00012354999580566073
+  },
+  "finished": false,
+  "person_hours": 1033.6666666666465,
+  "outside_person_hours": 0.9999999999999999,
+  "person_degree_hours": 0.003082275390625
+}

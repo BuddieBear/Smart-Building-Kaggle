@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "policy": "HeatingEconomy",
+  "steps": 8640,
+  "reward": -121.86004655156285,
+  "score": 0.014104172054579034,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3256.2670928537846,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.4654314784002054
+  },
+  "person_hours": 10673.583333333252,
+  "outside_person_hours": 10.666666666666663,
+  "person_degree_hours": 1.2362518310546877
+}

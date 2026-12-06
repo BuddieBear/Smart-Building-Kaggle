@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1111/phoenix_2",
+  "policy": "AirflowArrival",
+  "steps": 864,
+  "reward": -4.285455775476294,
+  "score": 0.004960018258653117,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 211.38625764660537,
+    "natural_gas_energy_cost": 0.04359876224771142,
+    "normalized_productivity_regret": -0.0032658173367963172
+  },
+  "person_hours": 498.99999999995634,
+  "outside_person_hours": 1.4999999999999996,
+  "person_degree_hours": 0.03257751464843751
+}

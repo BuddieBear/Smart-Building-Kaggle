@@ -1,0 +1,1354 @@
+{
+  "opening": 6.0,
+  "cold_pdh": 36.51283009847005,
+  "hot_pdh": 0.0,
+  "per_hour": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 6.318438212076822,
+    "7": 9.673118591308596,
+    "8": 10.621037801106771,
+    "9": 6.289176940917969,
+    "10": 2.3406321207682295,
+    "11": 0.9796625773111979,
+    "12": 0.14118448893229166,
+    "13": 0.07564798990885417,
+    "14": 0.027598063151041668,
+    "15": 0.015566507975260416,
+    "16": 0.01778411865234375,
+    "17": 0.012502034505208336,
+    "18": 0.00048065185546875,
+    "19": 0.0,
+    "20": 0.0,
+    "21": 0.0,
+    "22": 0.0,
+    "23": 0.0
+  },
+  "per_day": {
+    "2023-01-01": 0.0,
+    "2023-01-02": 0.0,
+    "2023-01-03": 0.010704040527343748,
+    "2023-01-04": 0.008822123209635418,
+    "2023-01-05": 0.007718404134114583,
+    "2023-01-06": 0.026433308919270836,
+    "2023-01-07": 0.0,
+    "2023-01-08": 0.0,
+    "2023-01-09": 30.477706909179688,
+    "2023-01-10": 0.11670684814453125,
+    "2023-01-11": 0.011235555013020834,
+    "2023-01-12": 1.1144307454427085,
+    "2023-01-13": 0.21283467610677084,
+    "2023-01-14": 0.0,
+    "2023-01-15": 0.0,
+    "2023-01-16": 0.0,
+    "2023-01-17": 1.0033493041992188,
+    "2023-01-18": 0.13583882649739581,
+    "2023-01-19": 0.029955546061197918,
+    "2023-01-20": 0.06290690104166667,
+    "2023-01-21": 0.0,
+    "2023-01-22": 0.0,
+    "2023-01-23": 3.0656153361002603,
+    "2023-01-24": 0.08401234944661458,
+    "2023-01-25": 0.01149749755859375,
+    "2023-01-26": 0.017290751139322918,
+    "2023-01-27": 0.038116455078125,
+    "2023-01-28": 0.0,
+    "2023-01-29": 0.0,
+    "2023-01-30": 0.07765452067057292,
+    "2023-01-31": 0.0
+  },
+  "zones": [
+    {
+      "zone": "room_35",
+      "ahu": "ahu_4",
+      "cold_pdh": 14.451944986979168,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_39",
+      "ahu": "ahu_4",
+      "cold_pdh": 13.164019266764322,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_38",
+      "ahu": "ahu_4",
+      "cold_pdh": 5.839988708496094,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_1",
+      "ahu": "ahu_1",
+      "cold_pdh": 1.6594441731770833,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_28",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.4471028645833333,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_4",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.15720621744791666,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_5",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.0948028564453125,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_23",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.065948486328125,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_24",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.06495920817057291,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_20",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.06307729085286459,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_33",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.058512369791666664,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_12",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.05786132812499999,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_17",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.048688252766927086,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_30",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0484771728515625,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_32",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.03371429443359375,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_11",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.031618754069010414,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_18",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.028533935546874997,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_16",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.026280721028645832,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_6",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.02622222900390625,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_14",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.025629679361979168,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_31",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.023511250813802082,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_29",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.022794087727864582,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_10",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.021036783854166668,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_2",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.020016988118489582,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_27",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.01001739501953125,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_3",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.007443745930989583,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_13",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.004653930664062501,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_25",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.004480997721354166,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_34",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0024744669596354165,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_21",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0013173421223958333,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_8",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.0009485880533854166,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_15",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.00010172526041666667,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_7",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_9",
+      "ahu": "ahu_1",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_19",
+      "ahu": "ahu_2",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_22",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_26",
+      "ahu": "ahu_3",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_36",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0
+    },
+    {
+      "zone": "room_37",
+      "ahu": "ahu_4",
+      "cold_pdh": 0.0,
+      "hot_pdh": 0.0
+    }
+  ],
+  "arrival_events": [
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-09 08:00:00",
+      "first_hour_cold_pdh": 4.057904561360678,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.9409186840057373
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-09 06:35:00",
+      "first_hour_cold_pdh": 3.8957672119140625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-09 07:05:00",
+      "first_hour_cold_pdh": 2.704447428385417,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_1",
+      "arrival": "2023-01-09 06:20:00",
+      "first_hour_cold_pdh": 1.5674285888671875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 350,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-23 06:05:00",
+      "first_hour_cold_pdh": 1.5202611287434897,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-12 06:00:00",
+      "first_hour_cold_pdh": 0.5556106567382812,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 170,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-17 06:30:00",
+      "first_hour_cold_pdh": 0.328625996907552,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_28",
+      "arrival": "2023-01-09 06:10:00",
+      "first_hour_cold_pdh": 0.327880859375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 340,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_4",
+      "arrival": "2023-01-17 06:10:00",
+      "first_hour_cold_pdh": 0.15024566650390625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.8265436887741089
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-12 06:50:00",
+      "first_hour_cold_pdh": 0.12252553304036459,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 220,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-13 06:10:00",
+      "first_hour_cold_pdh": 0.10963948567708334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 185,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-12 07:35:00",
+      "first_hour_cold_pdh": 0.10727183024088542,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 265,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-17 06:55:00",
+      "first_hour_cold_pdh": 0.09602864583333333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-23 07:35:00",
+      "first_hour_cold_pdh": 0.06977081298828125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-18 06:10:00",
+      "first_hour_cold_pdh": 0.06173960367838542,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 185,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-23 07:40:00",
+      "first_hour_cold_pdh": 0.05340576171874999,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_17",
+      "arrival": "2023-01-17 06:20:00",
+      "first_hour_cold_pdh": 0.04517364501953125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.6563751697540283
+    },
+    {
+      "zone": "room_28",
+      "arrival": "2023-01-10 06:00:00",
+      "first_hour_cold_pdh": 0.04145304361979167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 155,
+      "max_valve_prior_hour": 0.7255604267120361
+    },
+    {
+      "zone": "room_23",
+      "arrival": "2023-01-17 06:00:00",
+      "first_hour_cold_pdh": 0.039540608723958336,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 355,
+      "max_valve_prior_hour": 0.6180424690246582
+    },
+    {
+      "zone": "room_24",
+      "arrival": "2023-01-17 06:10:00",
+      "first_hour_cold_pdh": 0.038141886393229164,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.9598904252052307
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-17 07:10:00",
+      "first_hour_cold_pdh": 0.03501129150390625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_30",
+      "arrival": "2023-01-17 06:10:00",
+      "first_hour_cold_pdh": 0.03446451822916667,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.3644719123840332
+    },
+    {
+      "zone": "room_28",
+      "arrival": "2023-01-13 06:30:00",
+      "first_hour_cold_pdh": 0.03314208984375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 205,
+      "max_valve_prior_hour": 0.725043773651123
+    },
+    {
+      "zone": "room_5",
+      "arrival": "2023-01-13 06:15:00",
+      "first_hour_cold_pdh": 0.030682881673177082,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 190,
+      "max_valve_prior_hour": 0.5718134641647339
+    },
+    {
+      "zone": "room_5",
+      "arrival": "2023-01-17 06:00:00",
+      "first_hour_cold_pdh": 0.030049641927083336,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 355,
+      "max_valve_prior_hour": 0.7233713865280151
+    },
+    {
+      "zone": "room_32",
+      "arrival": "2023-01-17 06:30:00",
+      "first_hour_cold_pdh": 0.023895263671875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.42243751883506775
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-24 06:00:00",
+      "first_hour_cold_pdh": 0.023000081380208336,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 130,
+      "max_valve_prior_hour": 0.9755977392196655
+    },
+    {
+      "zone": "room_28",
+      "arrival": "2023-01-30 06:15:00",
+      "first_hour_cold_pdh": 0.02173614501953125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.731412410736084
+    },
+    {
+      "zone": "room_24",
+      "arrival": "2023-01-09 07:25:00",
+      "first_hour_cold_pdh": 0.02010345458984375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_16",
+      "arrival": "2023-01-17 06:20:00",
+      "first_hour_cold_pdh": 0.01917266845703125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.4785362184047699
+    },
+    {
+      "zone": "room_2",
+      "arrival": "2023-01-17 06:45:00",
+      "first_hour_cold_pdh": 0.01869964599609375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.657941460609436
+    },
+    {
+      "zone": "room_33",
+      "arrival": "2023-01-20 06:25:00",
+      "first_hour_cold_pdh": 0.01792144775390625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 160,
+      "max_valve_prior_hour": 0.5083425045013428
+    },
+    {
+      "zone": "room_12",
+      "arrival": "2023-01-12 06:55:00",
+      "first_hour_cold_pdh": 0.01788330078125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 225,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_11",
+      "arrival": "2023-01-20 06:10:00",
+      "first_hour_cold_pdh": 0.01735687255859375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 145,
+      "max_valve_prior_hour": 0.6164641380310059
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-30 06:45:00",
+      "first_hour_cold_pdh": 0.017100016276041668,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-18 06:35:00",
+      "first_hour_cold_pdh": 0.016703287760416668,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 210,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_18",
+      "arrival": "2023-01-18 06:25:00",
+      "first_hour_cold_pdh": 0.0166473388671875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 200,
+      "max_valve_prior_hour": 0.6262155175209045
+    },
+    {
+      "zone": "room_20",
+      "arrival": "2023-01-24 06:05:00",
+      "first_hour_cold_pdh": 0.01641845703125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 135,
+      "max_valve_prior_hour": 0.5040321946144104
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-06 07:00:00",
+      "first_hour_cold_pdh": 0.016009012858072918,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 195,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-10 06:00:00",
+      "first_hour_cold_pdh": 0.015469868977864584,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 155,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_12",
+      "arrival": "2023-01-24 06:10:00",
+      "first_hour_cold_pdh": 0.014495849609375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 140,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_10",
+      "arrival": "2023-01-17 06:50:00",
+      "first_hour_cold_pdh": 0.013562520345052084,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.5679659843444824
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-20 06:15:00",
+      "first_hour_cold_pdh": 0.012797037760416668,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 150,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-30 06:45:00",
+      "first_hour_cold_pdh": 0.012250264485677084,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_12",
+      "arrival": "2023-01-23 06:35:00",
+      "first_hour_cold_pdh": 0.009918212890625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_23",
+      "arrival": "2023-01-10 06:10:00",
+      "first_hour_cold_pdh": 0.009730021158854168,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 165,
+      "max_valve_prior_hour": 0.4688881039619446
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-10 07:00:00",
+      "first_hour_cold_pdh": 0.009503682454427084,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 215,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_5",
+      "arrival": "2023-01-10 06:25:00",
+      "first_hour_cold_pdh": 0.008636474609375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 180,
+      "max_valve_prior_hour": 0.5839268565177917
+    },
+    {
+      "zone": "room_14",
+      "arrival": "2023-01-13 06:15:00",
+      "first_hour_cold_pdh": 0.008321126302083334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 190,
+      "max_valve_prior_hour": 0.753281831741333
+    },
+    {
+      "zone": "room_5",
+      "arrival": "2023-01-18 06:30:00",
+      "first_hour_cold_pdh": 0.008028666178385416,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 205,
+      "max_valve_prior_hour": 0.5832027792930603
+    },
+    {
+      "zone": "room_33",
+      "arrival": "2023-01-17 06:05:00",
+      "first_hour_cold_pdh": 0.00792694091796875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.6120994687080383
+    },
+    {
+      "zone": "room_31",
+      "arrival": "2023-01-13 06:45:00",
+      "first_hour_cold_pdh": 0.007870992024739584,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 220,
+      "max_valve_prior_hour": 0.47157007455825806
+    },
+    {
+      "zone": "room_20",
+      "arrival": "2023-01-18 06:20:00",
+      "first_hour_cold_pdh": 0.00714111328125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 195,
+      "max_valve_prior_hour": 0.5114611983299255
+    },
+    {
+      "zone": "room_20",
+      "arrival": "2023-01-30 07:05:00",
+      "first_hour_cold_pdh": 0.006899515787760417,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.5160956382751465
+    },
+    {
+      "zone": "room_12",
+      "arrival": "2023-01-06 07:25:00",
+      "first_hour_cold_pdh": 0.006617228190104166,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 220,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_24",
+      "arrival": "2023-01-27 06:05:00",
+      "first_hour_cold_pdh": 0.006467183430989583,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 100,
+      "max_valve_prior_hour": 0.7274497151374817
+    },
+    {
+      "zone": "room_23",
+      "arrival": "2023-01-13 06:05:00",
+      "first_hour_cold_pdh": 0.005724589029947917,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 180,
+      "max_valve_prior_hour": 0.4657748341560364
+    },
+    {
+      "zone": "room_18",
+      "arrival": "2023-01-24 06:35:00",
+      "first_hour_cold_pdh": 0.00567626953125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 165,
+      "max_valve_prior_hour": 0.6199066042900085
+    },
+    {
+      "zone": "room_14",
+      "arrival": "2023-01-18 06:20:00",
+      "first_hour_cold_pdh": 0.005645751953125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 195,
+      "max_valve_prior_hour": 0.7696102857589722
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-30 06:45:00",
+      "first_hour_cold_pdh": 0.005633036295572917,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_3",
+      "arrival": "2023-01-09 06:55:00",
+      "first_hour_cold_pdh": 0.005556742350260417,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.9712215662002563
+    },
+    {
+      "zone": "room_31",
+      "arrival": "2023-01-18 06:40:00",
+      "first_hour_cold_pdh": 0.005544026692708333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 215,
+      "max_valve_prior_hour": 0.4902507960796356
+    },
+    {
+      "zone": "room_20",
+      "arrival": "2023-01-13 06:40:00",
+      "first_hour_cold_pdh": 0.005114237467447917,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 215,
+      "max_valve_prior_hour": 0.4996936023235321
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-19 06:00:00",
+      "first_hour_cold_pdh": 0.0048370361328125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 145,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_20",
+      "arrival": "2023-01-10 06:20:00",
+      "first_hour_cold_pdh": 0.004641215006510417,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 175,
+      "max_valve_prior_hour": 0.5238631367683411
+    },
+    {
+      "zone": "room_33",
+      "arrival": "2023-01-27 06:05:00",
+      "first_hour_cold_pdh": 0.004503885904947917,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 100,
+      "max_valve_prior_hour": 0.5032882690429688
+    },
+    {
+      "zone": "room_6",
+      "arrival": "2023-01-30 06:10:00",
+      "first_hour_cold_pdh": 0.004323323567708334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.49398961663246155
+    },
+    {
+      "zone": "room_11",
+      "arrival": "2023-01-18 06:00:00",
+      "first_hour_cold_pdh": 0.004267374674479167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 175,
+      "max_valve_prior_hour": 0.6312028169631958
+    },
+    {
+      "zone": "room_14",
+      "arrival": "2023-01-30 06:20:00",
+      "first_hour_cold_pdh": 0.004185994466145833,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.7468727827072144
+    },
+    {
+      "zone": "room_14",
+      "arrival": "2023-01-19 06:45:00",
+      "first_hour_cold_pdh": 0.004033406575520833,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 190,
+      "max_valve_prior_hour": 0.76905357837677
+    },
+    {
+      "zone": "room_33",
+      "arrival": "2023-01-13 06:35:00",
+      "first_hour_cold_pdh": 0.0039520263671875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 210,
+      "max_valve_prior_hour": 0.501758873462677
+    },
+    {
+      "zone": "room_5",
+      "arrival": "2023-01-20 07:05:00",
+      "first_hour_cold_pdh": 0.0036036173502604165,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 200,
+      "max_valve_prior_hour": 0.563837468624115
+    },
+    {
+      "zone": "room_12",
+      "arrival": "2023-01-30 06:00:00",
+      "first_hour_cold_pdh": 0.0034357706705729165,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 355,
+      "max_valve_prior_hour": 0.9685900211334229
+    },
+    {
+      "zone": "room_4",
+      "arrival": "2023-01-09 06:40:00",
+      "first_hour_cold_pdh": 0.0030492146809895835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_31",
+      "arrival": "2023-01-24 06:20:00",
+      "first_hour_cold_pdh": 0.0030161539713541665,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 150,
+      "max_valve_prior_hour": 0.46607935428619385
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-27 06:15:00",
+      "first_hour_cold_pdh": 0.0029424031575520835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 110,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_6",
+      "arrival": "2023-01-19 07:05:00",
+      "first_hour_cold_pdh": 0.0029271443684895835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 210,
+      "max_valve_prior_hour": 0.4584865868091583
+    },
+    {
+      "zone": "room_12",
+      "arrival": "2023-01-25 06:20:00",
+      "first_hour_cold_pdh": 0.002901713053385417,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 130,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_10",
+      "arrival": "2023-01-24 06:10:00",
+      "first_hour_cold_pdh": 0.0028661092122395835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 140,
+      "max_valve_prior_hour": 0.4034755825996399
+    },
+    {
+      "zone": "room_18",
+      "arrival": "2023-01-27 07:05:00",
+      "first_hour_cold_pdh": 0.0028406778971354165,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 160,
+      "max_valve_prior_hour": 0.6079087257385254
+    },
+    {
+      "zone": "room_13",
+      "arrival": "2023-01-27 06:10:00",
+      "first_hour_cold_pdh": 0.0028127034505208335,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 105,
+      "max_valve_prior_hour": 0.4482518434524536
+    },
+    {
+      "zone": "room_17",
+      "arrival": "2023-01-09 06:45:00",
+      "first_hour_cold_pdh": 0.0027516682942708335,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_28",
+      "arrival": "2023-01-24 06:35:00",
+      "first_hour_cold_pdh": 0.00269317626953125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 165,
+      "max_valve_prior_hour": 0.7354168891906738
+    },
+    {
+      "zone": "room_31",
+      "arrival": "2023-01-10 07:00:00",
+      "first_hour_cold_pdh": 0.0026575724283854165,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 215,
+      "max_valve_prior_hour": 0.5115033388137817
+    },
+    {
+      "zone": "room_32",
+      "arrival": "2023-01-27 06:10:00",
+      "first_hour_cold_pdh": 0.00262451171875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 105,
+      "max_valve_prior_hour": 0.2792198657989502
+    },
+    {
+      "zone": "room_33",
+      "arrival": "2023-01-10 06:45:00",
+      "first_hour_cold_pdh": 0.0026194254557291665,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 200,
+      "max_valve_prior_hour": 0.5251660943031311
+    },
+    {
+      "zone": "room_20",
+      "arrival": "2023-01-19 06:10:00",
+      "first_hour_cold_pdh": 0.0026067097981770835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 155,
+      "max_valve_prior_hour": 0.48980721831321716
+    },
+    {
+      "zone": "room_16",
+      "arrival": "2023-01-19 06:10:00",
+      "first_hour_cold_pdh": 0.00258636474609375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 155,
+      "max_valve_prior_hour": 0.36659103631973267
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-05 06:20:00",
+      "first_hour_cold_pdh": 0.0025533040364583335,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 120,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_34",
+      "arrival": "2023-01-19 06:05:00",
+      "first_hour_cold_pdh": 0.0024744669596354165,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 150,
+      "max_valve_prior_hour": 0.4689014256000519
+    },
+    {
+      "zone": "room_16",
+      "arrival": "2023-01-24 06:05:00",
+      "first_hour_cold_pdh": 0.0023040771484375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 135,
+      "max_valve_prior_hour": 0.36346960067749023
+    },
+    {
+      "zone": "room_31",
+      "arrival": "2023-01-23 06:05:00",
+      "first_hour_cold_pdh": 0.002166748046875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.6814568042755127
+    },
+    {
+      "zone": "room_20",
+      "arrival": "2023-01-27 07:05:00",
+      "first_hour_cold_pdh": 0.0021642049153645835,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 160,
+      "max_valve_prior_hour": 0.5117225646972656
+    },
+    {
+      "zone": "room_14",
+      "arrival": "2023-01-27 06:35:00",
+      "first_hour_cold_pdh": 0.00211334228515625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 130,
+      "max_valve_prior_hour": 0.7642160654067993
+    },
+    {
+      "zone": "room_38",
+      "arrival": "2023-01-11 06:20:00",
+      "first_hour_cold_pdh": 0.00197601318359375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 180,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_11",
+      "arrival": "2023-01-17 07:00:00",
+      "first_hour_cold_pdh": 0.00196075439453125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.7686114311218262
+    },
+    {
+      "zone": "room_6",
+      "arrival": "2023-01-10 06:30:00",
+      "first_hour_cold_pdh": 0.00186920166015625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 185,
+      "max_valve_prior_hour": 0.4941626787185669
+    },
+    {
+      "zone": "room_4",
+      "arrival": "2023-01-25 06:05:00",
+      "first_hour_cold_pdh": 0.0018361409505208333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 115,
+      "max_valve_prior_hour": 0.5833035707473755
+    },
+    {
+      "zone": "room_10",
+      "arrival": "2023-01-30 06:00:00",
+      "first_hour_cold_pdh": 0.00177764892578125,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 355,
+      "max_valve_prior_hour": 0.510540783405304
+    },
+    {
+      "zone": "room_25",
+      "arrival": "2023-01-20 06:10:00",
+      "first_hour_cold_pdh": 0.0015055338541666667,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 145,
+      "max_valve_prior_hour": 0.7406183481216431
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-27 06:00:00",
+      "first_hour_cold_pdh": 0.0015004475911458333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 95,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_13",
+      "arrival": "2023-01-23 06:40:00",
+      "first_hour_cold_pdh": 0.0014292399088541667,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.7201951742172241
+    },
+    {
+      "zone": "room_21",
+      "arrival": "2023-01-20 06:10:00",
+      "first_hour_cold_pdh": 0.0013173421223958333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 145,
+      "max_valve_prior_hour": 0.25930726528167725
+    },
+    {
+      "zone": "room_39",
+      "arrival": "2023-01-11 07:05:00",
+      "first_hour_cold_pdh": 0.0011494954427083333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 225,
+      "max_valve_prior_hour": 0.9860785007476807
+    },
+    {
+      "zone": "room_3",
+      "arrival": "2023-01-26 06:10:00",
+      "first_hour_cold_pdh": 0.00107574462890625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 90,
+      "max_valve_prior_hour": 0.46130791306495667
+    },
+    {
+      "zone": "room_2",
+      "arrival": "2023-01-13 06:35:00",
+      "first_hour_cold_pdh": 0.0010579427083333333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 210,
+      "max_valve_prior_hour": 0.49430519342422485
+    },
+    {
+      "zone": "room_33",
+      "arrival": "2023-01-18 06:05:00",
+      "first_hour_cold_pdh": 0.0010553995768229167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 180,
+      "max_valve_prior_hour": 0.5101326704025269
+    },
+    {
+      "zone": "room_18",
+      "arrival": "2023-01-23 07:05:00",
+      "first_hour_cold_pdh": 0.00099945068359375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.7209656834602356
+    },
+    {
+      "zone": "room_28",
+      "arrival": "2023-01-27 07:05:00",
+      "first_hour_cold_pdh": 0.00099945068359375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 160,
+      "max_valve_prior_hour": 0.7499640583992004
+    },
+    {
+      "zone": "room_8",
+      "arrival": "2023-01-27 06:10:00",
+      "first_hour_cold_pdh": 0.0009485880533854166,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 105,
+      "max_valve_prior_hour": 0.19828146696090698
+    },
+    {
+      "zone": "room_23",
+      "arrival": "2023-01-25 06:00:00",
+      "first_hour_cold_pdh": 0.0009002685546875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 110,
+      "max_valve_prior_hour": 0.4516431987285614
+    },
+    {
+      "zone": "room_29",
+      "arrival": "2023-01-09 12:40:00",
+      "first_hour_cold_pdh": 0.0008799235026041666,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.2442425787448883
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-20 06:50:00",
+      "first_hour_cold_pdh": 0.0008392333984375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 185,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_11",
+      "arrival": "2023-01-10 07:05:00",
+      "first_hour_cold_pdh": 0.00072479248046875,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 220,
+      "max_valve_prior_hour": 0.6393098831176758
+    },
+    {
+      "zone": "room_17",
+      "arrival": "2023-01-12 06:10:00",
+      "first_hour_cold_pdh": 0.0007044474283854166,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 180,
+      "max_valve_prior_hour": 0.6286681294441223
+    },
+    {
+      "zone": "room_1",
+      "arrival": "2023-01-17 06:35:00",
+      "first_hour_cold_pdh": 0.0006917317708333334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.9763650894165039
+    },
+    {
+      "zone": "room_35",
+      "arrival": "2023-01-19 06:45:00",
+      "first_hour_cold_pdh": 0.0004933675130208334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 190,
+      "max_valve_prior_hour": 0.985329270362854
+    },
+    {
+      "zone": "room_3",
+      "arrival": "2023-01-10 06:50:00",
+      "first_hour_cold_pdh": 0.0004857381184895833,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 205,
+      "max_valve_prior_hour": 0.5067773461341858
+    },
+    {
+      "zone": "room_6",
+      "arrival": "2023-01-24 06:05:00",
+      "first_hour_cold_pdh": 0.0004730224609375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 135,
+      "max_valve_prior_hour": 0.4685055613517761
+    },
+    {
+      "zone": "room_1",
+      "arrival": "2023-01-23 06:45:00",
+      "first_hour_cold_pdh": 0.0004628499348958333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 1.0
+    },
+    {
+      "zone": "room_14",
+      "arrival": "2023-01-10 07:05:00",
+      "first_hour_cold_pdh": 0.00034332275390625,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 220,
+      "max_valve_prior_hour": 0.7825956344604492
+    },
+    {
+      "zone": "room_32",
+      "arrival": "2023-01-19 06:05:00",
+      "first_hour_cold_pdh": 0.0003077189127604167,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 150,
+      "max_valve_prior_hour": 0.28593021631240845
+    },
+    {
+      "zone": "room_10",
+      "arrival": "2023-01-12 06:10:00",
+      "first_hour_cold_pdh": 0.0002797444661458333,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 180,
+      "max_valve_prior_hour": 0.5170790553092957
+    },
+    {
+      "zone": "room_2",
+      "arrival": "2023-01-10 07:05:00",
+      "first_hour_cold_pdh": 0.00020599365234375,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 220,
+      "max_valve_prior_hour": 0.4376397728919983
+    },
+    {
+      "zone": "room_28",
+      "arrival": "2023-01-06 07:05:00",
+      "first_hour_cold_pdh": 0.00019582112630208334,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 200,
+      "max_valve_prior_hour": 0.8268663883209229
+    },
+    {
+      "zone": "room_4",
+      "arrival": "2023-01-19 06:05:00",
+      "first_hour_cold_pdh": 0.00017038981119791666,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 150,
+      "max_valve_prior_hour": 0.5895549654960632
+    },
+    {
+      "zone": "room_15",
+      "arrival": "2023-01-30 06:00:00",
+      "first_hour_cold_pdh": 0.00010172526041666667,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 355,
+      "max_valve_prior_hour": 0.6373509168624878
+    },
+    {
+      "zone": "room_2",
+      "arrival": "2023-01-30 07:05:00",
+      "first_hour_cold_pdh": 3.814697265625e-05,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 360,
+      "max_valve_prior_hour": 0.522119402885437
+    },
+    {
+      "zone": "room_13",
+      "arrival": "2023-01-12 06:25:00",
+      "first_hour_cold_pdh": 1.2715657552083334e-05,
+      "heating_minutes_in_previous_hour": 60,
+      "first_heat_minutes_before_arrival_in_6h": 195,
+      "max_valve_prior_hour": 0.6337548494338989
+    }
+  ],
+  "cold_pdh_fraction": {
+    "actual_valve_ge_95": 0.4830410096403751,
+    "command_ge_95": 0.4830410096403751,
+    "actual_coil_on": 1.0,
+    "prior_hour_no_heat": 0.0,
+    "prior_hour_heat_at_least_45min": 1.0,
+    "valve_ge_95_and_pump_ge_19": 0.11888019784043509,
+    "commanded_water_ge_345": 0.9981810810278081
+  },
+  "worst_interval": {
+    "time": "2023-01-09 07:30:00",
+    "zone": "room_35",
+    "ahu": "ahu_4",
+    "people": 2.0,
+    "cold_K": 3.093505859375,
+    "hot_K": 0.0,
+    "actual_valve": 0.9384526014328003,
+    "reheat_W": 36580.62109375,
+    "prior_hour_heat_minutes": 60
+  }
+}

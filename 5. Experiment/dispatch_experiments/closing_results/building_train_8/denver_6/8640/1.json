@@ -1,0 +1,40 @@
+{
+  "scenario": "building_train_8/denver_6",
+  "policy": "ClosingDispatch",
+  "steps": 8640,
+  "reward": -25.64722244578661,
+  "opening_worst_zone_K": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.087554931640625,
+    0.001007080078125,
+    0.000152587890625,
+    0.0,
+    0.02069091796875,
+    0.114654541015625,
+    0.0,
+    0.0,
+    0.002655029296875,
+    0.0013427734375,
+    0.027008056640625,
+    0.24908447265625,
+    0.18560791015625,
+    0.152496337890625,
+    0.139312744140625,
+    0.124542236328125
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 514.7275293064304,
+    "natural_gas_energy_cost": 2.9463793716859072,
+    "normalized_productivity_regret": -0.002373688639181637
+  },
+  "finished": false,
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 1.9999999999999998,
+  "person_degree_hours": 0.014658610026041668,
+  "closing_steps": 1
+}

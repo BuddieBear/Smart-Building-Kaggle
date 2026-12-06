@@ -1,0 +1,1809 @@
+{
+  "aggregates": {
+    "training/8640/fan": {
+      "n": 30,
+      "wins": 30,
+      "improvement_pct": 0.0811867134682509,
+      "baseline": {
+        "score": 0.00664666333292484,
+        "person_hours": 366583.58333326934,
+        "person_degree_hours": 95.23265584309898,
+        "outside_person_hours": 880.4999999999976,
+        "electricity_energy_cost": 30550.309633451514,
+        "natural_gas_energy_cost": 8802.407447913782,
+        "normalized_productivity_regret": -11.168020009809826
+      },
+      "candidate": {
+        "score": 0.006641267125409539,
+        "person_hours": 366583.58333326934,
+        "person_degree_hours": 95.20241292317705,
+        "outside_person_hours": 879.4999999999975,
+        "electricity_energy_cost": 30505.8730872483,
+        "natural_gas_energy_cost": 8802.686256102843,
+        "normalized_productivity_regret": -11.164076599677756
+      }
+    },
+    "training/8640/pressure": {
+      "n": 6,
+      "wins": 4,
+      "improvement_pct": 0.07496822263038938,
+      "baseline": {
+        "score": 0.006295425233181862,
+        "person_hours": 83428.49999998046,
+        "person_degree_hours": 9.489939371744782,
+        "outside_person_hours": 192.2499999999983,
+        "electricity_energy_cost": 6477.698101836257,
+        "natural_gas_energy_cost": 2236.365236201793,
+        "normalized_productivity_regret": -1.4094716242070184
+      },
+      "candidate": {
+        "score": 0.006290705664777521,
+        "person_hours": 83428.49999998046,
+        "person_degree_hours": 9.806238810221355,
+        "outside_person_hours": 197.1666666666653,
+        "electricity_energy_cost": 6465.963182424195,
+        "natural_gas_energy_cost": 2236.4044267680765,
+        "normalized_productivity_regret": -1.4555853725166799
+      }
+    },
+    "training/8640/stack": {
+      "n": 6,
+      "wins": 5,
+      "improvement_pct": 0.21791899006070592,
+      "baseline": {
+        "score": 0.006295425233181862,
+        "person_hours": 83428.49999998046,
+        "person_degree_hours": 9.489939371744782,
+        "outside_person_hours": 192.2499999999983,
+        "electricity_energy_cost": 6477.698101836257,
+        "natural_gas_energy_cost": 2236.365236201793,
+        "normalized_productivity_regret": -1.4094716242070184
+      },
+      "candidate": {
+        "score": 0.006281706306093686,
+        "person_hours": 83428.49999998046,
+        "person_degree_hours": 11.561325073242196,
+        "outside_person_hours": 187.66666666666472,
+        "electricity_energy_cost": 6482.238374169683,
+        "natural_gas_energy_cost": 2227.910716361959,
+        "normalized_productivity_regret": -1.6649925842577318
+      }
+    },
+    "training/864/area": {
+      "n": 4,
+      "wins": 1,
+      "improvement_pct": -0.06756855617473523,
+      "baseline": {
+        "score": 0.010275060370467506,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.01089986165364583,
+        "outside_person_hours": 1.8333333333333328,
+        "electricity_energy_cost": 377.11321400571615,
+        "natural_gas_energy_cost": 201.63924633164424,
+        "normalized_productivity_regret": -0.0005778229700013071
+      },
+      "candidate": {
+        "score": 0.010282003080405914,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.004302978515625,
+        "outside_person_hours": 1.333333333333333,
+        "electricity_energy_cost": 377.2773501081392,
+        "natural_gas_energy_cost": 201.85437656735303,
+        "normalized_productivity_regret": -0.000249157398798161
+      }
+    },
+    "training/864/combined": {
+      "n": 4,
+      "wins": 1,
+      "improvement_pct": -0.05814164070585548,
+      "baseline": {
+        "score": 0.010275060370467506,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.01089986165364583,
+        "outside_person_hours": 1.8333333333333328,
+        "electricity_energy_cost": 377.11321400571615,
+        "natural_gas_energy_cost": 201.63924633164424,
+        "normalized_productivity_regret": -0.0005778229700013071
+      },
+      "candidate": {
+        "score": 0.010281034459150414,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.004305521647135416,
+        "outside_person_hours": 1.333333333333333,
+        "electricity_energy_cost": 377.1797360731289,
+        "natural_gas_energy_cost": 201.85437185590854,
+        "normalized_productivity_regret": -0.0002493195107717838
+      }
+    },
+    "training/864/pump": {
+      "n": 4,
+      "wins": 1,
+      "improvement_pct": -0.008917198686098082,
+      "baseline": {
+        "score": 0.010275060370467506,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.01089986165364583,
+        "outside_person_hours": 1.8333333333333328,
+        "electricity_energy_cost": 377.11321400571615,
+        "natural_gas_energy_cost": 201.63924633164424,
+        "normalized_productivity_regret": -0.0005778229700013071
+      },
+      "candidate": {
+        "score": 0.010275976618015858,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.01090240478515625,
+        "outside_person_hours": 1.8333333333333328,
+        "electricity_energy_cost": 377.17118398845196,
+        "natural_gas_energy_cost": 201.67529966396978,
+        "normalized_productivity_regret": -0.0005776123551868295
+      }
+    },
+    "training/864/search": {
+      "n": 4,
+      "wins": 1,
+      "improvement_pct": -0.20087348971373764,
+      "baseline": {
+        "score": 0.010275060370467506,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.01089986165364583,
+        "outside_person_hours": 1.8333333333333328,
+        "electricity_energy_cost": 377.11321400571615,
+        "natural_gas_energy_cost": 201.63924633164424,
+        "normalized_productivity_regret": -0.0005778229700013071
+      },
+      "candidate": {
+        "score": 0.010295700242803858,
+        "person_hours": 3007.0000000000114,
+        "person_degree_hours": 0.010904947916666666,
+        "outside_person_hours": 1.8333333333333328,
+        "electricity_energy_cost": 376.78343105409294,
+        "natural_gas_energy_cost": 202.4604689182015,
+        "normalized_productivity_regret": -0.0005781449125379368
+      }
+    },
+    "training/864/baseline": {
+      "n": 1,
+      "wins": 0,
+      "improvement_pct": 0.0,
+      "baseline": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    "generated/8640/fan": {
+      "n": 1,
+      "wins": 1,
+      "improvement_pct": 0.07476845344395189,
+      "baseline": {
+        "score": 0.009184363807601887,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35045623779296875,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 86.10885816486552,
+        "natural_gas_energy_cost": 600.7177593213855,
+        "normalized_productivity_regret": -0.11137280843945518
+      },
+      "candidate": {
+        "score": 0.009177496800824277,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.3504587809244792,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 84.57269454980269,
+        "natural_gas_energy_cost": 600.7177585898316,
+        "normalized_productivity_regret": -0.11137911627463382
+      }
+    },
+    "generated/8640/pressure": {
+      "n": 1,
+      "wins": 1,
+      "improvement_pct": 0.08807552721409317,
+      "baseline": {
+        "score": 0.009184363807601887,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35045623779296875,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 86.10885816486552,
+        "natural_gas_energy_cost": 600.7177593213855,
+        "normalized_productivity_regret": -0.11137280843945518
+      },
+      "candidate": {
+        "score": 0.009176274630757082,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35038248697916674,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 84.43612841935828,
+        "natural_gas_energy_cost": 600.70486355311,
+        "normalized_productivity_regret": -0.11138345260212645
+      }
+    },
+    "generated/8640/stack": {
+      "n": 1,
+      "wins": 0,
+      "improvement_pct": -0.13400613614416024,
+      "baseline": {
+        "score": 0.009184363807601887,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35045623779296875,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 86.10885816486552,
+        "natural_gas_energy_cost": 600.7177593213855,
+        "normalized_productivity_regret": -0.11137280843945518
+      },
+      "candidate": {
+        "score": 0.009196671418669877,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.734820048014323,
+        "outside_person_hours": 11.416666666666673,
+        "electricity_energy_cost": 90.17919302918017,
+        "natural_gas_energy_cost": 599.7376008213178,
+        "normalized_productivity_regret": -0.2469920414470721
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "building_train_1/atlanta_2",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_1/atlanta_2/8640/fan.json",
+      "baseline_path": "official_8640/building_train_1/atlanta_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0026685160499581614,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 0.3084157307942708,
+        "outside_person_hours": 9.250000000000005,
+        "electricity_energy_cost": 260.93138753646053,
+        "natural_gas_energy_cost": 112.60448483926302,
+        "normalized_productivity_regret": -0.035259249134924175
+      },
+      "candidate": {
+        "score": 0.002668338676124483,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 0.3093821207682291,
+        "outside_person_hours": 9.083333333333337,
+        "electricity_energy_cost": 260.89442299236543,
+        "natural_gas_energy_cost": 112.60370576257992,
+        "normalized_productivity_regret": -0.03579735017092389
+      }
+    },
+    {
+      "scenario": "building_train_1/atlanta_2",
+      "steps": 8640,
+      "variant": "pressure",
+      "candidate_path": "zone_margin_results/building_train_1/atlanta_2/8640/pressure.json",
+      "baseline_path": "official_8640/building_train_1/atlanta_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0026685160499581614,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 0.3084157307942708,
+        "outside_person_hours": 9.250000000000005,
+        "electricity_energy_cost": 260.93138753646053,
+        "natural_gas_energy_cost": 112.60448483926302,
+        "normalized_productivity_regret": -0.035259249134924175
+      },
+      "candidate": {
+        "score": 0.0026690765310770866,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 0.3093897501627604,
+        "outside_person_hours": 9.083333333333337,
+        "electricity_energy_cost": 261.09018921735696,
+        "natural_gas_energy_cost": 112.60324719348864,
+        "normalized_productivity_regret": -0.03578510347779229
+      }
+    },
+    {
+      "scenario": "building_train_1/atlanta_2",
+      "steps": 8640,
+      "variant": "stack",
+      "candidate_path": "zone_margin_results/building_train_1/atlanta_2/8640/stack.json",
+      "baseline_path": "official_8640/building_train_1/atlanta_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0026685160499581614,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 0.3084157307942708,
+        "outside_person_hours": 9.250000000000005,
+        "electricity_energy_cost": 260.93138753646053,
+        "natural_gas_energy_cost": 112.60448483926302,
+        "normalized_productivity_regret": -0.035259249134924175
+      },
+      "candidate": {
+        "score": 0.0026486705938793876,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 0.31221771240234375,
+        "outside_person_hours": 8.833333333333336,
+        "electricity_energy_cost": 262.76224370882846,
+        "natural_gas_energy_cost": 110.68538491631625,
+        "normalized_productivity_regret": -0.0449003476744565
+      }
+    },
+    {
+      "scenario": "building_train_1/denver_7",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_1/denver_7/8640/fan.json",
+      "baseline_path": "official_8640/building_train_1/denver_7/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0015118498155979303,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 1.485862731933594,
+        "outside_person_hours": 29.99999999999996,
+        "electricity_energy_cost": 117.236951447092,
+        "natural_gas_energy_cost": 66.73941956099588,
+        "normalized_productivity_regret": -0.11598699541275437
+      },
+      "candidate": {
+        "score": 0.001511744102980696,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 1.485862731933594,
+        "outside_person_hours": 29.99999999999996,
+        "electricity_energy_cost": 117.21178590226918,
+        "natural_gas_energy_cost": 66.73941956099588,
+        "normalized_productivity_regret": -0.11598699541275437
+      }
+    },
+    {
+      "scenario": "building_train_1/denver_7",
+      "steps": 8640,
+      "variant": "pressure",
+      "candidate_path": "zone_margin_results/building_train_1/denver_7/8640/pressure.json",
+      "baseline_path": "official_8640/building_train_1/denver_7/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0015118498155979303,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 1.485862731933594,
+        "outside_person_hours": 29.99999999999996,
+        "electricity_energy_cost": 117.236951447092,
+        "natural_gas_energy_cost": 66.73941956099588,
+        "normalized_productivity_regret": -0.11598699541275437
+      },
+      "candidate": {
+        "score": 0.0015175323370528902,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 1.7489522298177094,
+        "outside_person_hours": 32.83333333333324,
+        "electricity_energy_cost": 117.21513578016311,
+        "natural_gas_energy_cost": 66.94207146612462,
+        "normalized_productivity_regret": -0.15614198810874313
+      }
+    },
+    {
+      "scenario": "building_train_1/denver_7",
+      "steps": 8640,
+      "variant": "stack",
+      "candidate_path": "zone_margin_results/building_train_1/denver_7/8640/stack.json",
+      "baseline_path": "official_8640/building_train_1/denver_7/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0015118498155979303,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 1.485862731933594,
+        "outside_person_hours": 29.99999999999996,
+        "electricity_energy_cost": 117.236951447092,
+        "natural_gas_energy_cost": 66.73941956099588,
+        "normalized_productivity_regret": -0.11598699541275437
+      },
+      "candidate": {
+        "score": 0.0014839933149100185,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 1.3184534708658853,
+        "outside_person_hours": 27.999999999999986,
+        "electricity_energy_cost": 118.32620835932903,
+        "natural_gas_energy_cost": 64.64849724965461,
+        "normalized_productivity_regret": -0.10896515455965528
+      }
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 864,
+      "variant": "area",
+      "candidate_path": "zone_margin_results/building_train_1/fairbanks_1/864/area.json",
+      "baseline_path": "research_results/building_train_1/fairbanks_1/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.020049009251882428,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.01056416829427083,
+        "outside_person_hours": 1.4999999999999996,
+        "electricity_energy_cost": 13.226148356683552,
+        "natural_gas_energy_cost": 155.68585282366257,
+        "normalized_productivity_regret": -0.0005616557980943071
+      },
+      "candidate": {
+        "score": 0.020063105695667386,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.004302978515625,
+        "outside_person_hours": 1.333333333333333,
+        "electricity_energy_cost": 13.23241342511028,
+        "natural_gas_energy_cost": 155.79558223707136,
+        "normalized_productivity_regret": -0.000249157398798161
+      }
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 864,
+      "variant": "combined",
+      "candidate_path": "zone_margin_results/building_train_1/fairbanks_1/864/combined.json",
+      "baseline_path": "research_results/building_train_1/fairbanks_1/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.020049009251882428,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.01056416829427083,
+        "outside_person_hours": 1.4999999999999996,
+        "electricity_energy_cost": 13.226148356683552,
+        "natural_gas_energy_cost": 155.68585282366257,
+        "normalized_productivity_regret": -0.0005616557980943071
+      },
+      "candidate": {
+        "score": 0.020059747864201602,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.004305521647135416,
+        "outside_person_hours": 1.333333333333333,
+        "electricity_energy_cost": 13.152113853022456,
+        "natural_gas_energy_cost": 155.7955782491481,
+        "normalized_productivity_regret": -0.0002493195107717838
+      }
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 864,
+      "variant": "pump",
+      "candidate_path": "zone_margin_results/building_train_1/fairbanks_1/864/pump.json",
+      "baseline_path": "research_results/building_train_1/fairbanks_1/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.020049009251882428,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.01056416829427083,
+        "outside_person_hours": 1.4999999999999996,
+        "electricity_energy_cost": 13.226148356683552,
+        "natural_gas_energy_cost": 155.68585282366257,
+        "normalized_productivity_regret": -0.0005616557980943071
+      },
+      "candidate": {
+        "score": 0.020046102634650096,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.01056671142578125,
+        "outside_person_hours": 1.4999999999999996,
+        "electricity_energy_cost": 13.158215186558664,
+        "natural_gas_energy_cost": 155.68545728491154,
+        "normalized_productivity_regret": -0.0005614451832798295
+      }
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 864,
+      "variant": "search",
+      "candidate_path": "zone_margin_results/building_train_1/fairbanks_1/864/search.json",
+      "baseline_path": "research_results/building_train_1/fairbanks_1/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.020049009251882428,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.01056416829427083,
+        "outside_person_hours": 1.4999999999999996,
+        "electricity_energy_cost": 13.226148356683552,
+        "natural_gas_energy_cost": 155.68585282366257,
+        "normalized_productivity_regret": -0.0005616557980943071
+      },
+      "candidate": {
+        "score": 0.020128259484897205,
+        "person_hours": 522.8333333333251,
+        "person_degree_hours": 0.010569254557291666,
+        "outside_person_hours": 1.4999999999999996,
+        "electricity_energy_cost": 12.868868688121438,
+        "natural_gas_energy_cost": 156.46965418325271,
+        "normalized_productivity_regret": -0.0005619777406309368
+      }
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_1/fairbanks_1/8640/fan.json",
+      "baseline_path": "official_8640/building_train_1/fairbanks_1/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.041839460901650014,
+        "person_hours": 9672.166666666082,
+        "person_degree_hours": 42.62197875976567,
+        "outside_person_hours": 99.24999999999956,
+        "electricity_energy_cost": 323.11634811386466,
+        "natural_gas_energy_cost": 3212.790005506773,
+        "normalized_productivity_regret": -4.536668149159993
+      },
+      "candidate": {
+        "score": 0.04179030365969202,
+        "person_hours": 9672.166666666082,
+        "person_degree_hours": 42.62194569905594,
+        "outside_person_hours": 99.33333333333289,
+        "electricity_energy_cost": 311.5488552870229,
+        "natural_gas_energy_cost": 3212.789982972201,
+        "normalized_productivity_regret": -4.53669649573618
+      }
+    },
+    {
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 864,
+      "variant": "area",
+      "candidate_path": "zone_margin_results/building_train_1/phoenix_5/864/area.json",
+      "baseline_path": "research_results/building_train_1/phoenix_5/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.011032075331227301,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.86300095915794,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.011031458725618129,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.84804144501686,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 864,
+      "variant": "combined",
+      "candidate_path": "zone_margin_results/building_train_1/phoenix_5/864/combined.json",
+      "baseline_path": "research_results/building_train_1/phoenix_5/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.011032075331227301,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.86300095915794,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.011031458725618129,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.84804144501686,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 864,
+      "variant": "pump",
+      "candidate_path": "zone_margin_results/building_train_1/phoenix_5/864/pump.json",
+      "baseline_path": "research_results/building_train_1/phoenix_5/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.011032075331227301,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.86300095915794,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.011032075331227301,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.86300095915794,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 864,
+      "variant": "search",
+      "candidate_path": "zone_margin_results/building_train_1/phoenix_5/864/search.json",
+      "baseline_path": "research_results/building_train_1/phoenix_5/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.011032075331227301,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.86300095915794,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.011030808072839002,
+        "person_hours": 1033.6666666666465,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 255.83495983481407,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 8640,
+      "variant": "pressure",
+      "candidate_path": "zone_margin_results/building_train_1/phoenix_5/8640/pressure.json",
+      "baseline_path": "official_8640/building_train_1/phoenix_5/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.014104172054579034,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 1.2362518310546877,
+        "outside_person_hours": 10.666666666666663,
+        "electricity_energy_cost": 3256.2670928537846,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -0.4654314784002054
+      },
+      "candidate": {
+        "score": 0.01408685185866758,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 1.2362747192382808,
+        "outside_person_hours": 10.666666666666663,
+        "electricity_energy_cost": 3252.3856376707554,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -0.4654577858182165
+      }
+    },
+    {
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 8640,
+      "variant": "stack",
+      "candidate_path": "zone_margin_results/building_train_1/phoenix_5/8640/stack.json",
+      "baseline_path": "official_8640/building_train_1/phoenix_5/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.014104172054579034,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 1.2362518310546877,
+        "outside_person_hours": 10.666666666666663,
+        "electricity_energy_cost": 3256.2670928537846,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -0.4654314784002054
+      },
+      "candidate": {
+        "score": 0.01408685185866758,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 1.2362747192382808,
+        "outside_person_hours": 10.666666666666663,
+        "electricity_energy_cost": 3252.3856376707554,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -0.4654577858182165
+      }
+    },
+    {
+      "scenario": "building_train_1/singapore_8",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_1/singapore_8/8640/fan.json",
+      "baseline_path": "official_8640/building_train_1/singapore_8/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.006106965561971518,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 0.09781138102213541,
+        "outside_person_hours": 2.249999999999999,
+        "electricity_energy_cost": 1493.2148302532732,
+        "natural_gas_energy_cost": 0.6691400277777575,
+        "normalized_productivity_regret": -0.04789975366747967
+      },
+      "candidate": {
+        "score": 0.0061058876529963765,
+        "person_hours": 10167.500000000126,
+        "person_degree_hours": 0.097808837890625,
+        "outside_person_hours": 2.249999999999999,
+        "electricity_energy_cost": 1492.9655775018036,
+        "natural_gas_energy_cost": 0.6691400277777575,
+        "normalized_productivity_regret": -0.04789873637218989
+      }
+    },
+    {
+      "scenario": "building_train_2/atlanta_3",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_2/atlanta_3/8640/fan.json",
+      "baseline_path": "official_8640/building_train_2/atlanta_3/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0027419649939814774,
+        "person_hours": 23375.33333332769,
+        "person_degree_hours": 0.04825592041015625,
+        "outside_person_hours": 5.833333333333335,
+        "electricity_energy_cost": 1422.2091511506587,
+        "natural_gas_energy_cost": 8.664547327363834,
+        "normalized_productivity_regret": -0.001704052524587496
+      },
+      "candidate": {
+        "score": 0.0027395572871079642,
+        "person_hours": 23375.33333332769,
+        "person_degree_hours": 0.04827880859375002,
+        "outside_person_hours": 5.833333333333335,
+        "electricity_energy_cost": 1420.9766850862652,
+        "natural_gas_energy_cost": 8.664548484008264,
+        "normalized_productivity_regret": -0.001704633194208327
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_2/denver_8/8640/fan.json",
+      "baseline_path": "official_8640/building_train_2/denver_8/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.003642702723230421,
+        "person_hours": 21123.24999999646,
+        "person_degree_hours": 14.604031880696605,
+        "outside_person_hours": 57.083333333333854,
+        "electricity_energy_cost": 215.71279271505773,
+        "natural_gas_energy_cost": 524.9274058658339,
+        "normalized_productivity_regret": -1.1070830129862088
+      },
+      "candidate": {
+        "score": 0.00363887037753001,
+        "person_hours": 21123.24999999646,
+        "person_degree_hours": 14.60413360595703,
+        "outside_person_hours": 57.083333333333854,
+        "electricity_energy_cost": 213.7427951209247,
+        "natural_gas_energy_cost": 524.9274027691863,
+        "normalized_productivity_regret": -1.1070964807425128
+      }
+    },
+    {
+      "scenario": "building_train_2/fairbanks_2",
+      "steps": 8640,
+      "variant": "pressure",
+      "candidate_path": "zone_margin_results/building_train_2/fairbanks_2/8640/pressure.json",
+      "baseline_path": "official_8640/building_train_2/fairbanks_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.010264253825642266,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 6.282671610514313,
+        "outside_person_hours": 135.58333333333167,
+        "electricity_energy_cost": 231.62461423501372,
+        "natural_gas_energy_cost": 1600.5640382985584,
+        "normalized_productivity_regret": -0.7342705738469171
+      },
+      "candidate": {
+        "score": 0.010252388866253013,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 6.32738749186198,
+        "outside_person_hours": 137.74999999999872,
+        "electricity_energy_cost": 226.3659141715616,
+        "natural_gas_energy_cost": 1600.2533740353538,
+        "normalized_productivity_regret": -0.7374870967468041
+      }
+    },
+    {
+      "scenario": "building_train_2/fairbanks_2",
+      "steps": 8640,
+      "variant": "stack",
+      "candidate_path": "zone_margin_results/building_train_2/fairbanks_2/8640/stack.json",
+      "baseline_path": "official_8640/building_train_2/fairbanks_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.010264253825642266,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 6.282671610514313,
+        "outside_person_hours": 135.58333333333167,
+        "electricity_energy_cost": 231.62461423501372,
+        "natural_gas_energy_cost": 1600.5640382985584,
+        "normalized_productivity_regret": -0.7342705738469171
+      },
+      "candidate": {
+        "score": 0.01028012353163653,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 8.497639973958343,
+        "outside_person_hours": 133.3333333333314,
+        "electricity_energy_cost": 235.2389069981873,
+        "natural_gas_energy_cost": 1600.2004066919399,
+        "normalized_productivity_regret": -0.9884292481428361
+      }
+    },
+    {
+      "scenario": "building_train_2/phoenix_6",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_2/phoenix_6/8640/fan.json",
+      "baseline_path": "official_8640/building_train_2/phoenix_6/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.007041274513986919,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.6925964355468749,
+        "outside_person_hours": 7.583333333333325,
+        "electricity_energy_cost": 3671.6435087025166,
+        "natural_gas_energy_cost": 0.12444461135103779,
+        "normalized_productivity_regret": -0.11668565044402612
+      },
+      "candidate": {
+        "score": 0.00703356065334879,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.6954269409179689,
+        "outside_person_hours": 7.749999999999992,
+        "electricity_energy_cost": 3667.811547487974,
+        "natural_gas_energy_cost": 0.12444461135103779,
+        "normalized_productivity_regret": -0.11693231877303845
+      }
+    },
+    {
+      "scenario": "building_train_2/singapore_1",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_2/singapore_1/8640/fan.json",
+      "baseline_path": "official_8640/building_train_2/singapore_1/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.004614932823593605,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.026596069335937497,
+        "outside_person_hours": 3.083333333333333,
+        "electricity_energy_cost": 2498.797046676278,
+        "natural_gas_energy_cost": 0.5205285553711292,
+        "normalized_productivity_regret": -0.003492819016400972
+      },
+      "candidate": {
+        "score": 0.0046120551782072045,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.02661895751953125,
+        "outside_person_hours": 3.083333333333333,
+        "electricity_energy_cost": 2497.319144949317,
+        "natural_gas_energy_cost": 0.5205285553711292,
+        "normalized_productivity_regret": -0.003494841698966411
+      }
+    },
+    {
+      "scenario": "building_train_2/singapore_1",
+      "steps": 8640,
+      "variant": "pressure",
+      "candidate_path": "zone_margin_results/building_train_2/singapore_1/8640/pressure.json",
+      "baseline_path": "official_8640/building_train_2/singapore_1/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.004614932823593605,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.026596069335937497,
+        "outside_person_hours": 3.083333333333333,
+        "electricity_energy_cost": 2498.797046676278,
+        "natural_gas_energy_cost": 0.5205285553711292,
+        "normalized_productivity_regret": -0.003492819016400972
+      },
+      "candidate": {
+        "score": 0.0046120551782072045,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.02661895751953125,
+        "outside_person_hours": 3.083333333333333,
+        "electricity_energy_cost": 2497.319144949317,
+        "natural_gas_energy_cost": 0.5205285553711292,
+        "normalized_productivity_regret": -0.003494841698966411
+      }
+    },
+    {
+      "scenario": "building_train_2/singapore_1",
+      "steps": 8640,
+      "variant": "stack",
+      "candidate_path": "zone_margin_results/building_train_2/singapore_1/8640/stack.json",
+      "baseline_path": "official_8640/building_train_2/singapore_1/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.004614932823593605,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.026596069335937497,
+        "outside_person_hours": 3.083333333333333,
+        "electricity_energy_cost": 2498.797046676278,
+        "natural_gas_energy_cost": 0.5205285553711292,
+        "normalized_productivity_regret": -0.003492819016400972
+      },
+      "candidate": {
+        "score": 0.0046120551782072045,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 0.02661895751953125,
+        "outside_person_hours": 3.083333333333333,
+        "electricity_energy_cost": 2497.319144949317,
+        "natural_gas_energy_cost": 0.5205285553711292,
+        "normalized_productivity_regret": -0.003494841698966411
+      }
+    },
+    {
+      "scenario": "building_train_4/atlanta_5",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_4/atlanta_5/8640/fan.json",
+      "baseline_path": "official_8640/building_train_4/atlanta_5/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0061997622770640515,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.021748860677083332,
+        "outside_person_hours": 1.2499999999999998,
+        "electricity_energy_cost": 2156.7452538348734,
+        "natural_gas_energy_cost": 0.48858898672187934,
+        "normalized_productivity_regret": -0.008323423784304396
+      },
+      "candidate": {
+        "score": 0.006196209479267096,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.02181243896484375,
+        "outside_person_hours": 1.2499999999999998,
+        "electricity_energy_cost": 2155.4533213041723,
+        "natural_gas_energy_cost": 0.48858898672187934,
+        "normalized_productivity_regret": -0.008375303923230604
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 864,
+      "variant": "area",
+      "candidate_path": "zone_margin_results/building_train_4/denver_2/864/area.json",
+      "baseline_path": "research_results/building_train_4/denver_2/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.004431334051665309,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.871310453861952,
+        "natural_gas_energy_cost": 46.05879433028167,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 864,
+      "variant": "baseline",
+      "candidate_path": "zone_margin_results/building_train_4/denver_2/864/baseline.json",
+      "baseline_path": "research_results/building_train_4/denver_2/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 864,
+      "variant": "combined",
+      "candidate_path": "zone_margin_results/building_train_4/denver_2/864/combined.json",
+      "baseline_path": "research_results/building_train_4/denver_2/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.004430817398109092,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.853995990939438,
+        "natural_gas_energy_cost": 46.058793606760446,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 864,
+      "variant": "pump",
+      "candidate_path": "zone_margin_results/building_train_4/denver_2/864/pump.json",
+      "baseline_path": "research_results/building_train_4/denver_2/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.004424103482215792,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.832522966898978,
+        "natural_gas_energy_cost": 45.989842379058246,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 864,
+      "variant": "search",
+      "candidate_path": "zone_margin_results/building_train_4/denver_2/864/search.json",
+      "baseline_path": "research_results/building_train_4/denver_2/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.004417531874790054,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.706619814038277,
+        "natural_gas_energy_cost": 45.95339350798167,
+        "normalized_productivity_regret": 0.0
+      },
+      "candidate": {
+        "score": 0.004422108389508982,
+        "person_hours": 707.5000000000423,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 9.762157655321062,
+        "natural_gas_energy_cost": 45.9908147349488,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 8640,
+      "variant": "pressure",
+      "candidate_path": "zone_margin_results/building_train_4/denver_2/8640/pressure.json",
+      "baseline_path": "official_8640/building_train_4/denver_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.004608826829720177,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.1501413981119792,
+        "outside_person_hours": 3.6666666666666687,
+        "electricity_energy_cost": 112.84100908762775,
+        "natural_gas_energy_cost": 455.9367649476044,
+        "normalized_productivity_regret": -0.05503050839581647
+      },
+      "candidate": {
+        "score": 0.00460632921740735,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.15761566162109375,
+        "outside_person_hours": 3.750000000000002,
+        "electricity_energy_cost": 111.58716063504107,
+        "natural_gas_energy_cost": 456.08520551773836,
+        "normalized_productivity_regret": -0.05721855666615738
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 8640,
+      "variant": "stack",
+      "candidate_path": "zone_margin_results/building_train_4/denver_2/8640/stack.json",
+      "baseline_path": "official_8640/building_train_4/denver_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.004608826829720177,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.1501413981119792,
+        "outside_person_hours": 3.6666666666666687,
+        "electricity_energy_cost": 112.84100908762775,
+        "natural_gas_energy_cost": 455.9367649476044,
+        "normalized_productivity_regret": -0.05503050839581647
+      },
+      "candidate": {
+        "score": 0.004578543359261394,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.1701202392578125,
+        "outside_person_hours": 3.750000000000002,
+        "electricity_energy_cost": 116.20623248326592,
+        "natural_gas_energy_cost": 451.85589894867735,
+        "normalized_productivity_regret": -0.05374520636360103
+      }
+    },
+    {
+      "scenario": "building_train_4/fairbanks_4",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_4/fairbanks_4/8640/fan.json",
+      "baseline_path": "official_8640/building_train_4/fairbanks_4/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.0010895019549522018,
+        "person_hours": 7131.416666658603,
+        "person_degree_hours": 0.1363499959309896,
+        "outside_person_hours": 3.4166666666666683,
+        "electricity_energy_cost": 163.35020738933235,
+        "natural_gas_energy_cost": 57.88818929460831,
+        "normalized_productivity_regret": -0.023844627764674442
+      },
+      "candidate": {
+        "score": 0.0010887833641517216,
+        "person_hours": 7131.416666658603,
+        "person_degree_hours": 0.13633473714192712,
+        "outside_person_hours": 3.4166666666666683,
+        "electricity_energy_cost": 163.10337667074054,
+        "natural_gas_energy_cost": 57.88818102059304,
+        "normalized_productivity_regret": -0.02384388038922225
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_4/phoenix_8/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_4/phoenix_8/8640/baseline.json",
+      "baseline": {
+        "score": 0.0012040190089262777,
+        "person_hours": 7131.416666658603,
+        "person_degree_hours": 3.59723154703776,
+        "outside_person_hours": 7.666666666666656,
+        "electricity_energy_cost": 253.76181487180293,
+        "natural_gas_energy_cost": 57.73360889175092,
+        "normalized_productivity_regret": -0.37748644352905103
+      },
+      "candidate": {
+        "score": 0.0012029482887724212,
+        "person_hours": 7131.416666658603,
+        "person_degree_hours": 3.597198486328124,
+        "outside_person_hours": 7.666666666666656,
+        "electricity_energy_cost": 253.36271978076547,
+        "natural_gas_energy_cost": 57.73366670237738,
+        "normalized_productivity_regret": -0.37749016522820966
+      }
+    },
+    {
+      "scenario": "building_train_4/singapore_3",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_4/singapore_3/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_4/singapore_3/8640/baseline.json",
+      "baseline": {
+        "score": 0.0064598617662947316,
+        "person_hours": 7131.416666658603,
+        "person_degree_hours": 0.04754384358723958,
+        "outside_person_hours": 1.666666666666666,
+        "electricity_energy_cost": 2231.4193575531244,
+        "natural_gas_energy_cost": 0.35706671165462467,
+        "normalized_productivity_regret": -0.01896494165362128
+      },
+      "candidate": {
+        "score": 0.006456690961742963,
+        "person_hours": 7131.416666658603,
+        "person_degree_hours": 0.047548929850260414,
+        "outside_person_hours": 1.666666666666666,
+        "electricity_energy_cost": 2230.3870160132647,
+        "natural_gas_energy_cost": 0.35706671165462467,
+        "normalized_productivity_regret": -0.018968152654679216
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_5/atlanta_6/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_5/atlanta_6/8640/baseline.json",
+      "baseline": {
+        "score": 0.004022855235283919,
+        "person_hours": 21171.08333333412,
+        "person_degree_hours": 0.37061564127604174,
+        "outside_person_hours": 27.166666666666643,
+        "electricity_energy_cost": 1874.484142838046,
+        "natural_gas_energy_cost": 0.9596905748876452,
+        "normalized_productivity_regret": -0.035659309001232486
+      },
+      "candidate": {
+        "score": 0.004022550132179379,
+        "person_hours": 21171.08333333412,
+        "person_degree_hours": 0.3706003824869792,
+        "outside_person_hours": 27.166666666666643,
+        "electricity_energy_cost": 1874.3486506454647,
+        "natural_gas_energy_cost": 0.9596906121405482,
+        "normalized_productivity_regret": -0.035658677029289265
+      }
+    },
+    {
+      "scenario": "building_train_5/denver_3",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_5/denver_3/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_5/denver_3/8640/baseline.json",
+      "baseline": {
+        "score": 0.00332693206326132,
+        "person_hours": 22247.833333333438,
+        "person_degree_hours": 5.768435160319018,
+        "outside_person_hours": 95.83333333333341,
+        "electricity_energy_cost": 180.6077953253407,
+        "natural_gas_energy_cost": 386.87782992678694,
+        "normalized_productivity_regret": -0.36399282637242436
+      },
+      "candidate": {
+        "score": 0.00332668710542205,
+        "person_hours": 22247.833333333438,
+        "person_degree_hours": 5.768442789713548,
+        "outside_person_hours": 95.83333333333341,
+        "electricity_energy_cost": 180.4940443255473,
+        "natural_gas_energy_cost": 386.8778304384905,
+        "normalized_productivity_regret": -0.3639932982255516
+      }
+    },
+    {
+      "scenario": "building_train_5/fairbanks_5",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_5/fairbanks_5/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_5/fairbanks_5/8640/baseline.json",
+      "baseline": {
+        "score": 0.00133562272543107,
+        "person_hours": 20106.91666666752,
+        "person_degree_hours": 0.3015009562174479,
+        "outside_person_hours": 9.333333333333337,
+        "electricity_energy_cost": 596.0391943464056,
+        "natural_gas_energy_cost": 8.597867525473703,
+        "normalized_productivity_regret": -0.016578300778178345
+      },
+      "candidate": {
+        "score": 0.0013352429481831981,
+        "person_hours": 20106.91666666752,
+        "person_degree_hours": 0.3015314737955728,
+        "outside_person_hours": 9.333333333333337,
+        "electricity_energy_cost": 595.8676369870082,
+        "natural_gas_energy_cost": 8.597870293742744,
+        "normalized_productivity_regret": -0.01657955036205294
+      }
+    },
+    {
+      "scenario": "building_train_5/phoenix_1",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_5/phoenix_1/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_5/phoenix_1/8640/baseline.json",
+      "baseline": {
+        "score": 0.0019362941935507176,
+        "person_hours": 21171.08333333412,
+        "person_degree_hours": 5.817743937174473,
+        "outside_person_hours": 89.08333333333348,
+        "electricity_energy_cost": 221.0901956949383,
+        "natural_gas_energy_cost": 221.1858758374292,
+        "normalized_productivity_regret": -0.3058381265350363
+      },
+      "candidate": {
+        "score": 0.0019358667135819544,
+        "person_hours": 21171.08333333412,
+        "person_degree_hours": 5.8174489339192705,
+        "outside_person_hours": 89.08333333333348,
+        "electricity_energy_cost": 220.88124109618366,
+        "natural_gas_energy_cost": 221.18588473889395,
+        "normalized_productivity_regret": -0.3058364221094507
+      }
+    },
+    {
+      "scenario": "building_train_5/singapore_4",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_5/singapore_4/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_5/singapore_4/8640/baseline.json",
+      "baseline": {
+        "score": 0.005235942114463128,
+        "person_hours": 20106.91666666752,
+        "person_degree_hours": 1.208162943522135,
+        "outside_person_hours": 26.58333333333328,
+        "electricity_energy_cost": 2416.190221875906,
+        "natural_gas_energy_cost": 0.34161208849036484,
+        "normalized_productivity_regret": -0.22169459187273333
+      },
+      "candidate": {
+        "score": 0.005235152950572402,
+        "person_hours": 20106.91666666752,
+        "person_degree_hours": 1.2082519531250004,
+        "outside_person_hours": 26.58333333333328,
+        "electricity_energy_cost": 2415.838257163763,
+        "natural_gas_energy_cost": 0.34161208849036484,
+        "normalized_productivity_regret": -0.22170440775914813
+      }
+    },
+    {
+      "scenario": "building_train_7/atlanta_8",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_7/atlanta_8/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_7/atlanta_8/8640/baseline.json",
+      "baseline": {
+        "score": 0.005779323115860245,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 1.5238494873046873,
+        "outside_person_hours": 49.083333333333634,
+        "electricity_energy_cost": 80.96311129909009,
+        "natural_gas_energy_cost": 406.94509997198475,
+        "normalized_productivity_regret": -0.4143143129871305
+      },
+      "candidate": {
+        "score": 0.005773133499867442,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 1.5224177042643237,
+        "outside_person_hours": 49.16666666666697,
+        "electricity_energy_cost": 79.53689306601882,
+        "natural_gas_energy_cost": 406.94522004647297,
+        "normalized_productivity_regret": -0.413872611826946
+      }
+    },
+    {
+      "scenario": "building_train_7/denver_5",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_7/denver_5/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_7/denver_5/8640/baseline.json",
+      "baseline": {
+        "score": 0.004148306454018148,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 3.49139912923177,
+        "outside_person_hours": 18.833333333333336,
+        "electricity_energy_cost": 955.0655051378999,
+        "natural_gas_energy_cost": 2.5162821139056177,
+        "normalized_productivity_regret": -0.5831062379232037
+      },
+      "candidate": {
+        "score": 0.004148101374749276,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 3.4918162027994772,
+        "outside_person_hours": 18.833333333333336,
+        "electricity_energy_cost": 955.0193869036157,
+        "natural_gas_energy_cost": 2.516281186366541,
+        "normalized_productivity_regret": -0.5831440484614916
+      }
+    },
+    {
+      "scenario": "building_train_7/fairbanks_7",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_7/fairbanks_7/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_7/fairbanks_7/8640/baseline.json",
+      "baseline": {
+        "score": 0.007032845689415505,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 0.38439432779947935,
+        "outside_person_hours": 17.583333333333353,
+        "electricity_energy_cost": 78.34924455918372,
+        "natural_gas_energy_cost": 436.55827281903476,
+        "normalized_productivity_regret": -0.25847038318931936
+      },
+      "candidate": {
+        "score": 0.0070263142282514035,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 0.3850708007812497,
+        "outside_person_hours": 17.583333333333353,
+        "electricity_energy_cost": 76.9021592438221,
+        "natural_gas_energy_cost": 436.5583252478391,
+        "normalized_productivity_regret": -0.2586930220168142
+      }
+    },
+    {
+      "scenario": "building_train_7/phoenix_3",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_7/phoenix_3/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_7/phoenix_3/8640/baseline.json",
+      "baseline": {
+        "score": 0.005345477872478346,
+        "person_hours": 4874.083333333482,
+        "person_degree_hours": 0.6269226074218752,
+        "outside_person_hours": 11.66666666666668,
+        "electricity_energy_cost": 1249.9597536996007,
+        "natural_gas_energy_cost": 0.4510783778135874,
+        "normalized_productivity_regret": -0.321227380563073
+      },
+      "candidate": {
+        "score": 0.005343592230971164,
+        "person_hours": 4874.083333333482,
+        "person_degree_hours": 0.6270802815755209,
+        "outside_person_hours": 11.66666666666668,
+        "electricity_energy_cost": 1249.5076368525624,
+        "natural_gas_energy_cost": 0.4510783778135874,
+        "normalized_productivity_regret": -0.32085395244030224
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_7/singapore_6/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_7/singapore_6/8640/baseline.json",
+      "baseline": {
+        "score": 0.005367203362748817,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 0.11442820231119795,
+        "outside_person_hours": 2.5833333333333335,
+        "electricity_energy_cost": 1250.5011157542467,
+        "natural_gas_energy_cost": 0.40471048844597135,
+        "normalized_productivity_regret": -0.08016758897019827
+      },
+      "candidate": {
+        "score": 0.005367123455487499,
+        "person_hours": 4652.08333333429,
+        "person_degree_hours": 0.11443328857421875,
+        "outside_person_hours": 2.5833333333333335,
+        "electricity_energy_cost": 1250.4836534112692,
+        "natural_gas_energy_cost": 0.40471048844597135,
+        "normalized_productivity_regret": -0.08017181765490022
+      }
+    },
+    {
+      "scenario": "building_train_8/atlanta_1",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_8/atlanta_1/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_8/atlanta_1/8640/baseline.json",
+      "baseline": {
+        "score": 0.00398820506197471,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 0.44795989990234375,
+        "outside_person_hours": 12.66666666666668,
+        "electricity_energy_cost": 56.311609708704054,
+        "natural_gas_energy_cost": 208.41988154198043,
+        "normalized_productivity_regret": -0.12938396727668078
+      },
+      "candidate": {
+        "score": 0.00398558420910949,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 0.44815063476562494,
+        "outside_person_hours": 12.66666666666668,
+        "electricity_energy_cost": 55.86560135241598,
+        "natural_gas_energy_cost": 208.41988880134886,
+        "normalized_productivity_regret": -0.1294075748414798
+      }
+    },
+    {
+      "scenario": "building_train_8/denver_6",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_8/denver_6/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_8/denver_6/8640/baseline.json",
+      "baseline": {
+        "score": 0.0029683434915202473,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 0.023681640625,
+        "outside_person_hours": 1.75,
+        "electricity_energy_cost": 514.2411121879704,
+        "natural_gas_energy_cost": 2.9710543477267493,
+        "normalized_productivity_regret": -0.003838052884020726
+      },
+      "candidate": {
+        "score": 0.0029671682630683554,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 0.023671468098958336,
+        "outside_person_hours": 1.75,
+        "electricity_energy_cost": 514.0433437260799,
+        "natural_gas_energy_cost": 2.971055528265424,
+        "normalized_productivity_regret": -0.003837239082713495
+      }
+    },
+    {
+      "scenario": "building_train_8/fairbanks_8",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_8/fairbanks_8/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_8/fairbanks_8/8640/baseline.json",
+      "baseline": {
+        "score": 0.020273934112256704,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 3.2377878824869795,
+        "outside_person_hours": 131.74999999999875,
+        "electricity_energy_cost": 130.827334119007,
+        "natural_gas_energy_cost": 1025.6402600840665,
+        "normalized_productivity_regret": -0.5328059683715765
+      },
+      "candidate": {
+        "score": 0.02024884228122843,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 3.2374496459960924,
+        "outside_person_hours": 131.49999999999872,
+        "electricity_energy_cost": 126.62264447798952,
+        "natural_gas_energy_cost": 1025.6403210647404,
+        "normalized_productivity_regret": -0.5327829371158543
+      }
+    },
+    {
+      "scenario": "building_train_8/phoenix_4",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_8/phoenix_4/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_8/phoenix_4/8640/baseline.json",
+      "baseline": {
+        "score": 0.00936532813393827,
+        "person_hours": 7888.7499999992815,
+        "person_degree_hours": 0.497100830078125,
+        "outside_person_hours": 5.249999999999999,
+        "electricity_energy_cost": 1623.2926795184612,
+        "natural_gas_energy_cost": 0.008001325866644038,
+        "normalized_productivity_regret": -0.22997081948597042
+      },
+      "candidate": {
+        "score": 0.009355462669638404,
+        "person_hours": 7888.7499999992815,
+        "person_degree_hours": 0.4970932006835937,
+        "outside_person_hours": 5.249999999999999,
+        "electricity_energy_cost": 1621.6642881669104,
+        "natural_gas_energy_cost": 0.008001325866644038,
+        "normalized_productivity_regret": -0.2299670455395244
+      }
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "steps": 864,
+      "variant": "area",
+      "candidate_path": "zone_margin_results/building_train_8/singapore_7/864/area.json",
+      "baseline_path": "research_results/building_train_8/singapore_7/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.005601625023970242,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.000335693359375,
+        "outside_person_hours": 0.3333333333333333,
+        "electricity_energy_cost": 98.31744487583637,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -1.616717190700001e-05
+      },
+      "candidate": {
+        "score": 0.005602113848672835,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 98.32558478415012,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "steps": 864,
+      "variant": "combined",
+      "candidate_path": "zone_margin_results/building_train_8/singapore_7/864/combined.json",
+      "baseline_path": "research_results/building_train_8/singapore_7/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.005601625023970242,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.000335693359375,
+        "outside_person_hours": 0.3333333333333333,
+        "electricity_energy_cost": 98.31744487583637,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -1.616717190700001e-05
+      },
+      "candidate": {
+        "score": 0.005602113848672835,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.0,
+        "outside_person_hours": 0.0,
+        "electricity_energy_cost": 98.32558478415012,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "steps": 864,
+      "variant": "pump",
+      "candidate_path": "zone_margin_results/building_train_8/singapore_7/864/pump.json",
+      "baseline_path": "research_results/building_train_8/singapore_7/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.005601625023970242,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.000335693359375,
+        "outside_person_hours": 0.3333333333333333,
+        "electricity_energy_cost": 98.31744487583637,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -1.616717190700001e-05
+      },
+      "candidate": {
+        "score": 0.005601625023970242,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.000335693359375,
+        "outside_person_hours": 0.3333333333333333,
+        "electricity_energy_cost": 98.31744487583637,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -1.616717190700001e-05
+      }
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "steps": 864,
+      "variant": "search",
+      "candidate_path": "zone_margin_results/building_train_8/singapore_7/864/search.json",
+      "baseline_path": "research_results/building_train_8/singapore_7/864/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.005601625023970242,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.000335693359375,
+        "outside_person_hours": 0.3333333333333333,
+        "electricity_energy_cost": 98.31744487583637,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -1.616717190700001e-05
+      },
+      "candidate": {
+        "score": 0.005601625023970242,
+        "person_hours": 742.9999999999975,
+        "person_degree_hours": 0.000335693359375,
+        "outside_person_hours": 0.3333333333333333,
+        "electricity_energy_cost": 98.31744487583637,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -1.616717190700001e-05
+      }
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/building_train_8/singapore_7/8640/fan.json",
+      "baseline_path": "zone_margin_results/building_train_8/singapore_7/8640/baseline.json",
+      "baseline": {
+        "score": 0.0051752212603952755,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 0.06118520100911458,
+        "outside_person_hours": 3.0833333333333344,
+        "electricity_energy_cost": 913.5152509659529,
+        "natural_gas_energy_cost": 0.5216974642607966,
+        "normalized_productivity_regret": -0.022840463878083028
+      },
+      "candidate": {
+        "score": 0.005174181096285645,
+        "person_hours": 7888.999999999281,
+        "person_degree_hours": 0.06117757161458333,
+        "outside_person_hours": 3.0833333333333344,
+        "electricity_energy_cost": 913.3406822681427,
+        "natural_gas_energy_cost": 0.5216974642607966,
+        "normalized_productivity_regret": -0.022840117135046967
+      }
+    },
+    {
+      "scenario": "generated/seed_31415/fairbanks_3",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "zone_margin_results/generated/seed_31415/fairbanks_3/8640/fan.json",
+      "baseline_path": "research_results/generated/seed_31415/fairbanks_3/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.009184363807601887,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35045623779296875,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 86.10885816486552,
+        "natural_gas_energy_cost": 600.7177593213855,
+        "normalized_productivity_regret": -0.11137280843945518
+      },
+      "candidate": {
+        "score": 0.009177496800824277,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.3504587809244792,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 84.57269454980269,
+        "natural_gas_energy_cost": 600.7177585898316,
+        "normalized_productivity_regret": -0.11137911627463382
+      }
+    },
+    {
+      "scenario": "generated/seed_31415/fairbanks_3",
+      "steps": 8640,
+      "variant": "pressure",
+      "candidate_path": "zone_margin_results/generated/seed_31415/fairbanks_3/8640/pressure.json",
+      "baseline_path": "research_results/generated/seed_31415/fairbanks_3/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.009184363807601887,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35045623779296875,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 86.10885816486552,
+        "natural_gas_energy_cost": 600.7177593213855,
+        "normalized_productivity_regret": -0.11137280843945518
+      },
+      "candidate": {
+        "score": 0.009176274630757082,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35038248697916674,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 84.43612841935828,
+        "natural_gas_energy_cost": 600.70486355311,
+        "normalized_productivity_regret": -0.11138345260212645
+      }
+    },
+    {
+      "scenario": "generated/seed_31415/fairbanks_3",
+      "steps": 8640,
+      "variant": "stack",
+      "candidate_path": "zone_margin_results/generated/seed_31415/fairbanks_3/8640/stack.json",
+      "baseline_path": "research_results/generated/seed_31415/fairbanks_3/HeatingEconomy.json",
+      "baseline": {
+        "score": 0.009184363807601887,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.35045623779296875,
+        "outside_person_hours": 8.49999999999999,
+        "electricity_energy_cost": 86.10885816486552,
+        "natural_gas_energy_cost": 600.7177593213855,
+        "normalized_productivity_regret": -0.11137280843945518
+      },
+      "candidate": {
+        "score": 0.009196671418669877,
+        "person_hours": 9429.416666666337,
+        "person_degree_hours": 0.734820048014323,
+        "outside_person_hours": 11.416666666666673,
+        "electricity_energy_cost": 90.17919302918017,
+        "natural_gas_energy_cost": 599.7376008213178,
+        "normalized_productivity_regret": -0.2469920414470721
+      }
+    },
+    {
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "research_results/building_train_1/phoenix_5/8640/FlowPreservingReset.json",
+      "baseline_path": "official_8640/building_train_1/phoenix_5/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.014104172054579034,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 1.2362518310546877,
+        "outside_person_hours": 10.666666666666663,
+        "electricity_energy_cost": 3256.2670928537846,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -0.4654314784002054
+      },
+      "candidate": {
+        "score": 0.01408685185866758,
+        "person_hours": 10673.583333333252,
+        "person_degree_hours": 1.2362747192382808,
+        "outside_person_hours": 10.666666666666663,
+        "electricity_energy_cost": 3252.3856376707554,
+        "natural_gas_energy_cost": 0.0,
+        "normalized_productivity_regret": -0.4654577858182165
+      }
+    },
+    {
+      "scenario": "building_train_2/fairbanks_2",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "research_results/building_train_2/fairbanks_2/8640/FlowPreservingReset.json",
+      "baseline_path": "official_8640/building_train_2/fairbanks_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.010264253825642266,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 6.282671610514313,
+        "outside_person_hours": 135.58333333333167,
+        "electricity_energy_cost": 231.62461423501372,
+        "natural_gas_energy_cost": 1600.5640382985584,
+        "normalized_productivity_regret": -0.7342705738469171
+      },
+      "candidate": {
+        "score": 0.010255706145027977,
+        "person_hours": 22222.249999994892,
+        "person_degree_hours": 6.264724731445321,
+        "outside_person_hours": 134.83333333333158,
+        "electricity_energy_cost": 226.83782635629177,
+        "natural_gas_energy_cost": 1600.7338188223075,
+        "normalized_productivity_regret": -0.7336952993579189
+      }
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "steps": 8640,
+      "variant": "fan",
+      "candidate_path": "research_results/building_train_4/denver_2/8640/FlowPreservingReset.json",
+      "baseline_path": "official_8640/building_train_4/denver_2/HeatingEconomy/summary.json",
+      "baseline": {
+        "score": 0.004608826829720177,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.1501413981119792,
+        "outside_person_hours": 3.6666666666666687,
+        "electricity_energy_cost": 112.84100908762775,
+        "natural_gas_energy_cost": 455.9367649476044,
+        "normalized_productivity_regret": -0.05503050839581647
+      },
+      "candidate": {
+        "score": 0.004605502918072775,
+        "person_hours": 7469.333333324041,
+        "person_degree_hours": 0.13442484537760416,
+        "outside_person_hours": 3.5000000000000018,
+        "electricity_energy_cost": 111.45625543757342,
+        "natural_gas_energy_cost": 456.04629341253894,
+        "normalized_productivity_regret": -0.05129543860493868
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "note": "FROZEN validation set. Use only to check candidates. Never tune parameters on it.",
+  "steps": 8640,
+  "held_out_training": [
+    "building_train_1/denver_7",
+    "building_train_1/phoenix_5",
+    "building_train_1/singapore_8",
+    "building_train_2/atlanta_3",
+    "building_train_2/fairbanks_2",
+    "building_train_2/phoenix_6",
+    "building_train_4/atlanta_5",
+    "building_train_4/fairbanks_4",
+    "building_train_4/singapore_3",
+    "building_train_5/atlanta_6",
+    "building_train_5/denver_3",
+    "building_train_5/fairbanks_5",
+    "building_train_5/singapore_4",
+    "building_train_7/atlanta_8",
+    "building_train_7/denver_5",
+    "building_train_7/phoenix_3",
+    "building_train_7/singapore_6",
+    "building_train_8/denver_6",
+    "building_train_8/fairbanks_8",
+    "building_train_8/minneapolis_1",
+    "building_train_8/phoenix_4"
+  ],
+  "fresh_random": [
+    "random/building_rand_1457/fairbanks_8",
+    "random/building_rand_7158/denver_5",
+    "random/building_rand_5739/atlanta_4",
+    "random/building_rand_6776/phoenix_7",
+    "random/building_rand_1337/singapore_1"
+  ],
+  "leaderboard_reference": {
+    "HeatingEconomy": 0.00949,
+    "TripleCombinedV2Safe": 0.00949,
+    "V4_All": 0.00952
+  }
+}

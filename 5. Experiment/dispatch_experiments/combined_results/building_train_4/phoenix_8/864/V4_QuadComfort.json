@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_4/phoenix_8",
+  "policy": "V4_QuadComfort",
+  "steps": 864,
+  "reward": -1.2310433767997893,
+  "score": 0.0014248187231479042,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 50.93505294015631,
+    "natural_gas_energy_cost": 0.37522834914852865,
+    "normalized_productivity_regret": -0.0006975222374308032
+  },
+  "person_hours": 707.5000000000423,
+  "outside_person_hours": 1.7499999999999993,
+  "person_degree_hours": 0.009836832682291666
+}

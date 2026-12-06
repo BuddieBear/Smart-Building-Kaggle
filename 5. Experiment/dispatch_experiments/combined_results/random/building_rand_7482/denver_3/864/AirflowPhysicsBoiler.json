@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_7482/denver_3",
+  "policy": "AirflowPhysicsBoiler",
+  "steps": 864,
+  "reward": -2.0161093514807362,
+  "score": 0.0023334598975471486,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 71.80306076072156,
+    "natural_gas_energy_cost": 18.714025927358307,
+    "normalized_productivity_regret": -0.00029918111613369547
+  },
+  "person_hours": 2490.0000000000277,
+  "outside_person_hours": 0.6666666666666666,
+  "person_degree_hours": 0.013760884602864584
+}

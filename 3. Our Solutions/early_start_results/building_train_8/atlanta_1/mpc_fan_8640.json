@@ -1,0 +1,14 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "version": "mpc_fan",
+  "steps": 8640,
+  "score": 0.003992551461407891,
+  "total_reward": -34.49564462656417,
+  "extension_flag_steps": 0,
+  "occupancy_hash": "8daaabc54442c46dbe030e9738b1abcf1939e24b0b6dfa11dbd6f2d22b0703ca",
+  "normalized_productivity_regret": -0.7036701104617578,
+  "normalized_energy_cost": 52.28269746026126,
+  "normalized_carbon_emission": 118.08451558878733,
+  "active_fan_plans": 10231,
+  "pressure_resets": 0
+}

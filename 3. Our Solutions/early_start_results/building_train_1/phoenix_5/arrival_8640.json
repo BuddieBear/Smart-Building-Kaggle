@@ -1,0 +1,84 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "version": "arrival",
+  "steps": 8640,
+  "score": 0.014155240843557395,
+  "total_reward": -122.3012808883359,
+  "extension_flag_steps": 0,
+  "occupancy_hash": "be29e311a1194dd8090ca13f2c796393c94c055fb1090dd4266166ef0cf49014",
+  "normalized_productivity_regret": -0.3481978040047693,
+  "normalized_energy_cost": 496.34776208514813,
+  "normalized_carbon_emission": 114.11404948138807,
+  "arrival_log": [
+    {
+      "due": 288,
+      "arrival": 289,
+      "started": {},
+      "heat": {},
+      "ready_since": {},
+      "errors": {},
+      "offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "due": 2304,
+      "arrival": 2305,
+      "started": {},
+      "heat": {},
+      "ready_since": {},
+      "errors": {},
+      "offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "due": 4320,
+      "arrival": 4321,
+      "started": {},
+      "heat": {},
+      "ready_since": {},
+      "errors": {},
+      "offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "due": 6336,
+      "arrival": 6337,
+      "started": {},
+      "heat": {},
+      "ready_since": {},
+      "errors": {},
+      "offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "due": 8352,
+      "arrival": 8353,
+      "started": {},
+      "heat": {},
+      "ready_since": {},
+      "errors": {},
+      "offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

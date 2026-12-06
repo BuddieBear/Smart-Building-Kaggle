@@ -1,0 +1,17 @@
+{
+  "scenario": "building_train_5/fairbanks_5",
+  "policy": "EconomyResetV2",
+  "total_steps": 8640,
+  "total_reward": -11.380090319662486,
+  "score": 0.0013171400832942691,
+  "person_hours": 20106.91666666752,
+  "outside_person_hours": 135.33333333333383,
+  "cold_dh": 0.20249938964843744,
+  "hot_dh": 1.7549133300781268,
+  "person_degree_hours": 1.9574127197265643,
+  "elec_cost": 589.1864212015644,
+  "gas_cost": 7.7473113617888885,
+  "norm_regret": -0.05660343655365807,
+  "guarded": 0,
+  "elapsed": 2754.0
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/singapore_7",
+  "policy": "HeatingEconomy",
+  "steps": 864,
+  "reward": -4.8398040207102895,
+  "score": 0.005601625023970242,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 98.31744487583637,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -1.616717190700001e-05
+  },
+  "person_hours": 742.9999999999975,
+  "outside_person_hours": 0.3333333333333333,
+  "person_degree_hours": 0.000335693359375
+}

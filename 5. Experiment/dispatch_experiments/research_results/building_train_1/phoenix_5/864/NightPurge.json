@@ -1,0 +1,20 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "policy": "NightPurge",
+  "steps": 864,
+  "reward": -9.531713086180389,
+  "opening_worst_zone_K": [
+    0.2044677734375,
+    0.256134033203125
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 255.86300095915794,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": 0.0
+  },
+  "finished": false,
+  "person_hours": 1033.6666666666465,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0
+}

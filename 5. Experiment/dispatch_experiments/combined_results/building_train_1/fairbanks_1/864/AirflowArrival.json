@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "AirflowArrival",
+  "steps": 864,
+  "reward": -17.264943250716897,
+  "score": 0.01998257320684826,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 12.84368507284671,
+    "natural_gas_energy_cost": 155.29689419816714,
+    "normalized_productivity_regret": -0.0005612650273860709
+  },
+  "person_hours": 522.8333333333251,
+  "outside_person_hours": 1.4999999999999996,
+  "person_degree_hours": 0.01055908203125
+}

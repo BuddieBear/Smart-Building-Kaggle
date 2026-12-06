@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1111/phoenix_2",
+  "policy": "AirflowSatWater",
+  "steps": 864,
+  "reward": -4.263553489145124,
+  "score": 0.004934668390214264,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 210.19282029755414,
+    "natural_gas_energy_cost": 0.04135903110727668,
+    "normalized_productivity_regret": -0.008064608849167598
+  },
+  "person_hours": 498.99999999995634,
+  "outside_person_hours": 6.583333333333327,
+  "person_degree_hours": 0.09202829996744792
+}

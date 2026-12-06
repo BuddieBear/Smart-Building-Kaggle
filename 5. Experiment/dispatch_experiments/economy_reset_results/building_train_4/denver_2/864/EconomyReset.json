@@ -1,0 +1,20 @@
+{
+  "scenario": "building_train_4/denver_2",
+  "policy": "EconomyReset",
+  "steps": 864,
+  "reward": -3.7840129338037514,
+  "opening_worst_zone_K": [
+    0.0,
+    0.25933837890625
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 10.382904326543212,
+    "natural_gas_energy_cost": 45.28610783779368,
+    "normalized_productivity_regret": -0.00035084205001112423
+  },
+  "finished": false,
+  "person_hours": 707.5000000000423,
+  "outside_person_hours": 0.3333333333333333,
+  "person_degree_hours": 0.00476837158203125
+}

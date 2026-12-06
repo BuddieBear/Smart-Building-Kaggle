@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_7/fairbanks_7",
+  "policy": "AirflowSatWater",
+  "steps": 864,
+  "reward": -4.488473042900296,
+  "score": 0.005194991947801268,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 6.252689027227461,
+    "natural_gas_energy_cost": 31.380132141232025,
+    "normalized_productivity_regret": -0.08237599760468584
+  },
+  "person_hours": 481.9166666666269,
+  "outside_person_hours": 2.4166666666666665,
+  "person_degree_hours": 0.08867136637369791
+}

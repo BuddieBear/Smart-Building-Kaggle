@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_4/phoenix_8",
+  "policy": "CtrlYPolicy",
+  "steps": 8640,
+  "reward": -10.769695819898516,
+  "score": 0.0012464925717475134,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 270.7921635946259,
+    "natural_gas_energy_cost": 58.204715459043655,
+    "normalized_productivity_regret": -0.22364533826950606
+  },
+  "person_hours": 7131.416666658603,
+  "outside_person_hours": 93.99999999999902,
+  "person_degree_hours": 1.631851196289065
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "building_train_4/denver_2",
+    "policy": "GroupPolicy",
+    "steps": 1152,
+    "reward": -4.869726398475905,
+    "opening_worst_zone_K": [
+      0.0,
+      0.25201416015625,
+      0.3314208984375
+    ],
+    "guarded": 0
+  },
+  {
+    "scenario": "building_train_4/denver_2",
+    "policy": "NarrowAfterOpening",
+    "steps": 1152,
+    "reward": -4.828815524448146,
+    "opening_worst_zone_K": [
+      0.0,
+      0.25390625,
+      0.3236083984375
+    ],
+    "guarded": 0
+  }
+]

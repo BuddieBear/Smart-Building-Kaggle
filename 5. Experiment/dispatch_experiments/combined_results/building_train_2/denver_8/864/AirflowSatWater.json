@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "AirflowSatWater",
+  "steps": 864,
+  "reward": -5.310297420135612,
+  "score": 0.006146177569601403,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 18.364232197403908,
+    "natural_gas_energy_cost": 93.64355975421495,
+    "normalized_productivity_regret": -0.003463641662506234
+  },
+  "person_hours": 2265.0833333335013,
+  "outside_person_hours": 9.666666666666675,
+  "person_degree_hours": 0.13159434000651046
+}

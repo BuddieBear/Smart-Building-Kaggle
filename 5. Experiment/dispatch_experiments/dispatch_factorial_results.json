@@ -1,0 +1,70 @@
+[
+  {
+    "scenario": "building_train_8/denver_6",
+    "policy": "GroupPolicy",
+    "steps": 1152,
+    "reward": -4.350829493632773,
+    "opening_worst_zone_K": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 89.31805123994127,
+      "natural_gas_energy_cost": 0.0,
+      "normalized_productivity_regret": 0.0
+    }
+  },
+  {
+    "scenario": "building_train_8/denver_6",
+    "policy": "NarrowAfterOpening",
+    "steps": 1152,
+    "reward": -4.361369960504817,
+    "opening_worst_zone_K": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 89.42372729396448,
+      "natural_gas_energy_cost": 0.0,
+      "normalized_productivity_regret": -0.011121666407916564
+    }
+  },
+  {
+    "scenario": "building_train_8/denver_6",
+    "policy": "CoolerWater",
+    "steps": 1152,
+    "reward": -4.350829493632773,
+    "opening_worst_zone_K": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 89.31805123994127,
+      "natural_gas_energy_cost": 0.0,
+      "normalized_productivity_regret": 0.0
+    }
+  },
+  {
+    "scenario": "building_train_8/denver_6",
+    "policy": "NarrowDayCoolerWater",
+    "steps": 1152,
+    "reward": -4.361369960504817,
+    "opening_worst_zone_K": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 89.42372729396448,
+      "natural_gas_energy_cost": 0.0,
+      "normalized_productivity_regret": -0.011121666407916564
+    }
+  }
+]

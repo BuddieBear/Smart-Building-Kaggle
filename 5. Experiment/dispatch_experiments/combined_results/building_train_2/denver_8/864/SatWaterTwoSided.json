@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "SatWaterTwoSided",
+  "steps": 864,
+  "reward": -5.3576952678122325,
+  "score": 0.006201036189597491,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 18.12480304390192,
+    "natural_gas_energy_cost": 94.56501025657053,
+    "normalized_productivity_regret": -0.003445465117920321
+  },
+  "person_hours": 2265.0833333335013,
+  "outside_person_hours": 9.666666666666675,
+  "person_degree_hours": 0.13091532389322919
+}

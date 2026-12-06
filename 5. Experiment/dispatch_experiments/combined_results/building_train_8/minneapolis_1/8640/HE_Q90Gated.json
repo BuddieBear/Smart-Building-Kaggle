@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/minneapolis_1",
+  "policy": "HE_Q90Gated",
+  "steps": 8640,
+  "reward": -187.67479608307622,
+  "score": 0.02172161991702271,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 135.93464352749288,
+    "natural_gas_energy_cost": 1233.6271980847232,
+    "normalized_productivity_regret": -0.48158702748666826
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 103.41666666666521,
+  "person_degree_hours": 2.3480377197265625
+}

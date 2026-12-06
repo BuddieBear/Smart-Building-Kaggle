@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/minneapolis_1",
+  "policy": "ApexEarlierStart",
+  "steps": 8640,
+  "reward": -188.88744727421727,
+  "score": 0.02186197306414552,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 129.27796485368162,
+    "natural_gas_energy_cost": 1243.646094266267,
+    "normalized_productivity_regret": -0.8994372015957026
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 39.33333333333335,
+  "person_degree_hours": 1.2727762858072922
+}

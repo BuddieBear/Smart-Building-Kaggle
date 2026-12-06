@@ -1,0 +1,17 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "EconomyResetV2",
+  "total_steps": 8640,
+  "total_reward": -34.08513975666574,
+  "score": 0.003945039323688164,
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 31.4166666666666,
+  "cold_dh": 0.5445124308268228,
+  "hot_dh": 0.25018564860026044,
+  "person_degree_hours": 0.7946980794270833,
+  "elec_cost": 56.50080690160394,
+  "gas_cost": 206.01726023410447,
+  "norm_regret": -0.11936246452887644,
+  "guarded": 0,
+  "elapsed": 442.3
+}

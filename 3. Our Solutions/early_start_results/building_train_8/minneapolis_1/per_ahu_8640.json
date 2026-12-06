@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_8/minneapolis_1",
+  "version": "per_ahu",
+  "steps": 8640,
+  "score": 0.02186197306414552,
+  "total_reward": -188.88744727421727,
+  "extension_flag_steps": 684,
+  "occupancy_hash": "8421b0bdf2980a6dca12a68ddf747445de1ca1987f3e607b7397337fd13c1769",
+  "normalized_productivity_regret": -0.8994372015957026,
+  "normalized_energy_cost": 268.7336057880311,
+  "normalized_carbon_emission": 673.0053188186721
+}

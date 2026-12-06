@@ -1,0 +1,17 @@
+{
+  "scenario": "building_train_5/denver_3",
+  "policy": "EconomyResetV2",
+  "total_steps": 8640,
+  "total_reward": -28.613427891701576,
+  "score": 0.0033117393393173123,
+  "person_hours": 22247.833333333438,
+  "outside_person_hours": 213.9166666666665,
+  "cold_dh": 6.764498392740888,
+  "hot_dh": 2.925565083821615,
+  "person_degree_hours": 9.690063476562504,
+  "elec_cost": 179.95633153081872,
+  "gas_cost": 383.8829117739224,
+  "norm_regret": -0.4927343995239397,
+  "guarded": 0,
+  "elapsed": 2767.1
+}

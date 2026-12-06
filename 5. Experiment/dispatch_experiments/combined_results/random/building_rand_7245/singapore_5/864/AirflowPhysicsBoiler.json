@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_7245/singapore_5",
+  "policy": "AirflowPhysicsBoiler",
+  "steps": 864,
+  "reward": -6.69927291572094,
+  "score": 0.007753788096899235,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 449.5045779943466,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.00016521199631824857
+  },
+  "person_hours": 2517.50000000005,
+  "outside_person_hours": 0.41666666666666663,
+  "person_degree_hours": 0.00946807861328125
+}

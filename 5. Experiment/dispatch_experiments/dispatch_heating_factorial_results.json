@@ -1,0 +1,66 @@
+[
+  {
+    "scenario": "building_train_5/fairbanks_5",
+    "policy": "GroupPolicy",
+    "steps": 864,
+    "reward": -0.5382133755956602,
+    "opening_worst_zone_K": [
+      0.2430419921875,
+      0.1368408203125
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 28.40406046435237,
+      "natural_gas_energy_cost": 0.3260880711313803,
+      "normalized_productivity_regret": -3.638634370872751e-05
+    }
+  },
+  {
+    "scenario": "building_train_5/fairbanks_5",
+    "policy": "NarrowAfterOpening",
+    "steps": 864,
+    "reward": -0.5288020076004614,
+    "opening_worst_zone_K": [
+      0.2430419921875,
+      0.1368408203125
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 27.879393680021167,
+      "natural_gas_energy_cost": 0.31859154789708555,
+      "normalized_productivity_regret": -0.0011529992416399182
+    }
+  },
+  {
+    "scenario": "building_train_5/fairbanks_5",
+    "policy": "CoolerWater",
+    "steps": 864,
+    "reward": -0.5204375650500879,
+    "opening_worst_zone_K": [
+      0.2430419921875,
+      0.13671875
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 28.40405657980591,
+      "natural_gas_energy_cost": 0.069958672800567,
+      "normalized_productivity_regret": -3.638634370872751e-05
+    }
+  },
+  {
+    "scenario": "building_train_5/fairbanks_5",
+    "policy": "NarrowDayCoolerWater",
+    "steps": 864,
+    "reward": -0.5110360923572443,
+    "opening_worst_zone_K": [
+      0.2430419921875,
+      0.13671875
+    ],
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 27.87939289305359,
+      "natural_gas_energy_cost": 0.06261188045027666,
+      "normalized_productivity_regret": -0.0011526972293722793
+    }
+  }
+]

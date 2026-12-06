@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "SatWaterTwoSided",
+  "steps": 864,
+  "reward": -3.122706925525563,
+  "score": 0.0036142441267656977,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 4.062824555672705,
+    "natural_gas_energy_cost": 20.17315240993048,
+    "normalized_productivity_regret": -0.0012348674731583742
+  },
+  "person_hours": 742.9999999999975,
+  "outside_person_hours": 1.1666666666666665,
+  "person_degree_hours": 0.013432820638020832
+}

@@ -1,0 +1,25 @@
+name: building_rand_7245
+seed: 7245
+floor_plan:
+  width: 648
+  height: 339
+  num_floors: 3
+  min_room_size: 37
+  max_room_size: 48
+  building_shape: composite
+  shape_ratio: 0.38560042700477637
+  composite_coverage: 0.742755016592268
+  composite_style: architectural
+ahu:
+  num_ahus: 7
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 2
+materials:
+  exterior_cv_conductivity: 0.455
+  exterior_cv_density: 1727.8003
+  interior_mass_cv_density: 10.4374
+  interior_wall_cv_conductivity: 0.5362
+  interior_wall_cv_density: 393.8786
+  exterior_cv_heat_capacity: 917.9345

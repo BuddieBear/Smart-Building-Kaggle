@@ -1,0 +1,248 @@
+{
+  "steps_per_case": 8640,
+  "seed": 42,
+  "matched_zone_occupancy": "Identical zone-by-step occupancy verified on the first two traced scenarios. Total occupied person-hours verified on all six.",
+  "per_scenario": {
+    "building_train_1/fairbanks_1": {
+      "TripleCombinedV2Safe": {
+        "score": 0.04151641725294271,
+        "outside_person_hours": 81.16666666666683,
+        "person_degree_hours": 37.34817504882815,
+        "electricity_energy_cost": 304.6100674411282,
+        "natural_gas_energy_cost": 3201.7655387932464,
+        "room_7_person_degree_hours": 0.0
+      },
+      "ReleasedZoneColdFloor": {
+        "score": 0.04158820099928983,
+        "outside_person_hours": 77.08333333333351,
+        "person_degree_hours": 36.51283009847008,
+        "electricity_energy_cost": 304.04669626802206,
+        "natural_gas_energy_cost": 3208.759557949321,
+        "room_7_person_degree_hours": 0.0
+      },
+      "BusyReleaseFloor": {
+        "score": 0.0415576946360501,
+        "outside_person_hours": 75.00000000000014,
+        "person_degree_hours": 36.515037536621136,
+        "electricity_energy_cost": 304.31525907479227,
+        "natural_gas_energy_cost": 3206.03779575121,
+        "room_7_person_degree_hours": 0.0,
+        "released_zone_steps": 3575
+      },
+      "UncertainDepartureFloor": {
+        "score": 0.04158820099928983,
+        "outside_person_hours": 77.08333333333351,
+        "person_degree_hours": 36.51283009847008,
+        "electricity_energy_cost": 304.04669626802206,
+        "natural_gas_energy_cost": 3208.759557949321,
+        "room_7_person_degree_hours": 0.0,
+        "released_zone_steps": 3715
+      }
+    },
+    "building_train_2/fairbanks_2": {
+      "TripleCombinedV2Safe": {
+        "score": 0.010281898914647796,
+        "outside_person_hours": 153.66666666666683,
+        "person_degree_hours": 15.733126322428395,
+        "electricity_energy_cost": 223.3670178577304,
+        "natural_gas_energy_cost": 1599.5425460493425,
+        "room_7_person_degree_hours": 10.27368418375651,
+        "released_zone_steps": 538
+      },
+      "ReleasedZoneColdFloor": {
+        "score": 0.010238962167879975,
+        "outside_person_hours": 153.08333333333354,
+        "person_degree_hours": 6.723882039388023,
+        "electricity_energy_cost": 223.27728713676333,
+        "natural_gas_energy_cost": 1600.1613179330598,
+        "room_7_person_degree_hours": 1.2963460286458333
+      },
+      "BusyReleaseFloor": {
+        "score": 0.010238877550109802,
+        "outside_person_hours": 153.25000000000023,
+        "person_degree_hours": 6.724314371744786,
+        "electricity_energy_cost": 223.2802934963256,
+        "natural_gas_energy_cost": 1600.1446733881603,
+        "room_7_person_degree_hours": 1.296338399251302,
+        "released_zone_steps": 527
+      },
+      "UncertainDepartureFloor": {
+        "score": 0.010238962167879975,
+        "outside_person_hours": 153.08333333333354,
+        "person_degree_hours": 6.723882039388023,
+        "electricity_energy_cost": 223.27728713676333,
+        "natural_gas_energy_cost": 1600.1613179330598,
+        "room_7_person_degree_hours": 1.2963460286458333,
+        "released_zone_steps": 527
+      }
+    },
+    "building_train_4/fairbanks_4": {
+      "TripleCombinedV2Safe": {
+        "score": 0.0010656765526715828,
+        "outside_person_hours": 6.833333333333326,
+        "person_degree_hours": 0.23554484049479177,
+        "electricity_energy_cost": 162.62271488737315,
+        "natural_gas_energy_cost": 55.816851993542514
+      },
+      "ReleasedZoneColdFloor": {
+        "score": 0.0010644570888380847,
+        "outside_person_hours": 5.499999999999997,
+        "person_degree_hours": 0.20043182373046878,
+        "electricity_energy_cost": 162.74417483527213,
+        "natural_gas_energy_cost": 55.66927847152692
+      },
+      "BusyReleaseFloor": {
+        "score": 0.0010659782601641786,
+        "outside_person_hours": 6.333333333333328,
+        "person_degree_hours": 0.22307332356770831,
+        "electricity_energy_cost": 162.85220256540924,
+        "natural_gas_energy_cost": 55.798688543756725
+      }
+    },
+    "building_train_5/fairbanks_5": {
+      "TripleCombinedV2Safe": {
+        "score": 0.0013209782018431906,
+        "outside_person_hours": 11.00000000000001,
+        "person_degree_hours": 0.19531249999999992,
+        "electricity_energy_cost": 593.4387935018167,
+        "natural_gas_energy_cost": 7.589342091582694
+      },
+      "ReleasedZoneColdFloor": {
+        "score": 0.0013209782018431906,
+        "outside_person_hours": 11.00000000000001,
+        "person_degree_hours": 0.19531249999999992,
+        "electricity_energy_cost": 593.4387935018167,
+        "natural_gas_energy_cost": 7.589342091582694
+      },
+      "BusyReleaseFloor": {
+        "score": 0.0013209782018431906,
+        "outside_person_hours": 11.00000000000001,
+        "person_degree_hours": 0.19531249999999992,
+        "electricity_energy_cost": 593.4387935018167,
+        "natural_gas_energy_cost": 7.589342091582694
+      }
+    },
+    "building_train_7/fairbanks_7": {
+      "TripleCombinedV2Safe": {
+        "score": 0.007033546740682295,
+        "outside_person_hours": 15.91666666666671,
+        "person_degree_hours": 0.32074991861979185,
+        "electricity_energy_cost": 79.63839072547853,
+        "natural_gas_energy_cost": 436.5852336143689
+      },
+      "ReleasedZoneColdFloor": {
+        "score": 0.0071319253653207414,
+        "outside_person_hours": 15.416666666666707,
+        "person_degree_hours": 0.36679585774739587,
+        "electricity_energy_cost": 80.07174823526293,
+        "natural_gas_energy_cost": 443.1483457730101
+      },
+      "BusyReleaseFloor": {
+        "score": 0.007110526701432805,
+        "outside_person_hours": 16.000000000000043,
+        "person_degree_hours": 0.3772557576497397,
+        "electricity_energy_cost": 79.9515724349767,
+        "natural_gas_energy_cost": 441.71637852106505
+      }
+    },
+    "building_train_8/fairbanks_8": {
+      "TripleCombinedV2Safe": {
+        "score": 0.020198709542529725,
+        "outside_person_hours": 148.9999999999994,
+        "person_degree_hours": 2.901148478190101,
+        "electricity_energy_cost": 125.9146549240686,
+        "natural_gas_energy_cost": 1024.2857825217652
+      },
+      "ReleasedZoneColdFloor": {
+        "score": 0.020206898883762498,
+        "outside_person_hours": 148.91666666666606,
+        "person_degree_hours": 2.911221822102861,
+        "electricity_energy_cost": 125.7610012111254,
+        "natural_gas_energy_cost": 1024.7867631404079
+      },
+      "BusyReleaseFloor": {
+        "score": 0.020204261936290397,
+        "outside_person_hours": 149.41666666666603,
+        "person_degree_hours": 2.9088897705078156,
+        "electricity_energy_cost": 125.81447584321722,
+        "natural_gas_energy_cost": 1024.611195979116
+      }
+    }
+  },
+  "screen_summary": {
+    "TripleCombinedV2Safe": {
+      "score": 0.025899158083795254,
+      "outside_person_hours": 234.83333333333366,
+      "person_degree_hours": 53.08130137125655,
+      "electricity_energy_cost": 527.9770852988586,
+      "natural_gas_energy_cost": 4801.308084842589
+    },
+    "ReleasedZoneColdFloor": {
+      "score": 0.0259135815835849,
+      "outside_person_hours": 230.16666666666706,
+      "person_degree_hours": 43.236712137858106,
+      "electricity_energy_cost": 527.3239834047854,
+      "natural_gas_energy_cost": 4808.920875882381
+    },
+    "BusyReleaseFloor": {
+      "score": 0.025898286093079953,
+      "outside_person_hours": 228.25000000000037,
+      "person_degree_hours": 43.23935190836592,
+      "electricity_energy_cost": 527.5955525711179,
+      "natural_gas_energy_cost": 4806.18246913937
+    },
+    "UncertainDepartureFloor": {
+      "score": 0.0259135815835849,
+      "outside_person_hours": 230.16666666666706,
+      "person_degree_hours": 43.236712137858106,
+      "electricity_energy_cost": 527.3239834047854,
+      "natural_gas_energy_cost": 4808.920875882381
+    }
+  },
+  "additional_four_summary": {
+    "TripleCombinedV2Safe": {
+      "score": 0.007404727759431698,
+      "outside_person_hours": 182.74999999999946,
+      "person_degree_hours": 3.6527557373046844,
+      "electricity_energy_cost": 961.614554038737,
+      "natural_gas_energy_cost": 1524.2772102212593
+    },
+    "ReleasedZoneColdFloor": {
+      "score": 0.0074310648849411284,
+      "outside_person_hours": 180.83333333333277,
+      "person_degree_hours": 3.673762003580726,
+      "electricity_energy_cost": 962.0157177834772,
+      "natural_gas_energy_cost": 1531.1937294765276
+    },
+    "BusyReleaseFloor": {
+      "score": 0.007425436274932643,
+      "outside_person_hours": 182.7499999999994,
+      "person_degree_hours": 3.7045313517252634,
+      "electricity_energy_cost": 962.0570443454199,
+      "natural_gas_energy_cost": 1529.7156051355205
+    }
+  },
+  "all_six_summary": {
+    "TripleCombinedV2Safe": {
+      "score": 0.013569537867552883,
+      "outside_person_hours": 417.5833333333331,
+      "person_degree_hours": 56.73405710856123,
+      "electricity_energy_cost": 1489.5916393375956,
+      "natural_gas_energy_cost": 6325.585295063848
+    },
+    "ReleasedZoneColdFloor": {
+      "score": 0.013591903784489053,
+      "outside_person_hours": 410.99999999999983,
+      "person_degree_hours": 46.91047414143883,
+      "electricity_energy_cost": 1489.3397011882626,
+      "natural_gas_energy_cost": 6340.114605358908
+    },
+    "BusyReleaseFloor": {
+      "score": 0.013583052880981746,
+      "outside_person_hours": 410.9999999999998,
+      "person_degree_hours": 46.943883260091184,
+      "electricity_energy_cost": 1489.6525969165377,
+      "natural_gas_energy_cost": 6335.898074274891
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_7245/singapore_5",
+  "policy": "AirflowSatWater",
+  "steps": 864,
+  "reward": -6.6723508117720485,
+  "score": 0.007722628254365797,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 447.6574143767357,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.0014044252625922127
+  },
+  "person_hours": 2517.50000000005,
+  "outside_person_hours": 7.9166666666666705,
+  "person_degree_hours": 0.08218129475911456
+}

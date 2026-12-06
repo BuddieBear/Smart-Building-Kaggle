@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "ApexCrownLocal",
+  "steps": 8640,
+  "reward": -364.36273923267436,
+  "score": 0.04217161333711509,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 351.23174400581047,
+    "natural_gas_energy_cost": 3190.28270162614,
+    "normalized_productivity_regret": -14.80515318939436
+  },
+  "person_hours": 9672.166666666082,
+  "outside_person_hours": 164.91666666666654,
+  "person_degree_hours": 126.55550638834629
+}

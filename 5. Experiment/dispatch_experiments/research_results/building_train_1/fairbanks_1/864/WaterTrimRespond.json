@@ -1,0 +1,20 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "WaterTrimRespond",
+  "steps": 864,
+  "reward": -17.148334951212746,
+  "opening_worst_zone_K": [
+    0.128021240234375,
+    0.62969970703125
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 13.018114497885108,
+    "natural_gas_energy_cost": 154.25971363508143,
+    "normalized_productivity_regret": -0.0005674573729947952
+  },
+  "finished": false,
+  "person_hours": 522.8333333333251,
+  "outside_person_hours": 1.4999999999999996,
+  "person_degree_hours": 0.01067352294921875
+}

@@ -1,0 +1,40 @@
+{
+  "scenario": "building_train_7/phoenix_3",
+  "policy": "FlowPreservingReset",
+  "steps": 8640,
+  "reward": -46.16863687559086,
+  "opening_worst_zone_K": [
+    0.0440673828125,
+    0.0,
+    0.0,
+    0.0,
+    0.063995361328125,
+    0.0,
+    0.0,
+    0.0,
+    0.070526123046875,
+    0.104248046875,
+    0.033782958984375,
+    0.0,
+    0.0,
+    0.024566650390625,
+    0.0,
+    0.216552734375,
+    0.0816650390625,
+    0.16265869140625,
+    0.1922607421875,
+    0.121185302734375,
+    0.241058349609375
+  ],
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1249.5076368525624,
+    "natural_gas_energy_cost": 0.4510783778135874,
+    "normalized_productivity_regret": -0.32085395244030224
+  },
+  "finished": false,
+  "person_hours": 4874.083333333482,
+  "outside_person_hours": 11.66666666666668,
+  "person_degree_hours": 0.6270802815755209,
+  "variant": "fan"
+}

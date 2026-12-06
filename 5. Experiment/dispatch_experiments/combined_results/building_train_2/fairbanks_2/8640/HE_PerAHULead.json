@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/fairbanks_2",
+  "policy": "HE_PerAHULead",
+  "steps": 8640,
+  "reward": -88.33693127899824,
+  "score": 0.010224181860995166,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 233.78164935484529,
+    "natural_gas_energy_cost": 1593.1005669872393,
+    "normalized_productivity_regret": -0.8446324203576978
+  },
+  "person_hours": 22222.249999994892,
+  "outside_person_hours": 131.41666666666464,
+  "person_degree_hours": 7.192003885904945
+}

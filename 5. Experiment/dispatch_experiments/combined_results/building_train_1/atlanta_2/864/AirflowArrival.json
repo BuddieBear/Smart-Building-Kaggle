@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "AirflowArrival",
+  "steps": 864,
+  "reward": -0.33353066358540673,
+  "score": 0.00038603086063125776,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 7.313674290897325,
+    "natural_gas_energy_cost": 0.5795659899013117,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 1033.6666666666465,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0
+}

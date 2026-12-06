@@ -1,0 +1,14 @@
+{
+  "scenario": "building_train_4/denver_2",
+  "version": "mpc_fan",
+  "steps": 8640,
+  "score": 0.004714072812158242,
+  "total_reward": -40.72958909704721,
+  "extension_flag_steps": 0,
+  "occupancy_hash": "57546923f748f61da5d1e57f4c8f3d01937c791164e5f9295f55bfeccd65f4a9",
+  "normalized_productivity_regret": -0.9680728978828483,
+  "normalized_energy_cost": 58.08240350195956,
+  "normalized_carbon_emission": 142.6613233333519,
+  "active_fan_plans": 21299,
+  "pressure_resets": 0
+}

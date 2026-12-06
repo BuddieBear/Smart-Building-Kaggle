@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_4/denver_2",
+  "policy": "SatWaterPhysicsBoiler",
+  "steps": 864,
+  "reward": -3.7946930686903215,
+  "score": 0.004392005866539724,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 10.346686070784926,
+    "natural_gas_energy_cost": 45.437937403068645,
+    "normalized_productivity_regret": -0.00035139644160153694
+  },
+  "person_hours": 707.5000000000423,
+  "outside_person_hours": 0.3333333333333333,
+  "person_degree_hours": 0.0047760009765625
+}

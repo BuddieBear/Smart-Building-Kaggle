@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_5/denver_3",
+  "policy": "V2SafeTightPump",
+  "steps": 8640,
+  "reward": -28.476290671234437,
+  "score": 0.003295866975837319,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 181.38379566185176,
+    "natural_gas_energy_cost": 384.13965038094466,
+    "normalized_productivity_regret": -0.20083055540840178
+  },
+  "person_hours": 22247.833333333438,
+  "outside_person_hours": 93.41666666666673,
+  "person_degree_hours": 4.521227518717448
+}

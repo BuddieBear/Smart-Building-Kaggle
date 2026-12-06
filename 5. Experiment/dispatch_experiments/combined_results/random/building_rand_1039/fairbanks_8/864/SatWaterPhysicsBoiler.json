@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1039/fairbanks_8",
+  "policy": "SatWaterPhysicsBoiler",
+  "steps": 864,
+  "reward": -9.307850582961692,
+  "score": 0.010772975211761217,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 42.070206485688686,
+    "natural_gas_energy_cost": 238.17300947010517,
+    "normalized_productivity_regret": -0.012337706085183697
+  },
+  "person_hours": 1891.1666666660642,
+  "outside_person_hours": 1.2499999999999998,
+  "person_degree_hours": 0.044281005859375
+}
