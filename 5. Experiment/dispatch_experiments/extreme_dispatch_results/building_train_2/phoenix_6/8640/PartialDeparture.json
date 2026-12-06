@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "policy": "PartialDeparture",
+  "steps": 8640,
+  "reward": -60.73476395483635,
+  "score": 0.0070294865688468,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3658.4555025994778,
+    "natural_gas_energy_cost": 0.12444461135103779,
+    "normalized_productivity_regret": -0.32691083651735653
+  },
+  "person_hours": 22222.249999994892,
+  "outside_person_hours": 7.083333333333324,
+  "person_degree_hours": 5.785369873046875
+}

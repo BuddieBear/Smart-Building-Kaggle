@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "policy": "LearnedEmptyMorning",
+  "steps": 8640,
+  "reward": -60.580591871924526,
+  "score": 0.007011642577769042,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3651.3982272446156,
+    "natural_gas_energy_cost": 0.12444461135103779,
+    "normalized_productivity_regret": -0.3245830263161338
+  },
+  "person_hours": 22222.249999994892,
+  "outside_person_hours": 6.916666666666659,
+  "person_degree_hours": 5.784339904785157
+}
