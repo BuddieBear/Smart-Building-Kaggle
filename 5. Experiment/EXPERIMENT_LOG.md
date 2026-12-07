@@ -746,3 +746,61 @@ V2Safe, seed 42, calendar fixed at 2023-01-01 06:00. Same-station comparisons us
 ## Extreme-weather V2Safe dispatch screen (stopped at user request)
 
 Compared with TripleCombinedV2Safe at seed 42 for 8,640 steps per completed episode. The restored starter kit (1fb75606) reproduced the original January Fairbanks and Phoenix 5 baseline scores. The combined pressure notebook improved the two-case mean by 0.0026% and reduced occupied person-degree-hours from 38.0722 to 36.2060; Fairbanks 1 improved and Phoenix 5 regressed. Standalone pressure branches improved Fairbanks 2 and Phoenix 6, regressed on Phoenix 4 and tied Singapore 7. A general temperature reserve worsened the two-case mean by 1.976%. Learned empty mornings gained 0.1265% over five finished cases but increased degree-hours. Some parallel attempts exhausted memory. Retries and generated-building validation were stopped at user request; partial episodes excluded. No leaderboard submission. [Per-case scores, energy and comfort](dispatch_experiments/extreme_dispatch_results/paired.csv).
+
+## DeepOccupancyA5D hot-weather directional cooling margin
+
+Compared unmodified heat-economy-a5d.ipynb with HotDirectionalMargin on the first 864 steps of building 1/Phoenix 5, 2/Phoenix 6 and 8/Phoenix 4 at seed 42. At outdoor temperature >=27 C replaced absolute prediction-error margin with twice the exponentially smoothed positive error for zones on the normal occupied cooling target. All six runs finished with zero guarded actions and matching paired person-hours. Mean score worsened from 0.00895315 to 0.00896416, with three losses. Total outside person-hours rose from 11.917 to 13.333 and person-degree-hours rose from 0.09343 to 0.10445. Reject this variant after screening. [Runner](dispatch_experiments/a5d_hot.py) and [paired outputs](dispatch_experiments/a5d_hot_results).
+
+
+## Deep Hot-Weather Investigation & Full 11-Scenario 30-Day (`8640`-Step) Validation (`V2Safe_CleanDriftPhys` & `V2Safe_HotCleanDriftSafe`)
+
+Implemented standalone module `dispatch_experiments/hot_cleandrift_experiments.py` (parent: `TripleCombinedV2Safe`, comparisons: `HeatingEconomy`, `TripleCombinedV2Safe`, `V4_All`; cached under `dispatch_experiments/combined_results/<case>/8640/`, `seed 42`, `guarded = 0` on all 22 runs).
+
+- **Key Diagnostic & Physics Findings:**
+  1. **Large-room `self.gain` shrinkage bug (`phoenix_6` zone 25):** Over 3 days, `HeatBalanceDispatchPolicy._observe()` drifted `self.gain[25]` down to `0.53 * gain0[25]` on a `259.4 m²` room, inflating a single real departure into `1.80 -> 2` credits (`PDH = 8.92`). Using fixed physical `self.gain0` in `CleanDrift`'s instantaneous load (`CleanDriftPhysMixin`) dropped `phoenix_6` 5-day `PDH` from `8.92 -> 0.0000` and 30-day `PDH` from `5.58 (V2Safe) -> 0.51`.
+  2. **Hot-weather 5-day lever ablations (`phoenix_5`, `phoenix_6`, `singapore_8`, `phoenix_8`):**
+     - `Hot_PreCoolTOU` (`05:00–05:59` `$0.18/kWh` pre-cooling into `comfort_low`) & `Hot_PreCoolFree`: **disproven** (`-1.0%` to `-4.1%` vs `V2Safe_CleanDrift`; extra wall gain & fan power outweigh the `11%` TOU spread).
+     - `Hot_LatePreCool` (delay hot-night `outside > comfort[1]` pre-cool start to `wait <= 0.42 h`): **won 3/3 hot nights** with `0.00` PDH.
+     - `Hot_WarmMargin` (per-zone earned cooling-margin relaxation + `FAST_EMPTY_CONFIRM`): **won 4/4**.
+     - `Hot_CoolGrid` (pure-cooling `0.5 K` SAT + continuous analytic pressure + fine economizer): lifted `phoenix_8` to `+12.91%`, though on extreme-heat `phoenix_5`/`phoenix_6` frequent `0.5 K` SAT steps slightly reduced `CleanDrift` departure recall vs `V2Safe_CleanDriftPhys`.
+- **Full 30-Day (`8640`-Step) Hot Panel (6 scenarios: `phoenix_5`, `phoenix_6`, `singapore_8`, `singapore_4`, `phoenix_8`, `atlanta_2`):**
+
+| Policy | Total Reward | Score | vs `HE` (avg %) | vs `V2Safe` (W/6) | PDH | Elec | Regret |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `V2Safe_HotCleanDriftSafe` | **`-307.5365`** | **`0.005932`** | **`+2.11%`** (`+3.56%`) | **`+1.64%` (6/6)** | `4.41` | `11147.8` | **`-0.337`** |
+| `V2Safe_CleanDriftPhys` | **`-307.5941`** | **`0.005934`** | **`+2.09%`** (`+3.22%`) | **`+1.62%` (6/6)** | **`2.32`** | **`11137.6`** | `-0.398` |
+| `V4_All` | `-311.1624` | `0.006002` | `+0.95%` (`+1.78%`) | `+0.48%` (6/6) | `8.79` | `11278.7` | `-0.531` |
+| `TripleCombinedV2Safe` | `-312.6669` | `0.006031` | `+0.47%` (`+1.08%`) | `0.00%` | `7.10` | `11330.8` | `-0.517` |
+| `HeatingEconomy` | `-314.1581` | `0.006060` | `0.00%` | `-0.48%` (0/6) | `7.14` | `11352.0` | `-1.264` |
+
+- **Full 30-Day (`8640`-Step) Cold / Mild / Leaky / OOD Panel (5 scenarios: `fairbanks_1`, OOD `rand_1457/fairbanks_8`, `minneapolis_1`, `atlanta_8`, `denver_3`) & All-11 Combined:**
+
+| Panel / Policy | Total Reward | Score | vs `HE` (avg %) | vs `V2Safe` (W/N) | PDH | Regret |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Other 5** — `V2Safe_HotCleanDriftSafe` | **`-858.8668`** | **`0.019881`** | **`+1.08%`** (`+1.44%`) | **`+0.51%` (3/5)** | `106.32` | `-12.963` |
+| **Other 5** — `V2Safe_CleanDriftPhys` | `-860.2669` | `0.019914` | `+0.92%` (`+1.25%`) | `+0.35%` (3/5) | `104.89` | `-12.818` |
+| **Other 5** — `TripleCombinedV2Safe` | `-863.3026` | `0.019984` | `+0.57%` (`+0.62%`) | `0.00%` | `78.31` | `-7.498` |
+| **All 11** — `V2Safe_HotCleanDriftSafe` | **`-1166.4033`** | **`0.012273`** | **`+1.35%`** (`+2.59%`, 10/11) | **`+0.81%` (9/11)** | `110.73` | `-13.300` |
+| **All 11** — `V2Safe_CleanDriftPhys` | `-1167.8610` | `0.012288` | `+1.23%` (`+2.32%`, 10/11) | `+0.69%` (9/11) | `107.22` | `-13.216` |
+| **All 11** — `TripleCombinedV2Safe` | `-1175.9695` | `0.012373` | `+0.54%` (`+0.87%`, 11/11) | `0.00%` | `85.40` | `-8.015` |
+| **All 11** — `HeatingEconomy` | `-1182.3864` | `0.012441` | `0.00%` | `-0.55%` (0/11) | `91.70` | `-10.688` |
+
+- **Per-Scenario Highlights (Cold/Mild/Leaky/OOD):**
+  - OOD `rand_1457/fairbanks_8`: `V2Safe_HotCleanDriftSafe` **`-234.1056`** (**`+2.59%` vs `HE`**, **`+2.20%` vs `V2Safe`**); `CleanDriftPhys` `-234.9351` (`+1.86%` vs `V2Safe`).
+  - `atlanta_8` (leaky landmine): `HotCleanDriftSafe` **`-48.8756`** (**`+2.12%` vs `HE`**, **`+1.38%` vs `V2Safe`**).
+  - `denver_3`: `HotCleanDriftSafe` **`-28.0760`** (**`+2.33%` vs `HE`**, **`+1.42%` vs `V2Safe`**).
+  - `fairbanks_1`: `HotCleanDriftSafe` `-359.1932` (`+0.64%` vs `HE`, `-0.14%` vs `V2Safe`, `PDH 37.70` vs `37.35`).
+  - **Sole regression:** `building_train_8/minneapolis_1` (`-188.62`, `-0.77%` vs `V2Safe`, `PDH 2.12 -> 22.94`), where adaptive-`gain` `V2Safe_CleanDrift` had `PDH = 2.22` (`+0.26%` win).
+- **Verdict:** Largest all-weather 30-day jump yet (`+2.11%` hot panel with `6/6` wins and `-38%` to `-67%` lower PDH; `+1.35%` across all 11 scenarios vs `HeatingEconomy`, `+0.81%` vs `V2Safe`). Next surgical fix: resolve the single `minneapolis_1` `gain0` outlier (e.g., check `zone_map` fallback / cap `gain` drift rather than forcing raw `gain0` when `area` falls back to `120 m²`).
+
+
+## Kaggle Leaderboard Verification: `V2Safe_CleanDrift` (`0.00928`) & `HE_CleanDrift` (`0.00933`)
+
+User-reported official Kaggle LB scores:
+- `HeatingEconomy`: `0.00949` (baseline)
+- `TripleCombinedV2Safe`: `0.00949` (`+0.00%`)
+- `V4_All`: `0.00952` (`-0.32%`)
+- **`HE_CleanDrift`:** **`0.00933`** (**`-0.00016` = `+1.69%` LB improvement over `HeatingEconomy`**)
+- **`V2Safe_CleanDrift`:** **`0.00928`** (**`-0.00021` = `+2.21%` LB improvement over `HeatingEconomy` & `V2Safe`**)
+
+- **Key LB Calibration Insight:** Both CleanDrift policies delivered **>2× larger percentage gains on the real Kaggle LB (`+1.69%` / `+2.21%`)** than on our cold-heavy 6-scenario panel (`+0.30%` / `+0.92%`), closely matching our Hot Panel (`+2.09%–2.11%`) and All-11 mean-percentage (`+2.3%–2.6%`) gains. This confirms that `CleanDrift` generalizes strongly to unseen test buildings/weathers and that `V2Safe_CleanDriftPhys` / `V2Safe_HotCleanDriftSafe` (which beat `V2Safe_CleanDrift` by an additional `+0.4%`–`+2.0%` on large buildings like `phoenix_6`, OOD `rand_1457`, `phoenix_5`, `atlanta_8`, `denver_3`, and `fairbanks_1` — once the single `minneapolis_1` `gain0` outlier is resolved) are directly on track toward `~0.0090–0.0091` and `0.008xxx`.

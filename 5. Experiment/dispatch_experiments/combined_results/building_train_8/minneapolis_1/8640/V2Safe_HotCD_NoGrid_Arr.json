@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/minneapolis_1",
+  "policy": "V2Safe_HotCD_NoGrid_Arr",
+  "steps": 8640,
+  "reward": -186.97514755817065,
+  "score": 0.02164064207849197,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 128.24972792109475,
+    "natural_gas_energy_cost": 1232.3556629667291,
+    "normalized_productivity_regret": -0.1847711265186831
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 116.08333333333185,
+  "person_degree_hours": 2.1383209228515625
+}
