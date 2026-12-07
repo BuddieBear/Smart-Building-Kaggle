@@ -1,0 +1,27 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "V2Safe_CleanDrift",
+  "steps": 8640,
+  "reward": -22.51060094970137,
+  "score": 0.0026053936284376584,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 256.26884463918395,
+    "natural_gas_energy_cost": 109.58859593900888,
+    "normalized_productivity_regret": -0.01795666079124203
+  },
+  "person_hours": 10673.583333333252,
+  "outside_person_hours": 7.916666666666669,
+  "person_degree_hours": 0.252916971842448,
+  "worst": {
+    "excursion_K": 0.1636962890625,
+    "room": "room_5",
+    "time": "2023-03-17 13:40:00",
+    "temperature_K": 293.8363037109375,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 3548
+  },
+  "occupancy_digest": "6c5146fb1629365dc94a28ab86af2e8e9f45c481e477e5deb1f7a00f47e7fc5a"
+}

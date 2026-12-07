@@ -1,0 +1,27 @@
+{
+  "scenario": "building_train_4/denver_2",
+  "policy": "CleanDriftA5DMargin",
+  "steps": 8640,
+  "reward": -39.203692042334296,
+  "score": 0.004537464356751655,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 109.78134639654309,
+    "natural_gas_energy_cost": 449.13651488992036,
+    "normalized_productivity_regret": -0.048571066803049234
+  },
+  "person_hours": 7469.333333324041,
+  "outside_person_hours": 13.083333333333357,
+  "person_degree_hours": 0.3805643717447913,
+  "worst": {
+    "excursion_K": 0.158721923828125,
+    "room": "room_5",
+    "time": "2023-03-23 06:10:00",
+    "temperature_K": 293.8412780761719,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 7202
+  },
+  "occupancy_digest": "9e592298d4d5cde8b87332fe8968982f524e76de9ac1663ea00f527225aef4fa"
+}

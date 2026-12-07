@@ -1,0 +1,27 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "CleanDriftA5DMargin",
+  "steps": 8640,
+  "reward": -359.98974950744014,
+  "score": 0.04166548026706483,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 302.0668489942327,
+    "natural_gas_energy_cost": 3206.509327437496,
+    "normalized_productivity_regret": -4.080012038302449
+  },
+  "person_hours": 9672.166666666082,
+  "outside_person_hours": 95.08333333333292,
+  "person_degree_hours": 40.79037475585936,
+  "worst": {
+    "excursion_K": 4.79364013671875,
+    "room": "room_27",
+    "time": "2023-01-06 18:35:00",
+    "temperature_K": 289.20635986328125,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 1591
+  },
+  "occupancy_digest": "397dc3b56100375b986d6c817934df6f001e01417996b43b4b49e9025ba16b05"
+}
