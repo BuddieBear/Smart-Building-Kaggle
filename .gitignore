@@ -1,2 +1,5 @@
 /2. Simulator kit/
 /neurips-2026-smart-buildings/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

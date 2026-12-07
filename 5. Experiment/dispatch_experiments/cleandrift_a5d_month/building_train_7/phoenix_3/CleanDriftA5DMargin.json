@@ -1,0 +1,27 @@
+{
+  "scenario": "building_train_7/phoenix_3",
+  "policy": "CleanDriftA5DMargin",
+  "steps": 8640,
+  "reward": -45.40604897677149,
+  "score": 0.005255329742681885,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1220.626920009032,
+    "natural_gas_energy_cost": 0.4510783778135874,
+    "normalized_productivity_regret": -0.7503147416357479
+  },
+  "person_hours": 4874.083333333482,
+  "outside_person_hours": 60.08333333333395,
+  "person_degree_hours": 6.007204691569009,
+  "worst": {
+    "excursion_K": 3.072662353515625,
+    "room": "room_22",
+    "time": "2023-05-22 15:10:00",
+    "temperature_K": 300.0726623535156,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 8462
+  },
+  "occupancy_digest": "791d7b67bbf061608d217d2c971b5e8170d5f41498114153c8dd09c28d436f44"
+}

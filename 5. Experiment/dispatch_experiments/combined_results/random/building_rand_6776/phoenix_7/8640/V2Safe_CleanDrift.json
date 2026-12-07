@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_6776/phoenix_7",
+  "policy": "V2Safe_CleanDrift",
+  "steps": 8640,
+  "reward": -35.06164185931493,
+  "score": 0.004058060400383673,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 2847.7702522464097,
+    "natural_gas_energy_cost": 11.217943796582404,
+    "normalized_productivity_regret": -0.04219582457810134
+  },
+  "person_hours": 15388.91666670711,
+  "outside_person_hours": 4.916666666666666,
+  "person_degree_hours": 0.09256235758463542
+}

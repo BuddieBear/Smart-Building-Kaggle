@@ -1,0 +1,27 @@
+{
+  "scenario": "building_train_5/singapore_4",
+  "policy": "V2Safe_CleanDrift",
+  "steps": 8640,
+  "reward": -45.002905303691705,
+  "score": 0.005208669595334688,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 2408.775996103883,
+    "natural_gas_energy_cost": 0.34161208849036484,
+    "normalized_productivity_regret": -0.029765356059442638
+  },
+  "person_hours": 20106.91666666752,
+  "outside_person_hours": 12.000000000000004,
+  "person_degree_hours": 0.2432123819986979,
+  "worst": {
+    "excursion_K": 0.4739990234375,
+    "room": "room_39",
+    "time": "2023-07-05 06:05:00",
+    "temperature_K": 297.4739990234375,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 6913
+  },
+  "occupancy_digest": "fd1836bde3119ca315b911e7a01eb416824004f25eff0889476cd7af31691f9d"
+}

@@ -809,6 +809,27 @@ User-reported official Kaggle LB scores:
 
 Six matched 864-step runs on Phoenix 5/building 1, Phoenix 6/building 2, and Phoenix 4/building 8. Original CleanDrift occupancy decisions and dispatch logic retained, with only the A5D cooling target formula transplanted. Three score wins, mean 0.0086982313 to 0.0086698596 (0.326% reduction). Outside person-hours increased from zero to 13.4167 and severity from zero to 0.10518 person-degree-hours. Zero guarded steps and matching person-hours. A score candidate with a small comfort tradeoff; public score and full-month performance unverified. [Runner](dispatch_experiments/cleandrift_a5d.py) and [outputs](dispatch_experiments/cleandrift_a5d_results).
 
+## Full-month CleanDrift with A5D cooling margin
+
+Compared the original V2Safe_CleanDrift and CleanDriftA5DMargin on the 30 official building/weather pairs. Each controller ran 8,640 steps per case with zero guarded steps and identical room occupancy traces within each pair. All values below are original → hybrid. Score is an equal-case mean, comfort measures are totals, and the peak is the largest occupied-room excursion beyond the active band.
+
+| Weather | Mean score | Outside person-hours | Person-degree-hours | Peak °C |
+|---|---:|---:|---:|---:|
+| atlanta | 0.00415879 → 0.00415150 | 100.42 → 548.33 | 6.634 → 12.309 | 1.731 → 1.758 |
+| denver | 0.00328859 → 0.00336833 | 217.58 → 439.25 | 18.416 → 49.496 | 1.992 → 5.443 |
+| fairbanks | 0.01357099 → 0.01357031 | 459.42 → 613.83 | 87.598 → 88.442 | 4.794 → 4.794 |
+| phoenix | 0.00643404 → 0.00639916 | 155.92 → 412.83 | 61.113 → 56.272 | 5.060 → 5.075 |
+| singapore | 0.00544280 → 0.00541573 | 22.33 → 407.75 | 7.337 → 4.500 | 1.969 → 0.450 |
+| All | 0.00657904 → 0.00658100 | 955.67 → 2422.00 | 181.099 → 211.019 | 5.060 → 5.443 |
+
+V2Safe_CleanDrift worst case: building_train_8/phoenix_4 {"excursion_K": 5.06005859375, "room": "room_21", "time": "2023-06-26 18:55:00", "temperature_K": 302.06005859375, "lower_K": 294.0, "upper_K": 297.0, "occupancy": 1.0, "step": 6491}
+
+CleanDriftA5DMargin worst case: building_train_7/denver_5 {"excursion_K": 5.44342041015625, "room": "room_22", "time": "2023-07-19 17:15:00", "temperature_K": 302.44342041015625, "lower_K": 294.0, "upper_K": 297.0, "occupancy": 1.0, "step": 5031}
+
+Hybrid score wins/losses/ties: [24, 6, 0]
+
+[All 60 simulator results](dispatch_experiments/cleandrift_a5d_month).
+
 
 ## Full 11-Scenario 30-Day (`8640`-Step) Sweep: `V2Safe_HotCD_Final` & Morning-Arrival `V2Safe_HotCD_Arr3`
 
@@ -843,6 +864,44 @@ Implemented in `dispatch_experiments/hot_cleandrift_experiments.py` and packaged
 - **Notebook Verification:** `3. Our Solutions/V2Safe_HotCD_Final - Kaggle submission.ipynb` passed syntax compilation, exact bit-for-bit parity vs `hot_cleandrift_experiments.V2Safe_HotCD_Final` on `phoenix_5` (`288` steps, `diff = 0.00e+00`), and Kaggle gateway verification (`guarded_steps = 0`).
 
 
+## Broad 27-Scenario All-Weather + OOD Full 30-Day (`8640`-Step) Validation: `V2Safe_HotCD_Final` vs `V2Safe_CleanDrift` (`LB 0.00928`) & `TripleCombinedV2Safe` (`LB 0.00949`)
+
+Validated submission champion `V2Safe_HotCD_Final` (`HotOptNoGridMixin + CleanDriftPhysFinalMixin + TripleCombinedV2Safe`; notebook [V2Safe_HotCD_Final - Kaggle submission.ipynb](../3.%20Our%20Solutions/V2Safe_HotCD_Final%20-%20Kaggle%20submission.ipynb), gateway-verified with `guarded_steps = 0` and `0.00e+00` bit-for-bit parity vs `dispatch_experiments/hot_cleandrift_experiments.py`) across **27 full 30-day (`8640`-step, `233,280` total steps, `seed 42`, `guarded = 0`) scenarios**:
+- **10 Hot:** `phoenix_3/4/5/6/8`, `singapore_3/4/6/8`, OOD `random/building_rand_6776/phoenix_7`
+- **11 Warm / Mild / Shoulder:** `atlanta_2/3/5/6/8`, `denver_3/5/6/7`, OOD `random/building_rand_5739/atlanta_4`, OOD `random/building_rand_7158/denver_5`
+- **6 Cold:** `fairbanks_1/2/4/8`, `minneapolis_1`, OOD `random/building_rand_1457/fairbanks_8`
+- **4 Unseen OOD Random Buildings** spanning all 4 regimes (`phoenix_7`, `atlanta_4`, `denver_5`, `fairbanks_8`).
+- Comparison sources: `HeatingEconomy` (27/27 in `dispatch_experiments/combined_results`), `TripleCombinedV2Safe` (26/27 in `combined_results` + `rand_6776/phoenix_7` from `task-1626.log`), `V2Safe_CleanDrift` (26/27 shared: 22 official in `dispatch_experiments/cleandrift_a5d_month` + 4 OOD in `combined_results`), and `V2Safe_HotCD_Final` (8/27 in `combined_results` + 5 in `task-1535.log` + 14 in `task-1626.log`).
+
+### Panel Summaries (30-Day `8640`-Step Totals)
+
+| Panel (N) | Policy | Total Reward | Mean Score | vs `HE` (avg %, W/N) | vs `V2Safe` (avg %, W/N) | vs `V2Safe_CleanDrift` (avg %, W/N) | Total PDH |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Hot (10)** | **`V2Safe_HotCD_Final`** | **`-542.4789`** | **`0.006279`** | **`+2.55%` (`+3.34%`, 10/10)** | **`+2.27%` (`+2.79%`, 10/10)** | **`+1.31%` (`+1.37%`, 10/10)** | **`8.21`** |
+| Hot (10) | `V2Safe_CleanDrift` (LB `0.00928`) | `-549.6997` | `0.006362` | `+1.25%` (`+1.99%`, 8/10) | `+0.97%` (`+1.43%`, 8/10) | `0.00%` | `56.78` |
+| Hot (10) | `TripleCombinedV2Safe` (LB `0.00949`) | `-555.0704` | `0.006424` | `+0.28%` (`+0.59%`, 9/10) | `0.00%` | `-0.98%` (`-1.49%`, 2/10) | `10.85` |
+| Hot (10) | `HeatingEconomy` (LB `0.00949`) | `-556.6536` | `0.006443` | `0.00%` | `-0.29%` (`-0.61%`, 1/10) | `-1.27%` (`-2.12%`, 2/10) | `8.20` |
+| **Warm/Mild (11)** | **`V2Safe_HotCD_Final`** | **`-393.6117`** | **`0.004142`** | **`+2.25%` (`+2.51%`, 11/11)** | **`+1.78%` (`+1.87%`, 11/11)** | **`+0.05%` (`+0.12%`, 8/11)** | `27.62` |
+| Warm/Mild (11) | `V2Safe_CleanDrift` | `-393.8050` | `0.004144` | `+2.20%` (`+2.39%`, 11/11) | `+1.73%` (`+1.74%`, 11/11) | `0.00%` | `19.05` |
+| Warm/Mild (11) | `TripleCombinedV2Safe` | `-400.7280` | `0.004216` | `+0.48%` (`+0.66%`, 11/11) | `0.00%` | `-1.76%` (`-1.78%`, 0/11) | `12.11` |
+| **Cold (6)** | **`V2Safe_HotCD_Final`** | **`-1050.3322`** | **`0.020261`** | **`+1.17%` (`+1.91%`, 6/6)** | **`+0.71%` (`+1.29%`, 6/6)** | — | **`81.34`** |
+| Cold (6) | `TripleCombinedV2Safe` | `-1057.8219` | `0.020406` | `+0.47%` (`+0.64%`, 5/6) | `0.00%` | — | `91.22` |
+| **Cold Shared (5)** | **`V2Safe_HotCD_Final`** | **`-863.3526`** | **`0.019985`** | **`+1.34%` (`+2.22%`, 5/5)** | **`+0.84%` (`+1.52%`, 5/5)** | **`+0.77%` (`+1.03%`, 4/5)** | **`79.20`** |
+| Cold Shared (5) | `V2Safe_CleanDrift` | `-870.0852` | `0.020141` | `+0.57%` (`+1.20%`, 4/5) | `+0.06%` (`+0.50%`, 3/5) | `0.00%` | `120.02` |
+| **OOD Random (4)** | **`V2Safe_HotCD_Final`** | **`-381.1065`** | **`0.011027`** | **`+2.53%` (`+2.74%`, 4/4)** | **`+2.24%` (`+2.58%`, 4/4)** | **`+0.82%` (`+0.41%`, 3/4)** | `36.09` |
+| OOD Random (4) | `V2Safe_CleanDrift` | `-384.2579` | `0.011119` | `+1.72%` (`+2.33%`, 4/4) | `+1.44%` (`+2.17%`, 4/4) | `0.00%` | `33.84` |
+| **All 27 Combined** | **`V2Safe_HotCD_Final`** | **`-1986.4228`** | **`0.008515`** | **`+1.77%` (`+2.69%`, 27/27)** | **`+1.35%` (`+2.08%`, 27/27)** | — | `117.17` |
+| All 27 Combined | `TripleCombinedV2Safe` | `-2013.6204` | `0.008632` | `+0.42%` (`+0.63%`, 25/27) | `0.00%` | — | `114.18` |
+| All 27 Combined | `HeatingEconomy` | `-2022.1472` | `0.008668` | `0.00%` | `-0.42%` (`-0.64%`, 2/27) | — | `108.79` |
+| **All 26 Shared** | **`V2Safe_HotCD_Final`** | **`-1799.4431`** | **`0.008010`** | **`+1.91%` (`+2.77%`, 26/26)** | **`+1.48%` (`+2.15%`, 26/26)** | **`+0.78%` (`+0.78%`, 22/26)** | **`115.02`** |
+| All 26 Shared | `V2Safe_CleanDrift` (LB `0.00928`) | `-1813.5899` | `0.008073` | `+1.14%` (`+2.01%`, 23/26) | `+0.70%` (`+1.38%`, 22/26) | `0.00%` | `195.85` |
+
+### Key Takeaways & Edge Cases
+- **Undefeated `27/27` vs both `HeatingEconomy` and `TripleCombinedV2Safe`**, and **`22/26` (`+0.78%`, `-41.3%` lower total PDH: `195.85 -> 115.02`) vs `V2Safe_CleanDrift` (`LB 0.00928`)**.
+- **Clean `10/10` sweep on Hot Weather** (`+1.31%` over `V2Safe_CleanDrift` while slashing hot PDH `-85.5%`: `56.78 -> 8.21`), eliminating `V2Safe_CleanDrift`'s severe adaptive-`gain` blow-ups on `phoenix_4` (`PDH 26.86 -> 0.71`, `+3.10%`), `phoenix_3` (`PDH 12.63 -> 1.79`, `+3.73%`), `phoenix_6` (`PDH 15.77 -> 1.87`, `+0.72%`), `fairbanks_2` (`PDH 42.41 -> 5.71`, `+2.00%`), and `denver_6` (`PDH 3.29 -> 0.43`, `+1.49%`).
+- **Sole notable `V2Safe_CleanDrift` loss:** `building_train_7/denver_5` (`-35.2371` vs `V2CD -34.5486`, `-1.99%`, `PDH 12.87` vs `3.10`, though still beating `V2Safe -35.6845` by `+1.25%` and `HE -35.8414` by `+1.69%`). Other 3 narrow losses vs `V2CD` were tiny (`atlanta_8 -0.005%` with 3.8× lower PDH `1.48 vs 5.68`; `fairbanks_8 -0.14%` with lower PDH `2.91 vs 3.53`; OOD `rand_7158/denver_5 -0.23%`).
+- **Verdict:** Ready for Kaggle submission ([V2Safe_HotCD_Final - Kaggle submission.ipynb](../3.%20Our%20Solutions/V2Safe_HotCD_Final%20-%20Kaggle%20submission.ipynb)); optional follow-up if desired: audit the single `building_train_7/denver_5` `PDH 12.87` event.
+
 ---
 
 ## 8. Master Map of All Research Directions Taken in Main Kaggle Chat (2026-12-05 -> 2026-12-07)
@@ -855,7 +914,7 @@ Chronological synthesis of every direction explored in the **Main Kaggle** conve
 - `TripleCombinedV4` (`V4_All`): `0.00952` (`-0.32%`, worse — 3-day horizon overfit)
 - `HE_CleanDrift`: **`0.00933`** (`+1.69%` over baseline)
 - `V2Safe_CleanDrift`: **`0.00928`** (`+2.21%` over baseline)
-- **Next submission candidate:** `V2Safe_HotCD_Final` (`3. Our Solutions/V2Safe_HotCD_Final - Kaggle submission.ipynb`, gateway-verified, beats `V2Safe_CleanDrift` by an additional `+0.55%` on the 6-case 30d panel with `-6.66` PDH and `-15.4%` lower regret)
+- **Next submission candidate:** `V2Safe_HotCD_Final` (`3. Our Solutions/V2Safe_HotCD_Final - Kaggle submission.ipynb`, gateway-verified, undefeated `27/27` vs `HE` & `V2Safe` and `22/26` (`+0.78%`, `-41.3%` PDH) vs `V2Safe_CleanDrift`)
 
 ### All 10 Research Directions Taken
 
@@ -870,10 +929,4 @@ Chronological synthesis of every direction explored in the **Main Kaggle** conve
 | **7** | **High-SNR thermal occupancy sensing (`CleanDrift` lineage)** — replace lagging `alpha=0.50` EMA innovation with linear-trend-cancelled instantaneous load | `SenseV2`, `HE_CleanDrift`, `V2Safe_CleanDrift`, `PurePhysics_CleanDrift`, `CleanDriftV3`, `CleanDriftV4` | **Major breakthrough:** `HE_CleanDrift` hit **`0.00933` LB (`+1.69%`)** and `V2Safe_CleanDrift` hit **`0.00928` LB (`+2.21%`)**. Auditing 13/13 30d FPs showed `V3` (`|slope| <= 50 W` clamp) froze drift and regressed; `V4` AHU-masking skewed median. | **Keep core `CleanDrift` breakthrough** |
 | **8** | **Deep hot-weather investigation + constant-`gain0` physical `CleanDrift` + conservation-of-people guard** | `Hot_PreCoolTOU/Free` (disproven `-1.0%..-4.1%`), `Hot_LatePreCool`, `Hot_WarmMargin`, `Hot_CoolGrid`, `V2Safe_CleanDriftPhys`, `V2Safe_HotCleanDriftSafe`, **`V2Safe_HotCD_Final`** | Constant `gain0` fixed large-room double-counting (`phoenix_6` PDH `5.58 -> 1.87`); conservation-of-people guard fixed `minneapolis_1` (`PDH 22.94 -> 2.14`) & `atlanta_8` (`5.68 -> 1.48`); `HotOptNoGridMixin` boosted hot panel to `+2.25%`. **Undefeated `11/11` 30d sweep** (`+1.56%` vs `HE`, `+1.03%` vs `V2Safe`, `+0.55%` vs `V2Safe_CleanDrift`). | **Current Champion** (`V2Safe_HotCD_Final`) |
 | **9** | **Morning-arrival integer-conservation unlocker** | `V2Safe_HotCD_Arr3` (4 hot 30d cases) | Gained `+0.29%` on `singapore_8` (`PDH 0.19`), tied `phoenix_5`, but had 1 morning mis-attribution on `singapore_4` (`PDH 1.25 -> 4.44`). Net `+0.03%` at `+3.2` PDH. | **Parked** (keep `V2Safe_HotCD_Final`) |
-| **10** | **Broad 27-scenario all-weather 30-day validation** (10 Hot, 11 Warm/Mild, 6 Cold, incl. 4 OOD random buildings) | `run_broad27_30d.py` (`task-1626`, interrupted by server restart) | **Incomplete run:** All **24/24 training scenarios** completed for `V2Safe_HotCD_Final` (13 newly finished cases cached in `combined_results/<case>/8640/V2Safe_HotCD_Final.json`); 3 remaining OOD buildings (`rand_6776/phoenix_7`, `rand_5739/atlanta_4`, `rand_7158/denver_5`) + 4 OOD `V2Safe_CleanDrift` jobs still pending if resumed. | **Resume OOD cases or submit `V2Safe_HotCD_Final`** |
-
-### Newly Completed `V2Safe_HotCD_Final` 30-Day Runs from Interrupted `task-1626` (13 Training Scenarios)
-Cached under `5. Experiment/dispatch_experiments/combined_results/<case>/8640/V2Safe_HotCD_Final.json` (`8640` steps, `seed 42`):
-- **Hot:** `building_train_7/phoenix_3` (`-44.5411`, `PDH 1.79`), `building_train_8/phoenix_4` (`-79.0755`, `PDH 0.71`), `building_train_4/singapore_3` (`-54.6580`, `PDH 0.15`), `building_train_7/singapore_6` (`-44.5449`, `PDH 0.30`)
-- **Warm / Mild:** `building_train_2/atlanta_3` (`-22.9430`, `PDH 1.15`), `building_train_4/atlanta_5` (`-52.1935`, `PDH 0.18`), `building_train_5/atlanta_6` (`-34.3821`, `PDH 2.20`), `building_train_1/denver_7` (`-12.5018`, `PDH 1.32`), `building_train_7/denver_5` (`-35.2371`, `PDH 12.87`), `building_train_8/denver_6` (`-24.6237`, `PDH 0.43`)
-- **Cold:** `building_train_2/fairbanks_2` (`-87.8009`, `PDH 5.71`), `building_train_4/fairbanks_4` (`-8.8310`, `PDH 0.27`), `building_train_8/fairbanks_8` (`-174.4230`, `PDH 2.91`)
+| **10** | **Broad 27-scenario all-weather 30-day validation** (10 Hot, 11 Warm/Mild, 6 Cold, incl. 4 OOD random buildings) | `run_broad27_30d.py` (`task-1626`, completed 27/27) | **Completed 27/27:** Undefeated `27/27` vs `HE` (`+1.77%` agg, `+2.69%` avg) & `V2Safe` (`+1.35%` agg, `+2.08%` avg); `22/26` vs `V2Safe_CleanDrift` (`+0.78%`, `-41.3%` PDH; `10/10` Hot sweep `+1.31%` with `-85.5%` PDH; `3/4` OOD `+0.82%`). | **Ready to submit `V2Safe_HotCD_Final`** |
