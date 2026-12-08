@@ -804,3 +804,19 @@ User-reported official Kaggle LB scores:
 - **`V2Safe_CleanDrift`:** **`0.00928`** (**`-0.00021` = `+2.21%` LB improvement over `HeatingEconomy` & `V2Safe`**)
 
 - **Key LB Calibration Insight:** Both CleanDrift policies delivered **>2× larger percentage gains on the real Kaggle LB (`+1.69%` / `+2.21%`)** than on our cold-heavy 6-scenario panel (`+0.30%` / `+0.92%`), closely matching our Hot Panel (`+2.09%–2.11%`) and All-11 mean-percentage (`+2.3%–2.6%`) gains. This confirms that `CleanDrift` generalizes strongly to unseen test buildings/weathers and that `V2Safe_CleanDriftPhys` / `V2Safe_HotCleanDriftSafe` (which beat `V2Safe_CleanDrift` by an additional `+0.4%`–`+2.0%` on large buildings like `phoenix_6`, OOD `rand_1457`, `phoenix_5`, `atlanta_8`, `denver_3`, and `fairbanks_1` — once the single `minneapolis_1` `gain0` outlier is resolved) are directly on track toward `~0.0090–0.0091` and `0.008xxx`.
+
+## H-027 | Hoãn làm mát khi chuẩn bị sưởi buổi sáng
+
+A là V2Safe_CleanDrift. B giữ ngưỡng nóng của lúc trống cho các phòng vượt mục tiêu trong AHU có phòng dưới mục tiêu sưởi. Áp dụng khi tòa trống, ngoài trời dưới 0°C và còn hơn 1 giờ đến lịch tiện nghi.
+
+| Ca | Bước kích hoạt | Score A | Score B | Phạt tiện nghi chuẩn hóa A → B |
+|---|---:|---:|---:|---|
+| Fairbanks 2 | 54 | 0.0175452173 | 0.0175452184 | 0.58449415 → 0.58449480 |
+| Denver 8 | 17 | 0.0062090977 | 0.0062141990 | 0.01099261 → 0.01102400 |
+| Fairbanks 1/8, Phoenix 4/5/6 | 0 | Trùng B | Trùng A | Trùng A |
+
+7 ca đích danh, 1.440 bước/ca, seed 42, simulator 1fb75606. A lấy 1.440 bước đầu của log đã có. B chạy mới đủ 7/7 trong 421 giây. Score trung bình tăng 0,00462%, không đạt ngưỡng giảm 0,5%. Fairbanks 2 gần như giữ nguyên và Denver 8 xấu hơn 0,0822%. Hai ca kích hoạt đều tăng chi phí gas. Hồ sơ local ML-Competition/results/H-027-screen gồm comparison.csv, manifest.json, action và reward từng bước.
+
+## X-18 ObservationGuard | 2 ca cực đoan tiếp theo (7/12/2026)
+
+A = V2Safe_CleanDrift; B = bản chỉ dùng observation đã xuất Kaggle, policy SHA-256 `2231a3f431e46eaf879265823844aecc72c299de050fdcc66ca9b6953216c56f`. Smoke 600/600 và full 8640/8640 cho Fairbanks 1, Phoenix 6; seed 42, simulator 1fb7560, config/timestamp/occupancy khớp A. Score B−A tại 6480: −0,025% / +0,029%; tại 8640: −0,072% / +0,025%. Fairbanks 1 tốt hơn rất nhẹ, Phoenix 6 xấu hơn rất nhẹ; cả hai gần hòa theo ngưỡng 0,1%. Phạt tiện nghi giảm nhưng energy/carbon tăng ở cả hai ca. Oracle dùng occupancy thật giảm score 0,146% / 0,305% nhưng không phải bản submission. Hồ sơ, reward và action từng bước: `C:/Users/dat/Documents/Codex/2026-11-29/https-docs-google-com-document-d/outputs/ML-Competition/results/X-18-observation-next-two/README.md`; `comparison.json`. Không đổi baseline, không submit.
