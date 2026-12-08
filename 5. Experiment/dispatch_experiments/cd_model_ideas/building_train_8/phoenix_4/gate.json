@@ -1,0 +1,42 @@
+{
+  "scenario": "building_train_8/phoenix_4",
+  "policy": "Gate",
+  "steps": 1440,
+  "reward": -13.686077453196049,
+  "score": 0.009504220453608367,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 275.61791411042213,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -4.23509254687815e-06
+  },
+  "person_hours": 1563.7499999999773,
+  "outside_person_hours": 0.16666666666666666,
+  "person_degree_hours": 8.646647135416666e-05,
+  "counts": [
+    [
+      1228,
+      0
+    ],
+    [
+      854,
+      0
+    ],
+    [
+      334,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "peak": 0.000518798828125,
+  "open_peak": 0,
+  "allowed": [
+    true,
+    true,
+    true,
+    false
+  ]
+}

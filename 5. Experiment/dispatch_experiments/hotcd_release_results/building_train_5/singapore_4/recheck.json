@@ -1,0 +1,19 @@
+{
+  "scenario": "building_train_5/singapore_4",
+  "policy": "SafeguardedHotCD",
+  "steps": 8640,
+  "reward": -44.96939049283242,
+  "score": 0.0052047905663000485,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 2410.76536872983,
+    "natural_gas_energy_cost": 0.34161208849036484,
+    "normalized_productivity_regret": -0.06965772186035224
+  },
+  "person_hours": 20106.91666666752,
+  "outside_person_hours": 110.75000000000037,
+  "person_degree_hours": 1.4007593790690103,
+  "arm": "recheck",
+  "peak": 0.13397216796875,
+  "veto_zone_steps": 11469
+}

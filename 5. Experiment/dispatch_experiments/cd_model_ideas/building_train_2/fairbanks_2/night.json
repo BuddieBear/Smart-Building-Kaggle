@@ -1,0 +1,42 @@
+{
+  "scenario": "building_train_2/fairbanks_2",
+  "policy": "ColdNight",
+  "steps": 1440,
+  "reward": -25.73241683964079,
+  "score": 0.017869733916417215,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 59.28696165489964,
+    "natural_gas_energy_cost": 479.9446513103321,
+    "normalized_productivity_regret": -0.11634587892120862
+  },
+  "person_hours": 4601.500000000064,
+  "outside_person_hours": 43.50000000000009,
+  "person_degree_hours": 0.9862569173177087,
+  "counts": [
+    [
+      3051,
+      0
+    ],
+    [
+      455,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "peak": 1.165924072265625,
+  "open_peak": 1.165924072265625,
+  "allowed": [
+    false,
+    false,
+    false,
+    false
+  ]
+}

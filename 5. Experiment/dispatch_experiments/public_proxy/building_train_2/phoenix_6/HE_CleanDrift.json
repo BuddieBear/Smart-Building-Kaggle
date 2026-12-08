@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "policy": "HE_CleanDrift",
+  "steps": 8640,
+  "reward": -60.566104716641235,
+  "score": 0.007009965823685328,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3639.2352012097836,
+    "natural_gas_energy_cost": 0.12444461135103779,
+    "normalized_productivity_regret": -0.42874062997748297
+  },
+  "person_hours": 22222.249999994892,
+  "outside_person_hours": 10.750000000000007,
+  "person_degree_hours": 9.718399047851562
+}

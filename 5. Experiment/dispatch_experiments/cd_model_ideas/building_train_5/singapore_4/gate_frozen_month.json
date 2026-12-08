@@ -1,0 +1,47 @@
+{
+  "scenario": "building_train_5/singapore_4",
+  "policy": "Gate",
+  "steps": 8640,
+  "reward": -44.86254613854476,
+  "score": 0.005192424321590829,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 2399.9428749233484,
+    "natural_gas_energy_cost": 0.34161208849036484,
+    "normalized_productivity_regret": -0.06305233580985004
+  },
+  "person_hours": 20106.91666666752,
+  "outside_person_hours": 147.50000000000026,
+  "person_degree_hours": 1.9118448893229174,
+  "denied": [
+    2,
+    0
+  ],
+  "room22": [],
+  "counts": [
+    [
+      13135,
+      0
+    ],
+    [
+      2598,
+      0
+    ],
+    [
+      22,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "peak": 0.44976806640625,
+  "open_peak": 0.44976806640625,
+  "allowed": [
+    true,
+    true,
+    true,
+    false
+  ]
+}

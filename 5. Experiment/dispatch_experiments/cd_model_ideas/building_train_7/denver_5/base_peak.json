@@ -1,0 +1,42 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "policy": "Instrumented",
+  "steps": 5031,
+  "reward": -21.85907815089621,
+  "score": 0.004344877390359016,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 537.6851165860426,
+    "natural_gas_energy_cost": 0.9842407404787537,
+    "normalized_productivity_regret": -3.133474971178032
+  },
+  "person_hours": 2853.000000000719,
+  "outside_person_hours": 40.58333333333339,
+  "person_degree_hours": 18.232165018717446,
+  "counts": [
+    [
+      7272,
+      1
+    ],
+    [
+      1510,
+      1
+    ],
+    [
+      2015,
+      41
+    ],
+    [
+      431,
+      2
+    ]
+  ],
+  "peak": 5.44342041015625,
+  "open_peak": 0.19158935546875,
+  "allowed": [
+    false,
+    false,
+    false,
+    false
+  ]
+}

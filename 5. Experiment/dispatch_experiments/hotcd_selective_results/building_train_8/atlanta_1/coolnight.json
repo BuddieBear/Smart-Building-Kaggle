@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "Controller",
+  "steps": 8640,
+  "reward": -33.936210294596094,
+  "score": 0.003927802117430103,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 55.386216583428904,
+    "natural_gas_energy_cost": 205.21184668375645,
+    "normalized_productivity_regret": -0.09252800964475227
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 15.833333333333348,
+  "person_degree_hours": 0.4178212483723958,
+  "arm": "coolnight",
+  "proposed_broad_denied": [
+    [
+      10359,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "worst": 0.182037353515625
+}

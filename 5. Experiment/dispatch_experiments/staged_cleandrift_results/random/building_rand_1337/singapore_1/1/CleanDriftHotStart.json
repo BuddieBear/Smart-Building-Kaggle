@@ -1,0 +1,26 @@
+{
+  "scenario": "random/building_rand_1337/singapore_1",
+  "policy": "CleanDriftHotStart",
+  "steps": 1,
+  "reward": 0.0,
+  "score": 0.0,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 0.0,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 0.0,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "worst": {
+    "excursion_K": 0.0
+  },
+  "occupancy_digest": "0645a4a67dcec462dc9f335bb0564e6e39bf12ea7e40cf8de81418210102c2d1",
+  "partial_room_steps": 0,
+  "economizer_zone_steps": 0,
+  "restored_ahu_steps": 0,
+  "ordinary_restored_ahu_steps": 0,
+  "selected": "CleanDriftRecoveryFloor",
+  "initial_outside_K": 296.75
+}

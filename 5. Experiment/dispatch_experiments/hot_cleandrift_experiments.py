@@ -804,6 +804,455 @@ def build_hot_policies():
     class V2Safe_HotCD_Arr3(HotOptNoGridMixin, CleanDriftPhysArr3Mixin, TripleCombinedV2Safe):
         """HotCD_Final + learned 06:00 mode_step + exact integer-conservation morning-arrival unlocker."""
 
+    class CleanDriftPhysA5Mixin(CleanDriftPhysFinalMixin):
+        """Ports the 3 clean physics/occupancy helpers from DeepOccupancyA5D onto CleanDriftPhysFinal:
+        1. Bayesian-shrunk signature prior: median([1.0, 1.0, 1.0] + samples) with OCC_MIN_SAMPLES = 3
+           (unlocks early Day-1/Day-2 departures on cold heating buildings like fairbanks_1).
+        2. Feed-forward self.load echo cancellation on credited departures / un-credited arrivals:
+           removes the 50% EMA lag from _dispatch()'s self.load and self.noise without affecting q_phys.
+        3. Afternoon arrival un-crediting without permanent day_off lockout: cleanly attributes
+           returning occupants via CleanDrift or resets departures conservatively without locking out the day.
+        """
+        OCC_MIN_SAMPLES = 3
+        CLEAN_SUBSET_CALIB = False
+
+        def _cd_sig(self):
+            return float(np.median([1.0, 1.0, 1.0] + self.samples))
+
+        def _sense(self, obs):
+            if self.sense_dead or self.count_col is None:
+                return
+            count = float(obs[self.count_col])
+            if not np.isfinite(count) or count < -0.5 or abs(count - round(count)) > 1e-6:
+                self.sense_dead = True
+                self.released[:] = False
+                return
+            count = float(round(count))
+            previous, older = self.count_1, self.count_2
+            self.count_2, self.count_1 = previous, count
+            q_cur = self.cd_q_cur
+            q_prev = self.cd_q_prev
+            if q_cur is not None:
+                self.cd_q_prev = q_cur.copy()
+
+            if previous is None:
+                return
+            if count == 0.0 and previous == 0.0:
+                self.departures[:] = 0
+                self.cd_arrivals[:] = 0
+                self.cd_unattr_poss[:] = 0
+                self.cd_arr_seen_today = 0
+                self.released[:] = False
+                self.leaving = False
+                self.day_off = False
+                self.cd_has_drift[:] = False
+                return
+            self.peak = max(self.peak, count)
+            if older is None:
+                return
+
+            change = previous - older
+            if change == 0.0:
+                if q_cur is not None and q_prev is not None:
+                    clean_upd = ~self.cd_disturbed
+                    slope = q_cur - q_prev
+                    first = clean_upd & (~self.cd_has_drift)
+                    self.cd_drift = np.where(first, slope, self.cd_drift)
+                    self.cd_has_drift |= first
+                    upd = clean_upd & self.cd_has_drift & (np.abs(slope - self.cd_drift) < 150.0)
+                    self.cd_drift = np.where(upd, 0.8 * slope + 0.2 * self.cd_drift, self.cd_drift)
+                return
+
+            moved = int(round(abs(change)))
+            was_leaving = self.leaving
+            if change < 0.0:
+                self.leaving = True
+                self.stats["departures_seen"] += moved
+            else:
+                self.cd_arr_seen_today += moved
+
+            if q_cur is None or q_prev is None or not self.cd_mode_cur:
+                if change > 0.0 and was_leaving:
+                    self.departures[:] = 0
+                    self.released[:] = False
+                return
+
+            pred_q = q_prev + np.where(self.cd_has_drift, self.cd_drift, 0.0)
+            raw = math.copysign(1.0, change) * (q_cur - pred_q) / self.PERSON_W
+            unrel = ~self.released if change < 0.0 else np.ones(self.nz, dtype=bool)
+            clean_mask = (~self.cd_disturbed) & unrel
+            dist_unrel = self.cd_disturbed & unrel
+            if int(np.sum(clean_mask)) < 4:
+                if change > 0.0 and was_leaving:
+                    self.departures[:] = 0
+                    self.released[:] = False
+                return
+            surprise = self._ahu_demean_clean(raw, clean_mask)
+
+            # Calibrate 1-person signature on clean single events
+            can_calib = (not np.any(dist_unrel)) if not self.CLEAN_SUBSET_CALIB else (
+                not np.any(dist_unrel & (surprise > 0.45))
+            )
+            if moved == 1 and self.nz >= 3 and can_calib:
+                c_idx = np.flatnonzero(clean_mask)
+                c_vals = surprise[c_idx]
+                order = np.argsort(c_vals)
+                best = float(c_vals[order[-1]])
+                second = float(c_vals[order[-2]])
+                spread = 1.4826 * float(np.median(np.abs(c_vals)))
+                low, high = self.OCC_SIGNATURE_RANGE
+                if low < best < high and best > 6.5 * spread and best > 3.0 * max(second, 0.0):
+                    self.samples.append(best)
+                    if len(self.samples) > 400:
+                        del self.samples[0]
+
+            capacity = self._capacity()
+            # Arrivals branch: un-credit cleanly if arriving during afternoon leaving (no permanent day_off)
+            if change > 0.0:
+                if was_leaving:
+                    attributed = False
+                    if len(self.samples) >= self.OCC_MIN_SAMPLES:
+                        sig = self._cd_sig()
+                        people_arr = surprise / sig
+                        arr_credit = self._attribute_event(
+                            people_arr, clean_mask, dist_unrel, moved, allow_multi_s2=False
+                        )
+                        if int(arr_credit.sum()) == moved:
+                            self.departures = np.maximum(0, self.departures - arr_credit)
+                            self.released = self.departures >= capacity
+                            self.load += (1.0 - self.DISTURBANCE_RATE) * sig * self.PERSON_W * arr_credit
+                            attributed = True
+                    if not attributed:
+                        self.departures[:] = 0
+                        self.released[:] = False
+                return
+
+            # Afternoon departures branch
+            if len(self.samples) < self.OCC_MIN_SAMPLES:
+                return
+            sig = self._cd_sig()
+            people = surprise / sig
+            credit = self._attribute_event(people, clean_mask, dist_unrel, moved, allow_multi_s2=False)
+            if int(credit.sum()) > 0 and np.all(self.departures + credit <= capacity):
+                self.departures += credit
+                self.stats["departures_credited"] += int(credit.sum())
+                self.released |= (self.departures >= capacity)
+                # A5 feed-forward load echo cancellation (cleans _dispatch self.load & self.noise)
+                self.load -= (1.0 - self.DISTURBANCE_RATE) * sig * self.PERSON_W * credit
+
+    class CleanDriftPhysA5PlusMixin(CleanDriftPhysA5Mixin):
+        """A5 helpers + Day-1 OCC_MIN_SAMPLES = 1 and clean-subset signature calibration
+        (fixes fairbanks_1 cold-start sample starvation where heating coils disturb >= 1 zone)."""
+        OCC_MIN_SAMPLES = 1
+        CLEAN_SUBSET_CALIB = True
+
+    class V2Safe_HotCD_A5(HotOptNoGridMixin, CleanDriftPhysA5Mixin, TripleCombinedV2Safe):
+        """V2Safe_HotCD_Final + A5's 3 clean helpers (Bayesian prior, load echo cancel, arrival un-credit)."""
+
+    class V2Safe_HotCD_A5Plus(HotOptNoGridMixin, CleanDriftPhysA5PlusMixin, TripleCombinedV2Safe):
+        """V2Safe_HotCD_A5 + Day-1 OCC_MIN_SAMPLES=1 + clean-subset signature calibration."""
+
+    # Exact simulator reward rate tables (from electricity_energy_cost.py / natural_gas_energy_cost.py)
+    _ELEC_WD_CENTS = (
+        16.0, 16.0, 16.0, 16.0, 16.0, 16.0,
+        18.0, 18.0, 18.0, 18.0, 18.0, 18.0,
+        20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0,
+        16.0, 16.0, 16.0, 16.0, 16.0,
+    )
+    _ELEC_CARB_KG_MWH = (
+        88.19666493, 87.79190866, 87.87607686, 87.83054163, 88.00279618, 88.19648183,
+        89.70663283, 93.97947901, 98.85868291, 100.7853521, 101.3866866, 101.7795612,
+        102.5919168, 103.4403736, 104.1380294, 104.7359292, 102.0714466, 97.04226176,
+        93.57895651, 92.46355045, 91.72914657, 90.69209747, 89.76552213, 88.99950995,
+    )
+    _KWH_PER_KFT3 = 293.07107
+    _GAS_CO2_KFT3 = 53.12
+
+    def _solve_ahu_grid_exact(policy, group, temp, low, high, load, mass, outside, water, max_flow,
+                              p, s, r, mixed, elec_w, w_zone, rel_mask):
+        """Exact reward-aligned VAV grid solver with dynamic piecewise linear-to-quadratic comfort penalty."""
+        gain = policy.gain[group]
+        tie = policy.coupling[group]
+        pull = load + tie * mass
+        need_low = (low - temp) / gain + tie * low - pull
+        need_high = (high - temp) / gain + tie * high - pull
+
+        supply = np.minimum(s, mixed)[:, None]
+        full = policy.AIR_WK * max_flow[None, :] * np.sqrt(p / policy.DESIGN_PRESSURE)[:, None]
+        least = policy.DAMPER_FLOOR * full
+        hot = min(policy.DISCHARGE_LIMIT, water)
+        lo, hi = low[None, :], high[None, :]
+        nl, nh = need_low[None, :], need_high[None, :]
+
+        heat = least * (supply - lo) < nl
+        span = np.maximum(hot - lo, 0.5)
+        water_cap = policy.COIL_WK * math.sqrt(20.0) * np.maximum(water - supply, 0.0)
+        useful = np.maximum(least, water_cap / np.maximum(hot - supply, 0.5))
+        g_heat = np.clip(np.maximum(least, nl / span), least, np.minimum(full, useful))
+        warm_air = supply > lo + 0.5
+        g_warm = np.clip(nl / np.maximum(supply - lo, 0.5), least, full)
+        g_heat = np.where(warm_air, g_warm, g_heat)
+        coil = np.clip(nl + g_heat * (lo - supply), 0.0,
+                       np.minimum(g_heat * np.maximum(hot - supply, 0.0), water_cap))
+
+        cool = least * (supply - hi) > nh
+        g_cool = np.where(supply < hi - 0.3, np.clip(-nh / np.maximum(hi - supply, 0.3), least, full),
+                          np.where(supply < temp[None, :], full, least))
+        conductance = np.where(heat, g_heat, np.where(cool, g_cool, least))
+        coil = np.where(heat, coil, 0.0)
+        after = (temp[None, :] + gain[None, :] * (coil + conductance * supply + pull[None, :])) / (
+            1.0 + gain[None, :] * (conductance + tie[None, :]))
+
+        miss = np.maximum(lo - after, 0.0) + np.maximum(after - hi, 0.0)
+        # Piecewise penalty: exact linear w_zone up to 4.5 K outside [comfort[0], comfort[1]],
+        # steep barrier past 4.5 K so no occupied zone ever crosses the 5.0 K quadratic cliff!
+        exc_true = np.maximum(policy.comfort[0] - after, 0.0) + np.maximum(after - policy.comfort[1], 0.0)
+        over_knee = np.maximum(exc_true - 4.5, 0.0)
+        knee_pen = np.where(over_knee > 0.0,
+                            5.0 * ((over_knee / 5.0) ** 2 + 2.0 * over_knee / 5.0),
+                            0.0)
+        w_vec = np.where(rel_mask[None, :], 15000.0, w_zone)
+        pen = w_vec * (miss + np.where(rel_mask[None, :], 0.0, knee_pen))
+
+        air = conductance.sum(axis=1)
+        fan = air / policy.AIR_WK * np.maximum(p, policy.PRESSURE_FLOOR) / policy.FAN_EFFICIENCY * (2.0 - r)
+        chiller = air * np.maximum(mixed - supply[:, 0], 0.0) / policy.COOLING_COP
+        cost = elec_w * (fan + chiller) + coil.sum(axis=1) + pen.sum(axis=1)
+        return full, supply, conductance, coil, miss, cost, after
+
+    class ExactRewardDispatchMixin:
+        """Replaces static COMFORT_W_PER_K=30000 and ELECTRIC_WEIGHT=1.9 with exact
+        reward-derived dynamic piecewise COMFORT_W_PER_K(n_ahu, n_active, count, hour, out_temp)
+        and true hourly/seasonal ELECTRIC_WEIGHT (1.95x winter -> 2.34x summer peak)."""
+
+        def reset(self):
+            super().reset()
+            self._dyn_elec_w = self.ELECTRIC_WEIGHT
+            self._dyn_w_zone = self.COMFORT_W_PER_K
+            self._dyn_occ_now = False
+            self._dyn_minutes_left = 999.0
+
+        def _targets(self, obs, estimate, hour, day):
+            low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+            self._dyn_minutes_left = (self.day_end - hour) % 24.0 * 60.0 if now else 999.0
+            h_idx = int(hour) % 24
+            is_wd = (day is None) or (day <= 4)
+            outs = [self._kelvin(obs[c], "outside_air_temperature_sensor", 290.0)
+                    for c in self.outside_col if c is not None]
+            mean_out = float(np.mean(outs)) if outs else 290.0
+
+            # Exact electricity price ($/Wh) & carbon (kg/Wh)
+            pe = ( _ELEC_WD_CENTS[h_idx] if is_wd else 16.0 ) / 100.0 / 1000.0
+            ce_r = _ELEC_CARB_KG_MWH[h_idx] / 1.0e6
+            # Seasonal gas price smoothly mapped from outdoor temp ($6.80 warm -> $8.85 cold)
+            t_frac = float(np.clip((295.0 - mean_out) / 25.0, 0.0, 1.0))
+            gas_mcf = 6.80 + 2.05 * t_frac
+            pg = gas_mcf / _KWH_PER_KFT3 / 1000.0
+            cg = _GAS_CO2_KFT3 / _KWH_PER_KFT3 / 1000.0
+
+            na = max(1, self.na)
+            max_e = 80000.0 * na
+            max_g = 205000.0 * na
+            denom_cost = max_e * pe + max_g * pg
+            denom_carb = max_e * ce_r + max_g * cg
+            rew_per_W_e = 0.2 * (pe / denom_cost) + 0.2 * (ce_r / denom_carb)
+            rew_per_W_g = 0.2 * (pg / denom_cost) + 0.2 * (cg / denom_carb)
+
+            self._dyn_elec_w = float(rew_per_W_e / max(rew_per_W_g, 1e-12))
+
+            count = float(obs[self.count_col]) if self.count_col is not None else float(self.nz)
+            if not np.isfinite(count):
+                count = float(self.nz)
+            self._dyn_occ_now = bool(now and count > 0.0)
+
+            if self._dyn_occ_now:
+                active_rel = (self.OCC_ENABLED and not self.sense_dead and not self.day_off
+                              and self.leaving and self.released.any())
+                n_active = max(1, int(np.sum(~self.released))) if active_rel else max(1, self.nz)
+                # Expected occupancy share per unreleased zone, lower-bounded by 1/count for late-afternoon safety
+                frac = max(1.0 / n_active, 1.0 / max(count, 1.0))
+                w_exact = (0.12 * frac) / max(rew_per_W_g, 1e-12)
+                self._dyn_w_zone = float(np.clip(w_exact, 4000.0, 200000.0))
+            else:
+                self._dyn_w_zone = self.COMFORT_W_PER_K
+            return low, high, now, engaged
+
+        def _dispatch_core(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
+            gain = self.gain[group]
+            tie = self.coupling[group]
+            pull = load + tie * mass
+            floating = (temp + gain * pull) / (1.0 + gain * tie)
+            miss_off = np.maximum(low - floating, 0.0) + np.maximum(floating - high, 0.0)
+
+            rel_active = (self._dyn_occ_now and self.OCC_ENABLED and not self.sense_dead
+                          and not self.day_off and self.leaving and self.released.any())
+            rel_mask = self.released[group] if rel_active else np.zeros(group.size, dtype=bool)
+            w_zone = self._dyn_w_zone
+            elec_w = self._dyn_elec_w
+
+            exc_off = np.maximum(self.comfort[0] - floating, 0.0) + np.maximum(floating - self.comfort[1], 0.0)
+            over_off = np.maximum(exc_off - 4.5, 0.0)
+            knee_off = np.where(over_off > 0.0,
+                                5.0 * ((over_off / 5.0) ** 2 + 2.0 * over_off / 5.0),
+                                0.0)
+            w_vec = np.where(rel_mask, 15000.0, w_zone)
+            cost_off = float(np.sum(w_vec * (miss_off + np.where(rel_mask, 0.0, knee_off))))
+
+            off = {"run": 0, "pressure": 0.0, "setpoint": 305.0, "recirc": self.RECIRCULATION_CAP,
+                   "damper": np.full(group.size, self.DAMPER_FLOOR), "conductance": np.zeros(group.size),
+                   "supply": np.full(group.size, outside), "coil": np.zeros(group.size),
+                   "miss": float(miss_off.sum()), "_cost": cost_off, "_after": floating}
+            if cost_off <= 0.0 or not engaged:
+                return off
+
+            weights = self.last_flow[group]
+            back0 = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
+            p, s, r = self.grid_p, self.grid_s, self.grid_r
+            mixed0 = r * back0 + (1.0 - r) * outside
+            keep = self.previous_setpoint < mixed0
+            p, s, r, mixed0 = p[keep], s[keep], r[keep], mixed0[keep]
+
+            _, _, cond1, _, _, _, _ = _solve_ahu_grid_exact(
+                self, group, temp, low, high, load, mass, outside, water, max_flow,
+                p, s, r, mixed0, elec_w, w_zone, rel_mask
+            )
+            air1 = cond1.sum(axis=1)
+            back_c = np.divide(cond1 @ temp, air1, out=np.full_like(air1, back0), where=air1 > 1e-9)
+            mixed = r * back_c + (1.0 - r) * outside
+            full, supply, conductance, coil, miss, cost, after = _solve_ahu_grid_exact(
+                self, group, temp, low, high, load, mass, outside, water, max_flow,
+                p, s, r, mixed, elec_w, w_zone, rel_mask
+            )
+
+            best = int(np.argmin(cost))
+            if cost_off <= cost[best]:
+                return off
+            plan = {"run": 1, "pressure": float(p[best]), "setpoint": float(s[best]), "recirc": float(r[best]),
+                    "damper": np.clip(conductance[best] / np.maximum(full[best], 1e-9), self.DAMPER_FLOOR, 1.0),
+                    "conductance": conductance[best], "supply": np.full(group.size, float(supply[best, 0])),
+                    "coil": coil[best], "miss": float(miss[best].sum()),
+                    "_cost": float(cost[best]), "_after": after[best]}
+            old = plan["pressure"]
+            if old > self.PRESSURE_FLOOR:
+                new = max(self.PRESSURE_FLOOR, old * float(np.max(plan["damper"])) ** 2)
+                if old - new > 1.0:
+                    plan["damper"] = np.minimum(1.0, plan["damper"] * np.sqrt(old / new))
+                    plan["pressure"] = new
+            return plan
+
+        def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
+            return self._dispatch_core(group, temp, low, high, load, mass, outside, water, max_flow, engaged)
+
+    class PulseCoastMixin:
+        """Post-CleanDrift self-gating Pulse-Coast AHU dispatch:
+        When >= 50% of an AHU's zones are released by CleanDrift, min_damper=0.1 on empty rooms
+        dominates AHU energy. On ON steps, tests deepening the target on remaining occupied zones
+        by 0.65 K inside [comfort[0], comfort[1]] so the AHU can stay completely OFF (run=0) for
+        the next `coast` steps; activates ONLY when cost_pulse / (1 + coast) < 0.85 * cost_norm."""
+        PULSE_DELTA_K = 0.65
+        PULSE_MIN_REL_FRAC = 0.50
+        PULSE_GAIN_REQ = 0.85
+
+        def reset(self):
+            super().reset()
+            self._pc_now = False
+            self._pc_minutes_left = 999.0
+
+        def _targets(self, obs, estimate, hour, day):
+            low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+            self._pc_now = bool(now)
+            self._pc_minutes_left = (self.day_end - hour) % 24.0 * 60.0 if now else 999.0
+            return low, high, now, engaged
+
+        def _eval_plan_cost(self, plan, group, temp, load, mass, outside):
+            if "_cost" in plan and "_after" in plan:
+                return plan["_cost"], plan["_after"]
+            gain = self.gain[group]
+            tie = self.coupling[group]
+            pull = load + tie * mass
+            if plan["run"] == 0:
+                after = (temp + gain * pull) / (1.0 + gain * tie)
+                return self.COMFORT_W_PER_K * plan["miss"], after
+            cond = plan["conductance"]
+            sup = plan["supply"]
+            coil = plan["coil"]
+            after = (temp + gain * (coil + cond * sup + pull)) / (1.0 + gain * (cond + tie))
+            air = float(np.sum(cond))
+            fan = air / self.AIR_WK * max(plan["pressure"], self.PRESSURE_FLOOR) / self.FAN_EFFICIENCY * (2.0 - plan["recirc"])
+            weights = self.last_flow[group]
+            back = float(np.sum(weights * temp) / max(np.sum(weights), 1e-9))
+            mixed = plan["recirc"] * back + (1.0 - plan["recirc"]) * outside
+            chiller = air * max(mixed - float(sup[0]), 0.0) / self.COOLING_COP
+            ew = getattr(self, "_dyn_elec_w", self.ELECTRIC_WEIGHT)
+            cost = ew * (fan + chiller) + float(np.sum(coil)) + self.COMFORT_W_PER_K * plan["miss"]
+            return cost, after
+
+        def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
+            plan = super()._dispatch(group, temp, low, high, load, mass, outside, water, max_flow, engaged)
+            if (plan["run"] == 0 or not engaged or not self._pc_now or self._pc_minutes_left <= 15.0
+                    or not (self.OCC_ENABLED and not self.sense_dead and not self.day_off and self.leaving)):
+                return plan
+
+            rel = self.released[group]
+            n_rel = int(np.sum(rel))
+            n_unrel = group.size - n_rel
+            if n_unrel == 0 or n_rel < max(2, int(math.ceil(self.PULSE_MIN_REL_FRAC * group.size))):
+                return plan
+
+            unrel = ~rel
+            gain = self.gain[group]
+            tie = self.coupling[group]
+            pull = load + tie * mass
+            floating = (temp + gain * pull) / (1.0 + gain * tie)
+            need_cool = bool(np.any(floating[unrel] > high[unrel]))
+            need_heat = bool(np.any(floating[unrel] < low[unrel]))
+            if need_cool == need_heat:
+                return plan  # simultaneous heat & cool or neither
+
+            cost_norm, _ = self._eval_plan_cost(plan, group, temp, load, mass, outside)
+            if cost_norm <= 1.0:
+                return plan
+
+            low_p, high_p = low.copy(), high.copy()
+            if need_cool:
+                high_p = np.where(unrel, np.maximum(low + 0.5, high - self.PULSE_DELTA_K), high)
+            else:
+                low_p = np.where(unrel, np.minimum(high - 0.5, low + self.PULSE_DELTA_K), low)
+
+            plan_p = super()._dispatch(group, temp, low_p, high_p, load, mass, outside, water, max_flow, engaged)
+            if plan_p["run"] == 0:
+                return plan
+
+            cost_p, after_p = self._eval_plan_cost(plan_p, group, temp, load, mass, outside)
+            # Check true miss against original [low, high]
+            true_miss_p = float(np.sum(np.maximum(low - after_p, 0.0) + np.maximum(after_p - high, 0.0)))
+            if true_miss_p > plan["miss"] + 0.02:
+                return plan
+
+            # Estimate free OFF coast steps bought by pulsing
+            max_rem_steps = max(0, int(self._pc_minutes_left // 5.0) - 1)
+            drift = floating - temp
+            if need_cool:
+                # Only count positive upward drift for cooling coast
+                cushion = np.maximum(0.0, high[unrel] - after_p[unrel])
+                rate = np.maximum(drift[unrel], 0.015)
+            else:
+                cushion = np.maximum(0.0, after_p[unrel] - low[unrel])
+                rate = np.maximum(-drift[unrel], 0.015)
+            coast = int(min(max_rem_steps, 8, int(np.min(np.floor(cushion / rate)))))
+            if coast >= 1 and (cost_p / (1.0 + coast)) < self.PULSE_GAIN_REQ * cost_norm:
+                return plan_p
+            return plan
+
+    class V2Safe_HotCD_ExactRew(ExactRewardDispatchMixin, HotOptNoGridMixin, CleanDriftPhysFinalMixin, TripleCombinedV2Safe):
+        """V2Safe_HotCD_Final + exact dynamic piecewise COMFORT_W_PER_K (4.5 K knee) & true hourly/seasonal ELECTRIC_WEIGHT."""
+
+    class V2Safe_HotCD_Pulse(PulseCoastMixin, HotOptNoGridMixin, CleanDriftPhysFinalMixin, TripleCombinedV2Safe):
+        """V2Safe_HotCD_Final + post-CleanDrift self-gating Pulse-Coast AHU dispatch."""
+
+    class V2Safe_HotCD_ExactPulse(PulseCoastMixin, ExactRewardDispatchMixin, HotOptNoGridMixin, CleanDriftPhysFinalMixin, TripleCombinedV2Safe):
+        """V2Safe_HotCD_Final + ExactRewardDispatch + post-CleanDrift self-gating Pulse-Coast."""
+
     out = dict(base)
     out["V2Safe_CleanDrift"] = V2Safe_CleanDrift
     out["V2Safe_CleanDriftPhys"] = V2Safe_CleanDriftPhys
@@ -816,6 +1265,11 @@ def build_hot_policies():
     out["V2Safe_HotCD_Final"] = V2Safe_HotCD_Final
     out["V2Safe_HotCD_Arr2"] = V2Safe_HotCD_Arr2
     out["V2Safe_HotCD_Arr3"] = V2Safe_HotCD_Arr3
+    out["V2Safe_HotCD_A5"] = V2Safe_HotCD_A5
+    out["V2Safe_HotCD_A5Plus"] = V2Safe_HotCD_A5Plus
+    out["V2Safe_HotCD_ExactRew"] = V2Safe_HotCD_ExactRew
+    out["V2Safe_HotCD_Pulse"] = V2Safe_HotCD_Pulse
+    out["V2Safe_HotCD_ExactPulse"] = V2Safe_HotCD_ExactPulse
     return out
 
 

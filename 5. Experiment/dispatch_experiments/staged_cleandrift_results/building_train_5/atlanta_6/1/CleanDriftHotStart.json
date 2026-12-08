@@ -1,0 +1,26 @@
+{
+  "scenario": "building_train_5/atlanta_6",
+  "policy": "CleanDriftHotStart",
+  "steps": 1,
+  "reward": 0.0,
+  "score": 0.0,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 0.0,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 0.0,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "worst": {
+    "excursion_K": 0.0
+  },
+  "occupancy_digest": "a8fe888f287d6d55df301aca05239c44f27e29d1ea4023657a641984de969026",
+  "partial_room_steps": 0,
+  "economizer_zone_steps": 0,
+  "restored_ahu_steps": 0,
+  "ordinary_restored_ahu_steps": 0,
+  "selected": "CleanDriftRecoveryFloor",
+  "initial_outside_K": 295.95001220703125
+}

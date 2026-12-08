@@ -1,0 +1,23 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "policy": "CleanDriftColdStart",
+  "steps": 1,
+  "reward": 0.0,
+  "score": 0.0,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 0.0,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 0.0,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "worst": {
+    "excursion_K": 0.0
+  },
+  "occupancy_digest": "6287e17fe5efcb191aec8a2578e685d0a1040a0ab53bd1f02c7f49cc6c8fced7",
+  "partial_room_steps": 0,
+  "selected": "V2Safe_CleanDrift",
+  "initial_outside_K": 305.95001220703125
+}

@@ -1,0 +1,42 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "policy": "Gate",
+  "steps": 5031,
+  "reward": -20.697705097458766,
+  "score": 0.004114034008638196,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 556.8158494594973,
+    "natural_gas_energy_cost": 0.9921806680129066,
+    "normalized_productivity_regret": -0.08921394935191529
+  },
+  "person_hours": 2853.000000000719,
+  "outside_person_hours": 31.499999999999822,
+  "person_degree_hours": 0.6338755289713539,
+  "counts": [
+    [
+      6056,
+      0
+    ],
+    [
+      3829,
+      0
+    ],
+    [
+      312,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "peak": 0.19000244140625,
+  "open_peak": 0.17401123046875,
+  "allowed": [
+    true,
+    true,
+    true,
+    false
+  ]
+}

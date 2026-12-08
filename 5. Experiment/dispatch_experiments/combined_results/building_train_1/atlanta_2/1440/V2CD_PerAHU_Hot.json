@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/atlanta_2",
+  "policy": "V2CD_PerAHU_Hot",
+  "steps": 1440,
+  "reward": -1.0603546393904253,
+  "score": 0.0007363573884655732,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 24.143721223110333,
+    "natural_gas_energy_cost": 1.5875694814603776,
+    "normalized_productivity_regret": -0.00462145046913065
+  },
+  "person_hours": 2079.916666666696,
+  "outside_person_hours": 1.9999999999999991,
+  "person_degree_hours": 0.0897064208984375
+}

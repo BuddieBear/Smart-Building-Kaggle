@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "policy": "V2Safe_HotCD_Pulse",
+  "steps": 8640,
+  "reward": -60.1557436630776,
+  "score": 0.006962470331374722,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3629.2497808635235,
+    "natural_gas_energy_cost": 0.12444461135103779,
+    "normalized_productivity_regret": -0.08532437791487268
+  },
+  "person_hours": 22222.249999994892,
+  "outside_person_hours": 122.8333333333342,
+  "person_degree_hours": 1.9069951375325491
+}

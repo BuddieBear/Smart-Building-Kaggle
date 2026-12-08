@@ -14,6 +14,7 @@ Lower is better: `mean(|total_reward_i| / 8640)` across competition evaluation s
 
 | Submission / Policy | Kaggle LB Score | Δ vs `HeatingEconomy` | Notes |
 | :--- | ---: | ---: | :--- |
+| CleanDrift and HotCD | **0.00928 each** | 2.21% better | User-reported public tie at displayed precision. The 30-case local mean favored HotCD by 0.775%. |
 | `HeatingEconomy` (`4. Submission/heat-balance-dispatch-heating-economy.ipynb`) | **`0.00949`** | baseline | Current best verified LB baseline |
 | `TripleCombinedV2Safe` (`4. Submission/TripleCombinedV2Safe.ipynb`) | **`0.00949`** | `0.000%` (tie at 5 dp) | `+0.326%` on 20 held-out train scenarios did not move LB past rounding / OOD noise |
 | `TripleCombinedV4` (`V4_All`, `3. Our Solutions/TripleCombinedV4 - Kaggle submission.ipynb`) | **`0.00952`** | **`-0.316%` (WORSE)** | Looked `+2.96%` better at 3 days (`864` steps), flipped to worse at 30 days (`8640` steps) & on LB |
@@ -930,3 +931,498 @@ Chronological synthesis of every direction explored in the **Main Kaggle** conve
 | **8** | **Deep hot-weather investigation + constant-`gain0` physical `CleanDrift` + conservation-of-people guard** | `Hot_PreCoolTOU/Free` (disproven `-1.0%..-4.1%`), `Hot_LatePreCool`, `Hot_WarmMargin`, `Hot_CoolGrid`, `V2Safe_CleanDriftPhys`, `V2Safe_HotCleanDriftSafe`, **`V2Safe_HotCD_Final`** | Constant `gain0` fixed large-room double-counting (`phoenix_6` PDH `5.58 -> 1.87`); conservation-of-people guard fixed `minneapolis_1` (`PDH 22.94 -> 2.14`) & `atlanta_8` (`5.68 -> 1.48`); `HotOptNoGridMixin` boosted hot panel to `+2.25%`. **Undefeated `11/11` 30d sweep** (`+1.56%` vs `HE`, `+1.03%` vs `V2Safe`, `+0.55%` vs `V2Safe_CleanDrift`). | **Current Champion** (`V2Safe_HotCD_Final`) |
 | **9** | **Morning-arrival integer-conservation unlocker** | `V2Safe_HotCD_Arr3` (4 hot 30d cases) | Gained `+0.29%` on `singapore_8` (`PDH 0.19`), tied `phoenix_5`, but had 1 morning mis-attribution on `singapore_4` (`PDH 1.25 -> 4.44`). Net `+0.03%` at `+3.2` PDH. | **Parked** (keep `V2Safe_HotCD_Final`) |
 | **10** | **Broad 27-scenario all-weather 30-day validation** (10 Hot, 11 Warm/Mild, 6 Cold, incl. 4 OOD random buildings) | `run_broad27_30d.py` (`task-1626`, completed 27/27) | **Completed 27/27:** Undefeated `27/27` vs `HE` (`+1.77%` agg, `+2.69%` avg) & `V2Safe` (`+1.35%` agg, `+2.08%` avg); `22/26` vs `V2Safe_CleanDrift` (`+0.78%`, `-41.3%` PDH; `10/10` Hot sweep `+1.31%` with `-85.5%` PDH; `3/4` OOD `+0.82%`). | **Ready to submit `V2Safe_HotCD_Final`** |
+
+## Model-based HVAC ideas on CleanDrift
+
+Five-day seed-42 screens against original CleanDrift. The four-bin gate uses held-out-building empty fractions with add-one smoothing, splitting zone steps by HVAC disturbance and proximity to the upper vs lower target. It is a prototype, not the source classifier. The night rule uses a 265 K floor with a six-hour ramp toward comfort before the final pre-opening hour on nights below the closing-temperature threshold. Denver extended replay compares the A5D-margin hybrid with and without the gate through step 5031.
+
+| Case | Variant | Score change | Outside person-hours | Person-degree-hours | Peak K | Released occupied zone-steps | Released empty zone-steps |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fairbanks_1 | gate | 0.000% | 7.2500 to 7.2500 | 0.1435 to 0.1435 | 0.2152 to 0.2152 | 0 to 0 | 1609 to 1609 |
+| fairbanks_1 | night | 2.793% | 7.2500 to 6.7500 | 0.1435 to 0.0735 | 0.2152 to 0.0571 | 0 to 0 | 1609 to 1870 |
+| fairbanks_2 | gate | 0.000% | 47.6667 to 47.6667 | 4.8334 to 4.8334 | 2.9575 to 2.9575 | 0 to 0 | 2090 to 2090 |
+| fairbanks_2 | night | 1.850% | 47.6667 to 43.5000 | 4.8334 to 0.9863 | 2.9575 to 1.1659 | 0 to 0 | 2090 to 3506 |
+| denver_5 | gate | 3.200% | 0.0833 to 0.0833 | 0.0001 to 0.0001 | 0.0013 to 0.0012 | 0 to 0 | 3558 to 3294 |
+| denver_5 | gate_peak | -5.313% | 40.5833 to 31.5000 | 18.2322 to 0.6339 | 5.4434 to 0.1900 | 45 to 0 | 11228 to 10197 |
+| phoenix_4 | gate | 1.284% | 0.1667 to 0.1667 | 0.0001 to 0.0001 | 0.0007 to 0.0005 | 0 to 0 | 2525 to 2416 |
+
+Denver July 19 at 17:15: one occupant, room 22 released, active cooling target 307 K vs 297 K band limit, measured 302.443 K. No submission change. [Case data and room trace](dispatch_experiments/cd_model_ideas).
+
+## Frozen release safeguard on three full months
+
+Applied the Denver rule to the A5D-margin hybrid without recalibration. Four buckets from HVAC disruption and which post-release target edge is closer. Only the disrupted upper-edge bucket is blocked. Matched seed and occupied person-hours, 8640 steps per controller. Denver was a known failure; Phoenix 8 and Singapore 4 used different buildings from calibration.
+
+| Scenario | Score change vs hybrid | Outside person-hours | Person-degree-hours | Peak K | Blocked empty/occupied intervals | Granted occupied intervals |
+|---|---:|---:|---:|---:|---:|---:|
+| building_train_4/phoenix_8 | +0.0413% | 21.92 to 21.92 | 0.523 to 0.523 | 0.214 to 0.214 | [4, 0] | 0 |
+| building_train_5/singapore_4 | +0.0009% | 147.42 to 147.50 | 1.912 to 1.912 | 0.450 to 0.450 | [2, 0] | 0 |
+| building_train_7/denver_5 | -7.4241% | 72.42 to 63.25 | 33.365 to 10.202 | 5.443 to 2.005 | [522, 2] | 67 |
+
+The gated Denver trace identifies whether room 22 was eligible for release during the peak. An occupied/empty interval represents one five-minute room observation; correlated repeated readings are not independent departures. [Outputs](dispatch_experiments/cd_model_ideas).
+
+
+## Evaluating `A5` Helpers on `V2Safe_HotCD_Final` (`V2Safe_HotCD_A5` & `V2Safe_HotCD_A5Plus`, 8-Scenario 30-Day Test)
+
+Tested porting the 3 clean physics/occupancy helpers from `DeepOccupancyA5D` ([heat-economy-a5d.ipynb](../4.%20Submission/heat-economy-a5d.ipynb), `LB 0.00944`) onto `V2Safe_HotCD_Final` in `dispatch_experiments/hot_cleandrift_experiments.py` (parent: `V2Safe_HotCD_Final`; primary comparison baseline: `V2Safe_CleanDrift` [`LB 0.00928`]; 8 diverse 30-day `8640`-step scenarios = `69,120` steps, `seed 42`, `guarded = 0`; outputs saved in `dispatch_experiments/combined_results/<case>/8640/V2Safe_HotCD_A5*.json`).
+
+- **Variants tested:**
+  - `V2Safe_HotCD_A5`: Bayesian signature prior `median([1.0, 1.0, 1.0] + samples)` with `OCC_MIN_SAMPLES = 3` + feed-forward `self.load -= (1 - DISTURBANCE_RATE) * sig * PERSON_W * credit` echo cancellation + afternoon arrival un-crediting without permanent `day_off = True`.
+  - `V2Safe_HotCD_A5Plus`: `V2Safe_HotCD_A5` + `OCC_MIN_SAMPLES = 1` + clean-subset signature calibration (`not np.any(dist_unrel & (surprise > 0.45))`).
+- **Pre-test 10-day diagnostic finding:** `day_off` fired `0` times across all 6 screened buildings (`arr_while_leaving = 0`); `fairbanks_1` had `n = 11` samples in 10 days (`45` early departures skipped); `CleanDriftPhys` empirical 1-person signature across all 6 buildings was `0.824–0.917` (below `1.0`).
+
+| Policy (8 Scenarios × 8,640 Steps) | Total Reward | Mean Score | vs `V2Safe_CleanDrift` (`0.00928`) | vs `V2Safe_HotCD_Final` | Total PDH |
+| :--- | ---: | ---: | :---: | :---: | ---: |
+| `V2Safe_CleanDrift` (baseline) | `-945.9780` | `0.013686` | `0.00%` | `-0.80%` (`1/8`) | `136.35` |
+| **`V2Safe_HotCD_Final` (champion)** | **`-938.4769`** | **`0.013578`** | **`+0.79%` (`+0.67%` avg, `7/8`)** | **`0.00%`** | `92.70` |
+| `V2Safe_HotCD_A5` | `-940.2689` | `0.013603` | `+0.60%` (`+0.62%` avg, `7/8`) | **`-0.19%` (`3/8`)** | **`90.01`** |
+| `V2Safe_HotCD_A5Plus` | `-940.6917` | `0.013610` | `+0.56%` (`+0.49%` avg, `6/8`) | **`-0.24%` (`2/8`)** | `99.22` |
+
+- **Per-scenario detail (`V2Safe_HotCD_A5` vs `V2Safe_HotCD_Final` / `V2Safe_CleanDrift`):**
+  - `building_train_1/phoenix_5`: `-118.9091` (`PDH 0.99`, `-0.04%` vs `HotCD`, `+0.43%` vs `V2CD`)
+  - `building_train_2/phoenix_6`: `-60.2103` (`PDH 1.87`, `-0.09%` vs `HotCD`, `+0.63%` vs `V2CD`)
+  - `building_train_4/phoenix_8`: `-9.2439` (`PDH 0.41`, `-0.00%` tie vs `HotCD`, `+1.81%` vs `V2CD`)
+  - `building_train_7/denver_5`: `-35.1881` (`PDH 12.89`, `+0.14%` vs `HotCD`, `-1.85%` vs `V2CD`)
+  - `building_train_1/fairbanks_1`: `-359.8843` (`PDH 33.61`, **`-0.53%` vs `HotCD`**, `+0.04%` vs `V2CD`; gas rose `3195.0 -> 3212.5`)
+  - `building_train_2/fairbanks_2`: `-87.8960` (`PDH 5.83`, `-0.11%` vs `HotCD`, `+1.89%` vs `V2CD`)
+  - `random/building_rand_6776/phoenix_7`: `-34.8160` (`PDH 0.60`, `+0.20%` vs `HotCD`, `+0.70%` vs `V2CD`; **`A5Plus` regressed to `-35.1837`, `PDH 9.24`**)
+  - `random/building_rand_1457/fairbanks_8`: `-234.1212` (`PDH 33.82`, `+0.09%` vs `HotCD`, `+1.35%` vs `V2CD`)
+- **Diagnosis & Verdict:** **Reject both `V2Safe_HotCD_A5` and `V2Safe_HotCD_A5Plus` — keep unmodified `V2Safe_HotCD_Final` as submission champion.** Because `CleanDriftPhys`'s fixed-`gain0` empirical 1-person signature is `~0.85–0.91` (not `1.0`), A5's `[1.0, 1.0, 1.0]` prior biased `sig` upward and reduced recall (higher gas on `fairbanks_1` and higher electricity on `phoenix_5`/`phoenix_6`), while feed-forward `-35 W` `self.load` subtraction slightly increased winter reheat demand (`fairbanks_1` gas `+17.5`). Loosening calibration in `A5Plus` caused a Day-1 false-release spike on OOD `rand_6776/phoenix_7` (`PDH 0.60 -> 9.24`).
+
+## HotCD Final release safeguards, five full weather months
+
+Original CleanDrift and HotCD Final from matched archives. Gates applied directly to HotCD Final. Gate vetoes disturbed, upper-side releases. Recheck revokes a release after three consecutive five-minute estimated temperatures >0.5 K above occupied upper band; revocation lasts through that release. Seed 42, 8640 steps per case, one case per station. Percent change in score relative to HotCD; lower is better.
+
+| Case | CleanDrift | HotCD | Gate vs HotCD | Recheck vs HotCD | Outside person-hours (CD / HotCD / gate / recheck) | Person-degree-hours (same order) | Gate / recheck veto zone-steps |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| building_train_1\fairbanks_1 | 0.04166956 | 0.04143183 | +0.000% | +0.034% | 95.00 / 80.42 / 80.42 / 81.00 | 40.82 / 36.61 / 36.61 / 36.65 | 0 / 223 |
+| building_train_1\phoenix_5 | 0.01382235 | 0.01375661 | +1.406% | +2.798% | 5.50 / 18.25 / 21.25 / 20.58 | 0.86 / 0.93 / 1.78 / 0.83 | 645 / 10219 |
+| building_train_5\singapore_4 | 0.00520867 | 0.00515943 | +0.000% | +0.879% | 12.00 / 98.17 / 98.17 / 110.75 | 0.24 / 1.25 / 1.25 / 1.40 | 0 / 11469 |
+| building_train_7\atlanta_8 | 0.00570062 | 0.00570090 | +0.000% | +0.319% | 51.25 / 51.33 / 51.33 / 52.50 | 5.68 / 1.48 / 1.48 / 1.55 | 0 / 1001 |
+| building_train_7\denver_5 | 0.00399868 | 0.00407836 | -1.762% | +2.029% | 24.50 / 91.50 / 93.67 / 111.83 | 3.10 / 12.87 / 1.95 / 2.37 | 298 / 11362 |
+
+V2Safe_CleanDrift: mean score 0.014079976, total outside hours 188.25, total PDH 50.699.
+
+V2Safe_HotCD_Final: mean score 0.014025426, total outside hours 339.67, total PDH 53.140.
+
+gate: mean score 0.014049745, total outside hours 344.83, total PDH 43.073.
+
+recheck: mean score 0.014134444, total outside hours 376.67, total PDH 42.806.
+
+[Runner](dispatch_experiments/hotcd_release.py) and [case files](dispatch_experiments/hotcd_release_results).
+
+
+## Testing Exact 1-Step Dynamic `COMFORT_W_PER_K` & Post-`CleanDrift` Pulse-Coast (`V2Safe_HotCD_ExactRew`, `V2Safe_HotCD_Pulse`, `V2Safe_HotCD_ExactPulse`)
+
+Implemented in `dispatch_experiments/hot_cleandrift_experiments.py` (parent: `V2Safe_HotCD_Final`; comparisons: `V2Safe_CleanDrift` [`LB 0.00928`] and `V2Safe_HotCD_Final`; 8 diverse 30-day `8640`-step scenarios, `seed 42`, `guarded = 0`; outputs saved under `dispatch_experiments/combined_results/<case>/8640/`). Stopped `task-1878` early at `22/24` completed jobs (all `8/8` done for `ExactRew` and `Pulse`, `6/8` done for `ExactPulse`) once regressions were clear.
+
+| Policy (8,640 Steps, Seed 42) | Cases Done | Total Reward | vs `V2Safe_HotCD_Final` (W/N) | vs `V2Safe_CleanDrift` (W/N) | Total PDH (vs HotCD) | Verdict |
+| :--- | :---: | ---: | :---: | :---: | ---: | :--- |
+| **`V2Safe_HotCD_Final` (champion)** | `8/8` | **`-938.4769`** | `0.00%` | **`+0.79%` (`7/8`)** | `92.70` | **Keep** |
+| `V2Safe_HotCD_ExactRew` | `8/8` | `-952.9053` | **`-1.54%` (`3/8`)** | `-0.73%` (`6/8`) | **`650.58`** (`92.70`) | **Reject** |
+| `V2Safe_HotCD_Pulse` | `8/8` | `-937.5103` | `+0.10%` (`1/8` — solely `denver_5`) | `+0.90%` (`7/8`) | `90.69` (`92.70`) | **Reject** |
+| `V2Safe_HotCD_ExactPulse` *(incomplete)* | `6/8` | `-679.4222` | **`-1.52%` (`1/6`)** | `-0.87%` (`5/6`) | **`500.25`** (`58.41`) | **Reject (stopped early)** |
+
+- **Per-Scenario Summary (`ExactRew` / `Pulse` vs `HotCD_Final`):**
+  - `building_train_1/phoenix_5`: `HotCD -118.8571 (PDH 0.93)` | `ExactRew -119.4069 (-0.46%, PDH 32.54, dE -7.2, dReg -1.404)` | `Pulse -118.8571 (0.00%, PDH 0.93)`
+  - `building_train_2/phoenix_6`: `HotCD -60.1537 (PDH 1.87)` | `ExactRew -60.2153 (-0.10%, PDH 7.53, dE -3.1, dReg -0.188)` | `Pulse -60.1557 (0.00%, PDH 1.91)`
+  - `building_train_4/phoenix_8`: `HotCD -9.2436 (PDH 0.41)` | `ExactRew -9.2323 (+0.12%, PDH 0.73, dE -1.0)` | `Pulse -9.3353 (-0.99%, PDH 0.38, dE +0.9, dG +1.0)`
+  - `building_train_7/denver_5`: `HotCD -35.2371 (PDH 12.87)` | `ExactRew -33.5477 (+4.79%, PDH 1.93, dReg +2.803)` | `Pulse -33.5889 (+4.68%, PDH 1.97, dReg +2.762)` *(both avoided the single fragile `17:15` false-release event!)*
+  - `building_train_1/fairbanks_1`: `HotCD -357.9710 (PDH 36.61)` | `ExactRew -368.9686 (-3.07%, PDH 437.13, dE -20.8, dG -0.1, dReg -19.383)` | `Pulse -357.9710 (0.00%, PDH 36.61)`
+  - `building_train_2/fairbanks_2`: `HotCD -87.8009 (PDH 5.71)` | `ExactRew -87.9339 (-0.15%, PDH 20.37, dReg -0.344)` | `Pulse -87.8009 (0.00%, PDH 5.71)`
+  - `random/building_rand_6776/phoenix_7`: `HotCD -34.8868 (PDH 0.60)` | `ExactRew -34.8256 (+0.18%, PDH 0.98, dE -6.3)` | `Pulse -35.3824 (-1.42%, PDH 9.50, dE +13.1, dReg -0.588)`
+  - `random/building_rand_1457/fairbanks_8`: `HotCD -234.3267 (PDH 33.69)` | `ExactRew -238.7750 (-1.90%, PDH 149.38, dG +2.6, dReg -7.438)` | `Pulse -234.4190 (-0.04%, PDH 33.68)`
+- **Key Physics Diagnoses:**
+  1. **Why 1-step exact `COMFORT_W_PER_K` failed (`PDH 92.7 -> 650.6`):** Because `_dispatch()` is a **myopic 1-step** optimizer, comparing the full transient capacitance cost `C/dt` of moving a room `1 K` against **only 1 step** of linear regret (`~9,600 W/K`) causes it to repeatedly refuse conditioning all the way down to the `4.5 K` knee, where it STILL pays the same steady-state gas (`dG = -0.1` on `fairbanks_1`, `+2.6` on `rand_1457`) while racking up `-19.38` regret. `COMFORT_W_PER_K = 30,000` acts as an implicit multi-step discount factor (~3x single-step regret) needed by a 1-step controller.
+  2. **Why Pulse-Coast failed (`0/7` excluding `denver_5` luck):** Cubic fan power (`P*Q ~ Q^3`) + reheat crossover (`phoenix_8`: `dE +0.9, dG +1.0`) made pulsed high-flow bursts cost more than steady low-flow, and AHU ON/OFF transitions disturbed `CleanDrift` on OOD `rand_6776/phoenix_7` (`PDH 0.60 -> 9.50`, `-1.42%`).
+  3. **Actionable silver lining:** Both variants accidentally broke `denver_5`'s single fragile false-release event (`-35.24 -> -33.55`, `+4.79%` vs `HotCD_Final`, `+2.90%` ahead of `V2Safe_CleanDrift` with `PDH 1.93`), and `ExactRew`'s true `ELECTRIC_WEIGHT` (`2.34x` summer peak) gave clean electricity savings on `phoenix_8 (+0.12%)` and `rand_6776 (+0.18%)`.
+
+## selective HotCD release veto across all 30 official cases
+
+Trigger frozen before runs: HotCD's disturbed upper-side release veto applies only if outdoor temperature is at or below the occupied upper limit and headcount is positive and at most 25% of observed peak. Matched 8640-step runs, seed 42, matching occupied person-hours. Positive change means worse. Percentages compare weather-group means for score and totals for comfort.
+
+| Weather | Score vs HotCD | Outside hours vs HotCD | PDH vs HotCD | Score vs CleanDrift | Outside hours vs CleanDrift | PDH vs CleanDrift |
+|---|---:|---:|---:|---:|---:|---:|
+| Atlanta | +0.000% | +0.000% | +0.000% | -0.258% | +261.162% | -10.944% |
+| Denver | +0.000% | +0.000% | +0.000% | -0.383% | +75.527% | +21.569% |
+| Fairbanks | +0.000% | +0.000% | -0.000% | -0.544% | +4.390% | -46.627% |
+| Phoenix | -0.001% | +0.040% | +0.048% | -1.650% | +164.351% | -81.609% |
+| Singapore | +0.000% | +0.000% | +0.000% | -0.948% | +1261.567% | -52.591% |
+| All | -0.000% | +0.009% | +0.006% | -0.775% | +103.043% | -50.431% |
+
+Overall score / outside person-hours / person-degree-hours (selective, HotCD, CleanDrift): [0.006528064189725492, 1940.416666666667, 89.76804351806639]; [0.006528068109743161, 1940.2500000000002, 89.76261647542317]; [0.006579042922985736, 955.66666666667, 181.098648071289].
+
+Active scenarios: ['building_train_4/fairbanks_4', 'building_train_4/phoenix_8']
+
+building_train_7/denver_5 control: score 0.00407836; peak 2.572 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[19102, 65], [169, 0], [0, 0]]; energy and regret {'electricity_energy_cost': 897.8415876245126, 'natural_gas_energy_cost': 1.9036581406835467, 'normalized_productivity_regret': -3.027459754378242}.
+
+building_train_7/denver_5 broad: score 0.00400650; peak 0.212 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[16570, 0], [298, 0], [298, 0]]; energy and regret {'electricity_energy_cost': 928.904777886346, 'natural_gas_energy_cost': 1.8236924130754346, 'normalized_productivity_regret': -0.228829376998803}.
+
+building_train_7/denver_5 selective: score 0.00407836; peak 2.572 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[19102, 65], [169, 0], [0, 0]]; energy and regret {'electricity_energy_cost': 897.8415876245126, 'natural_gas_energy_cost': 1.9036581406835467, 'normalized_productivity_regret': -3.027459754378242}.
+
+building_train_1/phoenix_5 control: score 0.01375661; peak 0.833 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[16961, 0], [183, 0], [0, 0]]; energy and regret {'electricity_energy_cost': 3170.010365217924, 'natural_gas_energy_cost': 0.0, 'normalized_productivity_regret': -0.2966259620096139}.
+
+building_train_1/phoenix_5 broad: score 0.01395007; peak 0.824 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[13480, 0], [645, 0], [645, 0]]; energy and regret {'electricity_energy_cost': 3218.878621727228, 'natural_gas_energy_cost': 0.0, 'normalized_productivity_regret': -0.4244485082774361}.
+
+building_train_1/phoenix_5 selective: score 0.01375661; peak 0.833 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[16961, 0], [183, 0], [0, 0]]; energy and regret {'electricity_energy_cost': 3170.010365217924, 'natural_gas_energy_cost': 0.0, 'normalized_productivity_regret': -0.2966259620096139}.
+
+[Case results](dispatch_experiments/hotcd_selective_results) and [runner](dispatch_experiments/hotcd_selective.py).
+
+## coolnight HotCD release veto across all 30 official cases
+
+Frozen alternative after Denver/Phoenix screen: permit the broad veto only if outdoor air was at least 3 K below the lower occupied comfort limit at least once in the last 288 five-minute readings. No headcount fraction gate. Percent changes compare station mean score and summed comfort. One 8640-step run per official case; matching occupied person-hours.
+
+| Weather | Score vs HotCD | Outside hours vs HotCD | PDH vs HotCD | Score vs CleanDrift | Outside hours vs CleanDrift | PDH vs CleanDrift |
+|---|---:|---:|---:|---:|---:|---:|
+| Atlanta | +0.005% | +0.115% | +0.068% | -0.253% | +261.577% | -10.884% |
+| Denver | -0.628% | -1.615% | -49.921% | -1.009% | +72.692% | -39.120% |
+| Fairbanks | +0.000% | +0.000% | -0.000% | -0.544% | +4.390% | -46.627% |
+| Phoenix | -0.011% | +0.344% | +0.042% | -1.660% | +165.152% | -81.610% |
+| Singapore | +0.000% | +0.000% | +0.000% | -0.948% | +1261.567% | -52.591% |
+| All | -0.064% | -0.223% | -12.442% | -0.839% | +102.572% | -56.601% |
+
+Overall score / outside person-hours / person-degree-hours (selective, HotCD, CleanDrift): [0.006523862806886565, 1935.9166666666672, 78.59469350179035]; [0.006528068109743161, 1940.2500000000002, 89.76261647542317]; [0.006579042922985736, 955.66666666667, 181.098648071289].
+
+Active scenarios: ['building_train_2/atlanta_3', 'building_train_4/fairbanks_4', 'building_train_4/phoenix_8', 'building_train_7/denver_5', 'building_train_7/phoenix_3', 'building_train_8/denver_6']
+
+building_train_7/denver_5 control: score 0.00407836; peak 2.572 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[19102, 65], [169, 0], [0, 0]]; energy and regret {'electricity_energy_cost': 897.8415876245126, 'natural_gas_energy_cost': 1.9036581406835467, 'normalized_productivity_regret': -3.027459754378242}.
+
+building_train_7/denver_5 broad: score 0.00400650; peak 0.212 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[16570, 0], [298, 0], [298, 0]]; energy and regret {'electricity_energy_cost': 928.904777886346, 'natural_gas_energy_cost': 1.8236924130754346, 'normalized_productivity_regret': -0.228829376998803}.
+
+building_train_7/denver_5 coolnight: score 0.00395372; peak 0.253 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[17269, 0], [243, 0], [192, 0]]; energy and regret {'electricity_energy_cost': 915.4921010825783, 'natural_gas_energy_cost': 1.9473435021936893, 'normalized_productivity_regret': -0.20937016589797963}.
+
+building_train_1/phoenix_5 control: score 0.01375661; peak 0.833 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[16961, 0], [183, 0], [0, 0]]; energy and regret {'electricity_energy_cost': 3170.010365217924, 'natural_gas_energy_cost': 0.0, 'normalized_productivity_regret': -0.2966259620096139}.
+
+building_train_1/phoenix_5 broad: score 0.01395007; peak 0.824 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[13480, 0], [645, 0], [645, 0]]; energy and regret {'electricity_energy_cost': 3218.878621727228, 'natural_gas_energy_cost': 0.0, 'normalized_productivity_regret': -0.4244485082774361}.
+
+building_train_1/phoenix_5 coolnight: score 0.01375661; peak 0.833 K; proposed / broad-eligible / actually denied five-minute room intervals [empty, occupied]: [[16961, 0], [183, 0], [0, 0]]; energy and regret {'electricity_energy_cost': 3170.010365217924, 'natural_gas_energy_cost': 0.0, 'normalized_productivity_regret': -0.2966259620096139}.
+
+[Case results](dispatch_experiments/hotcd_selective_results) and [runner](dispatch_experiments/hotcd_selective.py).
+
+## Energy cost and discomfort by weather and building
+
+Joined 30 matched CleanDrift and unmodified HotCD full-month cases with weather-window temperature, modeled indoor floor area, AHU count and design occupancy. CleanDrift totals: electricity $29,975.84, gas $8,725.74, 955.67 outside person-hours and 181.10 person-degree-hours. HotCD totals: electricity $29,803.19, gas $8,699.72, 1,940.25 outside person-hours and 89.76 person-degree-hours. Fairbanks accounts for 48.4% of CleanDrift severity and Phoenix 33.7%. Fairbanks building 1 has the largest cold gas bill among the two leading cold discomfort cases, while building 2 has greater cold severity despite warmer outdoor conditions. Per-area and per-person cost rankings differ; building and weather window vary together in the official manifest. No new controller runs. [30-case dataset](dispatch_experiments/weather_building_cost_comfort.json) and [analysis](dispatch_experiments/weather_building_cost_comfort.py).
+
+
+## Kaggle Leaderboard Verification: `V2Safe_HotCD_Final` (`0.00928` — Tie with `V2Safe_CleanDrift`)
+
+User-reported official Kaggle LB score for [V2Safe_HotCD_Final - Kaggle submission.ipynb](../4.%20Submission/V2Safe_HotCD_Final%20-%20Kaggle%20submission.ipynb):
+- **`V2Safe_HotCD_Final`: `0.00928`** (exact tie at 5 dp with `V2Safe_CleanDrift = 0.00928`, `+2.21%` over `HeatingEconomy = 0.00949` / `TripleCombinedV2Safe = 0.00949`).
+- **Calibration Lesson:** On our local 26-scenario panel, `+0.78%` aggregate lead over `V2Safe_CleanDrift` was heavily weighted by 3 training-building adaptive-`gain` blow-ups (`phoenix_3/4`, `fairbanks_2`), while Warm/Mild was `+0.05%` (dragged down by `denver_5 -1.99%` from `COOLING_D2_LIMIT = 200 W`) and equal-weight OOD was `+0.41%`. A single `denver_5`-style disturbed-cooling false release, lower winter/shoulder recall from `not np.any(dist_unrel)`, or unseen-building thermal capacitance differing from `gain0` easily cancels `+0.3%–+0.4%` on the hidden test set. Moving from `0.00928 → 0.008xx` requires **large, universal structural gains (`+2%–+4%` across ALL regimes)** — specifically winter coil-physics `CleanDrift` recall, deeper empty-room release setback, post-`13:00` `partial_cap`/`never_arrived` unlocking, and pre-heat/closing optimization — rather than incremental `+0.3%` tweaks.
+
+
+## Cold & Shoulder 5-Day (`1440`-Step) Screen on Top of `V2Safe_CleanDrift` (`LB 0.00928`)
+
+Implemented standalone module `dispatch_experiments/cold_shoulder_experiments.py` testing 4 Cold/Shoulder plans directly against `V2Safe_CleanDrift` (`LB 0.00928`) on 4 scenarios (`fairbanks_1`, `fairbanks_8`, `denver_5`, `atlanta_2`; `1440` steps, `seed 42`, `guarded = 0`; outputs saved in `dispatch_experiments/combined_results/<case>/1440/`):
+
+| Policy (4 Cases × 1,440 Steps) | Total Reward | Mean Score | vs `V2Safe_CleanDrift` (avg %, W/4) | Total PDH | `fairbanks_1` | `fairbanks_8` | `denver_5` | `atlanta_2` |
+| :--- | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| `V2Safe_CleanDrift` (baseline) | `-83.6956` | `0.014530` | `0.00%` | `0.40` | `-58.2938` (`0.14`) | `-21.7976` (`0.20`) | `-2.5369` (`0.00`) | `-1.0674` (`0.06`) |
+| `V2CD_WinterSense` (bounded gain + 2nd-diff coil) | `-83.5372` | `0.014503` | `+0.19%` (`+0.05%`, `2/4`) | `0.37` | `+0.24%` (`0.08`) | `+0.09%` (`0.23`) | `-0.12%` (`0.00`) | `0.00%` (`0.06`) |
+| `V2CD_DeepRelease` (`+` 8K/7K release + 100 MJ tank) | `-83.1953` | `0.014444` | **`+0.60%`** (`+0.26%`, `2/4`) | `0.42` | **`+0.69%`** (`0.10`) | **`+0.45%`** (`0.26`) | `-0.12%` (`0.00`) | `0.00%` (`0.06`) |
+| **`V2CD_PerAHULead`** (`+` per-AHU pre-heat lead) | **`-81.3014`** | **`0.014115`** | **`+2.86%`** (`+1.09%`, `2/4`) | **`0.36`** | **`+3.88%`** (`0.11`) | **`+0.63%`** (`0.19`) | `-0.14%` (`0.00`) | `0.00%` (`0.06`) |
+| `V2CD_ClosingCoast` (`+` RC closing coast) | `-83.5372` | `0.014503` | `+0.19%` (`+0.05%`, `2/4`) | `0.37` | `+0.24%` (`0.08`) | `+0.09%` (`0.23`) | `-0.12%` (`0.00`) | `0.00%` (`0.06`) |
+
+- **Key Findings:**
+  1. **`V2CD_PerAHULead` (`+2.86%` aggregate, `+3.88%` on `fairbanks_1`, `+0.63%` on `fairbanks_8`, LOWER total PDH `0.36 < 0.40`):** Stopping 1 slow corner AHU from waking up all other AHUs hours early delivered a massive winter pre-heat win!
+  2. **`V2CD_DeepRelease` (`+0.60%` aggregate, `+0.45%` incremental over `WinterSense`):** Deeper empty setback (`8 K` cold / `7 K` warm) + `100 MJ` boiler tank pre-cooldown (`18:35–19:00`) is orthogonal to `PerAHULead` and adds clean afternoon/evening gas savings.
+  3. **`V2CD_ClosingCoast`:** Exact tie with `WinterSense` (`0.00%` incremental — rooms cool below `294.15 K` too fast in winter to coast `25` min); drop.
+- **Next Verification Required:** Full 30-day (`8,640`-step) test of combined `V2CD_PerAHULead + V2CD_DeepRelease` (must verify `fairbanks_1` survives extreme `-35 °C` Jan 9 recovery and generalizes to `fairbanks_2`, OOD `rand_1457/fairbanks_8`, `denver_5`, and `phoenix_5`).
+
+## CleanDrift staged recovery and room-departure experiments
+
+On four matched 1,440-step cases (Fairbanks buildings 1 and 8, Denver building 7, Atlanta building 1), a learned per-room departure detector on original CleanDrift lowered mean score 0.418% and person-degree-hours 13.84%, with outside person-hours up 3.15%. Substituting previous-interval simulator room counts in afternoon control lowered score 2.616%, with person-degree-hours up 349.88%. This arm is diagnostic. Extra damper opening during existing low-pressure economizer operation on the two shoulder cases worsened mean score 0.453% despite a 0.314% Denver improvement. Full-month results for the packaged staged policy are tracked separately in the [experiment report](CLEANDRIFT_STAGED_EVALUATION.md) and [matched result directory](dispatch_experiments/staged_cleandrift_results/). The staged notebook matched 1,152 consecutive Fairbanks actions exactly and passed a 24-step remote gateway smoke test.
+
+
+## Full 30-Day (`8640`-Step) Cold/Shoulder Ablation (`V2CD_ColdBase`, `V2CD_PerZone`, `V2CD_Full` — Paused at User Request, 4/18 Completed & Cached)
+
+Launched 18-job 30-day ablation via `dispatch_experiments/cold_shoulder_experiments.py` (`seed 42`, `guarded = 0`, cached in `dispatch_experiments/combined_results/<case>/8640/`) comparing against `V2Safe_CleanDrift` (`LB 0.00928`) and `V2Safe_HotCD_Final`. Paused at user request (`task-2000` cancelled cleanly); all 4 finished runs are safely cached on disk and will be skipped automatically on resume:
+
+| Case (`8640` steps) | `V2Safe_CleanDrift` | `V2Safe_HotCD_Final` | `V2CD_ColdBase` | `V2CD_PerZone` |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_train_8/fairbanks_8` | `-174.1840` (`PDH 3.53`) | `-174.4230` (`PDH 2.91`) | `-174.5439` (`PDH 1.97`, `-0.21%` vs `V2CD`) | **`-173.8682`** (`PDH 2.06`, **`+0.18%` vs `V2CD`**, **`+0.32%` vs `HotCD`**) |
+| `building_train_7/denver_5` | `-34.5486` (`PDH 3.10`) | `-35.2371` (`PDH 12.87`) | **`-33.7403`** (`PDH 0.80`, **`+2.34%` vs `V2CD`**, **`+4.25%` vs `HotCD`**) | **`-34.4700`** (`PDH 3.03`, **`+0.23%` vs `V2CD`**, **`+2.18%` vs `HotCD`**) |
+
+- **Pending on resume (14/18):** `fairbanks_1`, `fairbanks_2`, OOD `rand_1457/fairbanks_8`, `phoenix_5` for `V2CD_ColdBase` & `V2CD_PerZone`, plus all 6 cases for `V2CD_Full`.
+
+## Paused CleanDrift controller experiments, 8 December 2026
+
+28 matched full-month training cases, seed 42. CleanDriftRecoveryFloor won 26, score 0.00646573 vs original 0.00652478 (0.905% lower), discomfort 71.60 vs 147.24 person-degree-hours (51.37% lower), peak 4.071 vs 4.794 K. On two generated layouts score fell 1.277% but severity rose 11.87%. Original Staged gained 0.795% on the same 28. The all-30 temperature selector gained 0.389% with 21 ties. Learned departure improved score 0.290% over five full cases but increased severity 7.45%. Hard probability releases produced zero extra actions; lowering confidence to 80% regressed every five-day case. User requested a stop. Training months building 8/Phoenix 4 and building 8/Singapore 7 and three additional generated layouts remain open. [Full report and reproduction](CLEANDRIFT_STAGED_EVALUATION.md) and [saved checkpoint](dispatch_experiments/staged_cleandrift_results/paused_checkpoint.json).
+
+
+## Full 30-Day (`8640`-Step) `V2CD_PerZone` Stress Test (Completed 6/6) & Component Diagnosis vs `V2Safe_CleanDrift` (`0.00928`)
+
+Completed all 6 full 30-day (`8640`-step, `seed 42`, `guarded = 0`) cases for `V2CD_PerZone` (`cold_shoulder_experiments.py`, `--workers 4`; outputs in `combined_results/<case>/8640/V2CD_PerZone.json`) and compared components against `V2Safe_CleanDrift` (`LB 0.00928`), `V2Safe_HotCD_Final`, and Codex's `CleanDriftStaged` / `CleanDriftRecoveryFloor`:
+
+| Case (`8640` steps) | `V2Safe_CleanDrift` | `V2Safe_HotCD_Final` | `CleanDriftRecoveryFloor` | **`V2CD_PerZone`** (vs `V2CD`) |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_train_1/fairbanks_1` | `0.041670` (`PDH 40.82`) | `0.041432` (`+0.57%`, `36.61`) | **`0.041352`** (`+0.76%`, `38.94`) | `0.041546` (`+0.30%`, `37.90`, `E 334.6 vs 302.1`) |
+| `building_train_2/fairbanks_2` | `0.010369` (`PDH 42.41`) | `0.010162` (`+2.00%`, `5.71`) | **`0.009957`** (`+3.98%`, `8.80`) | `0.010028` (`+3.29%`, `10.52`, `E 243.8 vs 223.1`) |
+| `building_train_8/fairbanks_8` | `0.020160` (`PDH 3.53`) | `0.020188` (`-0.14%`, `2.91`) | **`0.020116`** (`+0.22%`, `2.64`) | `0.020124` (`+0.18%`, **`2.06`**, `OutPH 84.7 vs 155.8`) |
+| OOD `rand_1457/fairbanks_8` | `0.027468` (`PDH 33.07`) | `0.027121` (`+1.26%`, `33.69`) | `0.027044` (`+1.54%`, `37.00`) | **`0.026816`** (**`+2.37%`**, `47.75`, **`G 2168.4 vs 2247.4`!**) |
+| `building_train_7/denver_5` | `0.003999` (`PDH 3.10`) | `0.004078` (`-1.99%`, `12.87`) | *(Staged: **`0.003892` `+2.68%`**, `0.79`)* | `0.003990` (`+0.23%`, `3.03`) |
+| `building_train_1/phoenix_5` | `0.013822` (`PDH 0.86`) | **`0.013757`** (`+0.48%`, `0.93`) | *(Staged: `0.013778` `+0.32%`, `0.91`)* | `0.013834` (`-0.09%`, `1.32`, `Reg -0.594`) |
+| **6-Case Total (`51,840` steps)** | **`0.019581`** (`PDH 123.78`) | `0.019459` (`+0.63%`, `92.75`) | — | **`0.019390`** (**`+0.98%`**, `5/6`, `PDH 102.57`) |
+
+- **3 Standing Holes Diagnosed & Fixed for Next Candidate (`V2CD_UnifiedV1` / `V2CD_UnifiedV2`):**
+  1. **`DEEP_WARM_K = 7.0 / SAFE_RELEASE_K = 4.5` accidentally shrank native `OCC_RELEASE_WARM = 10.0 K`**, hurting `phoenix_5` (`-0.09%`) and `denver_5` (`+0.23%` vs Staged `+2.68%`). Fix: restore `10.0 K` warm release (`4.5 K` cold S2 / `8.0 K` cold S1).
+  2. **`SmartWinterBoiler` (`326 -> 316 K`) + unconditional `310 K` `18:35` tank drop spiked pump electricity `+20–32 kWh`** on `fairbanks_1/2` and `rand_1457`. Fix: disable `SmartWinterBoiler` and pump-gate `18:35` boiler pre-cooldown (`only drop below 326 K while pump_p < 5.0 bar`).
+  3. **`PerZoneLead`'s `0.40` floor & `0.94` decay without `-15 C` `RecoveryFloor` caused regret spikes on `rand_1457` (`Reg -8.00` despite `-79 kWh` gas savings!) and `phoenix_5` (`Reg -0.59`)**. Fix: raise floor to `0.65`, slow decay to `0.96`, and add `-15 C` `RecoveryFloor`.
+
+## RecoveryFloor v1 release and complete training set
+
+Frozen offline Kaggle notebook. Across 30 matched 8,640-step official training months (seed 42), score 0.00651250 versus original CleanDrift 0.00657904 (1.012% lower, 28 wins). Severity 72.02 versus 181.10 person-degree-hours, outside time 913.00 versus 955.67 person-hours, peak 4.07 versus 5.06 K. Against HotCD mean score decreased 0.239%. [Report and raw comparison links](CLEANDRIFT_STAGED_EVALUATION.md).
+
+## RecoveryFloor v1 public leaderboard result, 8 December 2026
+
+The user reported a Kaggle public score of **0.00925** for CD_RecoveryFloor. CleanDrift and HotCD each displayed 0.00928, A5D displayed 0.00944, and TripleCombinedV2Safe displayed 0.00949. RecoveryFloor's displayed gain over CleanDrift was 0.32%, compared with 1.012% on the 30 shipped months and 0.496% on five generated layouts. Each shipped station mean improved by 0.48–1.62%, so reweighting those five means alone cannot reproduce the displayed public gain if the submissions used the same public subset. On the identical Singapore 1 weather window, v1 improved the score on shipped building 2 by 0.158% and worsened it on generated building 1337 by 0.968%. Building conditions and variation within a station are plausible explanations. No public comfort breakdown was available. [Local evaluation](CLEANDRIFT_STAGED_EVALUATION.md) · [Organizers’ public and final evaluation protocol](https://papers.creativemachineslab.com/2026%20-%20The%20Smart%20Buildings%20Challenge%20Learning%20Foundation%20Models%20for%20Real-World%20Optimization%20at%20Scale.pdf#page=6)
+
+### Five-month simulator panel calibrated against the public scores
+
+The [frozen manifest](dispatch_experiments/public_proxy/panel.json) uses five 8,640-step, seed-42 episodes, one per shipped station. Calibration used RecoveryFloor, HotCD and V2Safe_CleanDrift. With five distinct layouts, at least one generated layout and 15–25% weights, the least-squares search found no qualifying exact match. With at least four layouts, one generated layout and 5–35% weights, at least 57 panels matched all three scores. The saved panel minimizes squared distance from equal 20% weights among these 57 solutions. The weights are synthetic. They are unsuitable as estimates of hidden weather frequencies.
+
+The three prespecified checks are the original HeatBalance dispatch (equivalent removal of duplicate coil-grid choices), literal TripleCombinedV2 (0.20 warm-margin reduction), and HE_CleanDrift reconstructed from the CleanDrift occupancy mixin and HeatingEconomy. Historical notes attach 0.00949 to TripleCombinedV2Safe as well. All three checks use the identical frozen case weights. [Runner](dispatch_experiments/public_proxy.py) · [Full-month outputs and result summary](dispatch_experiments/public_proxy/)
+
+A separate linear-programming check allowed arbitrary nonnegative weights on all 34 cached months and half a displayed digit of error on each of the three calibration scores. The feasible score for TripleCombinedV2Safe ranges from 0.00929358 to 0.00946851. The historical 0.00949 for Safe lies beyond this range. HeatingEconomy spans 0.00932916 to 0.00950134. These bounds apply to those specific controller versions and available cases. [Score bounds](dispatch_experiments/public_proxy/cached_pool_bounds.json)
+
+## Use HotCD when the first outdoor reading exceeds the occupied cooling limit
+
+For the separate seven-month retrospective fit, add building 1/Phoenix 5 and building 7/Denver 5 to the five frozen months above. Phoenix 5 had the largest archived V2Safe–CleanDrift score gap among the 30 shipped months. Denver 5 had a HotCD regression versus CleanDrift. These two months were selected after HE_CleanDrift lost to literal TripleCombinedV2 on Atlanta 8 and Fairbanks 8. They are excluded from the three-controller blind comparison. Reuse previously completed 8,640-step, seed-42 scores and simulate only the three missing controllers on each month.
+
+CleanDriftHotStart selects once from the first live observation and keeps that controller for the month. First actions were checked on all 30 official and five generated layouts. On the training panel it selected HotCD on 9 cases and RecoveryFloor v1 on 21. The selected parents' 8,640-step rollouts give exact scores. It won all 9 changed cases, but mean score improved only 0.115% over v1 (0.00650502 vs 0.00651250), total occupied discomfort rose 4.79% (75.47 vs 72.02 person-degree-hours) and outside time rose 39.07% (1269.75 vs 913.00 person-hours). No generated layout selected HotCD. Retain v1. [Matched results](dispatch_experiments/staged_cleandrift_results/CleanDriftHotStart_vs_CleanDriftRecoveryFloor_training_8640.json).
+
+## RecoveryFloor ordinary openings, learned departures and return-air correction
+
+Full-month kit comparisons on the official manifest. Percent changes are relative to frozen v1 on each experiment's matched cases.
+
+| Experiment | Coverage | Mean score | Occupied degree-hours | Outside person-hours | Decision |
+| --- | --- | ---: | ---: | ---: | --- |
+| CleanDriftFrozenStarts, restore original warm-up on any severe-cold opening | 30, three active cases | +0.120% | −3.00% | +0.64% | All three active cases cost more. |
+| CleanDriftOpeningMiss, restrict ordinary early warm-up to air handlers with a missed prior sampled opening | 30, three active cases | +0.029% | −1.61% | −0.80% | Keep the long-closure rule. Only Fairbanks building 2 improved score and its severity rose. |
+| CleanDriftLearnedDeparture, learn HVAC heat residuals before releasing rooms | 6 | +0.384% | +19.98% | +6.15% | Also compared to its own original CleanDrift parent. It won 6/6 on score but pooled severity rose 7.45%. |
+| CleanDriftReturnAir, reconstruct recirculated heat and valve heat using delayed room observations in the occupancy residual | 3 | −0.060% | +2.25% | +2.73% | Fairbanks 8 and Denver 7 increased severity. Phoenix 4 tied. |
+
+[Follow-up results and controller descriptions](CLEANDRIFT_STAGED_EVALUATION.md#follow-up-experiments-against-the-frozen-v1) · [Raw comparisons](dispatch_experiments/staged_cleandrift_results/)
+
+## RecoveryFloor v1 generated-layout evaluation complete
+
+All five layout–weather pairs ran for 8,640 steps at seed 42. Versus original CleanDrift the mean score fell 0.496% to 0.01169550, with two wins. Occupied degree-hours rose 10.95% and outside person-hours rose 14.30%. Singapore layout 1337 contributed 83.84% of the increase in severity. At 06:50 on 21 February room 38 reached 3.66 K above the upper limit, versus 2.55 K under original CleanDrift. On the generated Fairbanks case both ordinary-opening variants scored worse than frozen v1, and HotStart selected v1 on all five layouts. The official and generated panels for this batch are complete. Retain the frozen v1 notebook. [Weather breakdown and matched results](CLEANDRIFT_STAGED_EVALUATION.md#transfer-to-five-generated-buildings).
+
+
+## Full 30-Day (`8640`-Step) 4-Case Stress Test of `V2CD_UnifiedV2` vs `V2Safe_CleanDrift` (`LB 0.00928`)
+
+Tested `V2CD_UnifiedV2` (`WinterSense + PerZoneLeadSafe + PumpSafeDeepRelease + LearnedDepAndArr`) on 4 high-signal 30-day (`8640`-step, `seed 42`, `guarded = 0`, `--workers 4`) scenarios via `cold_shoulder_experiments.py` (outputs in `combined_results/<case>/8640/V2CD_UnifiedV2.json`):
+
+| Case (`8640` steps) | `V2Safe_CleanDrift` | `V2Safe_HotCD_Final` | `V2CD_PerZone` | **`V2CD_UnifiedV2`** (vs `V2CD`) |
+| :--- | ---: | ---: | ---: | ---: |
+| **OOD `rand_1457/fairbanks_8`** | `0.027468` (`PDH 33.07`) | `0.027121` (`+1.26%`, `33.69`) | `0.026816` (`+2.37%`, `47.75`) | **`0.026630`** (**`+3.05%`**, `37.90`, `G 2167.3 vs 2247.4`!) |
+| **`building_train_7/denver_5`** | `0.003999` (`PDH 3.10`) | `0.004078` (`-1.99%`, `12.87`) | `0.003990` (`+0.23%`, `3.03`) | **`0.003850`** (**`+3.71%`**, `0.85`, `E 891.2 vs 919.0`!) |
+| **`building_train_1/phoenix_5`** | `0.013822` (`PDH 0.86`) | `0.013757` (`+0.48%`, `0.93`) | `0.013834` (`-0.09%`, `1.32`) | **`0.013802`** (`+0.15%`, `0.93`, `OutPH 5.1 < 5.5`!) |
+| `building_train_1/fairbanks_1` | `0.041670` (`PDH 40.82`) | `0.041432` (`+0.57%`, `36.61`) | `0.041546` (`+0.30%`, `37.90`) | `0.041715` (`-0.11%`, **`PDH 62.93`**, `Reg -7.62`, though `G 3189.6 < 3206.8` & `E 322.3 < 334.6`) |
+| **4-Case Total** | `0.021740` (`PDH 77.84`) | `0.021597` (`+0.66%`, `84.10`) | `0.021546` (`+0.89%`, `90.00`) | **`0.021499`** (**`+1.10%` agg / `+1.70%` avg**, `3/4`, `PDH 102.61`) |
+
+- **Next step (`task-2067`):** Pinpoint the exact cause of `fairbanks_1`'s `+25 PDH` (`Reg -7.62` vs `-3.71`) by comparing `V2CD_UnifiedV1` (no `LearnedDepAndArr`) and tracing `V2CD_UnifiedV2` PDH by day/bucket/room on 2 workers. Fixing that single hole pushes `fairbanks_1` to `~+1.0%` and lifts the 4-case average over `+2.0%`.
+
+
+### `task-2067` Root-Cause Isolation on `building_train_1/fairbanks_1` (`8640` Steps, `seed 42`, `guarded = 0`)
+
+- **`V2CD_UnifiedV1` (NO `LearnedDepAndArrMixin`) on `building_train_1/fairbanks_1`:**
+  - `reward = -358.7013` (`score = 0.041516`, **`+0.37%` vs `V2Safe_CleanDrift`** `0.041670`), **`PDH = 36.84`** (`< V2CD 40.82` & `< V2Safe 37.35`), `E = 322.0` (`-12.6 kWh` vs `V2CD_PerZone`), `G = 3197.4`, `Reg = -3.488` (saved in `combined_results/building_train_1/fairbanks_1/8640/V2CD_UnifiedV1.json`).
+- **Exact `V2CD_UnifiedV2` `PDH = 62.93` Breakdown on `fairbanks_1`:**
+  - By bucket: `morning_6_9 = 27.02`, **`aft_extra_rls = 26.61`**, `midday_9_13 = 8.83`, `aft_unrel = 0.48`.
+  - **100% of the `+26.09` extra PDH came from `aft_extra_rls` on a single room (`room_11`, `25.91 PDH` across Jan 6 / Jan 12 / Jan 13, dropping to `290.04 K` under `EXTRA_COLD_K = 3.0 K`), costing `-4.13` extra regret for only `-7.8 kWh` gas saved.**
+  - **Fix:** Drop unguarded `3.0 K` cold RLS releases (keep `V2CD_UnifiedV1`'s clean `WinterSense + PerZoneLeadSafe + PumpSafeDeepRelease` core, where `fairbanks_1` already achieves `PDH 36.84` and `+0.37%` win), and move forward to testing high-ceiling all-weather energy levers (`(s, S)` Deadband Band-Cycling, Exact Flow-Preserving Grid + Pump Cost, and Late-Charge Per-Zone Optimal Start) required to break `0.008xx` (`+3.125%+`).
+
+
+### 5-Day (`1440`-Step) 6-Case All-Climate Screen: `V2CD_UnifiedV1`, `BandCycle` (1-step), `FlowOpt`, `OptStart`, `All3` vs `V2Safe_CleanDrift` (`0.00928`)
+
+Screened 6 cases across all 5 weather stations (`fairbanks_1`, `fairbanks_2`, `phoenix_5`, `singapore_8`, `denver_5`, `atlanta_2`; `1440` steps, `seed 42`, `guarded = 0`, `--workers 4`; `task-2127`, outputs in `combined_results/<case>/1440/`):
+
+| Policy (6 Cases × 1,440 Steps) | Total Reward | vs `V2CD` (agg / avg, W/6) | Total PDH | `fairbanks_1` | `fairbanks_2` | `phoenix_5` | `singapore_8` | `denver_5` | `atlanta_2` |
+| :--- | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `V2Safe_CleanDrift` (baseline) | `-116.3610` | `0.00%` | `5.05` | `-58.2938` | `-25.2651` | `-18.8064` | `-10.3914` | `-2.5369` | `-1.0674` |
+| **`V2CD_UnifiedV1`** | **`-113.9142`** | **`+2.10%`** (`-0.78%`, `5/6`) | `8.53` | **`+4.03%`** | **`+1.30%`** | `+0.13%` | `+0.07%` | `-10.34%` | `+0.12%` |
+| `V2CD_BandCycle` *(1-step)* | `-113.9161` | `+2.10%` (`-0.81%`, `4/6`) | `8.53` | `+4.03%` | `+1.30%` | `+0.13%` | `+0.07%` | `-10.33%` | `-0.07%` |
+| `V2CD_FlowOpt` | `-114.6065` | `+1.51%` (`+0.38%`, `5/6`) | `8.41` | `+2.58%` | `+1.04%` | `+0.12%` | `+0.07%` | `-1.61%` | `+0.09%` |
+| `V2CD_OptStart` | `-114.9995` | `+1.17%` (`-0.10%`, `3/6`) | `10.00` | `+2.71%` | `-0.74%` | `+0.13%` | `+0.07%` | `-2.11%` | `-0.69%` |
+| `V2CD_All3` | `-115.1044` | `+1.08%` (`-0.29%`, `3/6`) | `10.19` | `+2.82%` | `-1.40%` | `+0.12%` | `+0.07%` | `-2.06%` | `-1.28%` |
+
+- **3 Critical Diagnostic Findings:**
+  1. **1-step `BandCycle` triggered 0 times** on `fairbanks_1/2`, `phoenix_5`, `singapore_8` because the floor-slab coupling (`tau = 7.5 min`) pulls air back in 1–2 steps after a 1-step pulse (`coast < min_coast`). Multi-step hysteresis `(s, S)` charging (keeping AHU ON at low pressure until slab + air reach target, then OFF until boundary) must be tested directly.
+  2. **`PerZoneLeadSafeMixin` bug caught on `denver_5` (`-10.34%`):** `lead_z = clip(..., LEAD_MIN_HOURS=0.5, max_h)` set `wake = True` even for zones with `gap_z == 0.0`, waking warm rooms at `05:30`. Adding `(gap_z > 0.0)` in `OptStart` immediately recovered `+8.2%` on `denver_5`.
+  3. **`fairbanks_1` 5d (`+4.03%`) vs 30d (`+0.37%`) discrepancy:** `V2CD_UnifiedV1` gained `+4.03%` (`~24` gas) in Days 1–5 yet ended 30d with only `-9.4` gas and `+19.9` higher electricity (`322.0 vs 302.1`), meaning it gave back `~15` gas + `20` elec on Days 6–30! Next step: directly probe (A) true multi-step `(s, S)` hysteresis band-cycling across all 5 climates, and (B) why `UnifiedV1` gave back its `+4.03%` gain on `fairbanks_1` Days 6–30.
+
+
+### `task-2146` Multi-Step `(s, S)` Hysteresis Band-Cycling Disproof & `fairbanks_1` Day-by-Day 30d Audit
+
+Ran 2-worker probe (`scratch/probe_008xx_levers.py`, `seed 42`, `guarded = 0`):
+
+1. **Multi-Step `(s, S)` Hysteresis Band-Cycling (5d = `1,440` steps across all 5 climates) — DECISIVELY DISPROVEN (DO NOT RETRY):**
+   - `Hyst_1.5K_grad` vs `V2Safe_CleanDrift`: `phoenix_5 -20.15%`, `singapore_8 -20.70%`, `atlanta_2 -135.81%`, `denver_5 -62.07%`, `fairbanks_1 -4.99%` (`PDH 8.32`).
+   - `Hyst_2.2K_fast` vs `V2Safe_CleanDrift`: `phoenix_5 -33.45%`, `singapore_8 -35.89%`, `atlanta_2 -356.59%`, `denver_5 -93.69%`, `fairbanks_1 -6.97%` (`PDH 15.92`).
+   - **Physics verdict:** Charging floor-slab thermal mass deeper inside `[294, 297] K` increases wall conduction and wastes stored slab energy at `19:00` closing (`~+13.5%` electricity per Kelvin inward on Phoenix/Singapore). Hovering right at the cheapest edge of `[294, 297] K` is thermodynamically optimal during steady state.
+2. **30-Day Day-by-Day Audit of `V2CD_UnifiedV1` vs `V2Safe_CleanDrift` on `building_train_1/fairbanks_1` — SMOKING GUN CAUGHT:**
+   - `V2CD_UnifiedV1`'s `+4.03%` 5-day gain was an endpoint artifact (`1,440` steps ends at `Fri 06:00` before Friday daytime pays the slab-warming catch-up bill!).
+   - On Weeks 2 & 3 (`Days 8–20`), `PerZoneLead` **lost `-1.10` reward** (`dE = +11.38`, `dG = +7.57`) because leaving warm/interior zones at `idle_low = 282 K` while cold perimeter zones on the **same running AHU** ran at high pressure blasted freezing `280 K` air into sleeping zones at `damper = 0.10`, chilling their slabs and triggering a `06:00–10:00` pump/fan slam (`PumpBar 5.06 -> 5.59`, `dE = +3.95` on Day 6, `+19.9 kWh` total).
+   - **Fix:** Use **AHU-level** morning lead (`PerAHULead`, where an AHU stays completely `OFF` until its coldest zone needs to wake, and once `ON` all zones on that AHU warm smoothly together) instead of intra-AHU `PerZoneLead`, plus require `gap > 0` so warm rooms never wake at `05:30`.
+
+
+### `task-2162` 5-Climate Headroom & Ceiling Audit (`1440` Steps, `seed 42`, `guarded = 0`)
+
+Measured exact remaining ceilings across all 5 climates (`fairbanks_1/2`, `phoenix_5`, `singapore_8`, `denver_5`, `atlanta_2`; `scratch/headroom_ceiling_audit.py`, 2 workers) vs `V2Safe_CleanDrift` (`LB 0.00928`):
+
+| Candidate / Ceiling Probe (6 Cases × 1,440 Steps) | Total Reward | vs `V2CD` (agg / avg) | PDH | `fb_1` | `fb_2` | `phx_5` | `sg_8` | `den_5` | `atl_2` |
+| :--- | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `V2Safe_CleanDrift` (baseline) | `-116.3610` | `0.00%` | `5.05` | `-58.294` | `-25.265` | `-18.806` | `-10.391` | `-2.537` | `-1.067` |
+| **`Base_PerAHU_Hot`** *(causal, clean 6/6 sweep!)* | **`-113.9421`** | **`+2.08%` / `+1.07%`** | `7.60` | **`+3.54%`** | **`+0.77%`** | **`+0.56%`** | **`+0.34%`** | **`+0.56%`** | **`+0.66%`** |
+| `TightMargin_02` *(0.015 + 1.0·noise)* | `-114.0021` | `+2.03%` / `+0.05%` | `25.53` | **`+4.00%`** | `+0.26%` | `+0.45%` | `+0.23%` | `-6.60%` | **`+1.94%`** |
+| `FreeNightFlush` / `ClosingCoast20` | `-113.9421` | `+2.08%` / `+1.07%` | `7.60` | tie | tie | tie | tie | tie | tie |
+| **`Oracle_Aft_Deep`** *(13:00–19:00 true empty, 8K/10K)* | **`-112.0741`** | **`+3.68%` / `+3.46%`** | `12.11` | **`+4.80%`** | **`+2.79%`** | **`+2.04%`** | **`+1.92%`** | **`+7.09%`** | **`+2.11%`** |
+| `Oracle_All_Deep` *(06:00–19:00 1-step-lagged)* | `-126.9206` | `-9.07%` / `-14.52%` | `297.21` | `-4.86%` | `-9.93%` | `-15.39%` | `-14.76%` | `-23.16%` | `-19.04%` |
+
+- **Decisive Strategic Map for `0.008xx`:**
+  1. Morning empty-room setback (`06:00–12:59`) is strictly impossible even with a 1-step oracle (`-9.07%`, `PDH 297.2`).
+  2. `Base_PerAHU_Hot` already sweeps `6/6` across all 5 climates (`+2.08%` agg / `+1.07%` avg on 5d), fixing both `denver_5` (`-10.34% -> +0.56%`) and `fairbanks_1`'s intra-AHU chilling bug.
+  3. **The `+2.39%` avg uncaptured `Oracle_Aft_Deep` prize (`13:00–19:00` across ALL 5 climates: `+1.26%` `fb_1`, `+2.02%` `fb_2`, `+1.48%` `phx_5`, `+1.58%` `sg_8`, `+6.53%` `den_5`, `+1.45%` `atl_2`) is the primary structural bridge from `Base_PerAHU_Hot` into `0.008xx` (`+3.5%+`)!**
+
+
+### `task-2191` 5-Day 6-Case Screen of `V2CD_PerAHU_Hot`, `V2CD_CleanMax`, `V2CD_ArrMax`, `V2CD_ArrPart` vs `V2Safe_CleanDrift`
+
+Screened on 6 cases across all 5 climates (`1,440` steps, `seed 42`, `guarded = 0`, `--workers 4`; outputs in `combined_results/<case>/1440/`):
+
+| Policy (6 Cases × 1,440 Steps) | Total Reward | vs `V2CD` (agg / avg, W/6) | PDH | `fb_1` | `fb_2` | `phx_5` | `sg_8` | `den_5` | `atl_2` |
+| :--- | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `V2Safe_CleanDrift` (baseline) | `-116.3610` | `0.00%` | `5.05` | `-58.294` | `-25.265` | `-18.806` | `-10.391` | `-2.537` | `-1.067` |
+| **`V2CD_PerAHU_Hot`** | **`-113.9421`** | **`+2.08%` / `+1.07%` (`6/6`)** | **`7.60`** | **`+3.54%`** | **`+0.77%`** | **`+0.56%`** | **`+0.34%`** | `+0.56%` | `+0.66%` |
+| `V2CD_CleanMax` (`+` ColdEarnedMargin) | `-114.0469` | `+1.99%` / `+1.07%` (`6/6`) | `9.00` | `+3.40%` | `+0.66%` | `+0.56%` | `+0.34%` | `+0.59%` | `+0.85%` |
+| `V2CD_ArrMax` / `V2CD_ArrPart` | `-114.0466` | `+1.99%` / `+1.07%` (`6/6`) | `9.00` | `+3.40%` | `+0.66%` | `+0.56%` | `+0.34%` | `+0.59%` | `+0.87%` |
+
+- **Diagnostic takeaway:** `Cold_EarnedMargin` slightly hurt `fairbanks_1/2` (`PDH 7.60 -> 9.00`); `V2CD_ArrMax` tied `V2CD_CleanMax` on 5/6 cases (only unlocked on `atlanta_2`) — diagnosing exact `sumA`, `u_tot`, `u_rem`, and `arr_day_off` counts in `task-2201`.
+
+
+### `task-2218` Full 30-Day (`8640`-Step) 6-Case All-Climate + OOD Showdown: `V2CD_PerAHU_Hot` & `V2CD_Super` vs `V2Safe_CleanDrift` (`0.00928`)
+
+Evaluated both hole-fixed unified candidates across all 5 weather stations + unseen OOD (`51,840` steps each, `seed 42`, `guarded = 0`, `--workers 4`; outputs saved in `combined_results/<case>/8640/V2CD_{PerAHU_Hot,Super}.json`):
+
+| Case (`8,640` Steps, Seed 42) | `V2Safe_CleanDrift` (`0.00928`) | `V2Safe_HotCD_Final` (`0.00928`) | `V2CD_PerAHU_Hot` | **`V2CD_Super`** (vs `V2CD` / PDH) |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_train_1/fairbanks_1` | `-360.0250` (`40.82`) | `-357.9710` (`+0.57%`) | `-359.1412` (`+0.25%`, `44.04`) | `-358.9807` (`+0.29%`, `45.87`, `E 319.7`, `G 3185.8`, `Reg -5.69`) |
+| `building_train_2/fairbanks_2` | `-89.5916` (`42.41`) | `-87.8009` (`+2.00%`) | `-86.0437` (`+3.96%`, `10.55`) | **`-85.9453`** (**`+4.07%`**, `12.80`) |
+| **OOD `rand_1457/fairbanks_8`** | `-237.3214` (`33.07`) | `-234.3267` (`+1.26%`) | `-234.1882` (`+1.32%`, `35.27`) | **`-232.4553`** (**`+2.05%`**, `35.18`) |
+| `building_train_7/denver_5` | `-34.5486` (`3.10`) | `-35.2371` (`-1.99%`) | `-33.6563` (`+2.58%`, `1.98`) | **`-32.9837`** (**`+4.53%`**, **`1.98`**) |
+| `building_train_1/phoenix_5` | `-119.4251` (`0.86`) | `-118.8571` (`+0.48%`) | `-119.1808` (`+0.20%`, `0.93`) | **`-118.8921`** (**`+0.45%`**, **`0.84`**) |
+| `building_train_1/singapore_8` | `-52.2710` (`0.01`) | `-51.9407` (`+0.63%`) | `-51.9819` (`+0.55%`, `0.19`) | **`-51.9502`** (**`+0.61%`**, `0.19`) |
+| **6-Case Total** | `-893.1827` (`120.26`) | `-886.1335` (`+0.79%`, `5/6`) | `-884.1920` (`+1.01%`, `6/6`, `92.97`) | **`-881.2073`** (**`+1.34%` agg / `+2.00%` avg, `6/6`**, `PDH 96.87`) |
+
+- **Key Result:** **`V2CD_Super` swept `6/6` vs BOTH `V2Safe_CleanDrift` (`+1.34%` agg / `+2.00%` avg, `-19.5%` lower PDH) AND `V2CD_PerAHU_Hot` (`6/6`), hitting `+4.53%` on `denver_5`, `+4.07%` on `fairbanks_2`, `+2.05%` on OOD `rand_1457/fairbanks_8`, `+0.61%` on `singapore_8`, and `+0.45%` (`PDH 0.84 < 0.86`) on `phoenix_5`!**
+- **Remaining hole to fix on `fairbanks_1`:** `V2CD_Super` had `Reg = -5.69` (`PDH 45.87`) vs `CleanDriftRecoveryFloor`'s `Reg = -3.71` (`PDH 38.94`, `reward -357.29 +0.76%`), costing `~1.7` reward on `fairbanks_1` alone. Auditing exact cause right now.
+
+
+### `task-2257` Full 30-Day (`8640`-Step) 4-Case Check of `V2CD_SuperV2` vs `V2Safe_CleanDrift` (`0.00928`)
+
+Tested `V2CD_SuperV2` (`0.40/0.94` AHU lead + `1.0 h` empty confirm + full `18:35` `310 K` boiler tank drain + stationary `gain0` RLS + `10 K` warm release + `HotOpt` + `FlowResetIdleFix`; `--workers 4`, `seed 42`, `guarded = 0`; outputs in `combined_results/<case>/8640/V2CD_SuperV2.json`):
+
+| Case (`8,640` Steps) | `V2Safe_CleanDrift` (`0.00928`) | `CleanDriftRecoveryFloor` | `V2CD_Super` | **`V2CD_SuperV2`** (vs `V2CD` / PDH) |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_train_1/fairbanks_1` | `-360.0250` (`40.82`) | **`-357.2853`** (`+0.76%`, `38.94`) | `-358.9807` (`+0.29%`, `45.87`) | `-358.7252` (`+0.36%`, `47.14`) |
+| `building_train_2/fairbanks_2` | `-89.5916` (`42.41`) | `-86.03` (`+3.98%`, `8.80`) | **`-85.9453`** (`+4.07%`, `12.80`) | `-86.7071` (`+3.22%`, `25.97`) |
+| **OOD `rand_1457/fairbanks_8`** | `-237.3214` (`33.07`) | `-233.66` (`+1.54%`, `37.00`) | `-232.4553` (`+2.05%`, `35.18`) | **`-229.5838`** (**`+3.26%`!!**, **`34.69`**) |
+| `building_train_7/denver_5` | `-34.5486` (`3.10`) | `-33.62` (`+2.68%`, `0.79`) | **`-32.9837`** (`+4.53%`, `1.98`) | `-33.0691` (`+4.28%`, `2.03`) |
+| **4-Case Total** | `-721.4867` (`119.40`) | `-710.60` (`+1.51%`, `85.53`) | `-710.3650` (`+1.54%`, `95.83`) | **`-708.0852`** (**`+1.86%` agg / `+2.78%` avg, `4/4`**, `PDH 109.82`) |
+
+- **Massive OOD breakthrough:** `V2CD_SuperV2` hit **`+3.26%`** on unseen OOD `rand_1457/fairbanks_8` (`-229.58` vs `-237.32`, `PDH 34.69 < 37.00`), lifting 4-case mean gain to **`+2.78%`** (`+1.86%` agg, `4/4`).
+- **Two standing holes to audit & fix (`fairbanks_1` `Reg -5.69 vs -3.71`, `fairbanks_2` `PDH 25.97 vs 8.80`):** Running side-by-side step divergence check against `CleanDriftRecoveryFloor` right now.
+
+
+### `task-2281` Full 30-Day (`8640`-Step) 4-Case Verification of `V2CD_SuperV3` vs `V2Safe_CleanDrift` (`0.00928`) & `CleanDriftRecoveryFloor`
+
+Fixed both bugs isolated in `task-2270` (`wait > 0.30` before skipping `gap_a <= 0` so pre-heated freezing AHUs don't shut off at `05:55`, and bounded `g_eff` + quiet-coil `coil <= 50 W, |d_coil| <= 15 W` gate for RLS) in `V2CD_SuperV3` (`cold_shoulder_experiments.py`, `--workers 4`, `seed 42`, `guarded = 0`; outputs in `combined_results/<case>/8640/V2CD_SuperV3.json`):
+
+| Case (`8,640` Steps) | `V2Safe_CleanDrift` (`0.00928`) | `V2Safe_HotCD_Final` (`0.00928`) | `CleanDriftRecoveryFloor` | **`V2CD_SuperV3`** (vs `V2CD` / PDH) |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_train_1/fairbanks_1` | `-360.0250` (`40.82`) | `-357.9710` (`+0.57%`, `36.61`) | `-357.2853` (`+0.76%`, `38.94`) | **`-357.1135`** (**`+0.81%`**, **`PDH 36.50`**) |
+| `building_train_2/fairbanks_2` | `-89.5916` (`42.41`) | `-87.8009` (`+2.00%`, `5.71`) | `-86.03` (`+3.98%`, `8.80`) | **`-85.9002`** (**`+4.12%`**, **`PDH 8.88`**) |
+| **OOD `rand_1457/fairbanks_8`** | `-237.3214` (`33.07`) | `-234.3267` (`+1.26%`, `33.69`) | `-233.66` (`+1.54%`, `37.00`) | **`-232.8586`** (**`+1.88%`**, **`PDH 35.72`**) |
+| `building_train_7/denver_5` | `-34.5486` (`3.10`) | `-35.2371` (`-1.99%`, `12.87`) | `-33.62` (`+2.68%`, `0.79`) | **`-32.9781`** (**`+4.55%`**, **`PDH 2.00`**) |
+| **4-Case Total** | `-721.4867` (`119.40`) | `-715.3357` (`+0.85%`, `88.88`) | `-710.60` (`+1.51%`, `85.53`) | **`-708.8504`** (**`+1.75%` agg / `+2.84%` avg, `4/4`**, **`PDH 83.10`**) |
+
+- **Verdict:** **`V2CD_SuperV3` beats `V2Safe_CleanDrift`, `V2Safe_HotCD_Final`, AND `CleanDriftRecoveryFloor` `4/4` on score while achieving the lowest total PDH (`83.10` vs `119.40` V2CD / `85.53` CRF).** Promoting to broad 15-scenario all-weather + all-4-OOD 30-day validation (`--workers 4`).
+
+
+### `task-2294` Broad 15-Scenario All-Weather + All-4-OOD Full 30-Day (`8640`-Step) Validation & Kaggle Submission Notebook Verification (`V2CD_SuperV3`)
+
+Completed full 30-day (`8,640` steps × `15` scenarios = `129,600` steps, `seed 42`, `guarded = 0` on every run) evaluation of unified champion **`V2CD_SuperV3`** (`cold_shoulder_experiments.py`; cached in `dispatch_experiments/combined_results/<case>/8640/V2CD_SuperV3.json`) against `V2Safe_CleanDrift` (`LB 0.00928`, `cleandrift_a5d_month/` + `combined_results/`), `V2Safe_HotCD_Final` (`LB 0.00928`, `combined_results/`), `CleanDriftRecoveryFloor` (`staged_cleandrift_results/`), and `HeatingEconomy` (`LB 0.00949`, `combined_results/`).
+
+#### Regime & Overall Summary (`8,640` Steps per Case, `seed 42`, `guarded = 0`)
+
+| Regime (N) | `V2Safe_CleanDrift` (`0.00928`) | `V2Safe_HotCD_Final` (`0.00928`) | `CleanDriftRecoveryFloor` | **`V2CD_SuperV3`** | `SV3` vs `V2CD` (agg / avg, W/N) | `SV3` vs `CRF` (W/N) | `SV3` vs `HE` (agg / avg) | `PDH` (`SV3` / `V2CD` / `CRF`) |
+| :--- | ---: | ---: | ---: | ---: | :---: | :---: | :---: | :---: |
+| **Cold (4)** | `-861.1221` | `-854.5216` | `-850.7812` | **`-849.6156`** | **`+1.34%` / `+1.77%` (`4/4`)** | **`4/4`** | `+1.86%` / `+2.07%` | **`83.71`** / `119.82` / `87.37` |
+| **Hot (5)** | `-306.0980` | `-302.2168` | `-303.1762` | **`-301.6019`** | **`+1.47%` / `+1.68%` (`5/5`)** | **`5/5`** | `+2.80%` / `+4.51%` | **`5.25`** / `43.81` / `2.38` |
+| **Mild/Shoulder (4)** | `-195.6768` | `-196.3858` | `-194.3495` | **`-193.2503`** | **`+1.24%` / `+1.56%` (`3/4`)** | **`4/4`** | `+3.45%` / `+3.94%` | **`4.60`** / `9.46` / `2.93` |
+| **Tropical (2)** | `-97.2739` | `-96.5182` | `-97.0208` | **`-96.6642`** | **`+0.63%` / `+0.64%` (`2/2`)** | **`2/2`** | `+1.37%` / `+1.37%` | `1.45` / `0.25` / `0.30` |
+| **Unseen OOD (4)** | `-384.2579` | `-381.1065` | `-380.5458` | **`-378.7345`** | **`+1.44%` / `+1.20%` (`3/4`)** | **`4/4`** | `+3.13%` / `+3.50%` | `37.39` / `33.84` / `37.82` |
+| **ALL 15 TOTAL** | `-1460.1708` (`0.011267`) | `-1449.6424` (`0.011186`) | `-1445.3277` (`0.011152`) | **`-1441.1319` (`0.011120`)** | **`+1.30%` / `+1.53%` (`14/15`)** | **`15/15` (`+0.29%` / `+0.57%`)** | **`+2.24%` / `+3.29%` (`15/15`)** | **`95.00`** / `173.35` / `92.98` |
+
+#### Per-Scenario Results (`8,640` Steps, Reward & PDH)
+
+| Regime | Case | `V2Safe_CleanDrift` | `V2Safe_HotCD_Final` | `CleanDriftRecoveryFloor` | **`V2CD_SuperV3`** | vs `V2CD` | vs `CRF` |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cold | `building_train_1/fairbanks_1` | `-360.0250` (`40.82`) | `-357.9710` (`36.61`) | `-357.2853` (`38.94`) | **`-357.1135` (`36.50`)** | `+0.81%` | `+0.05%` |
+| Cold | `building_train_2/fairbanks_2` | `-89.5916` (`42.41`) | `-87.8009` (`5.71`) | `-86.0294` (`8.80`) | **`-85.9002` (`8.88`)** | **`+4.12%`** | `+0.15%` |
+| Cold | `building_train_8/fairbanks_8` | `-174.1840` (`3.53`) | `-174.4230` (`2.91`) | `-173.8060` (`2.64`) | **`-173.7433` (`2.61`)** | `+0.25%` | `+0.04%` |
+| Cold/OOD | `random/building_rand_1457/fairbanks_8` | `-237.3214` (`33.07`) | `-234.3267` (`33.69`) | `-233.6605` (`37.00`) | **`-232.8586` (`35.72`)** | **`+1.88%`** | `+0.34%` |
+| Hot | `building_train_1/phoenix_5` | `-119.4251` (`0.86`) | `-118.8571` (`0.93`) | `-119.0427` (`0.91`) | **`-118.8921` (`0.84`)** | `+0.45%` | `+0.13%` |
+| Hot | `building_train_2/phoenix_6` | `-60.5908` (`15.77`) | `-60.1537` (`1.87`) | `-60.2870` (`0.75`) | **`-60.1990` (`2.76`)** | `+0.65%` | `+0.15%` |
+| Hot | `building_train_4/phoenix_8` | `-9.4139` (`0.22`) | `-9.2436` (`0.41`) | `-9.3947` (`0.24`) | **`-9.2729` (`0.37`)** | `+1.50%` | `+1.30%` |
+| Hot | `building_train_8/phoenix_4` | `-81.6067` (`26.86`) | `-79.0755` (`0.71`) | `-79.5153` (`0.41`) | **`-79.1629` (`0.64`)** | **`+2.99%`** | `+0.44%` |
+| Hot/OOD | `random/building_rand_6776/phoenix_7` | `-35.0616` (`0.09`) | `-34.8868` (`0.60`) | `-34.9366` (`0.08`) | **`-34.0749` (`0.63`)** | **`+2.81%`** | **`+2.47%`** |
+| Mild | `building_train_7/denver_5` | `-34.5486` (`3.10`) | `-35.2371` (`12.87`) | `-33.6235` (`0.79`) | **`-32.9781` (`2.00`)** | **`+4.55%`** | **`+1.92%`** |
+| Mild | `building_train_7/atlanta_8` | `-49.2533` (`5.68`) | `-49.2557` (`1.48`) | `-48.7772` (`1.40`) | **`-48.4711` (`1.56`)** | **`+1.59%`** | `+0.63%` |
+| Mild/OOD | `random/building_rand_5739/atlanta_4` | `-68.0936` (`0.67`) | `-68.0111` (`1.45`) | `-68.0954` (`0.73`) | **`-68.0064` (`0.70`)** | `+0.13%` | `+0.13%` |
+| Mild/OOD | `random/building_rand_7158/denver_5` | `-43.7813` (`0.02`) | `-43.8819` (`0.35`) | `-43.8534` (`0.01`) | `-43.7947` (`0.34`) | `-0.03%` | `+0.13%` |
+| Trop | `building_train_1/singapore_8` | `-52.2710` (`0.01`) | `-51.9407` (`0.19`) | `-52.2111` (`0.00`) | **`-52.0461` (`0.19`)** | `+0.43%` | `+0.32%` |
+| Trop | `building_train_5/singapore_4` | `-45.0029` (`0.24`) | `-44.5775` (`1.25`) | `-44.8097` (`0.29`) | **`-44.6181` (`1.25`)** | `+0.86%` | `+0.43%` |
+
+#### Kaggle Submission Notebook Verification (`3. Our Solutions/V2CD_SuperV3 - Kaggle submission.ipynb`)
+- **Gate 1 (Syntax & JSON):** Valid notebook JSON; all 5 code cells compile cleanly.
+- **Gate 2 (Exact Bit-for-Bit Parity vs `cold_shoulder_experiments.V2CD_SuperV3`, `seed 42`, `576` steps each = `1,728` steps):**
+  - `building_train_1/fairbanks_1`: `max_c_diff = 0.00e+00`, `max_d_diff = 0`, `guarded = 0`.
+  - `building_train_1/phoenix_5`: `max_c_diff = 0.00e+00`, `max_d_diff = 0`, `guarded = 0`.
+  - `building_train_7/denver_5`: `max_c_diff = 0.00e+00`, `max_d_diff = 0`, `guarded = 0`.
+- **Gate 3 (Kaggle Gateway & `PolicyAgent` Relay):**
+  - Multi-scenario `PolicyAgent` relay across `fairbanks_1`, `phoenix_5`, `denver_5` (`48` steps each): exact bounds/dtypes/resets, `guarded = 0`.
+  - Verbatim end-to-end execution via `dispatch_experiments/verify_kaggle_notebook.py "3. Our Solutions/V2CD_SuperV3 - Kaggle submission.ipynb" --steps 48`: valid `submission.parquet` (`building_train_1/atlanta_2`), finite reward, `guarded_steps = 0`.
+- **Verdict:** New unified submission champion **`V2CD_SuperV3`** beats `V2Safe_CleanDrift` (`14/15`, `+1.30%` agg / `+1.53%` avg, `-45.2%` lower PDH), sweeps `CleanDriftRecoveryFloor` (`15/15`, `+0.29%` agg / `+0.57%` avg), beats `V2Safe_HotCD_Final` (`+0.59%` agg / `+0.88%` avg), and delivers **`+1.44%` agg / `+1.20%` avg** across all 4 unseen OOD random buildings (nearly 3× stronger equal-weight OOD generalization than both `HotCD_Final` and `CleanDriftRecoveryFloor`).
+
+## Long-closure lead learning on frozen RecoveryFloor
+
+Two independent controls use the v1 controller, its existing six-hour limit and severe-cold safeguard. FirstArrivalRatio grades the global multiplier once at the first observed occupied step in the first hour after reopening. IndependentClosureRatio uses the global long-closure multiplier without the ordinary weekday multiplier. The latter retains handler-specific learning. The 30-day screen uses Fairbanks 1/building 1 and Atlanta 8/building 7, seed 42, 8,640 steps. Matching baseline scores exist. Baseline replays are needed for new measurements of first-two-hour occupied comfort, first observed arrivals and requested lead time on each long opening. Prior blanket caps, ordinary opening restoration and earlier cold ramps are recorded separately above. Status at launch: six replays pending. [Runner](dispatch_experiments/long_ratio_recovery.py) and [case records](dispatch_experiments/long_ratio_results/).
+
+
+### `task-2514` / `task-2527` / `task-2537` Exhaustive Physics Anatomy & 10-Direction Evaluation on Top of `V2CD_SuperV3` (Plus Official LB Anchor `CleanDriftRecoveryFloor = 0.00925`)
+
+- **User-reported official Kaggle LB update:** `CleanDriftRecoveryFloor` (`4. Submission/CleanDriftRecoveryFloor_v1.ipynb`) scored **`0.00925`** (`-0.00003` = `+0.32%` better than `V2Safe_CleanDrift` & `V2Safe_HotCD_Final` at `0.00928`; `+2.53%` over `HeatingEconomy` `0.00949`). Remaining gap to `<= 0.00899` is `~2.8%`.
+- **Exact Simulator Physics & Waste Anatomy of `V2CD_SuperV3` (`task-2514`, 6 climates × `1,440` steps, `seed 42`, `guarded = 0`, script `scratch/audit_energy_anatomy.py`):**
+  - Forced `30%` outdoor ventilation = `54.1%` (`fb1`), `58.0%` (`fb2`), `46.8%` (`den3`) of winter burner gas; `23.5%` (`phx5`), `12.9%` (`sg8`) of hot electricity. `80%–100%` of running AHU steps sit at `P <= 260 Pa` (`10.1%–10.9%` of total gas wasted on idle `0.10`-damper zones in `fb2`/`den3`).
+  - `Pre0-6` morning pre-heat = `18.6%` (`fb1`), `29.8%` (`fb2`), `19.4%` (`den3`) of total 5-day cost; `50.8–81.4 MJ/day` remained in boiler tank above `310 K` at `19:00`; simultaneous cooling+reheat = `51 kWh` gas (`2.2%`) on `den3` (`<= 30 kWh` elsewhere); true hourly `E/G` reward ratio = `1.88–2.34` (`2.05–2.28` occupied vs hardcoded `1.90`); `1 PDH` at `N <= 5` costs `~8.6×` more regret than at `N > 20`.
+  - **Remaining afternoon (`13:00–19:00`) empty-room conditioning ABOVE `V2CD_SuperV3`:** `UnrFull + UnrPart + UnrNev` still consumes **`6.9%–7.1%`** of Fairbanks gas (`UnrFull` alone = `4.6%–5.3%`!), **`6.1%–6.5%`** of Phoenix/Singapore elec (`UnrPart` = `4.1%–4.4%`, `UnrFull` = `2.0%–2.1%`), and **`16.4%`** of `denver_5` elec (`6.1%` full + `10.3%` never), plus `3.6%–8.9%` of elec ventilating already-released rooms.
+
+#### Closed-Loop 5-Day (`1,440`-Step) Evaluation of All 10 Open & Re-Opened Directions (`task-2527` + `task-2537`, 6 Climates, `seed 42`, `guarded = 0`; cached in `scratch/dir_eval_cache/`)
+
+Parent & comparison baseline: `V2CD_SuperV3` (`SV3_Base`: `TotRew = -113.7639`, `PDH = 0.83`, `OutPH = 46.2`).
+
+| Direction / Arm | Type | TotRew | Agg % vs `SV3` | Avg % vs `SV3` | W/6 | PDH | OutPH | `fb1` | `fb8` | `phx5` | `sg8` | `den5` | `den3` | Verdict |
+| :--- | :--- | ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `SV3_Base` (`V2CD_SuperV3`) | Baseline | `-113.7639` | `0.00%` | `0.00%` | — | `0.83` | `46.2` | `0.00%` | `0.00%` | `0.00%` | `0.00%` | `0.00%` | `0.00%` | Reference |
+| `D1_OracleAft_Clean` (`13:06+` true empty) | Oracle ceiling | `-114.4816` | `-0.63%` | `+0.44%` | `5/6` | `19.90` | `76.8` | **`+0.64%`** | `-7.82%`* | **`+1.39%`** | **`+1.59%`** | **`+6.16%`** | **`+0.71%`** | **#1 prize** (*`fb8` cold-slab morning carryover `12.19` PDH) |
+| **`D6_ExactWeightsAntiReheat`** | Causal (re-opened) | **`-113.7409`** | **`+0.02%`** | **`+0.07%`** | **`4/6`** | **`0.76`** | **`45.0`** | `+0.00%` | `-0.01%` | `+0.03%` | `-0.00%` | `+0.02%` | **`+0.35%`** | **Clean small win** (mixed shoulder + lower PDH) |
+| `D5_DynamicTankDrain` | Causal | `-113.7591` | `+0.00%` | `+0.00%` | `1/6` | `0.83` | `46.2` | `0.00%` | `+0.03%` | `0.00%` | `0.00%` | `0.00%` | `-0.01%` | Neutral (`18:35` near-optimal) |
+| `D2_InvNOccRisk` (`1/N` comfort weight) | Causal (new) | `-113.7668` | `-0.00%` | `-0.01%` | `2/6` | `1.09` | `52.1` | `-0.15%` | **`+0.43%`** | `-0.02%` | `-0.01%` | `-0.49%` | `+0.18%` | Mixed (disabling `Hot_WarmMargin` at `N<=12` hurt `den5`) |
+| `D4_LateConvexPreheat` | Causal (re-opened) | `-113.7841` | `-0.02%` | `+0.05%` | `2/6` | `0.84` | `44.6` | `-0.06%` | `-0.00%` | `0.00%` | `0.00%` | `+0.01%` | **`+0.33%`** | Tiny mixed gain (`PerAHULead` near cold limit) |
+| `D1C_WinterRecallBoost` (2nd-diff coil RLS) | Causal | `-113.8764` | `-0.10%` | `+0.04%` | `1/6` | `1.11` | `46.6` | `-0.21%` | `-0.09%` | `0.00%` | `0.00%` | `0.00%` | **`+0.53%`** | Reject raw 1-step (winter FPs); needs multi-step persistence |
+| `D5B_EarlyTankDrain` (`<=75m` / `N<=0.4pk`) | Causal | `-113.9183` | `-0.14%` | `-0.05%` | `0/6` | `1.81` | `49.5` | `-0.26%` | `-0.03%` | `0.00%` | `0.00%` | `0.00%` | `-0.04%` | **Reject** (starves winter coils, `fb1 PDH 0.12->1.11`) |
+| `D7_NoHotWarmMargin` (ablation) | Ablation | `-113.9237` | `-0.14%` | `-0.49%` | `1/6` | `0.68` | `32.6` | `-0.00%` | `+0.06%` | `-0.44%` | `-0.27%` | `-2.06%` | `-0.20%` | **Keep `Hot_WarmMargin` in `SV3`** (`5/6` worse without it) |
+| `D3_MicroVentCycle` (`0.28K` low-P pulse) | Causal (re-opened) | `-115.0180` | `-1.10%` | `-2.75%` | `0/6` | `1.71` | `58.7` | `-0.49%` | `-1.14%` | `-1.38%` | `-0.77%` | `-8.88%` | `-3.87%` | **Permanently closed by physics** (`0/6` across all climates) |
+| `D1B_BayesJointOcc` (06–19 Bayes HMM) | Causal (re-opened) | `-132.5747` | `-16.53%` | `-63.10%` | `0/6` | `62.73` | `78.3` | `-5.70%` | `0.00%` | `-25.61%` | `-26.66%` | `-318.96%` | `-1.68%` | **Reject multiplicative morning-to-afternoon HMM** (compounding FP blowups) |
+
+Fairbanks 1 checkpoint: after the long closure ending 9 January, the baseline requested 360 minutes of preconditioning and reached a 4.07 K peak occupied excursion. Separating weekday learning shortened the window to 210 minutes, raised this peak to 5.73 K and increased month-long severity from 38.94 to 79.39 person-degree-hours. First-arrival grading left that peak unchanged. The next isolated test, ColdSeventhHour, retains v1 learning and permits up to one additional hour only when an outdoor sensor is at or below -15 C and an estimated room is more than 2 K below the heating limit during that extra hour. The risk gate latches until the six-hour window begins. Only the existing computed demand can start conditioning. Full-month replays launched on Fairbanks buildings 1, 2 and 8 with cached v1 comparisons. [Raw cases](dispatch_experiments/long_ratio_results/).

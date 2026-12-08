@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_8/phoenix_4",
+  "policy": "Controller",
+  "steps": 8640,
+  "reward": -79.07552994729713,
+  "score": 0.009152260410566796,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1584.337245553732,
+    "natural_gas_energy_cost": 0.008001325866644038,
+    "normalized_productivity_regret": -0.10593988546574451
+  },
+  "person_hours": 7888.7499999992815,
+  "outside_person_hours": 37.83333333333333,
+  "person_degree_hours": 0.7141901652018225,
+  "arm": "selective",
+  "proposed_broad_denied": [
+    [
+      12586,
+      0
+    ],
+    [
+      158,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "worst": 0.93072509765625
+}

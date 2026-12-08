@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_1/denver_7",
+  "policy": "Controller",
+  "steps": 8640,
+  "reward": -12.501756312307407,
+  "score": 0.0014469625361466906,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 113.38012249441817,
+    "natural_gas_energy_cost": 63.65435045419872,
+    "normalized_productivity_regret": -0.09554932161131546
+  },
+  "person_hours": 10167.500000000126,
+  "outside_person_hours": 33.41666666666667,
+  "person_degree_hours": 1.3197631835937498,
+  "arm": "coolnight",
+  "proposed_broad_denied": [
+    [
+      12427,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "worst": 0.19415283203125
+}
