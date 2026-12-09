@@ -1,0 +1,22 @@
+{
+  "scenario": "training/cases/building_961900/atlanta_blend_2",
+  "policy": "OverlapEconomizer",
+  "steps": 8640,
+  "reward": -29.143269066759785,
+  "score": 0.0033730635493934937,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 780.3221307895146,
+    "natural_gas_energy_cost": 0.674022332425011,
+    "normalized_productivity_regret": -0.011597860415406558
+  },
+  "person_hours": 5831.333333332887,
+  "outside_person_hours": 14.083333333333323,
+  "person_degree_hours": 0.13896687825520834,
+  "notebook_sha256": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+  "occupancy_sha256": "64b1b9b8be12e5490f98be874c61bd0985415d6c390de30f46825dffbdad664e",
+  "controller_counts": {
+    "economizer_steps": 55,
+    "airflow_refinements": 470
+  }
+}

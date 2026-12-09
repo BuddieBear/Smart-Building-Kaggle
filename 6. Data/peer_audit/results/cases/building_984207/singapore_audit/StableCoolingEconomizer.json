@@ -1,0 +1,22 @@
+{
+  "scenario": "cases/building_984207/singapore_audit",
+  "policy": "StableCoolingEconomizer",
+  "steps": 8640,
+  "reward": -59.165285663600116,
+  "score": 0.006847833988842606,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 807.3406516350806,
+    "natural_gas_energy_cost": 0.44433167233728454,
+    "normalized_productivity_regret": -0.0009938727548615134
+  },
+  "person_hours": 2196.5833333328583,
+  "outside_person_hours": 0.49999999999999994,
+  "person_degree_hours": 0.0034637451171874996,
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "42f55e8e10aa0a93cc7903f0b74b29231dd34178eac2b592f5d177c8c88f0401",
+  "controller_counts": {
+    "economizer_steps": 0,
+    "airflow_refinements": 1
+  }
+}

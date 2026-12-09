@@ -1,0 +1,19 @@
+{
+  "scenario": "cases/building_984207/denver_audit",
+  "policy": "V2CD_SuperV4c_C7",
+  "steps": 8640,
+  "reward": -11.515410869040352,
+  "score": 0.0013328021839167073,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 139.0013039825717,
+    "natural_gas_energy_cost": 5.0132338279654505,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 1977.9999999993186,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+  "occupancy_sha256": "e917a6934a6495752c1567da00cdf7b58585ef0b86e39a097c249239f6849be8",
+  "controller_counts": {}
+}

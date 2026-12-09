@@ -1,0 +1,19 @@
+{
+  "scenario": "validation/cases/building_972901/minneapolis_blend_2",
+  "policy": "V2CD_SuperV4c_C7_OverlapGuard",
+  "steps": 8640,
+  "reward": -19.018189864973465,
+  "score": 0.002201179382520077,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 509.42721829004586,
+    "natural_gas_energy_cost": 2.120517383897095,
+    "normalized_productivity_regret": -0.04430850786381768
+  },
+  "person_hours": 9717.08333333266,
+  "outside_person_hours": 50.083333333333364,
+  "person_degree_hours": 0.706891377766927,
+  "notebook_sha256": "4e4205d42c527ff42f3b44fdfaa2599add9c72e3a9fb13d342762c6c4e86ea7a",
+  "occupancy_sha256": "ba14c48fde0d7b4425b40128f7661b04bec0132f6cbf2ab09ce196e0bdf21713",
+  "controller_counts": {}
+}

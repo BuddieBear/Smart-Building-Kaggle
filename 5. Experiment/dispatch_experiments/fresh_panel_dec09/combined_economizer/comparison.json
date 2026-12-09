@@ -1,0 +1,240 @@
+{
+  "training": {
+    "means": {
+      "V2CD_SuperV4c_C7_OverlapGuard": {
+        "score": 0.00852850691406826,
+        "person_degree_hours": 357.5994440714518,
+        "outside_person_hours": 1136.1666666666679
+      },
+      "StableCoolingEconomizer": {
+        "score": 0.008535982855752668,
+        "person_degree_hours": 356.764170328776,
+        "outside_person_hours": 1123.0833333333342
+      },
+      "OverlapEconomizer": {
+        "score": 0.008518175018213526,
+        "person_degree_hours": 357.94606526692706,
+        "outside_person_hours": 1161.6666666666679
+      }
+    },
+    "all": {
+      "V2CD_SuperV4c_C7_OverlapGuard": {
+        "score_change_pct": -0.12114542391576862,
+        "wins": 20,
+        "ties": 12,
+        "losses": 4,
+        "worst_case": "training/cases/building_962200/phoenix_blend_2",
+        "worst_score_change_pct": 0.2531480446013518,
+        "building_change_pct": {
+          "building_961700": -0.22883116851616409,
+          "building_961800": -0.005720212397485313,
+          "building_961900": -0.17115309415266197,
+          "building_962000": -0.03244994052416187,
+          "building_962100": -0.2658308821818742,
+          "building_962200": -0.0673664984828714
+        },
+        "leave_one_building_out_pct": {
+          "building_961700": -0.08797360478765491,
+          "building_961800": -0.15391251144962506,
+          "building_961900": -0.1142639647395983,
+          "building_962000": -0.13319689864829115,
+          "building_962100": -0.1040175758230173,
+          "building_962200": -0.13433531563006124
+        }
+      },
+      "StableCoolingEconomizer": {
+        "score_change_pct": -0.20862082129349016,
+        "wins": 20,
+        "ties": 4,
+        "losses": 12,
+        "worst_case": "training/cases/building_962000/fairbanks_blend_2",
+        "worst_score_change_pct": 0.5704862127873159,
+        "building_change_pct": {
+          "building_961700": -0.1428296359952271,
+          "building_961800": -0.4044530666608167,
+          "building_961900": -0.1389629316065175,
+          "building_962000": -0.1910074926678468,
+          "building_962100": -0.07451274054145246,
+          "building_962200": -0.1919265265950122
+        },
+        "leave_one_building_out_pct": {
+          "building_961700": -0.22884131882450265,
+          "building_961800": -0.1528044728589517,
+          "building_961900": -0.21819324912954044,
+          "building_962000": -0.21101596159394292,
+          "building_962100": -0.22444702261635277,
+          "building_962200": -0.21271717873386636
+        }
+      }
+    },
+    "new_30": {
+      "V2CD_SuperV4c_C7_OverlapGuard": {
+        "score_change_pct": -0.11922292328951054,
+        "wins": 18,
+        "ties": 8,
+        "losses": 4,
+        "worst_case": "training/cases/building_962200/phoenix_blend_2",
+        "worst_score_change_pct": 0.2531480446013518,
+        "building_change_pct": {
+          "building_961700": -0.24074340754897355,
+          "building_961800": 0.009991918420023825,
+          "building_961900": -0.9090302884036583,
+          "building_962000": -0.03244994052416187,
+          "building_962100": -0.2658308821818742,
+          "building_962200": -0.0673664984828714
+        },
+        "leave_one_building_out_pct": {
+          "building_961700": -0.10306135981308728,
+          "building_961800": -0.16274515701292397,
+          "building_961900": -0.09289235739581636,
+          "building_962000": -0.13692674917839548,
+          "building_962100": -0.09336240121798643,
+          "building_962200": -0.1392896342488027
+        }
+      },
+      "StableCoolingEconomizer": {
+        "score_change_pct": -0.21466457462933858,
+        "wins": 16,
+        "ties": 4,
+        "losses": 10,
+        "worst_case": "training/cases/building_962000/fairbanks_blend_2",
+        "worst_score_change_pct": 0.5704862127873159,
+        "building_change_pct": {
+          "building_961700": -2.464835642499903e-05,
+          "building_961800": -0.4699237333915795,
+          "building_961900": 0.04031638301402577,
+          "building_962000": -0.1910074926678468,
+          "building_962100": -0.07451274054145246,
+          "building_962200": -0.1919265265950122
+        },
+        "leave_one_building_out_pct": {
+          "building_961700": -0.24310188117528267,
+          "building_961800": -0.12824358749731818,
+          "building_961900": -0.22307348104989944,
+          "building_962000": -0.2194948726424758,
+          "building_962100": -0.23930290973738583,
+          "building_962200": -0.22346699735116923
+        }
+      }
+    }
+  },
+  "validation": {
+    "means": {
+      "V2CD_SuperV4c_C7_OverlapGuard": {
+        "score": 0.008540472860806744,
+        "person_degree_hours": 467.68399302164715,
+        "outside_person_hours": 1397.8333333333253
+      },
+      "StableCoolingEconomizer": {
+        "score": 0.008565755258746258,
+        "person_degree_hours": 484.01815032958916,
+        "outside_person_hours": 1364.916666666659
+      },
+      "OverlapEconomizer": {
+        "score": 0.008528608272109377,
+        "person_degree_hours": 469.59099324544275,
+        "outside_person_hours": 1375.8333333333253
+      }
+    },
+    "all": {
+      "V2CD_SuperV4c_C7_OverlapGuard": {
+        "score_change_pct": -0.1389219179164482,
+        "wins": 12,
+        "ties": 18,
+        "losses": 6,
+        "worst_case": "validation/cases/building_973000/denver_blend",
+        "worst_score_change_pct": 1.413555255396548,
+        "building_change_pct": {
+          "building_972800": -0.6203167874390254,
+          "building_972901": -0.08573779320614557,
+          "building_973000": 0.05962786958025213,
+          "building_973103": -0.5187735636510045,
+          "building_973200": -0.006686035814353265,
+          "building_973300": -0.1729938415764135
+        },
+        "leave_one_building_out_pct": {
+          "building_972800": -0.08766097206899062,
+          "building_972901": -0.1471323646913658,
+          "building_973000": -0.18332515869377058,
+          "building_973103": -0.10564164008755415,
+          "building_973200": -0.19706466132931721,
+          "building_973300": -0.13033438010197598
+        }
+      },
+      "StableCoolingEconomizer": {
+        "score_change_pct": -0.4336685501135669,
+        "wins": 25,
+        "ties": 8,
+        "losses": 3,
+        "worst_case": "validation/cases/building_973000/denver_blend",
+        "worst_score_change_pct": 2.895297954124704,
+        "building_change_pct": {
+          "building_972800": -0.09950723870440277,
+          "building_972901": -0.18722522025362703,
+          "building_973000": -0.45221412893431623,
+          "building_973103": -0.14634477134789714,
+          "building_973200": -0.548337003782804,
+          "building_973300": -0.6779411372963056
+        },
+        "leave_one_building_out_pct": {
+          "building_972800": -0.46893086709216814,
+          "building_972901": -0.4716288429258483,
+          "building_973000": -0.4295100141784396,
+          "building_973103": -0.45865958189380585,
+          "building_973200": -0.38306990234210514,
+          "building_973300": -0.37193842481149575
+        }
+      }
+    },
+    "new_30": {
+      "V2CD_SuperV4c_C7_OverlapGuard": {
+        "score_change_pct": -0.1761263400860382,
+        "wins": 12,
+        "ties": 14,
+        "losses": 4,
+        "worst_case": "validation/cases/building_973000/denver_blend",
+        "worst_score_change_pct": 1.413555255396548,
+        "building_change_pct": {
+          "building_972800": -1.3358896167499492,
+          "building_972901": -0.11212401685161041,
+          "building_973000": 0.18686824628724963,
+          "building_973103": -0.5187735636510045,
+          "building_973200": -0.006686035814353265,
+          "building_973300": -0.1729938415764135
+        },
+        "leave_one_building_out_pct": {
+          "building_972800": -0.1059519296645585,
+          "building_972901": -0.18576286356076893,
+          "building_973000": -0.2048633632065477,
+          "building_973103": -0.13749026551974686,
+          "building_973200": -0.2818277566957267,
+          "building_973300": -0.177188522970926
+        }
+      },
+      "StableCoolingEconomizer": {
+        "score_change_pct": -0.3655111808787077,
+        "wins": 21,
+        "ties": 7,
+        "losses": 2,
+        "worst_case": "validation/cases/building_973000/denver_blend",
+        "worst_score_change_pct": 2.895297954124704,
+        "building_change_pct": {
+          "building_972800": -0.017369716728888034,
+          "building_972901": -0.24468755095616804,
+          "building_973000": 0.9054966230265544,
+          "building_973103": -0.14634477134789714,
+          "building_973200": -0.548337003782804,
+          "building_973300": -0.6779411372963056
+        },
+        "leave_one_building_out_pct": {
+          "building_972800": -0.38624023747197694,
+          "building_972901": -0.3836910697068867,
+          "building_973000": -0.4651552810105422,
+          "building_973103": -0.3900694127683206,
+          "building_973200": -0.25080267199997014,
+          "building_973300": -0.25911970658260497
+        }
+      }
+    }
+  }
+}

@@ -1945,3 +1945,241 @@ At 8,640 steps per case the hybrid scored 0.015028995 versus 0.015047920 for Ove
 BalancedDispatchEconomizer prices forecast reheat, delays slow-recovery supplemental setbacks, corrects persistent comfort-edge errors, and reprices the air mixture at fixed flow and supply. DischargeTrimEconomizer separately refines pressure, supply and recirculation during terminal reheating. Compare both with StableCooling, SuperV3 and GuardedDeparture on six previously unscored weather–layout crosses at seed 42 for 8,640 steps. Weight the two strata equally using each stratum’s median paired gain. Retain individual regressions and occupied comfort. [Replay](<../../0. HVAC/robust_paired_evaluation.py>) and [results](<../../0. HVAC/BalancedDispatch paired results.json>).
 
 The Fairbanks 2 development week (2,016 actions) finished with matching occupancy and zero fallbacks. Stable scored 0.013342911 (6.81811 occupied person-degree-hours, 70.92 person-hours outside). Balanced scored 0.013345098 (6.58340, 59.17). Removing its mixing change gave 0.013345098 (6.58340, 59.17). DischargeTrim scored 0.013336245 (6.81821, 70.83). The prior six-month crossover queue stopped without saving any complete monthly run. Remaining cases resumed with daily score checkpoints. The independent combined_economizer_panel.py experiment continues separately.
+
+## OverlapGuard peer audit on new generated layouts
+
+Separate from the 30 original training cases, two fresh rectangular/composite layouts (984207, 985207) are each crossed with new Denver and Singapore hourly blends. Frozen comparisons are SuperV3, original SuperV4c_C7, its OverlapGuard revision, StableCoolingEconomizer and the new OverlapEconomizer. Seed 42, 8,640 steps per case. The two new zone maps were checked against the shipped and expanded panel maps. The expanded 72-case training/validation panel is also exported to the separate data directory with relocated simulator paths. [New case manifest](<../6. Data/peer_audit/manifest.json>) | [Expanded panel manifest](<../6. Data/expanded_panel/manifest_6x6.json>).
+
+### Expanded training complete and Denver validation counterexample
+
+The frozen OverlapEconomizer finished 36 generated training months of 8,640 steps each at seed 42. Its mean score was 0.008518175 and occupied discomfort was 357.946 person-degree-hours. Against OverlapGuard (0.008528507, 357.599) it won 20 months, tied 12 and lost four. Against StableCooling (0.008535983, 356.764) it won 20, tied four and lost 12. Across the six weather profiles per building, it improved both parent scores on every training building. Validation continued with the same notebook. [Full training summary](dispatch_experiments/fresh_panel_dec09/combined_economizer/training.json).
+
+A held-out 8,640-step Denver blend on building 972800 demonstrates an OverlapGuard regression. OverlapGuard scored 0.002050717, 7.606% higher than StableCooling at 0.001905768. The largest recorded cost difference was electricity at 358.39 versus 332.57. Occupied person-degree-hours were 0.05178 versus 0.01203. The frozen combined controller scored 0.001905154 with electricity cost 332.45 and 0.01224 person-degree-hours. All three had matched occupancy with zero fallback actions. [Three recorded rollouts](<../6. Data/expanded_panel/results/validation/cases/building_972800/denver_blend_2/>).
+
+## Isolating the economizer regression
+
+Compare OverlapGuard, forecast outdoor-air storage alone, cooling airflow refinement alone and the frozen OverlapEconomizer on building 984207 Denver audit and building 973103 Denver blend. Each uses seed 42 for 8,640 steps. Repeat the two existing endpoints to measure actual air-handler fan and cooling energy by day, check their scores against completed results, and compare identical room occupancy. Each ablation retains the same headcount estimator. The two Denver cases are now diagnostic cases for subsequent changes. [Runner](<../6. Data/diagnose_economizer.py>).
+
+### Demand-backed storage candidate
+
+Freeze DemandBackedEconomizer before transfer comparisons. Relative to OverlapEconomizer it limits the existing forecast storage credit using each room's passive four-hour temperature projection at its current load and mass. Immediate mechanical savings and the airflow solver are unchanged. The candidate receives no station or building identifiers. Evaluate seed 42 for 8,640 steps on the Phoenix training regression (962200), both diagnostic Denver examples (984207, 973103), and both weather profiles of the separate transfer building 985207. Compare score, discomfort, electricity, gas, and veto counts against the frozen parents, retaining losses and ties. Notebook SHA-256 c7954ce8eeeb62b528ed2cd3585f5126a719a3a152d26307de35c2998396e944. [Candidate notebook](<../3. Our Solutions/DemandBackedEconomizer - Kaggle submission.ipynb>).
+
+DemandBackedEconomizer passed its local separate-process Kaggle gateway check on building_train_1/atlanta_2. At the 400-step cap it emitted one valid row with mean reward -0.000112880531. The gateway output is a packaging check. The full-month simulator runs measure performance.
+
+### Fan versus compressor power correction
+
+The demand-based temperature limit reduced the combined controller's cold Denver score regression without closing it. The positive Denver ablation showed that compressor savings can cover extra fan use. FanAwareEconomizer additionally checks the running, eight-occupied-hour half-life estimates of compressor and fan power for each air handler. Speculative future cooling receives no positive credit when fan power exceeds compressor power. Immediate fan or compressor savings can still justify a dispatch. Freeze the notebook before its first evaluation. Compare full 8,640-step seed-42 months on both diagnostic Denver cases, the Phoenix training loss, both transfer cases on building 985207, and two Denver blends on building 973300 withheld from this correction. Use current-room measurements and actions only. Notebook SHA-256 c0378766394322a87c881e13ccf5933a819fb2de1786e452db7bf74415121a2c. [Notebook](<../3. Our Solutions/FanAwareEconomizer - Kaggle submission.ipynb>).
+
+
+### Completed four-case OverlapGuard peer audit
+
+Each row covers 8,640 five-minute actions at seed 42. All five frozen policies had identical room occupancy within each case and zero fallback actions. A positive percentage means OverlapGuard scored worse than the policy in that row.
+
+| Building / weather | Policy | Score | OverlapGuard difference | Occupied person-degree-hours | Outside person-hours |
+|---|---|---:|---:|---:|---:|
+| building_984207/denver_audit | V2CD_SuperV3 | 0.001333569 | -0.0575% | 0.0000 | 0.00 |
+| building_984207/denver_audit | V2CD_SuperV4c_C7 | 0.001332802 | +0.0000% | 0.0000 | 0.00 |
+| building_984207/denver_audit | V2CD_SuperV4c_C7_OverlapGuard | 0.001332802 | +0.0000% | 0.0000 | 0.00 |
+| building_984207/denver_audit | StableCoolingEconomizer | 0.001241849 | +7.3240% | 0.0074 | 0.58 |
+| building_984207/denver_audit | OverlapEconomizer | 0.001241008 | +7.3967% | 0.0074 | 0.58 |
+| building_984207/singapore_audit | V2CD_SuperV3 | 0.006847843 | +0.0000% | 0.0035 | 0.50 |
+| building_984207/singapore_audit | V2CD_SuperV4c_C7 | 0.006847884 | -0.0006% | 0.0035 | 0.50 |
+| building_984207/singapore_audit | V2CD_SuperV4c_C7_OverlapGuard | 0.006847843 | +0.0000% | 0.0035 | 0.50 |
+| building_984207/singapore_audit | StableCoolingEconomizer | 0.006847834 | +0.0001% | 0.0035 | 0.50 |
+| building_984207/singapore_audit | OverlapEconomizer | 0.006847834 | +0.0001% | 0.0035 | 0.50 |
+| building_985207/denver_audit | V2CD_SuperV3 | 0.003372748 | -0.2155% | 0.3088 | 8.92 |
+| building_985207/denver_audit | V2CD_SuperV4c_C7 | 0.003365480 | +0.0000% | 0.3128 | 8.75 |
+| building_985207/denver_audit | V2CD_SuperV4c_C7_OverlapGuard | 0.003365480 | +0.0000% | 0.3128 | 8.75 |
+| building_985207/denver_audit | StableCoolingEconomizer | 0.003365049 | +0.0128% | 0.3298 | 9.25 |
+| building_985207/denver_audit | OverlapEconomizer | 0.003366145 | -0.0198% | 0.3244 | 9.17 |
+| building_985207/singapore_audit | V2CD_SuperV3 | 0.005400551 | +0.0000% | 0.1358 | 10.58 |
+| building_985207/singapore_audit | V2CD_SuperV4c_C7 | 0.005400551 | +0.0000% | 0.1358 | 10.58 |
+| building_985207/singapore_audit | V2CD_SuperV4c_C7_OverlapGuard | 0.005400551 | +0.0000% | 0.1358 | 10.58 |
+| building_985207/singapore_audit | StableCoolingEconomizer | 0.005400538 | +0.0002% | 0.1359 | 10.58 |
+| building_985207/singapore_audit | OverlapEconomizer | 0.005400538 | +0.0002% | 0.1359 | 10.58 |
+
+[Four-case comparison](<../6. Data/peer_audit/comparison.json>) and [monthly results with energy costs](<../6. Data/peer_audit/results/cases/>).
+
+
+### Demand-backed storage check on five months
+
+Seed 42, 8,640 steps per month. A negative change is a lower score. All five runs matched archived room occupancy and recorded zero guarded actions.
+
+| Case | DemandBacked score | Change vs combined | Change vs OverlapGuard | Occupied person-degree-hours | Outside person-hours | Vetoed proposals |
+|---|---:|---:|---:|---:|---:|---:|
+| denver_audit | 0.001237463 | -0.2856% | -7.1533% | 0.0219 | 0.83 | 380 |
+| denver_cold | 0.001313400 | -0.2369% | +0.2837% | 0.3004 | 7.17 | 212 |
+| phoenix | 0.002279135 | -0.2027% | +0.0500% | 0.0538 | 1.67 | 142 |
+| transfer_denver | 0.003366444 | +0.0089% | +0.0286% | 0.3134 | 8.92 | 36 |
+| transfer_hot | 0.005400538 | +0.0000% | -0.0002% | 0.1359 | 10.58 | 0 |
+
+[Scores and daily energy traces](<../6. Data/economizer_diagnosis/>).
+
+### Controlled fan and compressor measurements
+
+The four configurations matched archived scores at both endpoints and had identical per-room occupancy at seed 42 over 8,640 steps. On building 984207 Denver audit, adding forecast cooling alone to OverlapGuard used 25.594 more fan kWh and 84.266 fewer compressor kWh. Its score improved from 0.001332802 to 0.001245837 and occupied discomfort rose from 0 to 0.01199 person-degree-hours. Airflow alone scored 0.001330483, with zero occupied discomfort. Both together scored 0.001241008 with 0.00740 occupied person-degree-hours.
+
+On building 973103 Denver blend, forecast cooling alone added 7.623 fan kWh and saved 0.672 compressor kWh. Its score rose from 0.001309685 to 0.001316951, and occupied discomfort from 0.25188 to 0.25207 person-degree-hours. Airflow alone improved to 0.001309277 with 0.25162 person-degree-hours. Both together scored 0.001316519 with 0.25388 person-degree-hours. [984207 traces](<../6. Data/economizer_diagnosis/denver_audit/>) and [973103 traces](<../6. Data/economizer_diagnosis/denver_cold/>).
+
+FanAwareEconomizer also passed its standalone local gateway check with a valid Atlanta 2 row, mean reward -0.000112880531 over 400 steps. This smoke check covers packaging.
+
+### Full validation for the frozen fan-aware candidate
+
+After the diagnostic cold Denver loss fell by 88%, extend the same frozen notebook to all 36 previously generated validation months. Replay the 33 missing FanAwareEconomizer cases and reuse three already scheduled full-month FanAware diagnostics. Compare against completed OverlapEconomizer, OverlapGuard and StableCooling rollouts only at matched seed 42, 8,640 steps and matching room occupancy. Report the 35 excluding the diagnosed Denver month separately. [Notebook and scenario lock](<../6. Data/economizer_diagnosis/fan_aware_validation_lock.json>).
+
+### Largest-loss repair and independent test design
+
+Rank the frozen FanAwareEconomizer against OverlapGuard and StableCooling on all 36 validation months by absolute score excess, which determines contribution to the equal-case mean. Also report largest percentage loss. Build two new simulator layouts (generator seeds 995411 and 996411) crossed with three new 2023 temperature/humidity blends (Minneapolis, Denver, Singapore). Check zone-map and weather digests against the prior panels. Fix the profiles before inspecting the ranking. Run both peers and frozen FanAware on all six 8,640-step months at seed 42. Hold those scores out of the repair selection. [Runner](<../6. Data/worst_loss_repair.py>).
+
+
+### Measured causes and demand-backed storage results
+
+Each row is a matched seed-42, 8,640-step month with zero fallback actions. The ablations switch one decision on at a time with the same occupancy estimator. Building 985207 supplied the two transfer months. The fan-power correction was also frozen before inspecting either Denver result on building 973300.
+
+| Case | Controller | Score | Occupied person-degree-hours | Outside person-hours | Electricity cost | Gas cost | Fan kWh | AC kWh |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| denver_audit | V2CD_SuperV4c_C7_OverlapGuard | 0.001332802 | 0.0000 | 0.00 | 139.001 | 5.013 | 199.61 | 521.95 |
+| denver_audit | ForecastOnly | 0.001245837 | 0.0120 | 0.75 | 127.748 | 5.299 | 225.20 | 437.69 |
+| denver_audit | AirflowOnly | 0.001330483 | 0.0000 | 0.00 | 138.739 | 5.012 | 201.40 | 518.76 |
+| denver_audit | OverlapEconomizer | 0.001241008 | 0.0074 | 0.58 | 127.583 | 5.189 | 226.69 | 435.30 |
+| denver_audit | DemandBackedEconomizer | 0.001237463 | 0.0219 | 0.83 | 127.601 | 5.076 | 213.86 | 447.86 |
+| denver_audit | FanAwareEconomizer | 0.001240070 | 0.0215 | 0.83 | 128.139 | 5.021 | 212.62 | 451.72 |
+| denver_cold | V2CD_SuperV4c_C7_OverlapGuard | 0.001309685 | 0.2519 | 6.50 | 75.425 | 65.574 | 297.44 | 93.36 |
+| denver_cold | ForecastOnly | 0.001316951 | 0.2521 | 6.42 | 76.706 | 65.673 | 305.06 | 92.69 |
+| denver_cold | AirflowOnly | 0.001309277 | 0.2516 | 6.50 | 75.335 | 65.572 | 298.65 | 91.68 |
+| denver_cold | OverlapEconomizer | 0.001316519 | 0.2539 | 6.50 | 76.616 | 65.670 | 306.08 | 91.19 |
+| denver_cold | DemandBackedEconomizer | 0.001313400 | 0.3004 | 7.17 | 75.968 | 65.633 | 302.50 | 91.26 |
+| denver_cold | FanAwareEconomizer | 0.001310509 | 0.2524 | 6.67 | 75.549 | 65.582 | 300.00 | 91.67 |
+| phoenix | V2CD_SuperV4c_C7_OverlapGuard | 0.002277997 | 0.0307 | 1.25 | 74.017 | 109.903 | — | — |
+| phoenix | OverlapEconomizer | 0.002283764 | 0.0456 | 1.50 | 74.364 | 110.114 | — | — |
+| phoenix | DemandBackedEconomizer | 0.002279135 | 0.0538 | 1.67 | 73.943 | 109.973 | 243.66 | 124.59 |
+| phoenix | FanAwareEconomizer | 0.002278750 | 0.0427 | 1.42 | 73.917 | 109.965 | 243.44 | 124.68 |
+| transfer_denver | V2CD_SuperV4c_C7_OverlapGuard | 0.003365480 | 0.3128 | 8.75 | 74.986 | 87.630 | — | — |
+| transfer_denver | OverlapEconomizer | 0.003366145 | 0.3244 | 9.17 | 74.988 | 87.645 | — | — |
+| transfer_denver | DemandBackedEconomizer | 0.003366444 | 0.3134 | 8.92 | 74.974 | 87.666 | 150.69 | 221.84 |
+| transfer_denver | FanAwareEconomizer | 0.003366444 | 0.3134 | 8.92 | 74.974 | 87.666 | 150.69 | 221.84 |
+| transfer_hot | V2CD_SuperV4c_C7_OverlapGuard | 0.005400551 | 0.1358 | 10.58 | 638.814 | 0.444 | — | — |
+| transfer_hot | OverlapEconomizer | 0.005400538 | 0.1359 | 10.58 | 638.812 | 0.444 | — | — |
+| transfer_hot | DemandBackedEconomizer | 0.005400538 | 0.1359 | 10.58 | 638.812 | 0.444 | 230.51 | 3183.71 |
+| transfer_hot | FanAwareEconomizer | 0.005400538 | 0.1359 | 10.58 | 638.812 | 0.444 | 230.51 | 3183.71 |
+| holdout_denver | V2CD_SuperV4c_C7_OverlapGuard | 0.006179143 | 0.2093 | 3.92 | 44.674 | 191.678 | — | — |
+| holdout_denver | OverlapEconomizer | 0.006185233 | 0.2100 | 3.92 | 44.925 | 191.808 | — | — |
+| holdout_denver | FanAwareEconomizer | 0.006184496 | 0.2091 | 3.92 | 44.941 | 191.784 | 192.29 | 18.06 |
+| holdout_denver_2 | V2CD_SuperV4c_C7_OverlapGuard | 0.002289533 | 0.0050 | 1.00 | 256.047 | 3.809 | — | — |
+| holdout_denver_2 | OverlapEconomizer | 0.002206444 | 0.0065 | 1.17 | 245.761 | 3.945 | — | — |
+| holdout_denver_2 | FanAwareEconomizer | 0.002249431 | 0.0036 | 0.50 | 251.353 | 3.817 | 218.18 | 1078.68 |
+
+[Machine-readable comparison](<../6. Data/economizer_diagnosis/comparison.json>) and [daily fan, compressor, score and comfort cost traces](<../6. Data/economizer_diagnosis/>).
+
+
+## Combined economizer expanded-panel results
+
+The frozen hybrid and both parents completed all paired 8,640-step months at seed 42. Scores below are equal-case means and comfort measures are totals. Each case had matching per-room occupancy and zero guarded actions. Six validation cases were previously inspected for older controllers. The other 30 validation cases were excluded from development.
+
+### Training
+
+| Controller | Mean score | Occupied person-degree-hours | Outside person-hours |
+|---|---:|---:|---:|
+| V2CD_SuperV4c_C7_OverlapGuard | 0.008528507 | 357.599 | 1136.17 |
+| StableCoolingEconomizer | 0.008535983 | 356.764 | 1123.08 |
+| OverlapEconomizer | 0.008518175 | 357.946 | 1161.67 |
+
+Against V2CD_SuperV4c_C7_OverlapGuard: -0.121% in mean score, 20 wins, 12 ties, 4 losses. Worst relative case training/cases/building_962200/phoenix_blend_2 (+0.253%).
+
+Against StableCoolingEconomizer: -0.209% in mean score, 20 wins, 4 ties, 12 losses. Worst relative case training/cases/building_962000/fairbanks_blend_2 (+0.570%).
+
+Each cell gives score / occupied person-degree-hours. The linked folders hold all raw results.
+
+| Building / profile | OverlapGuard | StableCooling | OverlapEconomizer |
+|---|---:|---:|---:|
+| [building_961700/fairbanks_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961700/fairbanks_blend/) | 0.043491434 / 13.446 | 0.043596449 / 13.633 | 0.043491434 / 13.446 |
+| [building_961700/atlanta_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961700/atlanta_blend/) | 0.003371456 / 0.009 | 0.003265412 / 0.006 | 0.003267250 / 0.006 |
+| [building_961700/phoenix_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961700/phoenix_blend/) | 0.015161320 / 1.769 | 0.015161326 / 1.769 | 0.015161320 / 1.769 |
+| [building_961700/fairbanks_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961700/fairbanks_blend_2/) | 0.002066552 / 0.003 | 0.002009531 / 0.008 | 0.002009531 / 0.008 |
+| [building_961700/atlanta_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961700/atlanta_blend_2/) | 0.006936133 / 0.026 | 0.006932620 / 0.026 | 0.006932620 / 0.026 |
+| [building_961700/phoenix_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961700/phoenix_blend_2/) | 0.001277487 / 0.008 | 0.001276772 / 0.008 | 0.001276772 / 0.008 |
+| [building_961800/fairbanks_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961800/fairbanks_blend/) | 0.045782261 / 78.436 | 0.046025614 / 78.007 | 0.045782261 / 78.436 |
+| [building_961800/atlanta_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961800/atlanta_blend/) | 0.002226675 / 0.442 | 0.002212603 / 0.476 | 0.002217336 / 0.507 |
+| [building_961800/phoenix_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961800/phoenix_blend/) | 0.011051758 / 2.149 | 0.011074305 / 2.295 | 0.011051758 / 2.149 |
+| [building_961800/fairbanks_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961800/fairbanks_blend_2/) | 0.001301571 / 0.139 | 0.001309778 / 0.327 | 0.001303358 / 0.324 |
+| [building_961800/atlanta_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961800/atlanta_blend_2/) | 0.004223280 / 0.416 | 0.004222971 / 0.401 | 0.004221829 / 0.399 |
+| [building_961800/phoenix_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961800/phoenix_blend_2/) | 0.003301626 / 1.050 | 0.003313689 / 1.075 | 0.003306747 / 1.082 |
+| [building_961900/fairbanks_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961900/fairbanks_blend/) | 0.022854142 / 6.767 | 0.022906738 / 6.156 | 0.022854142 / 6.767 |
+| [building_961900/atlanta_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961900/atlanta_blend/) | 0.001661645 / 0.140 | 0.001620599 / 0.129 | 0.001621433 / 0.128 |
+| [building_961900/phoenix_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961900/phoenix_blend/) | 0.007292052 / 0.136 | 0.007293840 / 0.136 | 0.007292052 / 0.136 |
+| [building_961900/fairbanks_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961900/fairbanks_blend_2/) | 0.001011898 / 0.055 | 0.000988893 / 0.055 | 0.000988458 / 0.055 |
+| [building_961900/atlanta_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961900/atlanta_blend_2/) | 0.003374133 / 0.139 | 0.003370249 / 0.139 | 0.003373064 / 0.139 |
+| [building_961900/phoenix_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_961900/phoenix_blend_2/) | 0.000944834 / 0.283 | 0.000946414 / 0.278 | 0.000945992 / 0.278 |
+| [building_962000/fairbanks_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962000/fairbanks_blend/) | 0.026667032 / 205.664 | 0.026741343 / 204.763 | 0.026667032 / 205.664 |
+| [building_962000/atlanta_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962000/atlanta_blend/) | 0.000898280 / 0.096 | 0.000890042 / 0.095 | 0.000890548 / 0.096 |
+| [building_962000/phoenix_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962000/phoenix_blend/) | 0.005373447 / 0.364 | 0.005373790 / 0.364 | 0.005373447 / 0.364 |
+| [building_962000/fairbanks_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962000/fairbanks_blend_2/) | 0.000531590 / 0.143 | 0.000526444 / 0.148 | 0.000529447 / 0.148 |
+| [building_962000/atlanta_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962000/atlanta_blend_2/) | 0.002050802 / 0.042 | 0.002048789 / 0.045 | 0.002048888 / 0.045 |
+| [building_962000/phoenix_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962000/phoenix_blend_2/) | 0.001205706 / 0.318 | 0.001204793 / 0.312 | 0.001205577 / 0.314 |
+| [building_962100/fairbanks_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962100/fairbanks_blend/) | 0.019266786 / 3.031 | 0.019295119 / 3.034 | 0.019266786 / 3.031 |
+| [building_962100/atlanta_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962100/atlanta_blend/) | 0.001600828 / 0.018 | 0.001548682 / 0.017 | 0.001549975 / 0.017 |
+| [building_962100/phoenix_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962100/phoenix_blend/) | 0.006878474 / 1.339 | 0.006878114 / 1.331 | 0.006878474 / 1.339 |
+| [building_962100/fairbanks_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962100/fairbanks_blend_2/) | 0.000939576 / 0.012 | 0.000906228 / 0.019 | 0.000908755 / 0.020 |
+| [building_962100/atlanta_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962100/atlanta_blend_2/) | 0.003325851 / 0.032 | 0.003323127 / 0.047 | 0.003323127 / 0.047 |
+| [building_962100/phoenix_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962100/phoenix_blend_2/) | 0.000487042 / 0.038 | 0.000485065 / 0.062 | 0.000485048 / 0.062 |
+| [building_962200/fairbanks_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962200/fairbanks_blend/) | 0.039675131 / 39.428 | 0.039777625 / 39.850 | 0.039675131 / 39.428 |
+| [building_962200/atlanta_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962200/atlanta_blend/) | 0.002070726 / 0.040 | 0.002043166 / 0.054 | 0.002045645 / 0.054 |
+| [building_962200/phoenix_blend](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962200/phoenix_blend/) | 0.010852312 / 1.453 | 0.010864624 / 1.500 | 0.010852312 / 1.453 |
+| [building_962200/fairbanks_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962200/fairbanks_blend_2/) | 0.001239780 / 0.021 | 0.001220913 / 0.034 | 0.001220869 / 0.034 |
+| [building_962200/atlanta_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962200/atlanta_blend_2/) | 0.004354631 / 0.117 | 0.004354894 / 0.121 | 0.004352119 / 0.122 |
+| [building_962200/phoenix_blend_2](dispatch_experiments/fresh_panel_dec09/results/training/cases/building_962200/phoenix_blend_2/) | 0.002277997 / 0.031 | 0.002284821 / 0.046 | 0.002283764 / 0.046 |
+
+### Validation
+
+| Controller | Mean score | Occupied person-degree-hours | Outside person-hours |
+|---|---:|---:|---:|
+| V2CD_SuperV4c_C7_OverlapGuard | 0.008540473 | 467.684 | 1397.83 |
+| StableCoolingEconomizer | 0.008565755 | 484.018 | 1364.92 |
+| OverlapEconomizer | 0.008528608 | 469.591 | 1375.83 |
+
+Against V2CD_SuperV4c_C7_OverlapGuard: -0.139% in mean score, 12 wins, 18 ties, 6 losses. Worst relative case validation/cases/building_973000/denver_blend (+1.414%).
+
+Against StableCoolingEconomizer: -0.434% in mean score, 25 wins, 8 ties, 3 losses. Worst relative case validation/cases/building_973000/denver_blend (+2.895%).
+
+Each cell gives score / occupied person-degree-hours. The linked folders hold all raw results.
+
+| Building / profile | OverlapGuard | StableCooling | OverlapEconomizer |
+|---|---:|---:|---:|
+| [building_972800/minneapolis_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972800/minneapolis_blend/) | 0.014274033 / 2.706 | 0.014299877 / 2.547 | 0.014274033 / 2.706 |
+| [building_972800/denver_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972800/denver_blend/) | 0.001369096 / 0.139 | 0.001372904 / 0.138 | 0.001371849 / 0.138 |
+| [building_972800/singapore_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972800/singapore_blend/) | 0.004956953 / 0.110 | 0.004956953 / 0.110 | 0.004956953 / 0.110 |
+| [building_972800/minneapolis_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972800/minneapolis_blend_2/) | 0.002607193 / 0.043 | 0.002566460 / 0.042 | 0.002566460 / 0.042 |
+| [building_972800/denver_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972800/denver_blend_2/) | 0.002050717 / 0.052 | 0.001905768 / 0.012 | 0.001905154 / 0.012 |
+| [building_972800/singapore_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972800/singapore_blend_2/) | 0.004330603 / 0.155 | 0.004332380 / 0.155 | 0.004330603 / 0.155 |
+| [building_972901/minneapolis_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972901/minneapolis_blend/) | 0.023847082 / 4.587 | 0.023918495 / 4.843 | 0.023847082 / 4.587 |
+| [building_972901/denver_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972901/denver_blend/) | 0.004396474 / 6.529 | 0.004389929 / 6.309 | 0.004397084 / 6.527 |
+| [building_972901/singapore_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972901/singapore_blend/) | 0.004735182 / 0.474 | 0.004741029 / 0.471 | 0.004735182 / 0.474 |
+| [building_972901/minneapolis_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972901/minneapolis_blend_2/) | 0.002201179 / 0.707 | 0.002185097 / 0.656 | 0.002185490 / 0.645 |
+| [building_972901/denver_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972901/denver_blend_2/) | 0.001851192 / 0.946 | 0.001833216 / 0.941 | 0.001831018 / 0.963 |
+| [building_972901/singapore_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_972901/singapore_blend_2/) | 0.004085875 / 0.869 | 0.004091025 / 0.872 | 0.004085875 / 0.869 |
+| [building_973000/minneapolis_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973000/minneapolis_blend/) | 0.031432080 / 6.571 | 0.031848699 / 7.142 | 0.031432080 / 6.571 |
+| [building_973000/denver_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973000/denver_blend/) | 0.005717579 / 6.695 | 0.005635243 / 1.749 | 0.005798400 / 8.769 |
+| [building_973000/singapore_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973000/singapore_blend/) | 0.006829791 / 0.024 | 0.006829791 / 0.024 | 0.006829791 / 0.024 |
+| [building_973000/minneapolis_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973000/minneapolis_blend_2/) | 0.003286552 / 0.073 | 0.003262457 / 0.067 | 0.003260549 / 0.067 |
+| [building_973000/denver_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973000/denver_blend_2/) | 0.002990753 / 0.375 | 0.002969487 / 0.352 | 0.002969441 / 0.352 |
+| [building_973000/singapore_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973000/singapore_blend_2/) | 0.005935540 / 0.047 | 0.005935540 / 0.047 | 0.005935540 / 0.047 |
+| [building_973103/minneapolis_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973103/minneapolis_blend/) | 0.010958948 / 0.901 | 0.010989171 / 0.871 | 0.010958948 / 0.901 |
+| [building_973103/denver_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973103/denver_blend/) | 0.001309685 / 0.252 | 0.001316541 / 0.254 | 0.001316519 / 0.254 |
+| [building_973103/singapore_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973103/singapore_blend/) | 0.004344511 / 0.077 | 0.004347290 / 0.077 | 0.004344511 / 0.077 |
+| [building_973103/minneapolis_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973103/minneapolis_blend_2/) | 0.002366755 / 0.082 | 0.002336191 / 0.072 | 0.002335506 / 0.072 |
+| [building_973103/denver_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973103/denver_blend_2/) | 0.001933721 / 0.072 | 0.001832052 / 0.051 | 0.001829650 / 0.050 |
+| [building_973103/singapore_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973103/singapore_blend_2/) | 0.003853904 / 0.120 | 0.003853904 / 0.120 | 0.003853904 / 0.120 |
+| [building_973200/minneapolis_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973200/minneapolis_blend/) | 0.058890725 / 413.153 | 0.059345237 / 433.632 | 0.058890725 / 413.153 |
+| [building_973200/denver_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973200/denver_blend/) | 0.010445422 / 10.080 | 0.010473760 / 8.026 | 0.010454054 / 10.092 |
+| [building_973200/singapore_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973200/singapore_blend/) | 0.008991489 / 0.353 | 0.009017166 / 0.373 | 0.008991489 / 0.353 |
+| [building_973200/minneapolis_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973200/minneapolis_blend_2/) | 0.004050915 / 0.463 | 0.004043142 / 0.476 | 0.004039827 / 0.479 |
+| [building_973200/denver_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973200/denver_blend_2/) | 0.003861037 / 0.985 | 0.003866641 / 0.918 | 0.003857214 / 0.946 |
+| [building_973200/singapore_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973200/singapore_blend_2/) | 0.007659583 / 0.466 | 0.007664633 / 0.508 | 0.007659583 / 0.466 |
+| [building_973300/minneapolis_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973300/minneapolis_blend/) | 0.037197560 / 9.321 | 0.037607114 / 11.901 | 0.037197560 / 9.321 |
+| [building_973300/denver_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973300/denver_blend/) | 0.006179143 / 0.209 | 0.006197344 / 0.224 | 0.006185233 / 0.210 |
+| [building_973300/singapore_blend](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973300/singapore_blend/) | 0.007184343 / 0.007 | 0.007184343 / 0.007 | 0.007184343 / 0.007 |
+| [building_973300/minneapolis_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973300/minneapolis_blend_2/) | 0.002971664 / 0.031 | 0.002941593 / 0.020 | 0.002941593 / 0.020 |
+| [building_973300/denver_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973300/denver_blend_2/) | 0.002289533 / 0.005 | 0.002206507 / 0.006 | 0.002206444 / 0.006 |
+| [building_973300/singapore_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973300/singapore_blend_2/) | 0.006070212 / 0.005 | 0.006070212 / 0.005 | 0.006070212 / 0.005 |
+
+[Frozen hybrid notebook](<../3. Our Solutions/OverlapEconomizer - Kaggle submission.ipynb>) and [full comparison](dispatch_experiments/fresh_panel_dec09/combined_economizer/comparison.json). The separate-process local Kaggle gateway produced a valid submission in a 400-step smoke test. Public score unmeasured.

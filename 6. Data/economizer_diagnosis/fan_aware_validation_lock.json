@@ -1,0 +1,7 @@
+{
+  "notebook_sha256": "c0378766394322a87c881e13ccf5933a819fb2de1786e452db7bf74415121a2c",
+  "manifest_sha256": "3ccc6597bffa0d14da70df7453fd4abbbf186fd7b9ae154eff51034919e195d9",
+  "steps": 8640,
+  "rollout_seed": 42,
+  "diagnostic_exclusion": "validation/cases/building_973103/denver_blend"
+}

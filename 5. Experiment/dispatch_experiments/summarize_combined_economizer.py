@@ -14,16 +14,24 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def compare(cases, results, parent):
-    pairs = [(results[c, HYBRID], results[c, parent]) for c in cases]
+def compare(cases, results, parent, candidate=HYBRID):
+    pairs = [(results[c, candidate], results[c, parent]) for c in cases]
     total = sum(p["score"] for h, p in pairs)
     differences = [h["score"] - p["score"] for h, p in pairs]
     changes = [100 * d / p["score"] for d, (h, p) in zip(differences, pairs)]
     worst = max(range(len(cases)), key=changes.__getitem__)
+    by_building = {}
+    for case, difference, (_, baseline) in zip(cases, differences, pairs):
+        building = Path(case).parent.name
+        delta, score = by_building.get(building, (0.0, 0.0))
+        by_building[building] = (delta + difference, score + baseline["score"])
+    net = sum(differences)
     return dict(score_change_pct=100 * sum(differences) / total,
                 wins=sum(d < 0 for d in differences), ties=differences.count(0),
                 losses=sum(d > 0 for d in differences), worst_case=cases[worst],
-                worst_score_change_pct=changes[worst])
+                worst_score_change_pct=changes[worst],
+                building_change_pct={b:100*d/s for b,(d,s) in by_building.items()},
+                leave_one_building_out_pct={b:100*(net-d)/(total-s) for b,(d,s) in by_building.items()})
 
 
 def main():

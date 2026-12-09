@@ -1,0 +1,4 @@
+convection_coefficient: 26.7
+name: denver_blend
+start_timestamp: '2023-04-03 06:00:00'
+weather_csv: ../../../../6. Data/expanded_panel/validation/weather/denver_blend.csv

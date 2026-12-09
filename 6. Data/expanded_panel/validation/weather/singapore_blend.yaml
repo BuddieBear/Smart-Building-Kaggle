@@ -1,0 +1,4 @@
+convection_coefficient: 17.6
+name: singapore_blend
+start_timestamp: '2023-06-16 06:00:00'
+weather_csv: ../../../../6. Data/expanded_panel/validation/weather/singapore_blend.csv

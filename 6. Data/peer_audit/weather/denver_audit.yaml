@@ -1,0 +1,4 @@
+convection_coefficient: 26.7
+name: denver_audit
+start_timestamp: '2023-09-02 06:00:00'
+weather_csv: ../../../../6. Data/peer_audit/weather/denver_audit.csv

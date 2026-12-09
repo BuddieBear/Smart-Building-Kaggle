@@ -1,0 +1,22 @@
+{
+  "scenario": "training/cases/building_961700/fairbanks_blend_2",
+  "policy": "OverlapEconomizer",
+  "steps": 8640,
+  "reward": -17.362351975869387,
+  "score": 0.0020095314786885863,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 230.59004629333504,
+    "natural_gas_energy_cost": 1.5908085824048612,
+    "normalized_productivity_regret": -0.0010025085659890465
+  },
+  "person_hours": 5004.583333332823,
+  "outside_person_hours": 1.4166666666666667,
+  "person_degree_hours": 0.008028666178385416,
+  "notebook_sha256": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+  "occupancy_sha256": "182fcebc53fd97d290a9683706d9056586bd34637ea945321a07a5dc8c54fb89",
+  "controller_counts": {
+    "economizer_steps": 814,
+    "airflow_refinements": 670
+  }
+}

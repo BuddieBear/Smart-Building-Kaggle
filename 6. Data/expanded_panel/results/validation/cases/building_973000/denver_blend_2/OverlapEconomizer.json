@@ -1,0 +1,22 @@
+{
+  "scenario": "validation/cases/building_973000/denver_blend_2",
+  "policy": "OverlapEconomizer",
+  "steps": 8640,
+  "reward": -25.655971726779626,
+  "score": 0.002969441172080975,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 480.6699905456044,
+    "natural_gas_energy_cost": 11.666737029889191,
+    "normalized_productivity_regret": -0.06197643508357942
+  },
+  "person_hours": 4132.0000000028485,
+  "outside_person_hours": 20.083333333333318,
+  "person_degree_hours": 0.3520787556966147,
+  "notebook_sha256": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+  "occupancy_sha256": "04a01eff1527bd080a57fbf36507925a398f6206301ae20f17da27b5d445c3e9",
+  "controller_counts": {
+    "economizer_steps": 637,
+    "airflow_refinements": 390
+  }
+}

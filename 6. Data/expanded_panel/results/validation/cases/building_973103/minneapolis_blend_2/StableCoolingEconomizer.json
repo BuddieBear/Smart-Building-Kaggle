@@ -1,0 +1,22 @@
+{
+  "scenario": "validation/cases/building_973103/minneapolis_blend_2",
+  "policy": "StableCoolingEconomizer",
+  "steps": 8640,
+  "reward": -20.184688737777833,
+  "score": 0.0023361908261316936,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 542.3130383193493,
+    "natural_gas_energy_cost": 0.8913480207847897,
+    "normalized_productivity_regret": -0.007151105538355296
+  },
+  "person_hours": 4491.0000000015425,
+  "outside_person_hours": 9.416666666666664,
+  "person_degree_hours": 0.07159678141276041,
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "ef3bbca990a3c80098b787b25bf05f374e20711aae692225f792501e03000377",
+  "controller_counts": {
+    "economizer_steps": 972,
+    "airflow_refinements": 905
+  }
+}

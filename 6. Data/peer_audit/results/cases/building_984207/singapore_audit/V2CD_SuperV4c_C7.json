@@ -1,0 +1,19 @@
+{
+  "scenario": "cases/building_984207/singapore_audit",
+  "policy": "V2CD_SuperV4c_C7",
+  "steps": 8640,
+  "reward": -59.165717482022046,
+  "score": 0.006847883967826626,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 807.3475561738014,
+    "natural_gas_energy_cost": 0.44433167233728454,
+    "normalized_productivity_regret": -0.0009938727548615134
+  },
+  "person_hours": 2196.5833333328583,
+  "outside_person_hours": 0.49999999999999994,
+  "person_degree_hours": 0.0034637451171874996,
+  "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+  "occupancy_sha256": "42f55e8e10aa0a93cc7903f0b74b29231dd34178eac2b592f5d177c8c88f0401",
+  "controller_counts": {}
+}

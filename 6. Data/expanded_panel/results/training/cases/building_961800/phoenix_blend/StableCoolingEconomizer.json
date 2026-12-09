@@ -1,0 +1,18 @@
+{
+  "scenario": "training/cases/building_961800/phoenix_blend",
+  "policy": "StableCoolingEconomizer",
+  "steps": 8640,
+  "reward": -95.6819927963661,
+  "score": 0.011074304721801632,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1912.3016054751351,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.6942611500544729
+  },
+  "person_hours": 4758.749999999642,
+  "outside_person_hours": 57.083333333333286,
+  "person_degree_hours": 2.2951685587565103,
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "4c862bf3a7de4219b71374c4c1ec50b90f3e613e2d1cdd27f8b5a7f5edc5ad11"
+}

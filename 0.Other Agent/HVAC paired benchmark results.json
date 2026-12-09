@@ -1,0 +1,1031 @@
+{
+  "recommended_notebook": "HeatBalanceDepartures - Kaggle submission.ipynb",
+  "notebook_sha256": "5c96997250204a510a04999c1af827a5c1c6abec03dafde2d51ab8be7d49e79d",
+  "official_public_scores": {
+    "CleanDriftRecoveryFloor": 0.00925,
+    "V2Safe_CleanDrift": 0.00928,
+    "HeatBalanceDepartures": null
+  },
+  "evaluation": {
+    "steps_per_case": 8640,
+    "training_harness_seed": 42,
+    "aggregation": "Arithmetic mean of scenario scores. Each score is the absolute episode return divided by the number of steps.",
+    "source": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview",
+    "research_repo_commit": "9ed9228cc84ad6c6646e97c2eb3232f0667fe0eb",
+    "paired_baselines": "Archived runs in 0. Kaggle/5. Experiment/dispatch_experiments, resolved by compare_staged_cleandrift.reference. Scenario, duration, guard count and occupied person-hours checked. Occupancy digest matched wherever recorded.",
+    "generated": "Separate simulator-generated layouts. Previously used to evaluate the base controllers. Each experiment has its own case panel.",
+    "harness": "combined_experiments.run_case with cleandrift_a5d_month.ComfortTrace",
+    "research_harness_sha256": "7346e8029b8909ff318cf2e56879e1e562d6ab8d7b76e42a1ecb5b942b3579b0",
+    "superv3_notebook_sha256": "5558b56c3e379e841bae399b515b0929d81c3896e0dcb8cb8d650b71eba6979d",
+    "recoveryfloor_notebook_sha256": "434c2b01b4636962b6fab5002d09d3d5999a35df4866db69657b27cd3346f119",
+    "gateway_check": "450-step Atlanta 2 local Kaggle gateway through Monday afternoon, parquet schema and scenario row verified, finite reward, zero guarded steps. Separate-process competition-rerun path also passed a 24-step gateway test. Submission code cells identical to the gateway-tested file."
+  },
+  "experiment_descriptions": {
+    "ForecastEconomizer": "Outdoor-air storage with learned hourly chiller demand.",
+    "ArrivalAwareDispatch": "Morning arrival inference with 0.65 K heating and 1.15 K cooling setbacks for rooms estimated to be empty.",
+    "HeatBalanceDepartures": "Thermal identification with extra departure credits constrained by building headcount."
+  },
+  "panels": {
+    "ArrivalAwareDispatch": {
+      "all": {
+        "n": 4,
+        "means": {
+          "clean": 0.015887163097192906,
+          "recovery": 0.015766435353323054,
+          "superv3": 0.015713499258685617,
+          "candidate": 0.017127492735849206
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 40.70978546142576,
+          "superv3": 39.977066040039006,
+          "candidate": 1696.23129526774
+        }
+      },
+      "train": {
+        "n": 3,
+        "means": {
+          "clean": 0.01983019732946265,
+          "recovery": 0.019674053052342537,
+          "superv3": 0.019636715754324716,
+          "candidate": 0.020381271076303515
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 40.62885793050128,
+          "superv3": 39.34441121419265,
+          "candidate": 383.49711863199855
+        }
+      },
+      "generated": {
+        "n": 1,
+        "means": {
+          "clean": 0.004058060400383673,
+          "recovery": 0.004043582256264612,
+          "superv3": 0.003943849771768323,
+          "candidate": 0.007366157714486279
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 0.08092753092447917,
+          "superv3": 0.6326548258463539,
+          "candidate": 1312.7341766357415
+        }
+      }
+    },
+    "HeatBalanceDepartures": {
+      "all": {
+        "n": 4,
+        "means": {
+          "clean": 0.02025430147203349,
+          "recovery": 0.020042382328212288,
+          "superv3": 0.019992953754290062,
+          "candidate": 0.019922295137883787
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 77.45260111490882,
+          "superv3": 74.92429860432937,
+          "candidate": 91.75070444742836
+        }
+      },
+      "train": {
+        "n": 2,
+        "means": {
+          "clean": 0.022834122677384352,
+          "recovery": 0.022622036583506564,
+          "superv3": 0.022574742133511343,
+          "candidate": 0.022529327796772025
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 39.721969604492166,
+          "superv3": 38.50188700358067,
+          "candidate": 39.04646555582685
+        }
+      },
+      "generated": {
+        "n": 2,
+        "means": {
+          "clean": 0.01767448026668263,
+          "recovery": 0.017462728072918012,
+          "superv3": 0.01741116537506878,
+          "candidate": 0.01731526247899555
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 37.73063151041665,
+          "superv3": 36.422411600748696,
+          "candidate": 52.70423889160151
+        }
+      }
+    },
+    "ForecastEconomizer": {
+      "all": {
+        "n": 5,
+        "means": {
+          "clean": 0.006005550908476017,
+          "recovery": 0.0059751219948981135,
+          "superv3": 0.005948703667831239,
+          "candidate": 0.0059442423928188475
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 1.9426091512044272,
+          "superv3": 3.7391840616861987,
+          "candidate": 3.7434310913085933
+        }
+      },
+      "train": {
+        "n": 4,
+        "means": {
+          "clean": 0.00624011947567802,
+          "recovery": 0.006199997622615415,
+          "superv3": 0.006168671518531434,
+          "candidate": 0.006167773333494779
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 1.9334208170572917,
+          "superv3": 3.401329040527344,
+          "candidate": 3.1075439453125
+        }
+      },
+      "generated": {
+        "n": 1,
+        "means": {
+          "clean": 0.005067276639668008,
+          "recovery": 0.005075619484028909,
+          "superv3": 0.00506883226503046,
+          "candidate": 0.005050118630115121
+        },
+        "total_occupied_person_degree_hours": {
+          "recovery": 0.009188334147135413,
+          "superv3": 0.33785502115885435,
+          "candidate": 0.6358871459960934
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "building_train_1/fairbanks_1",
+      "policy": "ArrivalAwareDispatch",
+      "candidate": {
+        "score": 0.041486585228720424,
+        "person_degree_hours": 76.04438781738281,
+        "outside_person_hours": 162.16666666666742,
+        "components": {
+          "electricity_energy_cost": 319.5293398157228,
+          "natural_gas_energy_cost": 3176.2275019897497,
+          "normalized_productivity_regret": -6.440683303229079
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.04133257657448902,
+        "person_degree_hours": 36.50004069010411,
+        "outside_person_hours": 90.08333333333312,
+        "components": {
+          "electricity_energy_cost": 319.2980934968218,
+          "natural_gas_energy_cost": 3180.1760167428292,
+          "normalized_productivity_regret": -3.4392037849223698
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.04135246480632304,
+        "person_degree_hours": 38.93552907307941,
+        "outside_person_hours": 93.08333333333304,
+        "components": {
+          "electricity_energy_cost": 320.91233120812103,
+          "natural_gas_energy_cost": 3180.011486574891,
+          "normalized_productivity_regret": -3.7094826254677002
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.041669563387277876,
+        "person_degree_hours": 40.81634012858065,
+        "outside_person_hours": 94.99999999999957,
+        "components": {
+          "electricity_energy_cost": 302.10767704527825,
+          "natural_gas_energy_cost": 3206.8319001651835,
+          "normalized_productivity_regret": -4.082457607179464
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "397dc3b56100375b986d6c817934df6f001e01417996b43b4b49e9025ba16b05",
+      "counters": {
+        "empty_room_steps": 2221
+      },
+      "worst": {
+        "excursion_K": 4.069976806640625,
+        "room": "room_35",
+        "time": "2023-01-09 06:35:00",
+        "temperature_K": 289.9300231933594,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 2311
+      }
+    },
+    {
+      "case": "building_train_1/fairbanks_1",
+      "policy": "HeatBalanceDepartures",
+      "candidate": {
+        "score": 0.04124746059799573,
+        "person_degree_hours": 37.03676859537763,
+        "outside_person_hours": 88.49999999999984,
+        "components": {
+          "electricity_energy_cost": 318.3044144078158,
+          "natural_gas_energy_cost": 3174.8795195296407,
+          "normalized_productivity_regret": -3.3897835382658172
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.04133257657448902,
+        "person_degree_hours": 36.50004069010411,
+        "outside_person_hours": 90.08333333333312,
+        "components": {
+          "electricity_energy_cost": 319.2980934968218,
+          "natural_gas_energy_cost": 3180.1760167428292,
+          "normalized_productivity_regret": -3.4392037849223698
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.04135246480632304,
+        "person_degree_hours": 38.93552907307941,
+        "outside_person_hours": 93.08333333333304,
+        "components": {
+          "electricity_energy_cost": 320.91233120812103,
+          "natural_gas_energy_cost": 3180.011486574891,
+          "normalized_productivity_regret": -3.7094826254677002
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.041669563387277876,
+        "person_degree_hours": 40.81634012858065,
+        "outside_person_hours": 94.99999999999957,
+        "components": {
+          "electricity_energy_cost": 302.10767704527825,
+          "natural_gas_energy_cost": 3206.8319001651835,
+          "normalized_productivity_regret": -4.082457607179464
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "397dc3b56100375b986d6c817934df6f001e01417996b43b4b49e9025ba16b05",
+      "counters": {
+        "additional_departures": 306,
+        "empty_room_steps": 5127
+      },
+      "worst": {
+        "excursion_K": 4.03668212890625,
+        "room": "room_35",
+        "time": "2023-01-09 06:35:00",
+        "temperature_K": 289.96331787109375,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 2311
+      }
+    },
+    {
+      "case": "building_train_1/phoenix_5",
+      "policy": "ArrivalAwareDispatch",
+      "candidate": {
+        "score": 0.014397320482250371,
+        "person_degree_hours": 131.04003397623683,
+        "outside_person_hours": 151.9166666666657,
+        "components": {
+          "electricity_energy_cost": 3172.1201640963554,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -9.496093875869448
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.013760662995951457,
+        "person_degree_hours": 0.8425242106119791,
+        "outside_person_hours": 18.58333333333334,
+        "components": {
+          "electricity_energy_cost": 3172.199746310711,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -0.2645983110272141
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.013778085990014477,
+        "person_degree_hours": 0.9068883260091146,
+        "outside_person_hours": 6.333333333333334,
+        "components": {
+          "electricity_energy_cost": 3176.7825831584632,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -0.201148482134613
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.01382234663361925,
+        "person_degree_hours": 0.8604176839192709,
+        "outside_person_hours": 5.500000000000002,
+        "components": {
+          "electricity_energy_cost": 3187.9527826607227,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -0.22036250086239306
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "6c5146fb1629365dc94a28ab86af2e8e9f45c481e477e5deb1f7a00f47e7fc5a",
+      "counters": {
+        "empty_room_steps": 4975
+      },
+      "worst": {
+        "excursion_K": 1.300994873046875,
+        "room": "room_20",
+        "time": "2023-07-27 06:50:00",
+        "temperature_K": 298.3009948730469,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 3178
+      }
+    },
+    {
+      "case": "building_train_1/phoenix_5",
+      "policy": "ForecastEconomizer",
+      "candidate": {
+        "score": 0.013760662995951457,
+        "person_degree_hours": 0.8425242106119791,
+        "outside_person_hours": 18.58333333333334,
+        "components": {
+          "electricity_energy_cost": 3172.199746310711,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -0.2645983110272141
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.013760662995951457,
+        "person_degree_hours": 0.8425242106119791,
+        "outside_person_hours": 18.58333333333334,
+        "components": {
+          "electricity_energy_cost": 3172.199746310711,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -0.2645983110272141
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.013778085990014477,
+        "person_degree_hours": 0.9068883260091146,
+        "outside_person_hours": 6.333333333333334,
+        "components": {
+          "electricity_energy_cost": 3176.7825831584632,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -0.201148482134613
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.01382234663361925,
+        "person_degree_hours": 0.8604176839192709,
+        "outside_person_hours": 5.500000000000002,
+        "components": {
+          "electricity_energy_cost": 3187.9527826607227,
+          "natural_gas_energy_cost": 0.0,
+          "normalized_productivity_regret": -0.22036250086239306
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "6c5146fb1629365dc94a28ab86af2e8e9f45c481e477e5deb1f7a00f47e7fc5a",
+      "counters": {
+        "economizer_steps": 0
+      },
+      "worst": {
+        "excursion_K": 0.823089599609375,
+        "room": "room_39",
+        "time": "2023-07-24 06:20:00",
+        "temperature_K": 297.8230895996094,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 2308
+      }
+    },
+    {
+      "case": "building_train_1/singapore_8",
+      "policy": "ForecastEconomizer",
+      "candidate": {
+        "score": 0.0060238579876584954,
+        "person_degree_hours": 0.19193776448567712,
+        "outside_person_hours": 24.750000000000018,
+        "components": {
+          "electricity_energy_cost": 1469.772822663188,
+          "natural_gas_energy_cost": 0.6691400277777575,
+          "normalized_productivity_regret": -0.01346064842408623
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.0060238579876584954,
+        "person_degree_hours": 0.19193776448567712,
+        "outside_person_hours": 24.750000000000018,
+        "components": {
+          "electricity_energy_cost": 1469.772822663188,
+          "natural_gas_energy_cost": 0.6691400277777575,
+          "normalized_productivity_regret": -0.01346064842408623
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.006042950376572073,
+        "person_degree_hours": 0.004809061686197916,
+        "outside_person_hours": 0.41666666666666663,
+        "components": {
+          "electricity_energy_cost": 1474.7268418334424,
+          "natural_gas_energy_cost": 0.6691400277777575,
+          "normalized_productivity_regret": -0.0004829321569559397
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.0060498826980379915,
+        "person_degree_hours": 0.005129496256510416,
+        "outside_person_hours": 0.41666666666666663,
+        "components": {
+          "electricity_energy_cost": 1476.9007724635303,
+          "natural_gas_energy_cost": 0.6691400277777575,
+          "normalized_productivity_regret": -0.0005031701293773949
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "7bf165740b0bafdaedcd9d2e125659a5a64c77c09d71fb7a4c903fde84ddad37",
+      "counters": {
+        "economizer_steps": 0
+      },
+      "worst": {
+        "excursion_K": 0.045928955078125,
+        "room": "room_27",
+        "time": "2023-12-12 07:35:00",
+        "temperature_K": 297.0459289550781,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 2.0,
+        "step": 4627
+      }
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "policy": "ForecastEconomizer",
+      "candidate": {
+        "score": 0.0010780148104932625,
+        "person_degree_hours": 0.3299229939778648,
+        "outside_person_hours": 11.583333333333346,
+        "components": {
+          "electricity_energy_cost": 227.58342916658148,
+          "natural_gas_energy_cost": 53.73809546891425,
+          "normalized_productivity_regret": -0.033509099259390496
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.0010732573979821167,
+        "person_degree_hours": 0.36502075195312494,
+        "outside_person_hours": 11.000000000000009,
+        "components": {
+          "electricity_energy_cost": 227.33472703630105,
+          "natural_gas_energy_cost": 53.453801552379446,
+          "normalized_productivity_regret": -0.033202584417608705
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.0010873457631850178,
+        "person_degree_hours": 0.23528289794921875,
+        "outside_person_hours": 7.666666666666656,
+        "components": {
+          "electricity_energy_cost": 230.46571035590023,
+          "natural_gas_energy_cost": 54.12864937620907,
+          "normalized_productivity_regret": -0.030498758848807483
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.0010895666035640123,
+        "person_degree_hours": 0.2240066528320313,
+        "outside_person_hours": 7.49999999999999,
+        "components": {
+          "electricity_energy_cost": 230.55505321454257,
+          "natural_gas_energy_cost": 54.371042388163914,
+          "normalized_productivity_regret": -0.025410149534309312
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "ffc8fb7da713fb1f764e2166471bdfbe6671f8eb679f80cd80c765dc9656456a",
+      "counters": {
+        "economizer_steps": 996
+      },
+      "worst": {
+        "excursion_K": 0.171478271484375,
+        "room": "room_23",
+        "time": "2023-12-06 06:10:00",
+        "temperature_K": 293.8285217285156,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 4898
+      }
+    },
+    {
+      "case": "building_train_7/denver_5",
+      "policy": "ArrivalAwareDispatch",
+      "candidate": {
+        "score": 0.005259907517939753,
+        "person_degree_hours": 176.41269683837893,
+        "outside_person_hours": 289.7500000000039,
+        "components": {
+          "electricity_energy_cost": 873.0373223880306,
+          "natural_gas_energy_cost": 1.6085921780011176,
+          "normalized_productivity_regret": -21.591677582209286
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.003816907692533665,
+        "person_degree_hours": 2.001846313476563,
+        "outside_person_hours": 83.58333333333294,
+        "components": {
+          "electricity_energy_cost": 881.2785517591983,
+          "natural_gas_energy_cost": 1.7525489634899714,
+          "normalized_productivity_regret": -0.23090813650594555
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.0038916083606900893,
+        "person_degree_hours": 0.7864405314127605,
+        "outside_person_hours": 20.91666666666664,
+        "components": {
+          "electricity_energy_cost": 902.5615130886436,
+          "natural_gas_energy_cost": 1.6601560314345534,
+          "normalized_productivity_regret": -0.10088820201860926
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.003998681967490825,
+        "person_degree_hours": 3.0995457967122384,
+        "outside_person_hours": 24.499999999999922,
+        "components": {
+          "electricity_energy_cost": 918.9759518355131,
+          "natural_gas_energy_cost": 1.667456889666937,
+          "normalized_productivity_regret": -0.7023262076488095
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "ee6db96b93d16859b8e518b3a6ee38d7b6e001eec6702bd65b49cc63c5b06335",
+      "counters": {
+        "empty_room_steps": 20270
+      },
+      "worst": {
+        "excursion_K": 1.282470703125,
+        "room": "room_36",
+        "time": "2023-07-18 08:55:00",
+        "temperature_K": 298.282470703125,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 4643
+      }
+    },
+    {
+      "case": "building_train_7/denver_5",
+      "policy": "ForecastEconomizer",
+      "candidate": {
+        "score": 0.0038085575398759024,
+        "person_degree_hours": 1.743158976236979,
+        "outside_person_hours": 76.58333333333334,
+        "components": {
+          "electricity_energy_cost": 879.8432692075148,
+          "natural_gas_energy_cost": 1.7224930052059335,
+          "normalized_productivity_regret": -0.20263660441548836
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.003816907692533665,
+        "person_degree_hours": 2.001846313476563,
+        "outside_person_hours": 83.58333333333294,
+        "components": {
+          "electricity_energy_cost": 881.2785517591983,
+          "natural_gas_energy_cost": 1.7525489634899714,
+          "normalized_productivity_regret": -0.23090813650594555
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.0038916083606900893,
+        "person_degree_hours": 0.7864405314127605,
+        "outside_person_hours": 20.91666666666664,
+        "components": {
+          "electricity_energy_cost": 902.5615130886436,
+          "natural_gas_energy_cost": 1.6601560314345534,
+          "normalized_productivity_regret": -0.10088820201860926
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.003998681967490825,
+        "person_degree_hours": 3.0995457967122384,
+        "outside_person_hours": 24.499999999999922,
+        "components": {
+          "electricity_energy_cost": 918.9759518355131,
+          "natural_gas_energy_cost": 1.667456889666937,
+          "normalized_productivity_regret": -0.7023262076488095
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "ee6db96b93d16859b8e518b3a6ee38d7b6e001eec6702bd65b49cc63c5b06335",
+      "counters": {
+        "economizer_steps": 410
+      },
+      "worst": {
+        "excursion_K": 0.262786865234375,
+        "room": "room_18",
+        "time": "2023-07-19 07:15:00",
+        "temperature_K": 297.2627868652344,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 4911
+      }
+    },
+    {
+      "case": "building_train_7/denver_5",
+      "policy": "HeatBalanceDepartures",
+      "candidate": {
+        "score": 0.0038111949955483243,
+        "person_degree_hours": 2.0096969604492183,
+        "outside_person_hours": 84.3333333333329,
+        "components": {
+          "electricity_energy_cost": 879.7175779314712,
+          "natural_gas_energy_cost": 1.7515046351472847,
+          "normalized_productivity_regret": -0.2359063352394628
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.003816907692533665,
+        "person_degree_hours": 2.001846313476563,
+        "outside_person_hours": 83.58333333333294,
+        "components": {
+          "electricity_energy_cost": 881.2785517591983,
+          "natural_gas_energy_cost": 1.7525489634899714,
+          "normalized_productivity_regret": -0.23090813650594555
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.0038916083606900893,
+        "person_degree_hours": 0.7864405314127605,
+        "outside_person_hours": 20.91666666666664,
+        "components": {
+          "electricity_energy_cost": 902.5615130886436,
+          "natural_gas_energy_cost": 1.6601560314345534,
+          "normalized_productivity_regret": -0.10088820201860926
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.003998681967490825,
+        "person_degree_hours": 3.0995457967122384,
+        "outside_person_hours": 24.499999999999922,
+        "components": {
+          "electricity_energy_cost": 918.9759518355131,
+          "natural_gas_energy_cost": 1.667456889666937,
+          "normalized_productivity_regret": -0.7023262076488095
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "ee6db96b93d16859b8e518b3a6ee38d7b6e001eec6702bd65b49cc63c5b06335",
+      "counters": {
+        "additional_departures": 16,
+        "empty_room_steps": 541
+      },
+      "worst": {
+        "excursion_K": 0.260345458984375,
+        "room": "room_18",
+        "time": "2023-07-19 07:15:00",
+        "temperature_K": 297.2603454589844,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 4911
+      }
+    },
+    {
+      "case": "random/building_rand_1457/fairbanks_8",
+      "policy": "HeatBalanceDepartures",
+      "candidate": {
+        "score": 0.02668932663938348,
+        "person_degree_hours": 36.5580190022786,
+        "outside_person_hours": 68.41666666666714,
+        "components": {
+          "electricity_energy_cost": 422.93922889907844,
+          "natural_gas_energy_cost": 2176.0636514901416,
+          "normalized_productivity_regret": -4.356620292396656
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.02695122474274622,
+        "person_degree_hours": 35.71805318196614,
+        "outside_person_hours": 68.83333333333378,
+        "components": {
+          "electricity_energy_cost": 426.430385079002,
+          "natural_gas_energy_cost": 2199.1261506707524,
+          "normalized_productivity_regret": -4.282768853295295
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.027044039614786554,
+        "person_degree_hours": 36.99927520751952,
+        "outside_person_hours": 67.75000000000051,
+        "components": {
+          "electricity_energy_cost": 427.73330162349157,
+          "natural_gas_energy_cost": 2206.512501409976,
+          "normalized_productivity_regret": -4.3435935276361874
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.027467756198485547,
+        "person_degree_hours": 33.06664784749352,
+        "outside_person_hours": 62.33333333333401,
+        "components": {
+          "electricity_energy_cost": 411.17382565466687,
+          "natural_gas_energy_cost": 2247.3659369107045,
+          "normalized_productivity_regret": -3.6500111543328444
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "fa7f051f3abc73644a00120f21cdb442c4ff387af01ccde6f03f153cd2611338",
+      "counters": {
+        "additional_departures": 209,
+        "empty_room_steps": 9622
+      },
+      "worst": {
+        "excursion_K": 3.975921630859375,
+        "room": "room_6",
+        "time": "2023-11-20 08:10:00",
+        "temperature_K": 290.0240783691406,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 8378
+      }
+    },
+    {
+      "case": "random/building_rand_5739/atlanta_4",
+      "policy": "HeatBalanceDepartures",
+      "candidate": {
+        "score": 0.007941198318607623,
+        "person_degree_hours": 16.146219889322914,
+        "outside_person_hours": 33.91666666666673,
+        "components": {
+          "electricity_energy_cost": 4082.049972373992,
+          "natural_gas_energy_cost": 0.4994423940152046,
+          "normalized_productivity_regret": -1.1427263624320148
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.007871106007391339,
+        "person_degree_hours": 0.7043584187825526,
+        "outside_person_hours": 21.500000000000018,
+        "components": {
+          "electricity_energy_cost": 4086.584069211036,
+          "natural_gas_energy_cost": 0.4994423940152046,
+          "normalized_productivity_regret": -0.041836201547582164
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.007881416531049472,
+        "person_degree_hours": 0.7313563028971355,
+        "outside_person_hours": 6.833333333333336,
+        "components": {
+          "electricity_energy_cost": 4090.84352164343,
+          "natural_gas_energy_cost": 0.4994423940152046,
+          "normalized_productivity_regret": -0.07416392829850338
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.007881204334879715,
+        "person_degree_hours": 0.6672999064127599,
+        "outside_person_hours": 7.583333333333335,
+        "components": {
+          "electricity_energy_cost": 4093.0870311893523,
+          "natural_gas_energy_cost": 0.4994423940152046,
+          "normalized_productivity_regret": -0.0661824775995683
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "d6622613421b917f403942e7a0b8ebe065553b59e9ea2159711c8ad80ddd7d2f",
+      "counters": {
+        "additional_departures": 101,
+        "empty_room_steps": 2044
+      },
+      "worst": {
+        "excursion_K": 1.720916748046875,
+        "room": "room_63",
+        "time": "2023-05-30 17:00:00",
+        "temperature_K": 298.7209167480469,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 708
+      }
+    },
+    {
+      "case": "random/building_rand_6776/phoenix_7",
+      "policy": "ArrivalAwareDispatch",
+      "candidate": {
+        "score": 0.007366157714486279,
+        "person_degree_hours": 1312.7341766357415,
+        "outside_person_hours": 1375.666666666533,
+        "components": {
+          "electricity_energy_cost": 2781.1172879077494,
+          "natural_gas_energy_cost": 10.38772108397825,
+          "normalized_productivity_regret": -49.064597248550854
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.003943849771768323,
+        "person_degree_hours": 0.6326548258463539,
+        "outside_person_hours": 47.58333333333359,
+        "components": {
+          "electricity_energy_cost": 2759.6711389757693,
+          "natural_gas_energy_cost": 11.089032903356383,
+          "normalized_productivity_regret": -0.058073152582331033
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.004043582256264612,
+        "person_degree_hours": 0.08092753092447917,
+        "outside_person_hours": 3.8333333333333357,
+        "components": {
+          "electricity_energy_cost": 2837.254730101675,
+          "natural_gas_energy_cost": 11.202540507127878,
+          "normalized_productivity_regret": -0.042200676794507785
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.004058060400383673,
+        "person_degree_hours": 0.09256235758463542,
+        "outside_person_hours": 4.916666666666666,
+        "components": {
+          "electricity_energy_cost": 2847.7702522464097,
+          "natural_gas_energy_cost": 11.217943796582404,
+          "normalized_productivity_regret": -0.04219582457810134
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "9931262498eeb419d19436da188c7c20ef6cf02b05852711fe5e00e5286e5ea7",
+      "counters": {
+        "empty_room_steps": 80531
+      },
+      "worst": {
+        "excursion_K": 1.3101806640625,
+        "room": "room_84",
+        "time": "2023-10-23 06:50:00",
+        "temperature_K": 298.3101806640625,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 4330
+      }
+    },
+    {
+      "case": "random/building_rand_7158/denver_5",
+      "policy": "ForecastEconomizer",
+      "candidate": {
+        "score": 0.005050118630115121,
+        "person_degree_hours": 0.6358871459960934,
+        "outside_person_hours": 61.75000000000066,
+        "components": {
+          "electricity_energy_cost": 3793.4452656656504,
+          "natural_gas_energy_cost": 0.6958387895981559,
+          "normalized_productivity_regret": -0.016561156215260553
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "superv3": {
+        "score": 0.00506883226503046,
+        "person_degree_hours": 0.33785502115885435,
+        "outside_person_hours": 32.24999999999982,
+        "components": {
+          "electricity_energy_cost": 3808.4650559686124,
+          "natural_gas_energy_cost": 0.6923291255213826,
+          "normalized_productivity_regret": -0.009371689093796931
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "recovery": {
+        "score": 0.005075619484028909,
+        "person_degree_hours": 0.009188334147135413,
+        "outside_person_hours": 1.4999999999999996,
+        "components": {
+          "electricity_energy_cost": 3814.097466344014,
+          "natural_gas_energy_cost": 0.6953839406839961,
+          "normalized_productivity_regret": -0.00028380385117543483
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "clean": {
+        "score": 0.005067276639668008,
+        "person_degree_hours": 0.016329447428385418,
+        "outside_person_hours": 1.4166666666666663,
+        "components": {
+          "electricity_energy_cost": 3809.163830280304,
+          "natural_gas_energy_cost": 0.6942648128413111,
+          "normalized_productivity_regret": -0.0011159426464928401
+        },
+        "guarded": 0,
+        "steps": 8640
+      },
+      "digest": "957a7102d519f3b392e7a280a0c5c3f7a01cbb6727851f8eda038fe2c7d70849",
+      "counters": {
+        "economizer_steps": 1061
+      },
+      "worst": {
+        "excursion_K": 0.079864501953125,
+        "room": "room_100",
+        "time": "2023-07-19 09:45:00",
+        "temperature_K": 297.0798645019531,
+        "lower_K": 294.0,
+        "upper_K": 297.0,
+        "occupancy": 1.0,
+        "step": 4941
+      }
+    }
+  ],
+  "alternate_notebook": {
+    "name": "ForecastEconomizer - Kaggle submission.ipynb",
+    "sha256": "9eacf11e7dd56d26904491be403cf502d53c61dd34010fec2d2d4eedacc5a36c",
+    "gateway_check": "48-step local Kaggle gateway, all expected parquet rows and zero guarded steps. Code cells identical to the gateway-tested version."
+  }
+}

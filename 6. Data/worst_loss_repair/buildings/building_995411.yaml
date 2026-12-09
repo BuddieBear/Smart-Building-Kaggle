@@ -1,0 +1,25 @@
+name: building_995411
+seed: 995411
+floor_plan:
+  width: 226
+  height: 166
+  num_floors: 2
+  min_room_size: 37
+  max_room_size: 50
+  building_shape: rectangle
+  shape_ratio: 0.3186697922608126
+  composite_coverage: 0.798097231892272
+  composite_style: architectural
+ahu:
+  num_ahus: 3
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 1
+materials:
+  exterior_cv_conductivity: 0.2224
+  exterior_cv_density: 477.2994
+  interior_mass_cv_density: 18.9687
+  interior_wall_cv_conductivity: 0.4547
+  interior_wall_cv_density: 492.7561
+  exterior_cv_heat_capacity: 907.0536

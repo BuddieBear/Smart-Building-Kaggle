@@ -1,0 +1,4 @@
+convection_coefficient: 19.5
+name: phoenix_blend
+start_timestamp: '2023-06-16 06:00:00'
+weather_csv: ../../../../6. Data/expanded_panel/training/weather/phoenix_blend.csv
