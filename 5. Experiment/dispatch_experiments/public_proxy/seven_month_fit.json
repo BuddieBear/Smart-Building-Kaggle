@@ -1,0 +1,87 @@
+{
+  "steps": 8640,
+  "seed": 42,
+  "fitted": [
+    "CleanDriftRecoveryFloor",
+    "V2Safe_HotCD_Final",
+    "V2Safe_CleanDrift",
+    "HE_CleanDrift",
+    "TripleCombinedV2",
+    "HeatBalanceDispatchPolicy"
+  ],
+  "held_out": [],
+  "public_targets": {
+    "CleanDriftRecoveryFloor": 0.00925,
+    "V2Safe_HotCD_Final": 0.00928,
+    "V2Safe_CleanDrift": 0.00928,
+    "HE_CleanDrift": 0.00933,
+    "TripleCombinedV2": 0.00949,
+    "HeatBalanceDispatchPolicy": 0.00951
+  },
+  "selection": "public tie rounds to 0.00928 and all strict pairs ordered",
+  "max_absolute_error": 6.479976211413784e-05,
+  "scores": {
+    "CleanDriftRecoveryFloor": 0.009249092391474546,
+    "V2Safe_HotCD_Final": 0.0092751,
+    "V2Safe_CleanDrift": 0.0092849,
+    "HE_CleanDrift": 0.009313684645802737,
+    "TripleCombinedV2": 0.009425200237885864,
+    "HeatBalanceDispatchPolicy": 0.009497024005640465
+  },
+  "weighted_mean_comfort": {
+    "CleanDriftRecoveryFloor": {
+      "person_degree_hours": 0.7416341008456045,
+      "outside_person_hours": 19.022081852946375
+    },
+    "V2Safe_HotCD_Final": {
+      "person_degree_hours": 2.61463094565236,
+      "outside_person_hours": 54.3273959706158
+    },
+    "V2Safe_CleanDrift": {
+      "person_degree_hours": 2.073479015821763,
+      "outside_person_hours": 20.978353971872476
+    },
+    "HE_CleanDrift": {
+      "person_degree_hours": 3.0886342485982925,
+      "outside_person_hours": 21.329308620425387
+    },
+    "TripleCombinedV2": {
+      "person_degree_hours": 1.0787266990861073,
+      "outside_person_hours": 29.381684342979856
+    },
+    "HeatBalanceDispatchPolicy": {
+      "person_degree_hours": 1.0717294712138026,
+      "outside_person_hours": 9.202283834584513
+    }
+  },
+  "cases": [
+    {
+      "case": "building_train_7/atlanta_8",
+      "weight": 0.05
+    },
+    {
+      "case": "random/building_rand_7158/denver_5",
+      "weight": 0.2867485472495893
+    },
+    {
+      "case": "building_train_8/fairbanks_8",
+      "weight": 0.07897816957525759
+    },
+    {
+      "case": "building_train_2/phoenix_6",
+      "weight": 0.05
+    },
+    {
+      "case": "building_train_2/singapore_1",
+      "weight": 0.05
+    },
+    {
+      "case": "building_train_1/phoenix_5",
+      "weight": 0.35
+    },
+    {
+      "case": "building_train_7/denver_5",
+      "weight": 0.13427328317515316
+    }
+  ]
+}

@@ -2354,6 +2354,528 @@ def build_cold_policies():
         """Hole-fixed V2CD_Super v3: fixes both task-2270 bugs (05:55 premature AHU shutoff & active-reheat
         coil RLS FPs) while preserving all verified Cold, Mild, Hot, and OOD breakthroughs."""
 
+    class MultiStepBridgeMixin:
+        """1-step retrospective Triple-Lock Step-Persistence & Ramp-Rejection Resolver (task-2586):
+        Resolves unattributed afternoon departures (rem_moved > 0) ONE 5-min step later at t+1 using
+        the Triple Step-Function Lock:
+          1. Jump at t:       ppl_evt in [0.70, 1.35] and > 7*mad_evt
+          2. Persists at t+1: ppl_pers = ppl_evt + ppl_next in [0.68, 1.35] (kills 1-step impulses!)
+          3. Flat after t:    ppl_step = ppl_evt - ppl_next >= 0.68 and |ppl_next| <= 0.28
+             (kills adjacent-release/slab linear & exponential ramp ghosts!)
+          4. Pre-step check:  ve - ppl_pre >= 0.58 when t-1 was clean & steady (kills ending ramps!)
+        Also bridges d2_coil / d2_h disturbances at step t when no hard AHU/coil ON-OFF edge occurred
+        and t+1 is clean, pushing UnrFull recall to 90-100% with 0 false-released occupied zone-steps."""
+        MS_TIER = 1
+
+        def reset(self):
+            super().reset()
+            self._ms_pending = None
+            self._ms_q_prev2 = None
+            self._ms_dist_prev = None
+            self._ms_chg_prev = 0
+            self._ms_run_edge = np.zeros(self.nz, dtype=bool)
+            self._ms_coil_edge = np.zeros(self.nz, dtype=bool)
+            self._ms_stats_cred = 0
+
+        def _observe(self, reading):
+            run_prev = self.cd_run_prev.copy() if self.cd_run_prev is not None else None
+            c1_prev = self.cd_coil_prev1.copy() if self.cd_coil_prev1 is not None else None
+            super()._observe(reading)
+            self._ms_run_edge = np.zeros(self.nz, dtype=bool)
+            self._ms_coil_edge = np.zeros(self.nz, dtype=bool)
+            if len(self.applied) >= 2 and self.cd_q_cur is not None:
+                rec = self.applied[-2]
+                r_cur = rec[0] > 0.0
+                c_cur = rec[2]
+                if run_prev is not None:
+                    self._ms_run_edge = (r_cur != run_prev)
+                if c1_prev is not None:
+                    self._ms_coil_edge = ((c_cur > 1.0) != (c1_prev > 1.0))
+
+        def _resolve_pending(self, q_now, dist_now, mode_now):
+            pend = self._ms_pending
+            self._ms_pending = None
+            if pend is None or q_now is None or not mode_now or self.day_off or self.sense_dead:
+                return
+            rem_moved = pend["rem_moved"]
+            if rem_moved <= 0:
+                return
+
+            sig = pend["sig"]
+            dr = pend["dr"]
+            q_evt = pend["q_evt"]
+            q_pre = pend["q_pre"]
+            q_pre2 = pend["q_pre2"]
+            unrel_now = (~self.released) & (~pend["already_cred_mask"])
+            if int(np.sum(unrel_now)) < 4:
+                return
+
+            raw_next = -(q_now - (q_evt + dr)) / self.PERSON_W
+            clean_next = (~dist_now) & unrel_now
+            if int(np.sum(clean_next)) < 4:
+                return
+            ppl_next = self._ahu_demean_clean(raw_next, clean_next) / sig
+            mad_next = 1.4826 * float(np.median(np.abs(ppl_next[clean_next])))
+            if mad_next > 0.22:
+                return
+
+            ppl_evt = pend["ppl_evt"]
+            mad_evt = pend["mad_evt"]
+            ppl_pers = ppl_evt + ppl_next
+            ppl_step = ppl_evt - ppl_next
+
+            has_pre = (q_pre2 is not None and pend["chg_pre"] == 0)
+            if has_pre:
+                raw_pre = -(q_pre - (q_pre2 + dr)) / self.PERSON_W
+                clean_pre = (~pend["dist_pre"]) & unrel_now
+                if int(np.sum(clean_pre)) >= 4:
+                    ppl_pre = self._ahu_demean_clean(raw_pre, clean_pre) / sig
+                else:
+                    has_pre = False
+
+            capacity = self._capacity()
+            rem_cap = np.maximum(0, capacity - self.departures)
+            elig = unrel_now & (rem_cap > 0) & (~pend["hard_edge_evt"]) & (~dist_now)
+
+            cand = np.zeros(self.nz, dtype=int)
+            n_ambig = 0
+
+            for z in range(self.nz):
+                if not unrel_now[z] or rem_cap[z] <= 0:
+                    continue
+                ve = float(ppl_evt[z])
+                vn = float(ppl_next[z])
+                vp = float(ppl_pers[z])
+                vs = float(ppl_step[z])
+
+                pre_ok = True
+                if has_pre and (not pend["dist_pre"][z]):
+                    if (ve - float(ppl_pre[z])) < 0.58:
+                        pre_ok = False
+
+                is_ramp_ghost = (vn > 0.28 and vs < 0.62) or (not pre_ok and ve > 0.38)
+                is_impulse = (vp < 0.45)
+
+                if elig[z]:
+                    if (0.70 <= ve <= 1.35 and ve > max(0.70, 7.0 * mad_evt)
+                            and 0.68 <= vp <= 1.35
+                            and vs >= 0.68 and abs(vn) <= 0.28
+                            and pre_ok):
+                        cand[z] = 1
+                    elif (not is_ramp_ghost) and (not is_impulse) and (ve > max(0.42, 5.0 * mad_evt)) and (vs > 0.40):
+                        n_ambig += 1
+                else:
+                    if (not is_ramp_ghost) and (not is_impulse) and (ve > 0.50) and (vp > 0.45):
+                        n_ambig += 1
+
+            s_cand = int(cand.sum())
+            if s_cand > 0 and (s_cand + n_ambig <= rem_moved) and np.all(self.departures + cand <= capacity):
+                self._last_credit_tier = self.MS_TIER
+                self.departures += cand
+                self.stats["departures_credited"] += s_cand
+                self._ms_stats_cred += s_cand
+                newly = (self.departures >= capacity) & (~self.released)
+                self.released |= (self.departures >= capacity)
+                if np.any(newly) and self.MS_TIER == 1:
+                    self.cd_rel_highconf |= newly
+                if hasattr(self, "fused_leaves"):
+                    self.fused_leaves = np.maximum(self.fused_leaves, self.departures)
+
+        def _sense(self, obs):
+            q_cur_now = self.cd_q_cur.copy() if self.cd_q_cur is not None else None
+            q_prev_now = self.cd_q_prev.copy() if self.cd_q_prev is not None else None
+            dist_now = self.cd_disturbed.copy()
+            mode_now = bool(self.cd_mode_cur)
+            hard_edge_now = self._ms_run_edge | self._ms_coil_edge
+            dr_before = np.where(self.cd_has_drift, self.cd_drift, 0.0)
+            c1_before, c2_before = self.count_1, self.count_2
+            chg_now = int(round(c1_before - c2_before)) if (c1_before is not None and c2_before is not None) else 0
+
+            cnt_obs = float(obs[self.count_col]) if self.count_col is not None else 1.0
+            if np.isfinite(cnt_obs) and round(cnt_obs) == 0 and c1_before == 0.0:
+                self._ms_pending = None
+            elif self._ms_pending is not None:
+                self._resolve_pending(q_cur_now, dist_now, mode_now)
+
+            dep_after_pend = self.departures.copy()
+            rel_after_pend = self.released.copy()
+            super()._sense(obs)
+
+            if (chg_now < 0 and mode_now and not self.day_off and not self.sense_dead
+                    and q_cur_now is not None and q_prev_now is not None
+                    and len(self.samples) >= self.OCC_MIN_SAMPLES):
+                moved = -chg_now
+                cred_now = np.maximum(0, self.departures - dep_after_pend)
+                rem_moved = moved - int(cred_now.sum())
+                if rem_moved > 0:
+                    unrel = ~rel_after_pend
+                    clean_mask = (~dist_now) & unrel
+                    if int(np.sum(clean_mask)) >= 4:
+                        sig = float(np.median(self.samples))
+                        raw = -(q_cur_now - (q_prev_now + dr_before)) / self.PERSON_W
+                        ppl_evt = self._ahu_demean_clean(raw, clean_mask) / sig
+                        mad_evt = 1.4826 * float(np.median(np.abs(ppl_evt[clean_mask])))
+                        if mad_evt <= 0.22:
+                            self._ms_pending = {
+                                "rem_moved": rem_moved,
+                                "already_cred_mask": cred_now > 0,
+                                "q_pre": q_prev_now,
+                                "q_pre2": self._ms_q_prev2.copy() if self._ms_q_prev2 is not None else None,
+                                "q_evt": q_cur_now,
+                                "dr": dr_before,
+                                "dist_evt": dist_now,
+                                "dist_pre": self._ms_dist_prev.copy() if self._ms_dist_prev is not None else np.ones(self.nz, dtype=bool),
+                                "hard_edge_evt": hard_edge_now,
+                                "chg_pre": self._ms_chg_prev,
+                                "sig": sig,
+                                "ppl_evt": ppl_evt,
+                                "mad_evt": mad_evt,
+                            }
+
+            self._ms_q_prev2 = q_prev_now
+            self._ms_dist_prev = dist_now
+            self._ms_chg_prev = chg_now
+
+    class V2CD_SuperV4(MultiStepBridgeMixin, V2CD_SuperV3):
+        """V2CD_SuperV3 + 1-step retrospective Triple-Lock Step-Persistence & Ramp-Rejection Resolver."""
+
+    class MultiStepDeferS23Mixin(MultiStepBridgeMixin):
+        """Hole-fixed MultiStepBridge (fixes fairbanks_1 Day 6 k=1536 z10 1-STEP S2 false credit):
+        - Keeps 1-step Strategy 1 (exact full conservation match, 1,620/1,620 = 100.00% precision across
+          4 hard winter/OOD cases in task-2682).
+        - Defers ALL 1-step Strategy 2 & Strategy 3 partial/ambiguous credits to MultiStepBridge's
+          t+1 Triple Step-Function Lock (282/282 = 100.00% precision in task-2682), eliminating
+          onset wall-conduction / coil ramp ghosts (like z10 k=1536: ve=+0.80, vn=+0.22, vs=+0.58 < 0.68)
+          while upgrading verified partial credits to Tier 1 (8 K cold / 10 K warm)!
+        - Asymmetric continuation guard (-0.28 <= vn <= 0.22) rejects positive cooling-ramp continuation,
+          plus safe multi-person (2+) same-room step-lock attribution."""
+        VN_MIN = -0.28
+        VN_MAX = 0.22
+
+        def _attribute_cleanmax(self, ppl, clean_mask, dist_unrel, moved, rem_cap, strict=False):
+            credit, tier = super()._attribute_cleanmax(ppl, clean_mask, dist_unrel, moved, rem_cap, strict=strict)
+            if (not strict) and tier != 1:
+                return np.zeros(self.nz, dtype=int), 0
+            return credit, tier
+
+        def _resolve_pending(self, q_now, dist_now, mode_now):
+            pend = self._ms_pending
+            self._ms_pending = None
+            if pend is None or q_now is None or not mode_now or self.day_off or self.sense_dead:
+                return
+            rem_moved = pend["rem_moved"]
+            if rem_moved <= 0:
+                return
+
+            sig = pend["sig"]
+            dr = pend["dr"]
+            q_evt = pend["q_evt"]
+            q_pre = pend["q_pre"]
+            q_pre2 = pend["q_pre2"]
+            unrel_now = (~self.released) & (~pend["already_cred_mask"])
+            if int(np.sum(unrel_now)) < 4:
+                return
+
+            raw_next = -(q_now - (q_evt + dr)) / self.PERSON_W
+            clean_next = (~dist_now) & unrel_now
+            if int(np.sum(clean_next)) < 4:
+                return
+            ppl_next = self._ahu_demean_clean(raw_next, clean_next) / sig
+            mad_next = 1.4826 * float(np.median(np.abs(ppl_next[clean_next])))
+            if mad_next > 0.22:
+                return
+
+            ppl_evt = pend["ppl_evt"]
+            mad_evt = pend["mad_evt"]
+            ppl_pers = ppl_evt + ppl_next
+            ppl_step = ppl_evt - ppl_next
+
+            has_pre = (q_pre2 is not None and pend["chg_pre"] == 0)
+            if has_pre:
+                raw_pre = -(q_pre - (q_pre2 + dr)) / self.PERSON_W
+                clean_pre = (~pend["dist_pre"]) & unrel_now
+                if int(np.sum(clean_pre)) >= 4:
+                    ppl_pre = self._ahu_demean_clean(raw_pre, clean_pre) / sig
+                else:
+                    has_pre = False
+
+            capacity = self._capacity()
+            rem_cap = np.maximum(0, capacity - self.departures)
+            elig = unrel_now & (rem_cap > 0) & (~pend["hard_edge_evt"]) & (~dist_now)
+
+            cand = np.zeros(self.nz, dtype=int)
+            n_ambig = 0
+
+            for z in range(self.nz):
+                if not unrel_now[z] or rem_cap[z] <= 0:
+                    continue
+                ve = float(ppl_evt[z])
+                vn = float(ppl_next[z])
+                vp = float(ppl_pers[z])
+                vs = float(ppl_step[z])
+
+                pre_ok = True
+                if has_pre and (not pend["dist_pre"][z]):
+                    if (ve - float(ppl_pre[z])) < 0.58:
+                        pre_ok = False
+
+                is_ramp_ghost = (vn > self.VN_MAX and vs < 0.62) or (not pre_ok and ve > 0.38)
+                is_impulse = (vp < 0.45)
+
+                if elig[z]:
+                    if (0.70 <= ve <= 1.35 and ve > max(0.70, 7.0 * mad_evt)
+                            and 0.68 <= vp <= 1.35
+                            and vs >= 0.68 and (self.VN_MIN <= vn <= self.VN_MAX)
+                            and pre_ok):
+                        cand[z] = 1
+                    elif (ve > 1.35 and ve > 7.0 * mad_evt
+                          and (self.VN_MIN <= vn <= self.VN_MAX)
+                          and 2 <= int(round(ve)) <= int(rem_cap[z])
+                          and abs(ve - round(ve)) <= 0.30
+                          and abs(vp - round(ve)) <= 0.32
+                          and vs >= (round(ve) - 0.32)
+                          and (not has_pre or pend["dist_pre"][z] or (ve - float(ppl_pre[z])) >= (round(ve) - 0.42))):
+                        cand[z] = int(round(ve))
+                    elif (not is_ramp_ghost) and (not is_impulse) and (ve > max(0.42, 5.0 * mad_evt)) and (vs > 0.40):
+                        n_ambig += max(1, min(int(rem_cap[z]), int(math.ceil(max(0.5, ve) - 0.35))))
+                else:
+                    if (not is_ramp_ghost) and (not is_impulse) and (ve > 0.50) and (vp > 0.45):
+                        n_ambig += 1
+
+            s_cand = int(cand.sum())
+            if s_cand > 0 and (s_cand + n_ambig <= rem_moved) and np.all(self.departures + cand <= capacity):
+                self._last_credit_tier = self.MS_TIER
+                self.departures += cand
+                self.stats["departures_credited"] += s_cand
+                self._ms_stats_cred += s_cand
+                newly = (self.departures >= capacity) & (~self.released)
+                self.released |= (self.departures >= capacity)
+                if np.any(newly) and self.MS_TIER == 1:
+                    self.cd_rel_highconf |= newly
+                if hasattr(self, "fused_leaves"):
+                    self.fused_leaves = np.maximum(self.fused_leaves, self.departures)
+
+    class V2CD_SuperV4b(MultiStepDeferS23Mixin, V2CD_SuperV3):
+        """Hole-fixed V2CD_SuperV4: keeps 100%-precision 1-step S1, defers S2/S3 to t+1 Triple-Lock
+        with asymmetric cooling-ramp guard (VN_MAX=0.22) and multi-person step-lock support."""
+
+    class MultiStepV2Mixin(MultiStepDeferS23Mixin):
+        """Next-gen Multi-Step Triple-Lock Resolver (fixes all 3 remaining misses found in task-2780/2802):
+        1. D2_ECHO_AT_T1 fix: a single HVAC/coil step at t creates a 2nd-diff -Delta echo at t+1 even
+           when h & coil are flat at t+1. Allow elig at t+1 whenever ~dist_now OR (~hard_edge_now &
+           |d1_h| <= HVAC_D2_LIMIT & |d1_coil| <= COIL_D2_LIMIT), keeping strict ~dist_now for AHU median.
+        2. Scale-invariant exponential ramp rejection: huge adjacent-release wall waves (e.g. ve=+2.38,
+           vn=+1.04 -> r=0.44) have vs >= 0.62 despite being pure ramps. Reject whenever vn > VN_MAX and
+           (vs < 0.62 or vn > 0.25 * max(ve, 0.0)), plus ramp-adjusted n_ambig (ve - 2*vn when vn > VN_MAX).
+        3. Sign-symmetric heating-only DeferS23: defer 1-step S2/S3 ONLY when heating/cold (any coil > 1 W
+           or min_out < comfort[0]), where released neighbors cool down (positive wall ghosts). On pure
+           cooling (coil == 0 and warm outdoor), released neighbors warm up (negative ghosts), so keep
+           immediate 1-step S2 (zero 5-min delay on phoenix/denver_5/rand_6776!).
+        4. Boundary persistence band [0.65, 1.45] recovers clean vs >= 0.97 boundary steps."""
+
+        def reset(self):
+            super().reset()
+            self._ms_heating_regime = True
+
+        def _attribute_cleanmax(self, ppl, clean_mask, dist_unrel, moved, rem_cap, strict=False):
+            credit, tier = super(MultiStepDeferS23Mixin, self)._attribute_cleanmax(
+                ppl, clean_mask, dist_unrel, moved, rem_cap, strict=strict
+            )
+            if (not strict) and self._ms_heating_regime and tier != 1:
+                return np.zeros(self.nz, dtype=int), 0
+            return credit, tier
+
+        def _resolve_pending(self, q_now, dist_now, mode_now):
+            pend = self._ms_pending
+            self._ms_pending = None
+            if pend is None or q_now is None or not mode_now or self.day_off or self.sense_dead:
+                return
+            rem_moved = pend["rem_moved"]
+            if rem_moved <= 0:
+                return
+
+            sig = pend["sig"]
+            dr = pend["dr"]
+            q_evt = pend["q_evt"]
+            q_pre = pend["q_pre"]
+            q_pre2 = pend["q_pre2"]
+            unrel_now = (~self.released) & (~pend["already_cred_mask"])
+            if int(np.sum(unrel_now)) < 4:
+                return
+
+            raw_next = -(q_now - (q_evt + dr)) / self.PERSON_W
+            clean_next = (~dist_now) & unrel_now
+            if int(np.sum(clean_next)) < 4:
+                return
+            ppl_next = self._ahu_demean_clean(raw_next, clean_next) / sig
+            mad_next = 1.4826 * float(np.median(np.abs(ppl_next[clean_next])))
+            if mad_next > 0.22:
+                return
+
+            ppl_evt = pend["ppl_evt"]
+            mad_evt = pend["mad_evt"]
+            ppl_pers = ppl_evt + ppl_next
+            ppl_step = ppl_evt - ppl_next
+
+            has_pre = (q_pre2 is not None and pend["chg_pre"] == 0)
+            if has_pre:
+                raw_pre = -(q_pre - (q_pre2 + dr)) / self.PERSON_W
+                clean_pre = (~pend["dist_pre"]) & unrel_now
+                if int(np.sum(clean_pre)) >= 4:
+                    ppl_pre = self._ahu_demean_clean(raw_pre, clean_pre) / sig
+                else:
+                    has_pre = False
+
+            # Fix #1: D2_ECHO_AT_T1 — allow t+1 when flat in 1st-diff h & coil with no hard edge
+            hard_edge_now = self._ms_run_edge | self._ms_coil_edge
+            h_evt = pend.get("h_evt")
+            c_evt = pend.get("coil_evt")
+            if h_evt is not None and c_evt is not None and self.cd_h_prev1 is not None and self.cd_coil_prev1 is not None:
+                d1_h_ok = np.abs(self.cd_h_prev1 - h_evt) <= self.HVAC_D2_LIMIT
+                d1_c_ok = np.abs(self.cd_coil_prev1 - c_evt) <= self.COIL_D2_LIMIT
+                clean_next_z = (~dist_now) | ((~hard_edge_now) & d1_h_ok & d1_c_ok)
+            else:
+                clean_next_z = ~dist_now
+
+            capacity = self._capacity()
+            rem_cap = np.maximum(0, capacity - self.departures)
+            elig = unrel_now & (rem_cap > 0) & (~pend["hard_edge_evt"]) & clean_next_z
+
+            cand = np.zeros(self.nz, dtype=int)
+            n_ambig = 0
+
+            for z in range(self.nz):
+                if not unrel_now[z] or rem_cap[z] <= 0:
+                    continue
+                ve = float(ppl_evt[z])
+                vn = float(ppl_next[z])
+                vp = float(ppl_pers[z])
+                vs = float(ppl_step[z])
+
+                pre_ok = True
+                if has_pre and (not pend["dist_pre"][z]):
+                    if (ve - float(ppl_pre[z])) < 0.58:
+                        pre_ok = False
+
+                # Fix #2: Scale-invariant exponential ramp rejection (catches ve=+2.38, vn=+1.04!)
+                is_ramp_ghost = (
+                    (vn > self.VN_MAX and (vs < 0.62 or vn > 0.25 * max(ve, 0.0)))
+                    or (not pre_ok and ve > 0.38)
+                )
+                is_impulse = (vp < 0.45)
+
+                if elig[z]:
+                    if (0.70 <= ve <= 1.35 and ve > max(0.70, 7.0 * mad_evt)
+                            and 0.65 <= vp <= 1.45
+                            and vs >= 0.68 and (self.VN_MIN <= vn <= self.VN_MAX)
+                            and pre_ok):
+                        cand[z] = 1
+                    elif (ve > 1.35 and ve > 7.0 * mad_evt
+                          and (self.VN_MIN <= vn <= self.VN_MAX)
+                          and 2 <= int(round(ve)) <= int(rem_cap[z])
+                          and abs(ve - round(ve)) <= 0.30
+                          and abs(vp - round(ve)) <= 0.35
+                          and vs >= (round(ve) - 0.32)
+                          and (not has_pre or pend["dist_pre"][z] or (ve - float(ppl_pre[z])) >= (round(ve) - 0.42))):
+                        cand[z] = int(round(ve))
+                    elif (not is_ramp_ghost) and (not is_impulse) and (ve > max(0.42, 5.0 * mad_evt)) and (vs > 0.40):
+                        eff_v = (ve - 2.0 * vn) if vn > self.VN_MAX else ve
+                        n_ambig += max(1, min(int(rem_cap[z]), int(math.ceil(max(0.5, eff_v) - 0.35))))
+                else:
+                    if (not is_ramp_ghost) and (not is_impulse) and (ve > 0.50) and (vp > 0.45):
+                        n_ambig += 1
+
+            s_cand = int(cand.sum())
+            if s_cand > 0 and (s_cand + n_ambig <= rem_moved) and np.all(self.departures + cand <= capacity):
+                self._last_credit_tier = self.MS_TIER
+                self.departures += cand
+                self.stats["departures_credited"] += s_cand
+                self._ms_stats_cred += s_cand
+                newly = (self.departures >= capacity) & (~self.released)
+                self.released |= (self.departures >= capacity)
+                if np.any(newly) and self.MS_TIER == 1:
+                    self.cd_rel_highconf |= newly
+                if hasattr(self, "fused_leaves"):
+                    self.fused_leaves = np.maximum(self.fused_leaves, self.departures)
+
+        def _sense(self, obs):
+            outs = [self._kelvin(obs[c], "outside_air_temperature_sensor", 290.0)
+                    for c in self.outside_col if c is not None]
+            min_out = float(min(outs)) if outs else 290.0
+            coil_now = self.cd_coil_prev1
+            self._ms_heating_regime = bool(
+                (coil_now is not None and np.any(coil_now > 1.0)) or (min_out < self.comfort[0])
+            )
+            super()._sense(obs)
+            if self._ms_pending is not None:
+                if self.cd_h_prev1 is not None:
+                    self._ms_pending["h_evt"] = self.cd_h_prev1.copy()
+                if self.cd_coil_prev1 is not None:
+                    self._ms_pending["coil_evt"] = self.cd_coil_prev1.copy()
+
+    class ColdSeventhHourMixin:
+        """Permits up to 7.0 h preheat ONLY on long-closure reopenings when min_out <= -15 C
+        and an estimated zone is > 2 K below comfort[0]. Exact no-op on all non-arctic months."""
+        COLD7_OUTSIDE_K = 258.15
+        COLD7_GAP_K = 2.0
+        COLD7_MAX_HOURS = 7.0
+
+        def reset(self):
+            super().reset()
+            self._cold7_latched = False
+
+        def _targets(self, obs, estimate, hour, day):
+            now = bool(obs[self.now_col] > 0.5) if self.now_col is not None else (self.day_start <= hour < self.day_end)
+            wait = self._hours_to_start(hour, day) if not now else 999.0
+            is_long = bool(getattr(self, "_long", False))
+            if now or not is_long or wait <= 6.0 or wait > self.COLD7_MAX_HOURS:
+                self._cold7_latched = False
+            else:
+                outs = [self._kelvin(obs[c], "outside_air_temperature_sensor", 290.0)
+                        for c in self.outside_col if c is not None]
+                min_out = float(min(outs)) if outs else 290.0
+                if min_out <= self.COLD7_OUTSIDE_K and float(np.min(estimate)) < self.comfort[0] - self.COLD7_GAP_K:
+                    self._cold7_latched = True
+            saved_max = self.LONG_LEAD_MAX_HOURS
+            if self._cold7_latched:
+                self.LONG_LEAD_MAX_HOURS = self.COLD7_MAX_HOURS
+            try:
+                return super()._targets(obs, estimate, hour, day)
+            finally:
+                self.LONG_LEAD_MAX_HOURS = saved_max
+
+    class FineGridMixin:
+        """D6 verified finer (SETPOINTS, RECIRCULATIONS) grid (13x8 -> +0.35% denver_3, lower PDH)."""
+        SETPOINTS = np.array([285.0, 286.0, 287.0, 288.0, 289.0, 290.0, 291.5, 293.0, 294.5, 296.0, 298.0, 301.0, 305.0])
+        RECIRCULATIONS = np.array([0.70, 0.60, 0.50, 0.40, 0.30, 0.20, 0.10, 0.0])
+
+    class FineGridExactWeightMixin(FineGridMixin):
+        """D6 finer (SETPOINTS, RECIRCULATIONS) grid + exact hourly (cost+carbon) ELECTRIC_WEIGHT."""
+        HOURLY_EG_WEIGHT = (
+            1.88, 1.88, 1.88, 1.88, 1.88, 1.88,
+            2.05, 2.07, 2.09, 2.10, 2.10, 2.11,
+            2.20, 2.21, 2.21, 2.22, 2.20, 2.18, 2.16,
+            1.90, 1.90, 1.89, 1.89, 1.88,
+        )
+
+        def _targets(self, obs, estimate, hour, day):
+            low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+            self.ELECTRIC_WEIGHT = self.HOURLY_EG_WEIGHT[int(hour) % 24]
+            return low, high, now, engaged
+
+    class V2CD_SuperV4c(MultiStepV2Mixin, V2CD_SuperV3):
+        """V2CD_SuperV3 + MultiStepV2 (D2_ECHO_AT_T1 + scale-invariant ramp ghost + ramp-adjusted
+        n_ambig + sign-symmetric heating-only DeferS23)."""
+
+    class V2CD_SuperV4c_C7(ColdSeventhHourMixin, V2CD_SuperV4c):
+        """V2CD_SuperV4c + ColdSeventhHour (-15 C long-closure 7th preheat hour)."""
+
+    class V2CD_SuperV5(FineGridMixin, ColdSeventhHourMixin, V2CD_SuperV4c):
+        """V2CD_SuperV4c + ColdSeventhHour + D6 verified finer (SETPOINTS, RECIRCULATIONS) grid."""
+
+    class V2CD_SuperV5W(FineGridExactWeightMixin, ColdSeventhHourMixin, V2CD_SuperV4c):
+        """V2CD_SuperV5 + exact hourly (cost+carbon) ELECTRIC_WEIGHT."""
+
     return {
         "V2Safe_CleanDrift": V2Safe_CleanDrift,
         "V2Safe_HotCD_Final": V2Safe_HotCD_Final,
@@ -2377,6 +2899,12 @@ def build_cold_policies():
         "V2CD_Super": V2CD_Super,
         "V2CD_SuperV2": V2CD_SuperV2,
         "V2CD_SuperV3": V2CD_SuperV3,
+        "V2CD_SuperV4": V2CD_SuperV4,
+        "V2CD_SuperV4b": V2CD_SuperV4b,
+        "V2CD_SuperV4c": V2CD_SuperV4c,
+        "V2CD_SuperV4c_C7": V2CD_SuperV4c_C7,
+        "V2CD_SuperV5": V2CD_SuperV5,
+        "V2CD_SuperV5W": V2CD_SuperV5W,
     }
 
 

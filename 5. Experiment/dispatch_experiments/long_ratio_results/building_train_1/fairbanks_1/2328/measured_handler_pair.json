@@ -1,0 +1,383 @@
+{
+  "seed": 42,
+  "baseline": {
+    "scenario": "building_train_1/fairbanks_1",
+    "policy": "ColdSeventhHour",
+    "steps": 2328,
+    "reward": -99.498216056003,
+    "score": 0.042739783529210915,
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 92.19750882638618,
+      "natural_gas_energy_cost": 885.0401823017746,
+      "normalized_productivity_regret": -0.8746336419837348
+    },
+    "person_hours": 2125.833333333396,
+    "outside_person_hours": 19.083333333333346,
+    "person_degree_hours": 8.622342427571615,
+    "worst": {
+      "excursion_K": 3.493865966796875,
+      "room": "room_35",
+      "time": "2023-01-09 06:35:00",
+      "temperature_K": 290.5061340332031,
+      "lower_K": 294.0,
+      "upper_K": 297.0,
+      "occupancy": 1.0,
+      "step": 2311
+    },
+    "openings": [
+      {
+        "time": "2023-01-02 06:00:00",
+        "requested_lead_minutes": 65.00000162319937,
+        "arrival_minutes": null,
+        "ratio": 0.96,
+        "pdh": 0.0,
+        "outside": 0.0,
+        "peak": 0.0
+      },
+      {
+        "time": "2023-01-03 06:00:00",
+        "requested_lead_minutes": 80.00000263757255,
+        "arrival_minutes": 5,
+        "ratio": 0.9216,
+        "pdh": 0.0,
+        "outside": 0.0,
+        "peak": 0.0
+      },
+      {
+        "time": "2023-01-09 06:00:00",
+        "requested_lead_minutes": 414.99999833591124,
+        "arrival_minutes": 10,
+        "ratio": 1.19808,
+        "pdh": 8.204437255859375,
+        "outside": 5.916666666666668,
+        "peak": 3.493865966796875
+      }
+    ],
+    "occupancy_digest": "dc47a74bb81e1c87e5fb861e36e9c849b2b471d4d49dc66274bd56843dae65b6",
+    "handler_decisions": []
+  },
+  "candidate": {
+    "scenario": "building_train_1/fairbanks_1",
+    "policy": "MeasuredHandlerSeventhHour",
+    "steps": 2328,
+    "reward": -99.498216056003,
+    "score": 0.042739783529210915,
+    "guarded": 0,
+    "components": {
+      "electricity_energy_cost": 92.19750882638618,
+      "natural_gas_energy_cost": 885.0401823017746,
+      "normalized_productivity_regret": -0.8746336419837348
+    },
+    "person_hours": 2125.833333333396,
+    "outside_person_hours": 19.083333333333346,
+    "person_degree_hours": 8.622342427571615,
+    "worst": {
+      "excursion_K": 3.493865966796875,
+      "room": "room_35",
+      "time": "2023-01-09 06:35:00",
+      "temperature_K": 290.5061340332031,
+      "lower_K": 294.0,
+      "upper_K": 297.0,
+      "occupancy": 1.0,
+      "step": 2311
+    },
+    "openings": [
+      {
+        "time": "2023-01-02 06:00:00",
+        "requested_lead_minutes": 65.00000162319937,
+        "arrival_minutes": null,
+        "ratio": 0.96,
+        "pdh": 0.0,
+        "outside": 0.0,
+        "peak": 0.0
+      },
+      {
+        "time": "2023-01-03 06:00:00",
+        "requested_lead_minutes": 80.00000263757255,
+        "arrival_minutes": 5,
+        "ratio": 0.9216,
+        "pdh": 0.0,
+        "outside": 0.0,
+        "peak": 0.0
+      },
+      {
+        "time": "2023-01-09 06:00:00",
+        "requested_lead_minutes": 414.99999833591124,
+        "arrival_minutes": 10,
+        "ratio": 1.19808,
+        "pdh": 8.204437255859375,
+        "outside": 5.916666666666668,
+        "peak": 3.493865966796875
+      }
+    ],
+    "occupancy_digest": "dc47a74bb81e1c87e5fb861e36e9c849b2b471d4d49dc66274bd56843dae65b6",
+    "handler_decisions": [
+      [
+        2221,
+        0,
+        false,
+        1
+      ],
+      [
+        2221,
+        1,
+        false,
+        0
+      ],
+      [
+        2221,
+        2,
+        false,
+        0
+      ],
+      [
+        2221,
+        3,
+        false,
+        1
+      ],
+      [
+        2222,
+        0,
+        false,
+        1
+      ],
+      [
+        2222,
+        1,
+        false,
+        0
+      ],
+      [
+        2222,
+        2,
+        false,
+        0
+      ],
+      [
+        2222,
+        3,
+        false,
+        1
+      ],
+      [
+        2223,
+        0,
+        false,
+        1
+      ],
+      [
+        2223,
+        1,
+        false,
+        0
+      ],
+      [
+        2223,
+        2,
+        false,
+        0
+      ],
+      [
+        2223,
+        3,
+        false,
+        1
+      ],
+      [
+        2224,
+        0,
+        false,
+        1
+      ],
+      [
+        2224,
+        1,
+        false,
+        0
+      ],
+      [
+        2224,
+        2,
+        false,
+        0
+      ],
+      [
+        2224,
+        3,
+        false,
+        1
+      ],
+      [
+        2225,
+        0,
+        false,
+        1
+      ],
+      [
+        2225,
+        1,
+        false,
+        0
+      ],
+      [
+        2225,
+        2,
+        false,
+        0
+      ],
+      [
+        2225,
+        3,
+        false,
+        1
+      ],
+      [
+        2226,
+        0,
+        false,
+        1
+      ],
+      [
+        2226,
+        1,
+        false,
+        0
+      ],
+      [
+        2226,
+        2,
+        false,
+        0
+      ],
+      [
+        2226,
+        3,
+        false,
+        1
+      ],
+      [
+        2227,
+        0,
+        false,
+        1
+      ],
+      [
+        2227,
+        1,
+        false,
+        0
+      ],
+      [
+        2227,
+        2,
+        false,
+        0
+      ],
+      [
+        2227,
+        3,
+        false,
+        1
+      ],
+      [
+        2228,
+        0,
+        false,
+        1
+      ],
+      [
+        2228,
+        1,
+        false,
+        0
+      ],
+      [
+        2228,
+        2,
+        false,
+        0
+      ],
+      [
+        2228,
+        3,
+        false,
+        1
+      ],
+      [
+        2229,
+        0,
+        false,
+        1
+      ],
+      [
+        2229,
+        1,
+        false,
+        0
+      ],
+      [
+        2229,
+        2,
+        false,
+        0
+      ],
+      [
+        2229,
+        3,
+        false,
+        1
+      ],
+      [
+        2230,
+        0,
+        false,
+        1
+      ],
+      [
+        2230,
+        1,
+        false,
+        0
+      ],
+      [
+        2230,
+        2,
+        false,
+        0
+      ],
+      [
+        2230,
+        3,
+        false,
+        1
+      ],
+      [
+        2231,
+        0,
+        false,
+        1
+      ],
+      [
+        2231,
+        1,
+        false,
+        0
+      ],
+      [
+        2231,
+        2,
+        false,
+        0
+      ],
+      [
+        2231,
+        3,
+        false,
+        1
+      ]
+    ]
+  },
+  "changed_command_steps": []
+}

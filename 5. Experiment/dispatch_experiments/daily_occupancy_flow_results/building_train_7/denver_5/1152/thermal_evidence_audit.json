@@ -1,0 +1,33 @@
+{
+  "case": "building_train_7/denver_5",
+  "steps": 1152,
+  "aligned_events_by_offset": {
+    "-4": 20,
+    "-3": 92,
+    "-2": 20,
+    "-1": 17,
+    "0": 15,
+    "1": 11,
+    "2": 14,
+    "3": 22
+  },
+  "total_events": 92,
+  "best_offset": -3,
+  "audit": {
+    "arrival": {
+      "events": 49,
+      "people": 65.0,
+      "events_excluding_truth": 1,
+      "false_minimum_room_events": 0,
+      "false_maximum_room_events": 1
+    },
+    "departure": {
+      "events": 43,
+      "people": 65.0,
+      "events_excluding_truth": 3,
+      "false_minimum_room_events": 4,
+      "false_maximum_room_events": 0
+    }
+  },
+  "parent_score": 0.0014847265605971592
+}

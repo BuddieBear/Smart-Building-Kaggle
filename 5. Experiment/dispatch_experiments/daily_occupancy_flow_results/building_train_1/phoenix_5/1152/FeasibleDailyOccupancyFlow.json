@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "policy": "FeasibleDailyOccupancyFlow",
+  "steps": 1152,
+  "reward": -13.936257722787559,
+  "score": 0.012097445939919757,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 373.0510337650776,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.010616630762228851
+  },
+  "person_hours": 1550.083333333314,
+  "outside_person_hours": 2.2499999999999996,
+  "person_degree_hours": 0.012479146321614582,
+  "digest": "0f1b1da96115ccbf27175381a2af3162d3851100259eeb610cb9f97e2a9a6abd",
+  "worst": {
+    "excursion_K": 0.051422119140625,
+    "room": "room_20",
+    "time": "2023-07-18 06:00:00",
+    "temperature_K": 297.0514221191406,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 576
+  },
+  "extra": 0,
+  "occupied_extra": 0,
+  "solves": 122,
+  "infeasible": 99,
+  "parent_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b"
+}

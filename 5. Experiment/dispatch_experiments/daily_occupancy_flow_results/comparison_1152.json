@@ -1,0 +1,265 @@
+{
+  "by_case": {
+    "DailyOccupancyFlow": {
+      "building_train_7/denver_5": {
+        "score": 0.0014847265605971592,
+        "score_change_pct": 0.0,
+        "severity": 0.017903645833333336,
+        "outside": 1.2499999999999998,
+        "peak": 0.028228759765625,
+        "extra": 0,
+        "occupied_extra": 0
+      },
+      "building_train_1/phoenix_5": {
+        "score": 0.012097445939919757,
+        "score_change_pct": 0.0,
+        "severity": 0.012479146321614582,
+        "outside": 2.2499999999999996,
+        "peak": 0.051422119140625,
+        "extra": 114,
+        "occupied_extra": 0
+      },
+      "building_train_8/fairbanks_8": {
+        "score": 0.013490177810139257,
+        "score_change_pct": 0.0,
+        "severity": 0.1843617757161459,
+        "outside": 9.250000000000004,
+        "peak": 0.087066650390625,
+        "extra": 0,
+        "occupied_extra": 0
+      }
+    },
+    "ExactDailyOccupancyFlow": {
+      "building_train_7/denver_5": {
+        "score": 0.003326996233176437,
+        "score_change_pct": 124.08141145116404,
+        "severity": 5.755757649739584,
+        "outside": 5.7499999999999964,
+        "peak": 1.746734619140625,
+        "extra": 864,
+        "occupied_extra": 55
+      },
+      "building_train_1/phoenix_5": {
+        "score": 0.012340178377699986,
+        "score_change_pct": 2.0064767305902897,
+        "severity": 6.328582763671875,
+        "outside": 4.833333333333336,
+        "peak": 2.980926513671875,
+        "extra": 597,
+        "occupied_extra": 30
+      },
+      "building_train_8/fairbanks_8": {
+        "score": 0.013879125826696913,
+        "score_change_pct": 2.8831941434109387,
+        "severity": 2.977979024251302,
+        "outside": 11.50000000000002,
+        "peak": 1.60321044921875,
+        "extra": 419,
+        "occupied_extra": 27
+      }
+    },
+    "FaultTolerantDailyFlow": {
+      "building_train_7/denver_5": {
+        "score": 0.0014847265605971592,
+        "score_change_pct": 0.0,
+        "severity": 0.017903645833333336,
+        "outside": 1.2499999999999998,
+        "peak": 0.028228759765625,
+        "extra": 0,
+        "occupied_extra": 0
+      },
+      "building_train_1/phoenix_5": {
+        "score": 0.012097445939919757,
+        "score_change_pct": 0.0,
+        "severity": 0.012479146321614582,
+        "outside": 2.2499999999999996,
+        "peak": 0.051422119140625,
+        "extra": 0,
+        "occupied_extra": 0
+      },
+      "building_train_8/fairbanks_8": {
+        "score": 0.013490177810139257,
+        "score_change_pct": 0.0,
+        "severity": 0.1843617757161459,
+        "outside": 9.250000000000004,
+        "peak": 0.087066650390625,
+        "extra": 0,
+        "occupied_extra": 0
+      }
+    },
+    "FeasibleDailyOccupancyFlow": {
+      "building_train_7/denver_5": {
+        "score": 0.0025668260919297203,
+        "score_change_pct": 72.88207539692286,
+        "severity": 7.312822977701822,
+        "outside": 6.916666666666659,
+        "peak": 1.60076904296875,
+        "extra": 470,
+        "occupied_extra": 68
+      },
+      "building_train_1/phoenix_5": {
+        "score": 0.012097445939919757,
+        "score_change_pct": 0.0,
+        "severity": 0.012479146321614582,
+        "outside": 2.2499999999999996,
+        "peak": 0.051422119140625,
+        "extra": 0,
+        "occupied_extra": 0
+      },
+      "building_train_8/fairbanks_8": {
+        "score": 0.013490156131297226,
+        "score_change_pct": -0.0001607009361581646,
+        "severity": 0.1840235392252604,
+        "outside": 9.16666666666667,
+        "peak": 0.0870361328125,
+        "extra": 28,
+        "occupied_extra": 0
+      }
+    },
+    "OracleAllVacantAfternoon": {
+      "building_train_7/denver_5": {
+        "score": 0.0013626124921554744,
+        "score_change_pct": -8.224684038289876,
+        "severity": 0.017545064290364586,
+        "outside": 1.2499999999999998,
+        "peak": 0.028228759765625,
+        "extra": 3021,
+        "occupied_extra": 0
+      },
+      "building_train_1/phoenix_5": {
+        "score": 0.01188547449338431,
+        "score_change_pct": -1.752199989883596,
+        "severity": 0.012351989746093748,
+        "outside": 2.333333333333333,
+        "peak": 0.054412841796875,
+        "extra": 3452,
+        "occupied_extra": 0
+      },
+      "building_train_8/fairbanks_8": {
+        "score": 0.014029508913596247,
+        "score_change_pct": 3.9979540006628067,
+        "severity": 4.704750061035157,
+        "outside": 16.74999999999999,
+        "peak": 2.08905029296875,
+        "extra": 2664,
+        "occupied_extra": 0
+      }
+    },
+    "OracleVerifiedDailyFlow": {
+      "building_train_7/denver_5": {
+        "score": 0.001443634383071589,
+        "score_change_pct": -2.7676596227282912,
+        "severity": 0.017730712890625,
+        "outside": 1.2499999999999998,
+        "peak": 0.028228759765625,
+        "extra": 965,
+        "occupied_extra": 0
+      },
+      "building_train_1/phoenix_5": {
+        "score": 0.012069530782658452,
+        "score_change_pct": -0.23075248610278098,
+        "severity": 0.01247406005859375,
+        "outside": 2.333333333333333,
+        "peak": 0.051422119140625,
+        "extra": 356,
+        "occupied_extra": 0
+      },
+      "building_train_8/fairbanks_8": {
+        "score": 0.013467209236687773,
+        "score_change_pct": -0.17026145818642702,
+        "severity": 0.18494160970052087,
+        "outside": 9.250000000000004,
+        "peak": 0.0870361328125,
+        "extra": 392,
+        "occupied_extra": 0
+      }
+    },
+    "StableCoolingEconomizer": {
+      "building_train_7/denver_5": {
+        "score": 0.0014847265605971592,
+        "score_change_pct": 0.0,
+        "severity": 0.017903645833333336,
+        "outside": 1.2499999999999998,
+        "peak": 0.028228759765625,
+        "extra": 0,
+        "occupied_extra": 0
+      },
+      "building_train_1/phoenix_5": {
+        "score": 0.012097445939919757,
+        "score_change_pct": 0.0,
+        "severity": 0.012479146321614582,
+        "outside": 2.2499999999999996,
+        "peak": 0.051422119140625,
+        "extra": 0,
+        "occupied_extra": 0
+      },
+      "building_train_8/fairbanks_8": {
+        "score": 0.013490177810139257,
+        "score_change_pct": 0.0,
+        "severity": 0.1843617757161459,
+        "outside": 9.250000000000004,
+        "peak": 0.087066650390625,
+        "extra": 0,
+        "occupied_extra": 0
+      }
+    }
+  },
+  "overall": {
+    "DailyOccupancyFlow": {
+      "score": 0.009024116770218724,
+      "severity": 0.2147445678710938,
+      "outside": 12.750000000000004,
+      "extra": 114,
+      "occupied_extra": 0,
+      "score_change_pct": 0.0
+    },
+    "ExactDailyOccupancyFlow": {
+      "score": 0.009848766812524445,
+      "severity": 15.062319437662762,
+      "outside": 22.08333333333335,
+      "extra": 1880,
+      "occupied_extra": 112,
+      "score_change_pct": 9.138290907617908
+    },
+    "FaultTolerantDailyFlow": {
+      "score": 0.009024116770218724,
+      "severity": 0.2147445678710938,
+      "outside": 12.750000000000004,
+      "extra": 0,
+      "occupied_extra": 0,
+      "score_change_pct": 0.0
+    },
+    "FeasibleDailyOccupancyFlow": {
+      "score": 0.009384809387715567,
+      "severity": 7.509325663248697,
+      "outside": 18.33333333333333,
+      "extra": 498,
+      "occupied_extra": 68,
+      "score_change_pct": 3.9969852638343184
+    },
+    "OracleAllVacantAfternoon": {
+      "score": 0.009092531966378678,
+      "severity": 4.734647115071615,
+      "outside": 20.33333333333332,
+      "extra": 9137,
+      "occupied_extra": 0,
+      "score_change_pct": 0.7581373102987454
+    },
+    "OracleVerifiedDailyFlow": {
+      "score": 0.008993458134139272,
+      "severity": 0.21514638264973962,
+      "outside": 12.833333333333336,
+      "extra": 1713,
+      "occupied_extra": 0,
+      "score_change_pct": -0.3397411276927609
+    },
+    "StableCoolingEconomizer": {
+      "score": 0.009024116770218724,
+      "severity": 0.2147445678710938,
+      "outside": 12.750000000000004,
+      "extra": 0,
+      "occupied_extra": 0,
+      "score_change_pct": 0.0
+    }
+  }
+}

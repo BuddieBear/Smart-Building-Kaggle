@@ -1,0 +1,276 @@
+{
+  "scenario": "building_train_8/fairbanks_8",
+  "policy": "MeasuredHandlerSeventhHour",
+  "steps": 8640,
+  "reward": -173.80596305213112,
+  "score": 0.02011643090881147,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 126.63965525501408,
+    "natural_gas_energy_cost": 1019.0581868757727,
+    "normalized_productivity_regret": -0.3162339811942161
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 137.74999999999955,
+  "person_degree_hours": 2.6361923217773424,
+  "completed": true,
+  "openings": [
+    {
+      "time": "2023-10-23 06:00:00",
+      "requested_lead_minutes": 85.00000478728963,
+      "arrival_minutes": 5,
+      "ratio": 0.96,
+      "pdh": 0.0,
+      "outside": 0.0,
+      "peak": 0.0
+    },
+    {
+      "time": "2023-10-30 06:00:00",
+      "requested_lead_minutes": 164.99999699700925,
+      "arrival_minutes": 10,
+      "ratio": 1.248,
+      "pdh": 0.011052449544270834,
+      "outside": 0.25,
+      "peak": 0.070892333984375
+    },
+    {
+      "time": "2023-11-06 06:00:00",
+      "requested_lead_minutes": 140.00000093433627,
+      "arrival_minutes": 5,
+      "ratio": 1.6224,
+      "pdh": 0.08955637613932292,
+      "outside": 0.49999999999999994,
+      "peak": 0.576080322265625
+    },
+    {
+      "time": "2023-11-13 06:00:00",
+      "requested_lead_minutes": 319.99999886757774,
+      "arrival_minutes": 10,
+      "ratio": 1.5575040000000002,
+      "pdh": 0.0,
+      "outside": 0.0,
+      "peak": 0.0
+    },
+    {
+      "time": "2023-11-20 06:00:00",
+      "requested_lead_minutes": 360.0,
+      "arrival_minutes": 5,
+      "ratio": 2.0247552000000004,
+      "pdh": 0.009244283040364584,
+      "outside": 0.41666666666666663,
+      "peak": 0.08172607421875
+    }
+  ],
+  "worst": {
+    "excursion_K": 1.66485595703125,
+    "room": "room_12",
+    "time": "2023-11-21 06:00:00",
+    "temperature_K": 292.33514404296875,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 8640
+  },
+  "handler_decisions": [
+    [
+      8269,
+      0,
+      true,
+      0
+    ],
+    [
+      8269,
+      1,
+      true,
+      0
+    ],
+    [
+      8269,
+      2,
+      true,
+      0
+    ],
+    [
+      8270,
+      0,
+      true,
+      0
+    ],
+    [
+      8270,
+      1,
+      true,
+      0
+    ],
+    [
+      8270,
+      2,
+      true,
+      0
+    ],
+    [
+      8271,
+      0,
+      true,
+      0
+    ],
+    [
+      8271,
+      1,
+      true,
+      0
+    ],
+    [
+      8271,
+      2,
+      true,
+      0
+    ],
+    [
+      8272,
+      0,
+      true,
+      0
+    ],
+    [
+      8272,
+      1,
+      true,
+      0
+    ],
+    [
+      8272,
+      2,
+      true,
+      0
+    ],
+    [
+      8273,
+      0,
+      true,
+      0
+    ],
+    [
+      8273,
+      1,
+      true,
+      0
+    ],
+    [
+      8273,
+      2,
+      true,
+      0
+    ],
+    [
+      8274,
+      0,
+      true,
+      0
+    ],
+    [
+      8274,
+      1,
+      true,
+      0
+    ],
+    [
+      8274,
+      2,
+      true,
+      0
+    ],
+    [
+      8275,
+      0,
+      true,
+      0
+    ],
+    [
+      8275,
+      1,
+      true,
+      0
+    ],
+    [
+      8275,
+      2,
+      true,
+      0
+    ],
+    [
+      8276,
+      0,
+      true,
+      0
+    ],
+    [
+      8276,
+      1,
+      true,
+      0
+    ],
+    [
+      8276,
+      2,
+      true,
+      0
+    ],
+    [
+      8277,
+      0,
+      true,
+      0
+    ],
+    [
+      8277,
+      1,
+      true,
+      0
+    ],
+    [
+      8277,
+      2,
+      true,
+      0
+    ],
+    [
+      8278,
+      0,
+      true,
+      0
+    ],
+    [
+      8278,
+      1,
+      true,
+      0
+    ],
+    [
+      8278,
+      2,
+      true,
+      0
+    ],
+    [
+      8279,
+      0,
+      true,
+      0
+    ],
+    [
+      8279,
+      1,
+      true,
+      0
+    ],
+    [
+      8279,
+      2,
+      true,
+      0
+    ]
+  ],
+  "seconds": 295.81200000000536,
+  "occupancy_digest": "89aa390bbb2499b761f526dae520bb0f6bdbae49bf62c5b74b8e6b586f1a8699"
+}

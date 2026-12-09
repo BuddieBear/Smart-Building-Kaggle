@@ -1,0 +1,437 @@
+{
+  "panel": "training",
+  "cases": {
+    "building_train_1/atlanta_2": {
+      "minimum_weather_bound_C": -3.8999999999999995,
+      "replayed": false,
+      "baseline": {
+        "score": 0.002584054496050846,
+        "person_degree_hours": 0.3207728068033854,
+        "outside_person_hours": 8.916666666666664
+      },
+      "candidate": {
+        "score": 0.002584054496050846,
+        "person_degree_hours": 0.3207728068033854,
+        "outside_person_hours": 8.916666666666664
+      }
+    },
+    "building_train_1/denver_7": {
+      "minimum_weather_bound_C": 0.19999999999999968,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0014537723516682974,
+        "person_degree_hours": 1.3527882893880212,
+        "outside_person_hours": 27.499999999999986
+      },
+      "candidate": {
+        "score": 0.0014537723516682974,
+        "person_degree_hours": 1.3527882893880212,
+        "outside_person_hours": 27.499999999999986
+      }
+    },
+    "building_train_1/fairbanks_1": {
+      "minimum_weather_bound_C": -42.0,
+      "replayed": true,
+      "baseline": {
+        "score": 0.04135246480632304,
+        "person_degree_hours": 38.93552907307941,
+        "outside_person_hours": 93.08333333333304
+      },
+      "candidate": {
+        "score": 0.04132266876356678,
+        "person_degree_hours": 26.864054361979175,
+        "outside_person_hours": 80.33333333333329
+      }
+    },
+    "building_train_1/phoenix_5": {
+      "minimum_weather_bound_C": 25.0,
+      "replayed": false,
+      "baseline": {
+        "score": 0.013778085990014477,
+        "person_degree_hours": 0.9068883260091146,
+        "outside_person_hours": 6.333333333333334
+      },
+      "candidate": {
+        "score": 0.013778085990014477,
+        "person_degree_hours": 0.9068883260091146,
+        "outside_person_hours": 6.333333333333334
+      }
+    },
+    "building_train_1/singapore_8": {
+      "minimum_weather_bound_C": 23.000000000000004,
+      "replayed": false,
+      "baseline": {
+        "score": 0.006042950376572073,
+        "person_degree_hours": 0.004809061686197916,
+        "outside_person_hours": 0.41666666666666663
+      },
+      "candidate": {
+        "score": 0.006042950376572073,
+        "person_degree_hours": 0.004809061686197916,
+        "outside_person_hours": 0.41666666666666663
+      }
+    },
+    "building_train_2/atlanta_3": {
+      "minimum_weather_bound_C": 8.0,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0026550125149648173,
+        "person_degree_hours": 0.10313415527343751,
+        "outside_person_hours": 5.666666666666666
+      },
+      "candidate": {
+        "score": 0.0026550125149648173,
+        "person_degree_hours": 0.10313415527343751,
+        "outside_person_hours": 5.666666666666666
+      }
+    },
+    "building_train_2/denver_8": {
+      "minimum_weather_bound_C": -12.799999999999999,
+      "replayed": false,
+      "baseline": {
+        "score": 0.003505848155995013,
+        "person_degree_hours": 1.9039611816406248,
+        "outside_person_hours": 67.08333333333377
+      },
+      "candidate": {
+        "score": 0.003505848155995013,
+        "person_degree_hours": 1.9039611816406248,
+        "outside_person_hours": 67.08333333333377
+      }
+    },
+    "building_train_2/fairbanks_2": {
+      "minimum_weather_bound_C": -25.599999999999998,
+      "replayed": true,
+      "baseline": {
+        "score": 0.009957106030359835,
+        "person_degree_hours": 8.803433736165363,
+        "outside_person_hours": 166.25000000000145
+      },
+      "candidate": {
+        "score": 0.009957106030359835,
+        "person_degree_hours": 8.803433736165363,
+        "outside_person_hours": 166.25000000000145
+      }
+    },
+    "building_train_2/phoenix_6": {
+      "minimum_weather_bound_C": 23.899999999999995,
+      "replayed": false,
+      "baseline": {
+        "score": 0.006977663880729279,
+        "person_degree_hours": 0.748291015625,
+        "outside_person_hours": 5.083333333333333
+      },
+      "candidate": {
+        "score": 0.006977663880729279,
+        "person_degree_hours": 0.748291015625,
+        "outside_person_hours": 5.083333333333333
+      }
+    },
+    "building_train_2/singapore_1": {
+      "minimum_weather_bound_C": 23.199999999999996,
+      "replayed": false,
+      "baseline": {
+        "score": 0.004577585838744948,
+        "person_degree_hours": 0.007016499837239582,
+        "outside_person_hours": 1.25
+      },
+      "candidate": {
+        "score": 0.004577585838744948,
+        "person_degree_hours": 0.007016499837239582,
+        "outside_person_hours": 1.25
+      }
+    },
+    "building_train_4/atlanta_5": {
+      "minimum_weather_bound_C": 20.0,
+      "replayed": false,
+      "baseline": {
+        "score": 0.00604769014164314,
+        "person_degree_hours": 0.01699066162109375,
+        "outside_person_hours": 1.0833333333333333
+      },
+      "candidate": {
+        "score": 0.00604769014164314,
+        "person_degree_hours": 0.01699066162109375,
+        "outside_person_hours": 1.0833333333333333
+      }
+    },
+    "building_train_4/denver_2": {
+      "minimum_weather_bound_C": -10.6,
+      "replayed": false,
+      "baseline": {
+        "score": 0.004480280630486033,
+        "person_degree_hours": 0.31908416748046864,
+        "outside_person_hours": 6.833333333333326
+      },
+      "candidate": {
+        "score": 0.004480280630486033,
+        "person_degree_hours": 0.31908416748046864,
+        "outside_person_hours": 6.833333333333326
+      }
+    },
+    "building_train_4/fairbanks_4": {
+      "minimum_weather_bound_C": 1.6000000000000014,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0010242818253640574,
+        "person_degree_hours": 0.21364593505859375,
+        "outside_person_hours": 4.833333333333333
+      },
+      "candidate": {
+        "score": 0.0010242818253640574,
+        "person_degree_hours": 0.21364593505859375,
+        "outside_person_hours": 4.833333333333333
+      }
+    },
+    "building_train_4/phoenix_8": {
+      "minimum_weather_bound_C": 2.5,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0010873457631850178,
+        "person_degree_hours": 0.23528289794921875,
+        "outside_person_hours": 7.666666666666656
+      },
+      "candidate": {
+        "score": 0.0010873457631850178,
+        "person_degree_hours": 0.23528289794921875,
+        "outside_person_hours": 7.666666666666656
+      }
+    },
+    "building_train_4/singapore_3": {
+      "minimum_weather_bound_C": 23.000000000000004,
+      "replayed": false,
+      "baseline": {
+        "score": 0.00635218720044598,
+        "person_degree_hours": 0.02145131429036458,
+        "outside_person_hours": 1.0
+      },
+      "candidate": {
+        "score": 0.00635218720044598,
+        "person_degree_hours": 0.02145131429036458,
+        "outside_person_hours": 1.0
+      }
+    },
+    "building_train_5/atlanta_6": {
+      "minimum_weather_bound_C": 13.299999999999999,
+      "replayed": false,
+      "baseline": {
+        "score": 0.003980582682644574,
+        "person_degree_hours": 0.21363321940104169,
+        "outside_person_hours": 20.25000000000001
+      },
+      "candidate": {
+        "score": 0.003980582682644574,
+        "person_degree_hours": 0.21363321940104169,
+        "outside_person_hours": 20.25000000000001
+      }
+    },
+    "building_train_5/denver_3": {
+      "minimum_weather_bound_C": -2.7999999999999994,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0032636311000586644,
+        "person_degree_hours": 5.71973673502604,
+        "outside_person_hours": 105.58333333333366
+      },
+      "candidate": {
+        "score": 0.0032636311000586644,
+        "person_degree_hours": 5.71973673502604,
+        "outside_person_hours": 105.58333333333366
+      }
+    },
+    "building_train_5/fairbanks_5": {
+      "minimum_weather_bound_C": 10.0,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0012924877892545952,
+        "person_degree_hours": 0.2923482259114584,
+        "outside_person_hours": 10.833333333333336
+      },
+      "candidate": {
+        "score": 0.0012924877892545952,
+        "person_degree_hours": 0.2923482259114584,
+        "outside_person_hours": 10.833333333333336
+      }
+    },
+    "building_train_5/phoenix_1": {
+      "minimum_weather_bound_C": 0.39999999999999936,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0018707163086421005,
+        "person_degree_hours": 4.5744171142578125,
+        "outside_person_hours": 95.83333333333334
+      },
+      "candidate": {
+        "score": 0.0018707163086421005,
+        "person_degree_hours": 4.5744171142578125,
+        "outside_person_hours": 95.83333333333334
+      }
+    },
+    "building_train_5/singapore_4": {
+      "minimum_weather_bound_C": 23.099999999999998,
+      "replayed": false,
+      "baseline": {
+        "score": 0.005186313122015628,
+        "person_degree_hours": 0.2931060791015625,
+        "outside_person_hours": 12.666666666666675
+      },
+      "candidate": {
+        "score": 0.005186313122015628,
+        "person_degree_hours": 0.2931060791015625,
+        "outside_person_hours": 12.666666666666675
+      }
+    },
+    "building_train_7/atlanta_8": {
+      "minimum_weather_bound_C": -3.299999999999999,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0056455074514393765,
+        "person_degree_hours": 1.4004694620768217,
+        "outside_person_hours": 47.41666666666692
+      },
+      "candidate": {
+        "score": 0.0056455074514393765,
+        "person_degree_hours": 1.4004694620768217,
+        "outside_person_hours": 47.41666666666692
+      }
+    },
+    "building_train_7/denver_5": {
+      "minimum_weather_bound_C": 12.799999999999999,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0038916083606900893,
+        "person_degree_hours": 0.7864405314127605,
+        "outside_person_hours": 20.91666666666664
+      },
+      "candidate": {
+        "score": 0.0038916083606900893,
+        "person_degree_hours": 0.7864405314127605,
+        "outside_person_hours": 20.91666666666664
+      }
+    },
+    "building_train_7/fairbanks_7": {
+      "minimum_weather_bound_C": -2.7999999999999994,
+      "replayed": false,
+      "baseline": {
+        "score": 0.006885206794072895,
+        "person_degree_hours": 0.6034647623697917,
+        "outside_person_hours": 19.666666666666657
+      },
+      "candidate": {
+        "score": 0.006885206794072895,
+        "person_degree_hours": 0.6034647623697917,
+        "outside_person_hours": 19.666666666666657
+      }
+    },
+    "building_train_7/phoenix_3": {
+      "minimum_weather_bound_C": 15.0,
+      "replayed": false,
+      "baseline": {
+        "score": 0.005061761473749837,
+        "person_degree_hours": 0.529436747233073,
+        "outside_person_hours": 15.333333333333373
+      },
+      "candidate": {
+        "score": 0.005061761473749837,
+        "person_degree_hours": 0.529436747233073,
+        "outside_person_hours": 15.333333333333373
+      }
+    },
+    "building_train_7/singapore_6": {
+      "minimum_weather_bound_C": 23.000000000000004,
+      "replayed": false,
+      "baseline": {
+        "score": 0.00518943841145744,
+        "person_degree_hours": 0.06632741292317708,
+        "outside_person_hours": 1.1666666666666665
+      },
+      "candidate": {
+        "score": 0.00518943841145744,
+        "person_degree_hours": 0.06632741292317708,
+        "outside_person_hours": 1.1666666666666665
+      }
+    },
+    "building_train_8/atlanta_1": {
+      "minimum_weather_bound_C": -10.0,
+      "replayed": false,
+      "baseline": {
+        "score": 0.003920720488995525,
+        "person_degree_hours": 0.5439046223958334,
+        "outside_person_hours": 15.833333333333352
+      },
+      "candidate": {
+        "score": 0.003920720488995525,
+        "person_degree_hours": 0.5439046223958334,
+        "outside_person_hours": 15.833333333333352
+      }
+    },
+    "building_train_8/denver_6": {
+      "minimum_weather_bound_C": 10.6,
+      "replayed": false,
+      "baseline": {
+        "score": 0.0028596819749768403,
+        "person_degree_hours": 0.04445393880208333,
+        "outside_person_hours": 2.4166666666666674
+      },
+      "candidate": {
+        "score": 0.0028596819749768403,
+        "person_degree_hours": 0.04445393880208333,
+        "outside_person_hours": 2.4166666666666674
+      }
+    },
+    "building_train_8/fairbanks_8": {
+      "minimum_weather_bound_C": -23.899999999999995,
+      "replayed": true,
+      "baseline": {
+        "score": 0.02011643090881147,
+        "person_degree_hours": 2.6361923217773424,
+        "outside_person_hours": 137.74999999999955
+      },
+      "candidate": {
+        "score": 0.02008324967212637,
+        "person_degree_hours": 2.507342020670571,
+        "outside_person_hours": 120.9999999999988
+      }
+    },
+    "building_train_8/phoenix_4": {
+      "minimum_weather_bound_C": 23.299999999999997,
+      "replayed": false,
+      "baseline": {
+        "score": 0.009203164571997404,
+        "person_degree_hours": 0.40748596191406256,
+        "outside_person_hours": 3.0
+      },
+      "candidate": {
+        "score": 0.009203164571997404,
+        "person_degree_hours": 0.40748596191406256,
+        "outside_person_hours": 3.0
+      }
+    },
+    "building_train_8/singapore_7": {
+      "minimum_weather_bound_C": 24.0,
+      "replayed": false,
+      "baseline": {
+        "score": 0.005131271144490926,
+        "person_degree_hours": 0.011037190755208332,
+        "outside_person_hours": 1.333333333333333
+      },
+      "candidate": {
+        "score": 0.005131271144490926,
+        "person_degree_hours": 0.011037190755208332,
+        "outside_person_hours": 1.333333333333333
+      }
+    }
+  },
+  "overall": {
+    "baseline": {
+      "score": 0.0065124950861948075,
+      "person_degree_hours": 72.0155334472656,
+      "outside_person_hours": 913.0000000000017
+    },
+    "candidate": {
+      "score": 0.006510395843546762,
+      "person_degree_hours": 59.815208435058594,
+      "outside_person_hours": 883.5000000000013
+    }
+  }
+}

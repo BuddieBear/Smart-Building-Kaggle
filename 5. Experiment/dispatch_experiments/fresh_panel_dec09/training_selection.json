@@ -1,0 +1,27 @@
+{
+  "winner": "V2CD_SuperV4c_C7_OverlapGuard",
+  "comparison": "V2CD_SuperV3",
+  "training": {
+    "V2CD_SuperV3": {
+      "score": 0.01510453508293042,
+      "person_degree_hours": 21.68630218505859,
+      "outside_person_hours": 226.8333333333339
+    },
+    "GuardedDepartureEconomizer": {
+      "score": 0.015267183667692757,
+      "person_degree_hours": 77.4801534016927,
+      "outside_person_hours": 264.9999999999993
+    },
+    "StableCoolingEconomizer": {
+      "score": 0.01505822454090517,
+      "person_degree_hours": 22.70152791341146,
+      "outside_person_hours": 236.83333333333385
+    },
+    "V2CD_SuperV4c_C7_OverlapGuard": {
+      "score": 0.015047919562929437,
+      "person_degree_hours": 22.948745727539055,
+      "outside_person_hours": 236.00000000000023
+    }
+  },
+  "manifest_sha256": "f6b8c4dba72bf3cdc0a5183346c12dbbc86cceda12076b3fabc1cb453c3b7c8b"
+}

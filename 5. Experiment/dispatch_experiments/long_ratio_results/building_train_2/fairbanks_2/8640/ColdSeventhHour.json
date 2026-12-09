@@ -1,0 +1,83 @@
+{
+  "scenario": "building_train_2/fairbanks_2",
+  "policy": "ColdSeventhHour",
+  "steps": 8640,
+  "reward": -86.02939610230897,
+  "score": 0.009957106030359835,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 240.88701108610258,
+    "natural_gas_energy_cost": 1550.7580410629744,
+    "normalized_productivity_regret": -0.849748090970678
+  },
+  "person_hours": 22222.249999994892,
+  "outside_person_hours": 166.25000000000145,
+  "person_degree_hours": 8.803433736165363,
+  "occupancy_digest": "f4382b4ddded4ea3b465def667f494838725d36b69157dd1e554703dfeaae06c",
+  "worst": {
+    "excursion_K": 3.705108642578125,
+    "room": "room_84",
+    "time": "2023-02-14 06:00:00",
+    "temperature_K": 290.2948913574219,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 576
+  },
+  "long_openings": [
+    {
+      "time": "2023-02-13 06:00:00",
+      "requested_lead_minutes": 170.0000028190825,
+      "arrival_minutes": 5,
+      "ratio": 1.3,
+      "pdh": 1.4320704142252605,
+      "outside": 2.0833333333333335,
+      "peak": 1.850860595703125
+    },
+    {
+      "time": "2023-02-20 06:00:00",
+      "requested_lead_minutes": 360.0,
+      "arrival_minutes": null,
+      "ratio": 1.6900000000000002,
+      "pdh": 0.0,
+      "outside": 0.0,
+      "peak": 0.0
+    },
+    {
+      "time": "2023-02-21 06:00:00",
+      "requested_lead_minutes": 299.99999951977657,
+      "arrival_minutes": 5,
+      "ratio": 1.6224,
+      "pdh": 0.0,
+      "outside": 0.0,
+      "peak": 0.0
+    },
+    {
+      "time": "2023-02-27 06:00:00",
+      "requested_lead_minutes": 279.99999736242745,
+      "arrival_minutes": 10,
+      "ratio": 2.10912,
+      "pdh": 0.014811197916666666,
+      "outside": 0.49999999999999994,
+      "peak": 0.08905029296875
+    },
+    {
+      "time": "2023-03-06 06:00:00",
+      "requested_lead_minutes": 274.9999952127103,
+      "arrival_minutes": 5,
+      "ratio": 2.0247552,
+      "pdh": 0.0,
+      "outside": 0.0,
+      "peak": 0.0
+    },
+    {
+      "time": "2023-03-13 06:00:00",
+      "requested_lead_minutes": 360.0,
+      "arrival_minutes": 5,
+      "ratio": 2.0247552,
+      "pdh": 0.013979593912760416,
+      "outside": 0.5833333333333333,
+      "peak": 0.0582275390625
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "scenario": "building_train_8/fairbanks_8",
+  "policy": "ColdSeventhHour",
+  "steps": 8640,
+  "reward": -173.51927716717182,
+  "score": 0.02008324967212637,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 125.71364357997663,
+    "natural_gas_energy_cost": 1017.3590275897877,
+    "normalized_productivity_regret": -0.3400795418330631
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 120.9999999999988,
+  "person_degree_hours": 2.507342020670571,
+  "occupancy_digest": "89aa390bbb2499b761f526dae520bb0f6bdbae49bf62c5b74b8e6b586f1a8699",
+  "worst": {
+    "excursion_K": 2.0450439453125,
+    "room": "room_12",
+    "time": "2023-11-21 06:00:00",
+    "temperature_K": 291.9549560546875,
+    "lower_K": 294.0,
+    "upper_K": 297.0,
+    "occupancy": 1.0,
+    "step": 8640
+  },
+  "long_openings": [
+    {
+      "time": "2023-10-23 06:00:00",
+      "requested_lead_minutes": 85.00000478728963,
+      "arrival_minutes": 5,
+      "ratio": 0.96,
+      "pdh": 0.0,
+      "outside": 0.0,
+      "peak": 0.0
+    },
+    {
+      "time": "2023-10-30 06:00:00",
+      "requested_lead_minutes": 164.99999699700925,
+      "arrival_minutes": 10,
+      "ratio": 1.248,
+      "pdh": 0.011052449544270834,
+      "outside": 0.25,
+      "peak": 0.070892333984375
+    },
+    {
+      "time": "2023-11-06 06:00:00",
+      "requested_lead_minutes": 140.00000093433627,
+      "arrival_minutes": 5,
+      "ratio": 1.6224,
+      "pdh": 0.08955637613932292,
+      "outside": 0.49999999999999994,
+      "peak": 0.576080322265625
+    },
+    {
+      "time": "2023-11-13 06:00:00",
+      "requested_lead_minutes": 319.99999886757774,
+      "arrival_minutes": 10,
+      "ratio": 1.5575040000000002,
+      "pdh": 0.0,
+      "outside": 0.0,
+      "peak": 0.0
+    },
+    {
+      "time": "2023-11-20 06:00:00",
+      "requested_lead_minutes": 414.99999833591124,
+      "arrival_minutes": 5,
+      "ratio": 2.0247552000000004,
+      "pdh": 0.01007843017578125,
+      "outside": 0.08333333333333333,
+      "peak": 0.120941162109375
+    }
+  ]
+}

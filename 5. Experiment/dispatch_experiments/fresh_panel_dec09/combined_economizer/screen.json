@@ -1,0 +1,26 @@
+{
+  "selected": "OverlapEconomizer",
+  "scores": {
+    "V2CD_SuperV4c_C7_OverlapGuard": {
+      "score": 0.015047919562929437,
+      "person_degree_hours": 22.948745727539055,
+      "outside_person_hours": 236.00000000000023
+    },
+    "StableCoolingEconomizer": {
+      "score": 0.01505822454090517,
+      "person_degree_hours": 22.70152791341146,
+      "outside_person_hours": 236.83333333333385
+    },
+    "OverlapEconomizer": {
+      "score": 0.015028995229739257,
+      "person_degree_hours": 23.010241190592442,
+      "outside_person_hours": 241.0000000000002
+    },
+    "ComfortAwareEconomizer": {
+      "score": 0.015031157537727867,
+      "person_degree_hours": 23.037193298339837,
+      "outside_person_hours": 238.83333333333363
+    }
+  },
+  "digest": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693"
+}

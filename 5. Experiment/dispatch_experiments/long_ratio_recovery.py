@@ -11,8 +11,8 @@ for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "NUMEX
 import numpy as np
 from cleandrift_a5d_month import ComfortTrace
 from combined_experiments import run_case
-from compare_staged_cleandrift import reference
-from staged_cleandrift import policies
+from compare_staged_cleandrift import reference, weather_floor
+from staged_cleandrift import policies, cases_for
 
 ROOT = Path(__file__).resolve().parent / "long_ratio_results"
 BASE = "CleanDriftRecoveryFloor"
@@ -169,6 +169,29 @@ def summarize(cases, names, steps):
     return out
 
 
+def seventh_summary(panel):
+    cases = {}
+    for case in cases_for(panel):
+        old = reference(case, 8640, BASE)
+        coldest = weather_floor(case, 8640)
+        if coldest > -15.0:
+            new = old
+        else:
+            path = ROOT / case / "8640" / "ColdSeventhHour.json"
+            new = json.loads(path.read_text())
+            assert new["occupancy_digest"] == old["occupancy_digest"]
+        fields = ("score", "person_degree_hours", "outside_person_hours")
+        cases[case] = dict(minimum_weather_bound_C=coldest, replayed=coldest<=-15.,
+                           baseline={k:old[k] for k in fields}, candidate={k:new[k] for k in fields})
+    overall = {}
+    for side in ("baseline","candidate"):
+        overall[side] = {k:sum(r[side][k] for r in cases.values()) for k in fields}
+        overall[side]["score"] /= len(cases)
+    result = dict(panel=panel, cases=cases, overall=overall)
+    (ROOT / f"ColdSeventhHour_{panel}_comparison.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
+    print(json.dumps(overall, indent=2))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", nargs="+", default=["building_train_1/fairbanks_1", "building_train_7/atlanta_8"])
@@ -176,8 +199,11 @@ if __name__ == "__main__":
     parser.add_argument("--policies", nargs="+", choices=NAMES, default=LEARNERS)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--summarize", action="store_true")
+    parser.add_argument("--seventh-summary", choices=("training","validation"))
     args = parser.parse_args()
-    if args.summarize:
+    if args.seventh_summary:
+        seventh_summary(args.seventh_summary)
+    elif args.summarize:
         summarize(args.cases, args.policies, args.steps)
     else:
         with ProcessPoolExecutor(args.workers) as pool:
