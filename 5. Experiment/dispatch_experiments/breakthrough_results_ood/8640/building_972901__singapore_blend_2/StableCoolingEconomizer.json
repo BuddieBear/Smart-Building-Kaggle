@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_972901\\singapore_blend_2",
+  "policy": "StableCoolingEconomizer",
+  "steps": 8640,
+  "reward": -35.346451851049096,
+  "score": 0.004091024519797349,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1001.2275242954493,
+    "natural_gas_energy_cost": 0.5778504544405223,
+    "normalized_productivity_regret": -0.05489896107110326
+  },
+  "person_hours": 9717.166666665993,
+  "outside_person_hours": 70.83333333333329,
+  "person_degree_hours": 0.8724848429361981,
+  "seed": 42,
+  "source_file": "StableCoolingEconomizer - Kaggle submission.ipynb",
+  "source_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "eaefb519337a506d72f81c4ce0ac5643399896475226bd4814cc797d8e0c2b22",
+  "elapsed_sec": 431.0,
+  "cached": false
+}

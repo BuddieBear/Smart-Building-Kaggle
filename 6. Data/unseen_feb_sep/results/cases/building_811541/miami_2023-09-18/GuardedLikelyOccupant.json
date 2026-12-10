@@ -1,0 +1,21 @@
+{
+  "scenario": "cases/building_811541/miami_2023-09-18",
+  "policy": "GuardedLikelyOccupant",
+  "steps": 864,
+  "reward": -3.6307874101621564,
+  "score": 0.004202300243243236,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 97.66379716899246,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.002194213775510434
+  },
+  "person_hours": 446.5833333333016,
+  "outside_person_hours": 0.16666666666666666,
+  "person_degree_hours": 0.002087910970052083,
+  "notebook_sha256": "1c8af78c8886f6afafbeb4ff28bb637fd73ae9f36d032b1f9c1d8f1885c68a89",
+  "occupancy_sha256": "e459a2a484dd0baf5b6d85c5770a70bf9cfc6227ddc61f0a11b3ceea55c9ef1f",
+  "controller_counts": {
+    "economizer_steps": 0
+  }
+}

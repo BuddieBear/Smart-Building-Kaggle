@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_973300\\minneapolis_blend",
+  "policy": "OverlapEconomizer",
+  "steps": 1440,
+  "reward": -37.10275187630032,
+  "score": 0.025765799914097443,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 25.08196245622821,
+    "natural_gas_energy_cost": 162.28925715200603,
+    "normalized_productivity_regret": -0.07847505207166705
+  },
+  "person_hours": 344.4999999999915,
+  "outside_person_hours": 11.083333333333343,
+  "person_degree_hours": 0.312962849934896,
+  "seed": 42,
+  "source_file": "OverlapEconomizer - Kaggle submission.ipynb",
+  "source_sha256": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+  "occupancy_sha256": "8a0d2e2192e42fcaffe98f88de734ac1a8fdb1a7d4f5172e80efe9e50c14e24d",
+  "elapsed_sec": 33.8,
+  "cached": false
+}

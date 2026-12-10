@@ -1,0 +1,18 @@
+{
+  "scenario": "validation/cases/building_973000/denver_blend",
+  "policy": "CleanHeatingDepartureEconomizer",
+  "steps": 8640,
+  "reward": -48.542264410416465,
+  "score": 0.0056183176400944985,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 99.95164565742016,
+    "natural_gas_energy_cost": 248.6021880156186,
+    "normalized_productivity_regret": -0.6504482592638396
+  },
+  "person_hours": 4356.083333335367,
+  "outside_person_hours": 39.583333333333364,
+  "person_degree_hours": 1.667709350585938,
+  "notebook_sha256": "d8028cd840e5d73b3c8523e3d2c15bcbc7602536604602816f8fcc21a211ae9f",
+  "occupancy_sha256": "719be1bdb9bc272a9aeb973f6277508495fbde0e6b80430b5ab0c5de40b0ac1d"
+}

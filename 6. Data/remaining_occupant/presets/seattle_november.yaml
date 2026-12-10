@@ -1,0 +1,4 @@
+name: seattle_november
+weather_csv: '../../../../6. Data/observed_weather_2023/csv/seattle.csv'
+convection_coefficient: 12.0
+start_timestamp: '2023-11-01 06:00'

@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_1/singapore_8",
+  "policy": "StableCoolingEconomizer",
+  "steps": 1440,
+  "reward": -10.334172734059393,
+  "score": 0.0071765088430968006,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 286.9947340488434,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.002603110348275095
+  },
+  "person_hours": 2079.916666666696,
+  "outside_person_hours": 6.500000000000001,
+  "person_degree_hours": 0.05340321858723957,
+  "seed": 42,
+  "source_file": "StableCoolingEconomizer - Kaggle submission.ipynb",
+  "source_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "96a2a0912519d23e4094e461986379953b86bdc9f3ad11e6cf5217b7697b6264",
+  "elapsed_sec": 99.8,
+  "cached": false
+}

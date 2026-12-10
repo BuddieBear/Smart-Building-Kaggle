@@ -1,0 +1,19 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\guarded_departure_depth\\cases\\building_972901\\seattle_winter",
+  "policy": "GuardedColdMargin",
+  "steps": 864,
+  "reward": -4.2369174953128095,
+  "score": 0.004903839693649085,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 4.205521349795163,
+    "natural_gas_energy_cost": 37.58319102562382,
+    "normalized_productivity_regret": -0.004677424290775889
+  },
+  "person_hours": 499.16666666666185,
+  "outside_person_hours": 4.250000000000002,
+  "person_degree_hours": 0.07368723551432291,
+  "occupancy_sha256": "af3c5695a9cd3af214f87f2f49fc9cb7e56f6e0282d64c4142296c29af086cb0",
+  "protected": 94,
+  "occupied_protected": 0
+}

@@ -1,4 +1,0 @@
-convection_coefficient: 17.6
-name: singapore_repair_test
-start_timestamp: '2023-01-12 06:00:00'
-weather_csv: ../../../../6. Data/worst_loss_repair/weather/singapore_repair_test.csv

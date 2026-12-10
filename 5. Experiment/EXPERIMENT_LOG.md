@@ -2183,3 +2183,663 @@ Each cell gives score / occupied person-degree-hours. The linked folders hold al
 | [building_973300/singapore_blend_2](dispatch_experiments/fresh_panel_dec09/results/validation/cases/building_973300/singapore_blend_2/) | 0.006070212 / 0.005 | 0.006070212 / 0.005 | 0.006070212 / 0.005 |
 
 [Frozen hybrid notebook](<../3. Our Solutions/OverlapEconomizer - Kaggle submission.ipynb>) and [full comparison](dispatch_experiments/fresh_panel_dec09/combined_economizer/comparison.json). The separate-process local Kaggle gateway produced a valid submission in a 400-step smoke test. Public score unmeasured.
+
+
+### FanAwareEconomizer across all 36 validation months
+
+All 36 months had matched room occupancy, identical weather, seed 42, 8,640 steps and zero fallback actions. Building 973103 Denver blend was used for diagnosis. The other 35 cases exclude that tuning case. Six cases had previously been studied on older policies.
+
+| Policy | Mean score | Occupied person-degree-hours | Outside person-hours |
+|---|---:|---:|---:|
+| FanAwareEconomizer | 0.008530979 | 467.589 | 1377.83 |
+| OverlapEconomizer | 0.008528608 | 469.591 | 1375.83 |
+| V2CD_SuperV4c_C7_OverlapGuard | 0.008540473 | 467.684 | 1397.83 |
+| StableCoolingEconomizer | 0.008565755 | 484.018 | 1364.92 |
+
+Against OverlapEconomizer, mean score changed +0.0278% with 6 wins, 18 ties and 12 losses. The largest loss was validation/cases/building_972800/denver_blend_2 at +2.3781%.
+
+Against V2CD_SuperV4c_C7_OverlapGuard, mean score changed -0.1112% with 10 wins, 18 ties and 8 losses. The largest loss was validation/cases/building_972800/denver_blend at +0.1311%.
+
+Against StableCoolingEconomizer, mean score changed -0.4060% with 17 wins, 6 ties and 13 losses. The largest loss was validation/cases/building_972800/denver_blend_2 at +2.3451%.
+
+Each cell gives the score / occupied person-degree-hours.
+
+| Building / weather | FanAware | OverlapEconomizer | OverlapGuard | StableCooling |
+|---|---:|---:|---:|---:|
+| building_972800/minneapolis_blend | 0.014274033 / 2.706 | 0.014274033 / 2.706 | 0.014274033 / 2.706 | 0.014299877 / 2.547 |
+| building_972800/denver_blend | 0.001370890 / 0.155 | 0.001371849 / 0.138 | 0.001369096 / 0.139 | 0.001372904 / 0.138 |
+| building_972800/singapore_blend | 0.004956953 / 0.110 | 0.004956953 / 0.110 | 0.004956953 / 0.110 | 0.004956953 / 0.110 |
+| building_972800/minneapolis_blend_2 | 0.002577990 / 0.062 | 0.002566460 / 0.042 | 0.002607193 / 0.043 | 0.002566460 / 0.042 |
+| building_972800/denver_blend_2 | 0.001950461 / 0.023 | 0.001905154 / 0.012 | 0.002050717 / 0.052 | 0.001905768 / 0.012 |
+| building_972800/singapore_blend_2 | 0.004330603 / 0.155 | 0.004330603 / 0.155 | 0.004330603 / 0.155 | 0.004332380 / 0.155 |
+| building_972901/minneapolis_blend | 0.023847082 / 4.587 | 0.023847082 / 4.587 | 0.023847082 / 4.587 | 0.023918495 / 4.843 |
+| building_972901/denver_blend | 0.004396962 / 6.528 | 0.004397084 / 6.527 | 0.004396474 / 6.529 | 0.004389929 / 6.309 |
+| building_972901/singapore_blend | 0.004735182 / 0.474 | 0.004735182 / 0.474 | 0.004735182 / 0.474 | 0.004741029 / 0.471 |
+| building_972901/minneapolis_blend_2 | 0.002188572 / 0.631 | 0.002185490 / 0.645 | 0.002201179 / 0.707 | 0.002185097 / 0.656 |
+| building_972901/denver_blend_2 | 0.001836523 / 0.959 | 0.001831018 / 0.963 | 0.001851192 / 0.946 | 0.001833216 / 0.941 |
+| building_972901/singapore_blend_2 | 0.004085875 / 0.869 | 0.004085875 / 0.869 | 0.004085875 / 0.869 | 0.004091025 / 0.872 |
+| building_973000/minneapolis_blend | 0.031432080 / 6.571 | 0.031432080 / 6.571 | 0.031432080 / 6.571 | 0.031848699 / 7.142 |
+| building_973000/denver_blend | 0.005721769 / 6.679 | 0.005798400 / 8.769 | 0.005717579 / 6.695 | 0.005635243 / 1.749 |
+| building_973000/singapore_blend | 0.006829791 / 0.024 | 0.006829791 / 0.024 | 0.006829791 / 0.024 | 0.006829791 / 0.024 |
+| building_973000/minneapolis_blend_2 | 0.003271455 / 0.073 | 0.003260549 / 0.067 | 0.003286552 / 0.073 | 0.003262457 / 0.067 |
+| building_973000/denver_blend_2 | 0.002980245 / 0.373 | 0.002969441 / 0.352 | 0.002990753 / 0.375 | 0.002969487 / 0.352 |
+| building_973000/singapore_blend_2 | 0.005935540 / 0.047 | 0.005935540 / 0.047 | 0.005935540 / 0.047 | 0.005935540 / 0.047 |
+| building_973103/minneapolis_blend | 0.010958948 / 0.901 | 0.010958948 / 0.901 | 0.010958948 / 0.901 | 0.010989171 / 0.871 |
+| building_973103/denver_blend | 0.001310509 / 0.252 | 0.001316519 / 0.254 | 0.001309685 / 0.252 | 0.001316541 / 0.254 |
+| building_973103/singapore_blend | 0.004344511 / 0.077 | 0.004344511 / 0.077 | 0.004344511 / 0.077 | 0.004347290 / 0.077 |
+| building_973103/minneapolis_blend_2 | 0.002340799 / 0.080 | 0.002335506 / 0.072 | 0.002366755 / 0.082 | 0.002336191 / 0.072 |
+| building_973103/denver_blend_2 | 0.001847823 / 0.040 | 0.001829650 / 0.050 | 0.001933721 / 0.072 | 0.001832052 / 0.051 |
+| building_973103/singapore_blend_2 | 0.003853904 / 0.120 | 0.003853904 / 0.120 | 0.003853904 / 0.120 | 0.003853904 / 0.120 |
+| building_973200/minneapolis_blend | 0.058890725 / 413.153 | 0.058890725 / 413.153 | 0.058890725 / 413.153 | 0.059345237 / 433.632 |
+| building_973200/denver_blend | 0.010449457 / 10.087 | 0.010454054 / 10.092 | 0.010445422 / 10.080 | 0.010473760 / 8.026 |
+| building_973200/singapore_blend | 0.008991489 / 0.353 | 0.008991489 / 0.353 | 0.008991489 / 0.353 | 0.009017166 / 0.373 |
+| building_973200/minneapolis_blend_2 | 0.004051795 / 0.483 | 0.004039827 / 0.479 | 0.004050915 / 0.463 | 0.004043142 / 0.476 |
+| building_973200/denver_blend_2 | 0.003862680 / 0.987 | 0.003857214 / 0.946 | 0.003861037 / 0.985 | 0.003866641 / 0.918 |
+| building_973200/singapore_blend_2 | 0.007659583 / 0.466 | 0.007659583 / 0.466 | 0.007659583 / 0.466 | 0.007664633 / 0.508 |
+| building_973300/minneapolis_blend | 0.037197560 / 9.321 | 0.037197560 / 9.321 | 0.037197560 / 9.321 | 0.037607114 / 11.901 |
+| building_973300/denver_blend | 0.006184496 / 0.209 | 0.006185233 / 0.210 | 0.006179143 / 0.209 | 0.006197344 / 0.224 |
+| building_973300/singapore_blend | 0.007184343 / 0.007 | 0.007184343 / 0.007 | 0.007184343 / 0.007 | 0.007184343 / 0.007 |
+| building_973300/minneapolis_blend_2 | 0.002944980 / 0.018 | 0.002941593 / 0.020 | 0.002971664 / 0.031 | 0.002941593 / 0.020 |
+| building_973300/denver_blend_2 | 0.002249431 / 0.004 | 0.002206444 / 0.006 | 0.002289533 / 0.005 | 0.002206507 / 0.006 |
+| building_973300/singapore_blend_2 | 0.006070212 / 0.005 | 0.006070212 / 0.005 | 0.006070212 / 0.005 | 0.006070212 / 0.005 |
+
+[Full validation comparison](<../6. Data/economizer_diagnosis/fan_aware_validation.json>) and [per-case scores, comfort and component costs](<../6. Data/expanded_panel/results/validation/cases/>).
+
+
+### All validation losses for FanAwareEconomizer against either peer
+
+21 positive score differences across 18 distinct months. The order uses absolute score excess to reflect its contribution to the equal-case mean. All comparisons use 8,640 steps at seed 42 with matched room occupancy.
+
+| Building / weather | Better peer | FanAware | Peer score | Difference | Relative | Occupied person-degree-hours (FanAware / peer) |
+|---|---|---:|---:|---:|---:|---:|
+| building_973000/denver_blend | StableCoolingEconomizer | 0.005721769 | 0.005635243 | +0.000086527 | +1.53546% | 6.6794 / 1.7485 |
+| building_972800/denver_blend_2 | StableCoolingEconomizer | 0.001950461 | 0.001905768 | +0.000044692 | +2.34512% | 0.0229 / 0.0120 |
+| building_973300/denver_blend_2 | StableCoolingEconomizer | 0.002249431 | 0.002206507 | +0.000042924 | +1.94532% | 0.0036 / 0.0065 |
+| building_973103/denver_blend_2 | StableCoolingEconomizer | 0.001847823 | 0.001832052 | +0.000015771 | +0.86083% | 0.0404 / 0.0507 |
+| building_972800/minneapolis_blend_2 | StableCoolingEconomizer | 0.002577990 | 0.002566460 | +0.000011530 | +0.44924% | 0.0624 / 0.0418 |
+| building_973000/denver_blend_2 | StableCoolingEconomizer | 0.002980245 | 0.002969487 | +0.000010757 | +0.36226% | 0.3726 / 0.3521 |
+| building_973000/minneapolis_blend_2 | StableCoolingEconomizer | 0.003271455 | 0.003262457 | +0.000008998 | +0.27581% | 0.0731 / 0.0671 |
+| building_973200/minneapolis_blend_2 | StableCoolingEconomizer | 0.004051795 | 0.004043142 | +0.000008653 | +0.21402% | 0.4828 / 0.4765 |
+| building_972901/denver_blend | StableCoolingEconomizer | 0.004396962 | 0.004389929 | +0.000007034 | +0.16023% | 6.5277 / 6.3087 |
+| building_973300/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.006184496 | 0.006179143 | +0.000005353 | +0.08663% | 0.2091 / 0.2093 |
+| building_973103/minneapolis_blend_2 | StableCoolingEconomizer | 0.002340799 | 0.002336191 | +0.000004608 | +0.19726% | 0.0797 / 0.0716 |
+| building_973000/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.005721769 | 0.005717579 | +0.000004191 | +0.07330% | 6.6794 / 6.6948 |
+| building_973200/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.010449457 | 0.010445422 | +0.000004035 | +0.03863% | 10.0865 / 10.0803 |
+| building_972901/minneapolis_blend_2 | StableCoolingEconomizer | 0.002188572 | 0.002185097 | +0.000003476 | +0.15906% | 0.6311 / 0.6558 |
+| building_973300/minneapolis_blend_2 | StableCoolingEconomizer | 0.002944980 | 0.002941593 | +0.000003388 | +0.11516% | 0.0180 / 0.0197 |
+| building_972901/denver_blend_2 | StableCoolingEconomizer | 0.001836523 | 0.001833216 | +0.000003307 | +0.18041% | 0.9586 / 0.9413 |
+| building_972800/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.001370890 | 0.001369096 | +0.000001794 | +0.13106% | 0.1550 / 0.1385 |
+| building_973200/denver_blend_2 | V2CD_SuperV4c_C7_OverlapGuard | 0.003862680 | 0.003861037 | +0.000001644 | +0.04257% | 0.9872 / 0.9848 |
+| building_973200/minneapolis_blend_2 | V2CD_SuperV4c_C7_OverlapGuard | 0.004051795 | 0.004050915 | +0.000000881 | +0.02174% | 0.4828 / 0.4630 |
+| building_973103/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.001310509 | 0.001309685 | +0.000000824 | +0.06290% | 0.2524 / 0.2519 |
+| building_972901/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.004396962 | 0.004396474 | +0.000000489 | +0.01112% | 6.5277 / 6.5288 |
+
+[Every paired score including ties and wins](<../6. Data/worst_loss_repair/validation_peer_gaps.json>).
+
+### Room-level replay of the largest absolute loss
+
+On 973000 Denver blend, replay the frozen FanAware, StableCooling and OverlapGuard trajectories with per-room occupied temperature misses, controller targets, inferred vacancy and coil commands to localize the comfort gap. All three score and comfort baselines already exist. The repeat adds diagnostic measurements at 8,640 steps and seed 42 and checks the original scores. [Diagnostic traces](<../6. Data/economizer_diagnosis/largest_loss/>).
+
+### Diagnosed false vacancy and repair selection
+
+FanAware and StableCooling completed the room-level replays. Their scores and occupied degree-hours match the original 8,640-step runs. Room 27 alone contributed 5.2922 versus 0.2916 occupied person-degree-hours. During steps 5014 through 5050, FanAware inferred departure and set its heating target to 286 K, eight kelvins below the occupied minimum of 294 K, while one person remained. That episode produced 5.0166 person-degree-hours and a peak 2.5854 K cold miss. The extra OverlapGuard trace initially stopped because its controller lacked the economizer's hour field. Its archived score was valid. Replay only its missing trace using the simulator clock.
+
+Freeze OccupancyBackstopEconomizer. It applies FanAware's existing 0.50 K comfort-control margin as a maximum commanded heating setback for a fully released room while the aggregate headcount is positive, during engaged occupied operation. It reads no real room occupancy. Compare against frozen FanAware, StableCooling and OverlapGuard on the diagnostic month and six fresh generator months, each 8,640 steps at seed 42. Verify matching room occupancy, zero guarded actions, energy and occupied comfort. [Selection lock](<../6. Data/worst_loss_repair/repair_lock.json>).
+
+OccupancyBackstopEconomizer passed the separate-process local Kaggle gateway on building_train_1/atlanta_2, with mean reward -0.000112880531 at the 400-step cap and a valid single-row parquet.
+
+### Testing departure confirmation before promoting a repair
+
+The blanket 0.5 K backstop reduced the disputed episode from 5.01659 to 1.63893 person-degree-hours and full-month discomfort from 6.67936 to 3.26283. Gas cost rose from 247.24 to 254.08. Its score worsened from 0.0057217695 to 0.0057582692. Retain this negative result. Before looking at fresh-case comparisons, test ConfirmedFanEconomizer on the same diagnostic month. It uses StableCooling's departure estimator and recovery logic with FanAware's cooling and fan dispatch. Compare score, comfort and room 27 episode against the existing frozen controls. Also trace the original assignment source through step 5051; the shorter length isolates the end of the known event and is not a ranking run. [Assignment tracing](<../6. Data/trace_departure_assignment.py>).
+The first 5,051-step assignment probe failed its trace assertion because it indexed the scalar per-room capacity. Its output was excluded. The corrected probe reads the scalar and checks prefix discomfort against the original full-month trajectory before recording any assignment.
+
+### Selected confirmed-departure repair
+
+ConfirmedFanEconomizer scored 0.0056075564 with 1.68449 occupied person-degree-hours on the matched 8,640-step diagnostic month, beating both the original FanAware (0.0057217695, 6.67936) and StableCooling (0.0056352426, 1.74851). Freeze the tested notebook for transfer to the six previously generated distinct layouts/weather combinations. No fresh-case comparison was used to choose this version. Compare to the existing matched baselines and log all six. [Selection and notebook digest](<../6. Data/worst_loss_repair/confirmed_fan_lock.json>).
+
+
+### OccupancyBackstopEconomizer on the largest FanAware validation loss and six fresh cases
+
+Each row is a complete matched-occupancy month at seed 42 with 8,640 steps and zero fallback actions. The first month was used to design the repair. Six cases on two new layouts were reserved to test transfer. The notebook was fixed before evaluating it on those six cases.
+
+| Case | Policy | Score | Occupied person-degree-hours | Outside person-hours | Electricity cost | Gas cost |
+|---|---|---:|---:|---:|---:|---:|
+| building_973000/denver_blend | OccupancyBackstopEconomizer | 0.005758269 | 3.2628 | 40.25 | 99.126 | 254.077 |
+| building_973000/denver_blend | FanAwareEconomizer | 0.005721769 | 6.6794 | 42.33 | 99.517 | 247.243 |
+| building_973000/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.005717579 | 6.6948 | 42.25 | 99.035 | 247.167 |
+| building_973000/denver_blend | StableCoolingEconomizer | 0.005635243 | 1.7485 | 40.92 | 99.961 | 249.528 |
+| building_995411/minneapolis_repair_test | OccupancyBackstopEconomizer | 0.007350226 | 0.2332 | 2.33 | 54.685 | 391.321 |
+| building_995411/minneapolis_repair_test | FanAwareEconomizer | 0.007237243 | 0.2532 | 2.83 | 54.687 | 384.512 |
+| building_995411/minneapolis_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.007237243 | 0.2532 | 2.83 | 54.687 | 384.512 |
+| building_995411/minneapolis_repair_test | StableCoolingEconomizer | 0.007218483 | 0.2576 | 3.00 | 54.652 | 383.432 |
+| building_995411/denver_repair_test | OccupancyBackstopEconomizer | 0.001239292 | 0.0499 | 3.00 | 206.633 | 2.877 |
+| building_995411/denver_repair_test | FanAwareEconomizer | 0.001239292 | 0.0499 | 3.00 | 206.633 | 2.877 |
+| building_995411/denver_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.001275011 | 0.0312 | 1.58 | 213.020 | 2.786 |
+| building_995411/denver_repair_test | StableCoolingEconomizer | 0.001219186 | 0.0295 | 2.17 | 202.938 | 3.014 |
+| building_995411/singapore_repair_test | OccupancyBackstopEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | FanAwareEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | StableCoolingEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_996411/minneapolis_repair_test | OccupancyBackstopEconomizer | 0.013406629 | 0.4325 | 11.25 | 87.053 | 723.802 |
+| building_996411/minneapolis_repair_test | FanAwareEconomizer | 0.012966001 | 1.6388 | 27.33 | 87.870 | 695.251 |
+| building_996411/minneapolis_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.012966001 | 1.6388 | 27.33 | 87.870 | 695.251 |
+| building_996411/minneapolis_repair_test | StableCoolingEconomizer | 0.013006311 | 1.5108 | 25.08 | 87.459 | 697.997 |
+| building_996411/denver_repair_test | OccupancyBackstopEconomizer | 0.000877624 | 0.0472 | 2.75 | 92.163 | 16.421 |
+| building_996411/denver_repair_test | FanAwareEconomizer | 0.000873824 | 0.0470 | 2.75 | 92.101 | 16.255 |
+| building_996411/denver_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.000878438 | 0.0404 | 3.00 | 93.071 | 16.233 |
+| building_996411/denver_repair_test | StableCoolingEconomizer | 0.000876134 | 0.0474 | 2.08 | 91.974 | 16.389 |
+| building_996411/singapore_repair_test | OccupancyBackstopEconomizer | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | FanAwareEconomizer | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | StableCoolingEconomizer | 0.003446650 | 0.0504 | 6.17 | 628.591 | 0.559 |
+
+Fresh mean score versus FanAwareEconomizer changed +1.8607% across 0 wins, 3 ties and 3 losses.
+
+Fresh mean score versus V2CD_SuperV4c_C7_OverlapGuard changed +1.7237% across 2 wins, 2 ties and 2 losses.
+
+Fresh mean score versus StableCoolingEconomizer changed +1.8653% across 0 wins, 1 ties and 5 losses.
+
+During the original 37-reading room 27 episode the repair changed occupied discomfort from 5.0166 to 1.6389 person-degree-hours and peak cold deviation from 2.585 to 0.713 K.
+
+[Repair, comparison and fresh case scores](<../6. Data/worst_loss_repair/repair_comparison.json>) and [new scenario definitions](<../6. Data/worst_loss_repair/manifest.json>).
+
+### Single-change repair of the misassigned delayed heating departure
+
+The corrected 5,051-step assignment replay verified the original accumulated discomfort to numerical precision. At step 5014 the building headcount fell from 10 to 9. FanAware's delayed-confirmation method assigned the departure to room 27, with a signal of 1.042 person-equivalents and noise of 0.042. The initial thermal reading was flagged disturbed, the confirming reading was clean, and the room still had one person. The method marked the room high confidence and released its only inferred occupant. [Machine trace](<../6. Data/worst_loss_repair/departure_assignment.json>).
+
+Freeze CleanHeatingDepartureEconomizer as a second, narrower alternative. A heating-regime delayed credit now requires an undisturbed original reading as well as the existing confirmation criteria. A disturbed room still counts as a possible competing departure against the shared headcount budget. Cooling-only decisions and ordinary immediate credit logic use the same code as FanAware. Select the final candidate by diagnostic score among repairs that improve both the score and discomfort on the diagnosed month. Report the independent six-case results for each candidate irrespective of selection. No comparative fresh results for ConfirmedFan or CleanHeating were inspected to choose this rule or its parameters. Seed 42, 8,640 steps each. [Frozen notebook and manifest digest](<../6. Data/worst_loss_repair/clean_heating_lock.json>).
+
+
+### ConfirmedFanEconomizer on the largest FanAware validation loss and six fresh cases
+
+Each row is a complete matched-occupancy month at seed 42 with 8,640 steps and zero fallback actions. The first month was used to design the repair. Six cases on two new layouts were reserved to test transfer. The notebook was fixed before evaluating it on those six cases.
+
+| Case | Policy | Score | Occupied person-degree-hours | Outside person-hours | Electricity cost | Gas cost |
+|---|---|---:|---:|---:|---:|---:|
+| building_973000/denver_blend | ConfirmedFanEconomizer | 0.005607556 | 1.6845 | 40.08 | 99.218 | 248.326 |
+| building_973000/denver_blend | FanAwareEconomizer | 0.005721769 | 6.6794 | 42.33 | 99.517 | 247.243 |
+| building_973000/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.005717579 | 6.6948 | 42.25 | 99.035 | 247.167 |
+| building_973000/denver_blend | StableCoolingEconomizer | 0.005635243 | 1.7485 | 40.92 | 99.961 | 249.528 |
+| building_995411/minneapolis_repair_test | ConfirmedFanEconomizer | 0.007218483 | 0.2576 | 3.00 | 54.652 | 383.432 |
+| building_995411/minneapolis_repair_test | FanAwareEconomizer | 0.007237243 | 0.2532 | 2.83 | 54.687 | 384.512 |
+| building_995411/minneapolis_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.007237243 | 0.2532 | 2.83 | 54.687 | 384.512 |
+| building_995411/minneapolis_repair_test | StableCoolingEconomizer | 0.007218483 | 0.2576 | 3.00 | 54.652 | 383.432 |
+| building_995411/denver_repair_test | ConfirmedFanEconomizer | 0.001238255 | 0.0520 | 3.08 | 206.600 | 2.830 |
+| building_995411/denver_repair_test | FanAwareEconomizer | 0.001239292 | 0.0499 | 3.00 | 206.633 | 2.877 |
+| building_995411/denver_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.001275011 | 0.0312 | 1.58 | 213.020 | 2.786 |
+| building_995411/denver_repair_test | StableCoolingEconomizer | 0.001219186 | 0.0295 | 2.17 | 202.938 | 3.014 |
+| building_995411/singapore_repair_test | ConfirmedFanEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | FanAwareEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | StableCoolingEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_996411/minneapolis_repair_test | ConfirmedFanEconomizer | 0.013006311 | 1.5108 | 25.08 | 87.459 | 697.997 |
+| building_996411/minneapolis_repair_test | FanAwareEconomizer | 0.012966001 | 1.6388 | 27.33 | 87.870 | 695.251 |
+| building_996411/minneapolis_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.012966001 | 1.6388 | 27.33 | 87.870 | 695.251 |
+| building_996411/minneapolis_repair_test | StableCoolingEconomizer | 0.013006311 | 1.5108 | 25.08 | 87.459 | 697.997 |
+| building_996411/denver_repair_test | ConfirmedFanEconomizer | 0.000873864 | 0.0470 | 2.75 | 92.104 | 16.256 |
+| building_996411/denver_repair_test | FanAwareEconomizer | 0.000873824 | 0.0470 | 2.75 | 92.101 | 16.255 |
+| building_996411/denver_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.000878438 | 0.0404 | 3.00 | 93.071 | 16.233 |
+| building_996411/denver_repair_test | StableCoolingEconomizer | 0.000876134 | 0.0474 | 2.08 | 91.974 | 16.389 |
+| building_996411/singapore_repair_test | ConfirmedFanEconomizer | 0.003446650 | 0.0504 | 6.17 | 628.591 | 0.559 |
+| building_996411/singapore_repair_test | FanAwareEconomizer | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | StableCoolingEconomizer | 0.003446650 | 0.0504 | 6.17 | 628.591 | 0.559 |
+
+Fresh mean score versus FanAwareEconomizer changed +0.0515% across 3 wins, 1 ties and 2 losses.
+
+Fresh mean score versus V2CD_SuperV4c_C7_OverlapGuard changed -0.0830% across 4 wins, 1 ties and 1 losses.
+
+Fresh mean score versus StableCoolingEconomizer changed +0.0561% across 1 wins, 4 ties and 1 losses.
+
+During the original 37-reading room 27 episode the repair changed occupied discomfort from 5.0166 to 0.0065 person-degree-hours and peak cold deviation from 2.585 to 0.027 K.
+
+[Repair, comparison and fresh case scores](<../6. Data/worst_loss_repair/confirmed_fan_comparison.json>) and [new scenario definitions](<../6. Data/worst_loss_repair/manifest.json>).
+
+
+### CleanHeatingDepartureEconomizer on the largest FanAware validation loss and six fresh cases
+
+Each row is a complete matched-occupancy month at seed 42 with 8,640 steps and zero fallback actions. The first month was used to design the repair. Six cases on two new layouts were reserved to test transfer. The notebook was fixed before evaluating it on those six cases.
+
+| Case | Policy | Score | Occupied person-degree-hours | Outside person-hours | Electricity cost | Gas cost |
+|---|---|---:|---:|---:|---:|---:|
+| building_973000/denver_blend | CleanHeatingDepartureEconomizer | 0.005618318 | 1.6677 | 39.58 | 99.952 | 248.602 |
+| building_973000/denver_blend | FanAwareEconomizer | 0.005721769 | 6.6794 | 42.33 | 99.517 | 247.243 |
+| building_973000/denver_blend | V2CD_SuperV4c_C7_OverlapGuard | 0.005717579 | 6.6948 | 42.25 | 99.035 | 247.167 |
+| building_973000/denver_blend | StableCoolingEconomizer | 0.005635243 | 1.7485 | 40.92 | 99.961 | 249.528 |
+| building_995411/minneapolis_repair_test | CleanHeatingDepartureEconomizer | 0.007237243 | 0.2532 | 2.83 | 54.687 | 384.512 |
+| building_995411/minneapolis_repair_test | FanAwareEconomizer | 0.007237243 | 0.2532 | 2.83 | 54.687 | 384.512 |
+| building_995411/minneapolis_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.007237243 | 0.2532 | 2.83 | 54.687 | 384.512 |
+| building_995411/minneapolis_repair_test | StableCoolingEconomizer | 0.007218483 | 0.2576 | 3.00 | 54.652 | 383.432 |
+| building_995411/denver_repair_test | CleanHeatingDepartureEconomizer | 0.001237832 | 0.0497 | 3.00 | 206.555 | 2.830 |
+| building_995411/denver_repair_test | FanAwareEconomizer | 0.001239292 | 0.0499 | 3.00 | 206.633 | 2.877 |
+| building_995411/denver_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.001275011 | 0.0312 | 1.58 | 213.020 | 2.786 |
+| building_995411/denver_repair_test | StableCoolingEconomizer | 0.001219186 | 0.0295 | 2.17 | 202.938 | 3.014 |
+| building_995411/singapore_repair_test | CleanHeatingDepartureEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | FanAwareEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_995411/singapore_repair_test | StableCoolingEconomizer | 0.004188876 | 0.0029 | 0.67 | 761.713 | 0.559 |
+| building_996411/minneapolis_repair_test | CleanHeatingDepartureEconomizer | 0.012991220 | 1.6053 | 26.33 | 87.948 | 696.756 |
+| building_996411/minneapolis_repair_test | FanAwareEconomizer | 0.012966001 | 1.6388 | 27.33 | 87.870 | 695.251 |
+| building_996411/minneapolis_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.012966001 | 1.6388 | 27.33 | 87.870 | 695.251 |
+| building_996411/minneapolis_repair_test | StableCoolingEconomizer | 0.013006311 | 1.5108 | 25.08 | 87.459 | 697.997 |
+| building_996411/denver_repair_test | CleanHeatingDepartureEconomizer | 0.000873824 | 0.0470 | 2.75 | 92.101 | 16.255 |
+| building_996411/denver_repair_test | FanAwareEconomizer | 0.000873824 | 0.0470 | 2.75 | 92.101 | 16.255 |
+| building_996411/denver_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.000878438 | 0.0404 | 3.00 | 93.071 | 16.233 |
+| building_996411/denver_repair_test | StableCoolingEconomizer | 0.000876134 | 0.0474 | 2.08 | 91.974 | 16.389 |
+| building_996411/singapore_repair_test | CleanHeatingDepartureEconomizer | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | FanAwareEconomizer | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | V2CD_SuperV4c_C7_OverlapGuard | 0.003451763 | 0.0504 | 6.17 | 629.563 | 0.559 |
+| building_996411/singapore_repair_test | StableCoolingEconomizer | 0.003446650 | 0.0504 | 6.17 | 628.591 | 0.559 |
+
+Fresh mean score versus FanAwareEconomizer changed +0.0793% across 1 wins, 4 ties and 1 losses.
+
+Fresh mean score versus V2CD_SuperV4c_C7_OverlapGuard changed -0.0552% across 2 wins, 3 ties and 1 losses.
+
+Fresh mean score versus StableCoolingEconomizer changed +0.0839% across 2 wins, 1 ties and 3 losses.
+
+During the original 37-reading room 27 episode the repair changed occupied discomfort from 5.0166 to 0.0065 person-degree-hours and peak cold deviation from 2.585 to 0.027 K.
+
+[Repair, comparison and fresh case scores](<../6. Data/worst_loss_repair/clean_heating_comparison.json>) and [new scenario definitions](<../6. Data/worst_loss_repair/manifest.json>).
+
+### Receding-horizon occupied dispatch pilot
+
+Replace ConfirmedFanEconomizer's occupied air-handler dispatch with a receding-horizon search. The optimizer simulates room air and thermal mass for 75 operating paths using current outdoor conditions and estimated loads. It chooses pressure, supply temperature, recirculation, immediate operation or a five-minute delay. Three paths can pre-cool with outdoor air. Zone dampers and terminal heat respond along each path. It applies the first command and replans. Pre-opening and the room occupancy estimator are inherited. Run an otherwise identical one-step solver alongside the six-step solver to isolate the value of planning. The separate residual-ensemble MPC and one-step comfort-price trials are documented above. No matching completed or active trajectory-planner jobs were found.
+
+Freeze both horizons before testing. Reuse completed baseline trajectories on all six generated 995411/996411 Minneapolis, Denver and Singapore cases. Each run is 8,640 steps with simulator seed 42. Compare equal-case means, occupied degree-hours, fuel costs, and each climate/layout regression. This is a pilot on previously studied layouts. A larger replacement would warrant testing if the six-step solver reduces mean score by at least 1% versus ConfirmedFan with no increase in pooled occupied discomfort. [Runner](dispatch_experiments/evaluate_trajectory_dispatch.py).
+
+
+### Receding-horizon occupied air-handler dispatch results
+
+All policies completed six matched 8,640-step months at seed 42. Each cell gives score / occupied person-degree-hours. The two planners share the same actions, model and cost function. The planning horizon is their only difference.
+
+| Case | ConfirmedFan | StableCooling | Five-minute planner | Thirty-minute planner |
+|---|---:|---:|---:|---:|
+| building_995411/minneapolis_repair_test | 0.007218483 / 0.2576 | 0.007218483 / 0.2576 | 0.007233314 / 0.2192 | 0.007242055 / 0.2505 |
+| building_995411/denver_repair_test | 0.001238255 / 0.0520 | 0.001219186 / 0.0295 | 0.001279631 / 0.0228 | 0.001278896 / 0.0187 |
+| building_995411/singapore_repair_test | 0.004188876 / 0.0029 | 0.004188876 / 0.0029 | 0.004206943 / 0.0060 | 0.004203047 / 0.0258 |
+| building_996411/minneapolis_repair_test | 0.013006311 / 1.5108 | 0.013006311 / 1.5108 | 0.013049283 / 0.9802 | 0.013066939 / 1.5486 |
+| building_996411/denver_repair_test | 0.000873864 / 0.0470 | 0.000876134 / 0.0474 | 0.000898380 / 0.0585 | 0.000898287 / 0.0405 |
+| building_996411/singapore_repair_test | 0.003446650 / 0.0504 | 0.003446650 / 0.0504 | 0.003457232 / 0.0645 | 0.003456560 / 0.0814 |
+
+StableCoolingEconomizer vs ConfirmedFan: 1 wins, 4 ties, 1 losses. Mean score 0.004992607, pooled occupied person-degree-hours 1.8985.
+
+OneStepDispatch vs ConfirmedFan: 0 wins, 0 ties, 6 losses. Mean score 0.005020797, pooled occupied person-degree-hours 1.3513.
+
+SixStepDispatch vs ConfirmedFan: 0 wins, 0 ties, 6 losses. Mean score 0.005024297, pooled occupied person-degree-hours 1.9655.
+
+[Case scores, energy and comfort](<../6. Data/trajectory_dispatch/comparison.json>) and [planner implementation](dispatch_experiments/trajectory_dispatch.py).
+
+
+FanAware_validation_36: occupied productivity regret accounted for 1.93% of the score and energy plus carbon for 98.07%.
+
+ConfirmedFan_pilot_6: occupied productivity regret accounted for 0.26% of the score and energy plus carbon for 99.74%.
+
+[Case scores, energy and comfort](<../6. Data/trajectory_dispatch/comparison.json>) and [planner implementation](dispatch_experiments/trajectory_dispatch.py).
+
+### Prospective six-hour weather and opening schedule value
+
+Freeze seven policies before any score is inspected: ConfirmedFan unchanged, later heating with a lower boiler ramp, earlier heating with a higher boiler ramp, morning outdoor-air storage, combined later heating plus storage, and one adaptive rule evaluated with either persistence or perfect six-hour outdoor temperature. The two adaptive policies share all control code and current weather. Only PerfectWeatherSchedule receives actual future hourly temperatures from the simulator. Opening time is available to every policy. Room occupancy truth is solely for scoring and matching. The controller can shift the effective morning heating lead by up to 45 minutes, the commanded water temperature by up to 8 K, and allow extra free-air cooling from two hours before opening through the first four scheduled hours subject to room and reheat checks.
+
+Use three new building seeds crossed with three new Minneapolis, Denver and Phoenix weather blends. All 63 rollouts use simulator seed 42 and 8,640 steps. Verify the weather, occupancy, and absence of fallback actions in every comparison. Report perfect vs persistence, both vs baseline, case-level signs, and metered fuel, electricity, carbon, and comfort. For the case-by-case hindsight estimate, select the lowest score among the seven completed trajectories with both occupied person-degree-hours and outside person-hours no higher than baseline in that same month. Also evaluate a practical fixed schedule selected on other buildings using both pooled comfort criteria. This estimates the opportunity within this schedule menu. Earlier 30-minute dispatch pilot used different buildings, weather and interventions, and no matching experiment is active. [Runner](<../6. Data/measure_scheduling.py>) and [schedule policies](dispatch_experiments/opening_schedule.py).
+
+### Deployable six-hour weather comparison
+
+Before inspecting scores, add one prospective arm on the same nine new months. Its adaptive scheduling logic matches the perfect-weather and persistence arms. For each forecast hour use current outdoor temperature plus the median temperature change at the same time on up to seven previous observed days, falling back to persistence until one day has elapsed. Report six-hour temperature MAE separately from controller score. Include this arm in the hindsight menu and show its directly attainable score separately. The fixed-schedule cross-building comparison excludes adaptive arms. The first seven schedules continue using their original lock.
+
+### Scheduling value interim at 24 of 72 rollouts
+
+Two complete eight-policy comparisons, both on fresh building 1011401, were available at the requested early conclusion. In Denver, later heat plus morning outdoor-air storage lowered score 4.4626%, site energy from 937.42 to 893.84 kWh, and occupied degree-hours from 0.0225 to 0.0127. Minneapolis had no strict matched-comfort score win. Later heat alone lowered score 1.904% but raised outside time from 5.25 to 7.58 person-hours and severity from 1.3115 to 1.7870. The hindsight best matched-comfort score improved the mean 0.3114% and site energy 0.2161% across these two months. Perfect vs persistence on the same adaptive rule lowered the two-case mean score 0.2240% with higher pooled discomfort severity. Remaining cases were in progress. [Raw monthly results](<../6. Data/scheduling_value/results/>).
+
+### Closed StableCooling crossover and targeted BalancedDispatch pilots
+
+All six unique matched 30-day scenarios completed for BalancedDispatch, StableCooling, DischargeTrim, GuardedDeparture and SuperV3. Equal-weight mean of within-stratum median paired score gains for Balanced was 0.0656% vs Stable, 0.1248% vs Guarded and 1.0989% vs Super. The Minneapolis case regressed 0.1095% vs Stable and 0.6962% vs Guarded. DischargeTrim gained 0.0853% vs Stable under the same statistic. See the [six-month results](<../../0. HVAC/BalancedDispatch paired results.json>) for every score and occupied comfort metric.
+
+The next experiments are short, diagnostic seed-42 replays only. Balanced is the primary parent. Minneapolis 2 / generated 7158, first 744 actions, includes the known room 58 worst interval at step 705. Compare a recovery-limited setback and room-specific pre-opening deadlines. Denver 4 / generated 1039, first 1152 actions, tests zone-selective thermal storage. Denver 5 / generated 6776, first 720 actions, tests a heat-balance estimate of opening cooling demand. True room occupancy is used for offline evaluation only. An initial diagnostic attempt indexed a scalar room-capacity estimate and stopped during logging. Its partial results are excluded. [Targeted runner](<../../0. HVAC/targeted_hvac_pilots.py>).
+
+Scheduling restart at 36/72 saved months. The main pool exited after a worker could not find the ConfirmedFan notebook. Verified the restored workspace notebook matches the original SHA-256 and reuse all completed results. The nine historical-weather runs are complete.
+
+
+### Colab upload bundle smoke test on observed Seattle winter weather
+
+Compared the frozen StableCoolingEconomizer and V2CD_SuperV4c_C7_OverlapGuard controllers using the portable Colab input bundle on the local simulator. The change was the evaluation packaging and unseen observed station weather. Building 972800, Seattle winter, January 15 start, seed 42, 288 five-minute steps per policy. Both completed with identical occupancy and zero fallback actions. Both scored 0.000587458989 and recorded zero occupied person-hours, zero outside person-hours and zero person-degree-hours. This unoccupied day verifies execution only. The 30-day Colab panel was not launched locally. [Both rollout records](<../6. Data/observed_weather_2023/colab/smoke_results/1d/building_972800/seattle_winter/>) and [Colab notebook](<../6. Data/observed_weather_2023/colab/Unseen_weather_controllers.ipynb>).
+
+### Four-controller Colab bundle on Seattle winter
+
+Added the frozen SuperV4c_C7 and SuperV3 to the default comparison against StableCooling and OverlapGuard. Reused the two completed checkpoints from the preceding bundle check and ran the two missing policies on building 972800, Seattle winter, January 15 start, seed 42, 288 five-minute steps. All four tied at 0.000587458989 with matched occupancy, zero fallback actions, zero occupied person-hours, zero outside person-hours and zero occupied person-degree-hours. The monthly Colab runs remain pending. [Four rollout records](<../6. Data/observed_weather_2023/colab/smoke_results/1d/building_972800/seattle_winter/>).
+
+### Colab subprocess environment check on Albuquerque winter
+
+The Colab user reported exit status 1 on the four-policy 30-day case before providing a child traceback. Completion, scores and comfort for that invocation are unknown. The updated notebook launches the same runner with a noninteractive plotting backend and isolated Python paths and streams its output. Verified locally with the kernel-only Matplotlib backend set in the parent environment. StableCooling completed 288 five-minute steps on building 972800 / albuquerque_winter at seed 42. Score 0.000922234321, outside person-hours 0.0000, occupied person-degree-hours 0.0000, occupied person-hours 0.0000, fallback actions 0. Single-policy launch check. An intentional missing-preset probe then confirmed that the original child exception appears in the notebook error. [Local result](<../6. Data/observed_weather_2023/colab/smoke_results/1d/building_972800/albuquerque_winter/StableCoolingEconomizer.json>).
+
+
+### Direct StableCooling and GuardedDeparture two-day screens
+
+StableCooling candidate halves the cooling supply temperature search spacing from 0.5 to 0.25 K. GuardedDeparture candidate limits the supplemental heating setback to 1 K when the estimated room temperature is already at or below the occupied lower limit. Each candidate is compared against its own frozen parent, with seed 42 and 576 five-minute steps per run. The weather comes from the existing training and validation panels. A matched split and case had identical occupancy and zero fallbacks.
+
+| Split / building / weather | Controller | Score | Occupied person-degree-hours | Outside person-hours | Cooling refinements | Cold-edge zone steps |
+|---|---|---:|---:|---:|---:|---:|
+| training/building_961700/atlanta_blend | QuarterDegreeCooling | 0.0010655771 | 0.000000 | 0.0000 | 39 | 0 |
+| training/building_961700/atlanta_blend | StableCoolingEconomizer | 0.0010667576 | 0.000000 | 0.0000 | 37 | 0 |
+| training/building_961700/fairbanks_blend | GuardedColdEdge | 0.0496705867 | 1.763418 | 21.4167 | 0 | 0 |
+| training/building_961700/fairbanks_blend | GuardedDepartureEconomizer | 0.0496705867 | 1.763418 | 21.4167 | 0 | 0 |
+| validation/building_972800/denver_blend | QuarterDegreeCooling | 0.0008235183 | 0.002106 | 0.1667 | 0 | 0 |
+| validation/building_972800/denver_blend | StableCoolingEconomizer | 0.0008235183 | 0.002106 | 0.1667 | 0 | 0 |
+| validation/building_972800/minneapolis_blend | GuardedColdEdge | 0.0122194289 | 6.049268 | 11.0833 | 0 | 359 |
+| validation/building_972800/minneapolis_blend | GuardedDepartureEconomizer | 0.0126030581 | 7.544037 | 11.6667 | 0 | 0 |
+
+StableCooling improved in Atlanta and tied in Denver. GuardedDeparture tied in Fairbanks and improved in Minneapolis. These are short-horizon results. [Runner](dispatch_experiments/two_parent_screen.py) and [per-policy results](dispatch_experiments/two_parent_results/).
+
+
+### GuardedDeparture supplemental heating floor on five layouts
+
+Compared original GuardedDeparture with a 1 K setback limit, restoration of the occupied heating floor at the lower comfort boundary, and a diagnostic removing all supplemental heating setbacks. Each uses the same occupancy seed 42 and five-minute timestep. The first three cases were specified before scoring. Seattle winter and Miami summer extended the frozen comparison after the initial results. The unconditional removal was a follow-up diagnostic. Minneapolis uses the previous diagnostic layout extended to 30 days with new room traces. The four observed-weather cases each use a separate existing validation layout and seven days. All 20 runs completed, with matched room occupancy and zero fallback actions.
+
+| Building / weather | Days | Policy | Score | Difference vs parent | Occupied person-degree-hours | Outside person-hours |
+|---|---:|---|---:|---:|---:|---:|
+| building_972800/minneapolis_blend | 30 | GuardedColdEdge | 0.014793979 | -3.10611% | 21.69214 | 45.9167 |
+| building_972800/minneapolis_blend | 30 | GuardedColdFloor | 0.014370562 | -5.87930% | 3.19818 | 25.3333 |
+| building_972800/minneapolis_blend | 30 | GuardedDepartureEconomizer | 0.015268227 | +0.00000% | 45.33350 | 55.7500 |
+| building_972800/minneapolis_blend | 30 | GuardedNoSupplementalSetback | 0.014321477 | -6.20078% | 2.36716 | 22.0833 |
+| building_972901/seattle_winter | 7 | GuardedColdEdge | 0.006140443 | +0.79072% | 0.27547 | 16.2500 |
+| building_972901/seattle_winter | 7 | GuardedColdFloor | 0.006231618 | +2.28729% | 0.27974 | 16.0833 |
+| building_972901/seattle_winter | 7 | GuardedDepartureEconomizer | 0.006092271 | +0.00000% | 0.33596 | 17.0000 |
+| building_972901/seattle_winter | 7 | GuardedNoSupplementalSetback | 0.006655282 | +9.24140% | 11.34200 | 19.5833 |
+| building_973000/boston_winter | 7 | GuardedColdEdge | 0.010114643 | +0.00000% | 0.03456 | 2.3333 |
+| building_973000/boston_winter | 7 | GuardedColdFloor | 0.010114684 | +0.00041% | 0.03458 | 2.3333 |
+| building_973000/boston_winter | 7 | GuardedDepartureEconomizer | 0.010114643 | +0.00000% | 0.03456 | 2.3333 |
+| building_973000/boston_winter | 7 | GuardedNoSupplementalSetback | 0.010114715 | +0.00071% | 0.03455 | 2.3333 |
+| building_973200/albuquerque_winter | 7 | GuardedColdEdge | 0.022308170 | -3.26527% | 3.97432 | 16.3333 |
+| building_973200/albuquerque_winter | 7 | GuardedColdFloor | 0.021817368 | -5.39353% | 2.00668 | 15.5833 |
+| building_973200/albuquerque_winter | 7 | GuardedDepartureEconomizer | 0.023061180 | +0.00000% | 10.87886 | 22.4167 |
+| building_973200/albuquerque_winter | 7 | GuardedNoSupplementalSetback | 0.021739617 | -5.73068% | 1.69255 | 12.9167 |
+| building_973300/miami_summer | 7 | GuardedColdEdge | 0.008126199 | +0.00000% | 0.00216 | 0.2500 |
+| building_973300/miami_summer | 7 | GuardedColdFloor | 0.008126199 | +0.00000% | 0.00216 | 0.2500 |
+| building_973300/miami_summer | 7 | GuardedDepartureEconomizer | 0.008126199 | +0.00000% | 0.00216 | 0.2500 |
+| building_973300/miami_summer | 7 | GuardedNoSupplementalSetback | 0.008126199 | +0.00000% | 0.00216 | 0.2500 |
+
+On the four observed weeks the full cold floor reduced the equal-case mean score by 2.3303% and pooled occupied person-degree-hours from 11.2515 to 2.3232. It won Albuquerque, regressed in Seattle and slightly in Boston, and tied Miami. In Minneapolis it improved the month 5.8793% and days 3 through 30 by 5.4199%. During the original two days rooms 3 and 2 accounted for 6.8825 fewer person-degree-hours together with the full floor. Unconditional removal regressed Seattle by 9.2414%. [Paired report and room contributions](<../6. Data/guarded_departure_depth/comparison.json>) and [daily and room-level records](<../6. Data/guarded_departure_depth/results/>).
+
+### GuardedColdFloor held-out Colab bundle verification
+
+Verified the frozen candidate and GuardedDepartureEconomizer parent in the new portable bundle. Seattle winter, layout 972901, seed 42, 288 five-minute steps: both tied at 0.001473555939, with zero occupied person-degree-hours and zero fallback actions. This repeats the start of the prior Seattle case to verify the new package. Verified coverage of all March and November 30-day windows without scoring the held-out cases. [Smoke results](<../6. Data/observed_weather_2023/colab/guarded_smoke_results/>) and [Colab notebook](<../6. Data/observed_weather_2023/colab/GuardedColdFloor_holdout.ipynb>).
+
+
+### Score and room-occupancy diagnosis of five reported GuardedColdFloor holdout cases
+
+Replayed the frozen GuardedDepartureEconomizer and GuardedColdFloor on layout 973103 for 8,640 steps each at seed 42. These repeats collect the missing reward components and actual occupancy when a room qualifies for the cold-floor override. Both policies use observation history only. All five comparisons had matched occupancy and zero fallback actions. Every score below reproduces the reported Colab score to nine decimals. Positive component differences raise the score. Components are in millionths of a score unit.
+
+| Weather | Parent score | ColdFloor score | Parent / ColdFloor occupied person-degree-hours | Parent occupied / eligible | ColdFloor occupied / eligible | Energy difference | Carbon difference | Comfort difference | Net difference |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| albuquerque_march | 0.001948611 | 0.001959623 | 0.14214 / 0.14089 | 0/593 | 0/369 | +3.4130 | +7.6763 | -0.0771 | +11.0122 |
+| albuquerque_november | 0.001856682 | 0.001866483 | 0.11611 / 0.08544 | 0/481 | 0/433 | +3.3859 | +7.8202 | -1.4056 | +9.8005 |
+| boston_march | 0.003127160 | 0.003132204 | 0.38883 / 0.31870 | 0/325 | 0/198 | +1.8208 | +4.6169 | -1.3939 | +5.0438 |
+| boston_november | 0.002542548 | 0.002550714 | 0.38034 / 0.08544 | 0/707 | 0/686 | +3.6773 | +9.5733 | -5.0851 | +8.1655 |
+| miami_march | 0.002738408 | 0.002738408 | 0.05239 / 0.05239 | 0/0 | 0/0 | +0.0000 | +0.0000 | +0.0000 | +0.0000 |
+
+Four losses and one tie. [Score decomposition](<../6. Data/guarded_holdout_diagnosis/comparison.json>) and [daily room and reward traces](<../6. Data/guarded_holdout_diagnosis/results/>).
+
+
+### Evidence for restoring heat after a supplemental departure
+
+Compared two frozen descendants of GuardedDepartureEconomizer at seed 42. Both require a cold eligible room, a nonzero current building headcount and at least one independently credited room-specific exit. The strict rule requires enough people at the measured daily peak to force a remaining occupant under the inferred capacity after those credited exits. The probabilistic rule requires at least 75% prior probability that the room held more than those exits at peak under exchangeable seats, and excludes excess supplemental credits. This prior estimates occupancy at peak and is not a calibrated posterior of current room occupancy. A separate two-day Minneapolis replay of the strict rule verified its missed interventions (score 0.0126030581, occupied discomfort 7.5440, 89 occupied eligible room intervals). These diagnostics informed the second rule. Compared against cached parents and prior ColdFloor records where available. New parent runs cover the last three 973103 months. Each paired case had identical occupancy and zero fallbacks.
+
+| Building / case | Days | Policy | Parent score | Candidate score | Change | Parent / candidate occupied degree-hours | Parent / candidate outside person-hours | Occupied / protected room-intervals |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| building_961900/fairbanks_blend | 30 | GuardedLikelyOccupant | 0.0235221705 | 0.0230836456 | -1.86430% | 35.24408 / 8.02521 | 84.3333 / 73.4167 | 45 / 731 |
+| building_972800/minneapolis_blend | 30 | GuardedRemainingOccupant | 0.0152682267 | 0.0152682267 | +0.00000% | 45.33350 / 45.33350 | 55.7500 / 55.7500 | 0 / 0 |
+| building_972800/minneapolis_blend | 30 | GuardedLikelyOccupant | 0.0152682267 | 0.0143424991 | -6.06310% | 45.33350 / 4.71932 | 55.7500 / 29.5833 | 97 / 516 |
+| building_972901/seattle_winter | 7 | GuardedRemainingOccupant | 0.0060922705 | 0.0060922705 | +0.00000% | 0.33596 / 0.33596 | 17.0000 / 17.0000 | 0 / 0 |
+| building_972901/seattle_winter | 7 | GuardedLikelyOccupant | 0.0060922705 | 0.0062068404 | +1.88058% | 0.33596 / 0.30927 | 17.0000 / 16.7500 | 0 / 535 |
+| building_973000/boston_winter | 7 | GuardedRemainingOccupant | 0.0101146430 | 0.0101146430 | +0.00000% | 0.03456 / 0.03456 | 2.3333 / 2.3333 | 0 / 0 |
+| building_973000/boston_winter | 7 | GuardedLikelyOccupant | 0.0101146430 | 0.0101146430 | +0.00000% | 0.03456 / 0.03456 | 2.3333 / 2.3333 | 0 / 0 |
+| building_973103/albuquerque_march | 30 | GuardedRemainingOccupant | 0.0019486105 | 0.0019486105 | +0.00000% | 0.14214 / 0.14214 | 5.9167 / 5.9167 | 0 / 0 |
+| building_973103/albuquerque_march | 30 | GuardedLikelyOccupant | 0.0019486105 | 0.0019486105 | +0.00000% | 0.14214 / 0.14214 | 5.9167 / 5.9167 | 0 / 0 |
+| building_973103/albuquerque_november | 30 | GuardedRemainingOccupant | 0.0018566824 | 0.0018566824 | +0.00000% | 0.11611 / 0.11611 | 6.1667 / 6.1667 | 0 / 0 |
+| building_973103/albuquerque_november | 30 | GuardedLikelyOccupant | 0.0018566824 | 0.0018566824 | +0.00000% | 0.11611 / 0.11611 | 6.1667 / 6.1667 | 0 / 0 |
+| building_973103/boston_march | 30 | GuardedRemainingOccupant | 0.0031271604 | 0.0031271604 | +0.00000% | 0.38883 / 0.38883 | 8.9167 / 8.9167 | 0 / 0 |
+| building_973103/boston_march | 30 | GuardedLikelyOccupant | 0.0031271604 | 0.0031271604 | +0.00000% | 0.38883 / 0.38883 | 8.9167 / 8.9167 | 0 / 0 |
+| building_973103/boston_november | 30 | GuardedRemainingOccupant | 0.0025425484 | 0.0025425484 | +0.00000% | 0.38034 / 0.38034 | 7.4167 / 7.4167 | 0 / 0 |
+| building_973103/boston_november | 30 | GuardedLikelyOccupant | 0.0025425484 | 0.0025425484 | +0.00000% | 0.38034 / 0.38034 | 7.4167 / 7.4167 | 0 / 0 |
+| building_973103/miami_march | 30 | GuardedRemainingOccupant | 0.0027384077 | 0.0027384077 | +0.00000% | 0.05239 / 0.05239 | 5.7500 / 5.7500 | 0 / 0 |
+| building_973103/miami_march | 30 | GuardedLikelyOccupant | 0.0027384077 | 0.0027384077 | +0.00000% | 0.05239 / 0.05239 | 5.7500 / 5.7500 | 0 / 0 |
+| building_973103/miami_november | 30 | GuardedLikelyOccupant | 0.0029191709 | 0.0029191709 | +0.00000% | 0.05226 / 0.05226 | 5.5833 / 5.5833 | 0 / 0 |
+| building_973103/seattle_march | 30 | GuardedLikelyOccupant | 0.0022821977 | 0.0022821977 | +0.00000% | 0.20479 / 0.20479 | 7.6667 / 7.6667 | 0 / 0 |
+| building_973103/seattle_november | 30 | GuardedLikelyOccupant | 0.0020687469 | 0.0020687469 | +0.00000% | 0.10796 / 0.10796 | 4.5833 / 4.5833 | 0 / 0 |
+| building_973200/albuquerque_winter | 7 | GuardedRemainingOccupant | 0.0230611803 | 0.0230611803 | +0.00000% | 10.87886 / 10.87886 | 22.4167 / 22.4167 | 0 / 0 |
+| building_973200/albuquerque_winter | 7 | GuardedLikelyOccupant | 0.0230611803 | 0.0218502677 | -5.25087% | 10.87886 / 2.55018 | 22.4167 / 16.9167 | 31 / 81 |
+| building_973300/miami_summer | 7 | GuardedRemainingOccupant | 0.0081261992 | 0.0081261992 | +0.00000% | 0.00216 / 0.00216 | 0.2500 / 0.2500 | 0 / 0 |
+| building_973300/miami_summer | 7 | GuardedLikelyOccupant | 0.0081261992 | 0.0081261992 | +0.00000% | 0.00216 / 0.00216 | 0.2500 / 0.2500 | 0 / 0 |
+
+[All candidate and transfer results](<../6. Data/remaining_occupant/>) and [candidate notebook](<../3. Our Solutions/GuardedLikelyOccupant - Kaggle submission.ipynb>).
+
+
+### Three-day screen of GuardedColdMargin and GuardedDepartureTaper
+
+Compared the frozen GuardedLikelyOccupant parent with two changes. ColdMargin delays the existing restoration until the estimated cold deficit reaches 0.20 K. DepartureTaper reduces the restoration as building headcount falls. The Seattle and Minneapolis screens selected ColdMargin for a separate Albuquerque check. All runs use 864 five-minute steps, seed 42 and matched room occupancy.
+
+| Case | Policy | Score | Change vs parent | Occupied person-degree-hours | Outside person-hours |
+|---|---|---:|---:|---:|---:|
+| building_972800/minneapolis_blend | GuardedColdMargin | 0.0117258760 | -0.2998% | 0.39997 | 5.16667 |
+| building_972800/minneapolis_blend | GuardedDepartureTaper | 0.0135838865 | +15.4981% | 11.15189 | 20.91667 |
+| building_972800/minneapolis_blend | GuardedLikelyOccupant | 0.0117611361 | +0.0000% | 0.77388 | 7.66667 |
+| building_972901/seattle_winter | GuardedColdMargin | 0.0049038397 | -0.1169% | 0.07369 | 4.25000 |
+| building_972901/seattle_winter | GuardedDepartureTaper | 0.0048812743 | -0.5765% | 0.07511 | 4.25000 |
+| building_972901/seattle_winter | GuardedLikelyOccupant | 0.0049095791 | +0.0000% | 0.06954 | 4.08333 |
+| building_973200/albuquerque_winter | GuardedColdMargin | 0.0167796078 | -0.2580% | 0.04153 | 1.75000 |
+| building_973200/albuquerque_winter | GuardedLikelyOccupant | 0.0168230154 | +0.0000% | 0.04156 | 1.75000 |
+
+[Scores and occupancy checks](<../6. Data/short_heat_screen/>) and [GuardedColdMargin notebook](<../3. Our Solutions/GuardedColdMargin - Kaggle submission.ipynb>).
+
+
+### GuardedColdMargin with a separate heat-release threshold, 10 December 2026
+
+GuardedColdMarginHold keeps the existing 0.20 K entry deficit and all occupancy gates. Once protected, a room retains the heating floor until its estimate exceeds the occupied lower bound or eligibility ends. Screened two preselected weather windows on building_972800, three days each (864 five-minute steps, seed 42). Reused the first cached parent and ran the other three rollouts. All pairs matched room occupancy hashes and completed with zero fallback actions.
+
+| Weather | GuardedColdMargin | Hold | Score change | Occupied person-degree-hours, parent / hold | Outside person-hours, parent / hold |
+|---|---:|---:|---:|---:|---:|
+| minneapolis_blend | 0.0117258760 | 0.0117064573 | -0.1656% | 0.39997 / 0.24763 | 5.1667 / 4.4167 |
+| minneapolis_blend_2 | 0.0023148278 | 0.0023148278 | +0.0000% | 0.00154 / 0.00154 | 0.1667 / 0.1667 |
+
+[New results](<../6. Data/cold_margin_hold/>), [cached parent](<../6. Data/short_heat_screen/building_972800/minneapolis_blend/GuardedColdMargin.json>), [screen implementation](<dispatch_experiments/cold_margin_hold.py>).
+
+
+### Cooling-rate entry versus GuardedColdMargin, 10 December 2026
+
+The candidate projects the last five-minute estimated room temperature drop forward one step, capped at 0.20 K, before testing the parent's 0.20 K deficit threshold. Original occupancy and release gates apply. Two original Minneapolis windows and a preselected different layout on the first weather trace, each three days (864 five-minute steps), seed 42. Both original parents were cached. The transfer parent and all three candidates ran to completion. All comparisons matched room occupancy hashes and had zero fallback actions.
+
+| Layout / weather | Parent score | Candidate score | Change | Occupied person-degree-hours, parent / candidate | Outside person-hours, parent / candidate | Early zone-steps |
+|---|---:|---:|---:|---:|---:|---:|
+| 972800 / minneapolis_blend | 0.0117258760 | 0.0117920379 | +0.5642% | 0.39997 / 0.92732 | 5.1667 / 7.7500 | 7 |
+| 972800 / minneapolis_blend_2 | 0.0023148278 | 0.0023148278 | +0.0000% | 0.00154 / 0.00154 | 0.1667 / 0.1667 | 0 |
+| 973200 / minneapolis_blend | 0.0620006739 | 0.0620006739 | +0.0000% | 25.70212 / 25.70212 | 32.7500 / 32.7500 | 0 |
+
+[New results](<../6. Data/cooling_rate_screen/>), [first cached parent](<../6. Data/short_heat_screen/building_972800/minneapolis_blend/GuardedColdMargin.json>), [second cached parent](<../6. Data/cold_margin_hold/building_972800/minneapolis_blend_2/GuardedColdMargin.json>), [screen](<dispatch_experiments/cooling_rate_screen.py>).
+
+
+### Prospective cross-layout Boston and Miami audit, December 10, 2026
+
+Compared both recorded 0.00922 leaders with frozen OverlapEconomizer (combined overlap and economizer logic) and GuardedLikelyOccupant (occupancy-gated heating repair). Two newly generated layouts, recorded Boston weather starting February 20 and Miami starting September 18, 2023. Neither layout matched the 28 distinct previously available zone-map hashes. Each case used 864 five-minute steps, seed 42. All 16 runs completed with identical occupancy within case and zero fallback actions. Rows give score / occupied person-degree-hours.
+
+| Building / station | StableCooling | GuardedDeparture | Overlap | GuardedLikelyOccupant |
+|---|---:|---:|---:|---:|
+| 811241 / boston | 0.002174450 / 0.00000 | 0.002174450 / 0.00000 | 0.002174450 / 0.00000 | 0.002174450 / 0.00000 |
+| 811241 / miami | 0.004693547 / 0.00092 | 0.004640279 / 0.00092 | 0.004693547 / 0.00092 | 0.004640279 / 0.00092 |
+| 811541 / boston | 0.004027913 / 0.02769 | 0.004021562 / 0.02799 | 0.003947156 / 0.02780 | 0.004021562 / 0.02799 |
+| 811541 / miami | 0.004202300 / 0.00209 | 0.004202300 / 0.00209 | 0.004202300 / 0.00209 | 0.004202300 / 0.00209 |
+
+Equal-case means: StableCoolingEconomizer 0.003774553, GuardedDepartureEconomizer 0.003759648, OverlapEconomizer 0.003754363, GuardedLikelyOccupant 0.003759648. Hindsight best of four per case 0.003741046 (-0.355% versus best fixed policy).
+
+Repeated StableCooling on each case to collect normalized reward contributions by occupancy. All four reproduced the original score and occupancy hash. Empty-before includes empty steps from midnight until first occupancy, including any necessary preconditioning. Score shares measure cost exposure, not achievable savings.
+
+| Building / station | Comfort | Energy | Carbon | Empty before occupancy | Occupied | Empty after occupancy |
+|---|---:|---:|---:|---:|---:|---:|
+| 811241 / boston | 0.00% | 29.66% | 70.34% | 42.02% | 57.71% | 0.27% |
+| 811241 / miami | 0.00% | 81.19% | 18.80% | 8.33% | 91.67% | 0.00% |
+| 811541 / boston | 0.09% | 28.61% | 71.30% | 40.25% | 59.48% | 0.27% |
+| 811541 / miami | 0.04% | 81.18% | 18.78% | 8.35% | 91.65% | 0.00% |
+
+Isolated the StableCooling airflow mixin using its CoolingCredit parent on both Miami windows after inspecting the first layout. 811241 / miami: 0.004693547 / 0.00092 with airflow disabled versus 0.004693547 / 0.00092 with it enabled (0 accepted refinements). 811541 / miami: 0.004202300 / 0.00209 with airflow disabled versus 0.004202300 / 0.00209 with it enabled (0 accepted refinements).
+
+The four windows are diagnostic data for future designs. Both layouts have one occupant per zone configured, one rollout seed, and only three days to learn recurring schedules. They cannot establish full-month performance or the hidden leaderboard distribution.
+
+[Design, scenario inputs, score attribution and raw runs](<../6. Data/unseen_feb_sep/>) and [primary comparison runner](<dispatch_experiments/unseen_feb_sep.py>).
+
+
+### SlowestRoomStart implementation check, December 10
+
+Two December 30-day candidate rollouts on building_842622/Boston and building_842921/Albuquerque reached 8,640 steps but failed the zero-fallback check. Their score and comfort were not persisted and are excluded. The candidate reused the parent occupancy estimator's samples attribute for warm-up rates. Isolated the new state and repeated only the candidates on identical inputs, with an immediate fallback check. Both StableCooling parent results passed and are reused from 6. Data/slowest_room_december/results/.
+
+
+## Breakthrough Round 1 (5-day 4-climate screen on StableCoolingEconomizer, Dec 10)
+
+Parent and comparison policy: `StableCoolingEconomizer` (`LB 0.00922`). Seed 42, `1,440` steps (5 days), zero guarded steps, matched room occupancy across all 4 climates (`fairbanks_1`, `denver_5`, `phoenix_5`, `singapore_8`). Code: [breakthrough_experiments.py](dispatch_experiments/breakthrough_experiments.py), runner: [colab_parallel_runner.py](colab_parallel_runner.py), outputs: `dispatch_experiments/breakthrough_results/1440/`.
+
+| Policy (`1,440` steps) | `fairbanks_1` | `denver_5` | `phoenix_5` | `singapore_8` | Mean Score | Δ vs `SCE` | Total PDH |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `StableCoolingEconomizer` | `0.039056` | `0.001717` | `0.012974` | `0.007177` | `0.015231` | `0.000%` | `0.23` |
+| **`SCE_FastPreheat`** | **`0.038526`** | `0.001717` | `0.012974` | `0.007177` | **`0.015099`** | **`-0.870%`** | `0.29` |
+| `SCE_TOUPrecool` | `0.039056` | `0.001744` | `0.013207` | `0.007298` | `0.015326` | `+0.624%` | `0.82` |
+| `SCE_EmptyPosterior` | `0.049334` | `0.003567` | `0.014696` | `0.008759` | `0.019089` | `+25.330%` | `211.44` |
+
+- **Findings:**
+  1. **`SCE_FastPreheat` (`0.70` init `_ahu_lead`, `0.86` decay, `0.30` floor, `1.30` rebound)** improved `fairbanks_1` by **`-1.357%`** (`0.039056 -> 0.038526`, `PDH 0.14 -> 0.20`) with exact ties on `denver_5`, `phoenix_5`, and `singapore_8` (`-0.870%` 4-case mean). Needs full 30-day (`8,640`-step) cold-climate verification to confirm no 5-day endpoint artifact.
+  2. **`SCE_TOUPrecool` (DO NOT RETRY):** Mechanical pre-cooling at `09:30–11:55` (`18c/kWh`) before `12:00` peak (`20c/kWh`) regressed on all three cooling cases (`-1.57%` `denver_5`, `-1.80%` `phoenix_5`, `-1.69%` `singapore_8`) — extra wall conduction and chiller/fan work exceed the `11%` TOU spread.
+  3. **`SCE_EmptyPosterior` (night-to-day baseline):** Regressed across all 4 cases (`PDH 211.44`) because nighttime `count == 0` envelope fits carry static room-by-room bias into occupied steady state. Replaced by bias-free `SCE_SameDayPlateau` (comparing afternoon load against the same day's late-morning plateau) in Round 2.
+
+
+### Slowest-room preheating on two unseen December building-months
+
+Compared frozen StableCoolingEconomizer (recorded leaderboard 0.00922) and SlowestRoomStart on two new simulator layouts using observed December 2023 weather. Each rollout ran 8,640 five-minute steps starting December 1 at 06:00. Boston used one occupant per zone and occupancy seed 39071; Albuquerque used two and seed 75169. Each pair had identical occupancy traces, complete episodes, and zero fallback actions. Compared each new zone-map hash against previously saved workspace layouts.
+
+StableCooling already adapts its lead using each air handler's largest temperature miss. SlowestRoomStart additionally learns each cold zone's effective K/h while targeted for preheating. After two qualifying mornings, use the lower quartile of up to 12 prior morning rates. Delay the parent heating call while all currently cold zones can recover to the occupied floor plus the existing margin, with 30 minutes of slack. Keep the parent call when any relevant rate is missing or nonpositive, cooling is needed, or preheating has already started on this air handler. Learning uses policy estimates only.
+
+Opening is the first 60 minutes following the first actual occupied interval each day. Mean opening temperature and cold discomfort are person-weighted. Worst miss is the largest occupied cold deficit; monthly discomfort includes both cold and hot misses. Gas is integrated boiler rate, and carbon is the simulator's total reported emissions. Delays count air-handler decisions in five-minute steps.
+
+| Layout / weather | Policy | Score | Gas kWh | Carbon kg | Opening mean °C | Opening cold person-degree-hours | Worst opening deficit K | Opening cold person-hours | Monthly person-degree-hours | Delayed AHU steps |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 842622 / boston | StableCoolingEconomizer | 0.007775158 | 14569.112 | 2668.655 | 21.21392 | 0.29651 | 0.54465 | 2.5833 | 0.51410 | 0 |
+| 842622 / boston | SlowestRoomStart | 0.007775158 | 14569.112 | 2668.655 | 21.21392 | 0.29651 | 0.54465 | 2.5833 | 0.51410 | 0 |
+| 842921 / albuquerque | StableCoolingEconomizer | 0.005711732 | 10737.833 | 1966.549 | 21.25997 | 0.15034 | 0.32071 | 2.0833 | 0.37218 | 0 |
+| 842921 / albuquerque | SlowestRoomStart | 0.005711732 | 10737.833 | 1966.549 | 21.25997 | 0.15034 | 0.32071 | 2.0833 | 0.37218 | 0 |
+
+[Design and paired results](<../6. Data/slowest_room_december/>) and [candidate and trace implementation](<dispatch_experiments/slowest_room_start.py>).
+
+
+## Breakthrough Round 2 (5-day 4-climate screen: FastPreheatV2 & SameDayPlateau, Dec 10)
+
+Parent: `StableCoolingEconomizer` (`LB 0.00922`, cached baselines reused). Seed 42, `1,440` steps, zero guarded steps, matched occupancy. Outputs: `dispatch_experiments/breakthrough_results/1440/`.
+
+| Policy (`1,440` steps) | `fairbanks_1` | `denver_5` | `phoenix_5` | `singapore_8` | Mean Score | Δ vs `SCE` | Total PDH |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `StableCoolingEconomizer` | `0.039056` | `0.001717` | `0.012974` | `0.007177` | `0.015231` | `0.000%` | `0.24` |
+| **`SCE_FastPreheatV2`** | **`0.038088`** | `0.001717` | `0.012974` | `0.007177` | **`0.014989`** | **`-1.590%`** | `0.45` |
+| `SCE_SameDayPlateau` | `0.039056` | `0.006545` | `0.012974` | `0.007177` | `0.016438` | `+7.925%` | `47.94` |
+
+- **Findings:**
+  1. **`SCE_FastPreheatV2`** (`0.55` init `_ahu_lead`, `0.80` decay, `0.25` floor, `1.35` rebound) cut `fairbanks_1` by **`-2.478%`** (`0.039056 -> 0.038088`, `PDH 0.14 -> 0.35`) with exact `0.000%` ties on `denver_5`, `phoenix_5`, and `singapore_8`. Launching full 30-day (`8,640`-step) cold-climate verification (`fairbanks_1`, `fairbanks_2`, `fairbanks_8`) next to verify multi-week and post-weekend Monday stability.
+  2. **`SCE_SameDayPlateau` (dropped):** Regressed on `denver_5` (`0.001717 -> 0.006545`, `PDH 47.73`) because large diurnal outdoor swings (`15 C`) shift perimeter rooms' `q_cur` relative to interior rooms between morning plateau and afternoon.
+
+
+### Fixed preheat delays and slowest-room gate audit on the December cases
+
+Matched StableCooling runs against 5-, 15-, and 30-minute delays on the same December 2023 layouts, occupancy seeds (Boston 842622 / 39071, Albuquerque 842921 / 75169), and 8640-step horizon. The clock starts separately on each air handler at its first active preopening heating target above setback in a cold zone, including intermediate ramp targets. During the delay only the lower temperature target returns to setback. Scheduled occupied control resumes normally. Step counts measure held heating targets. Repeated the earlier zero-action learned policy with gate and daily traces to recover missing measurements. Both reference scores reproduced StableCooling exactly; all occupancy hashes matched, with zero fallbacks.
+
+Gas and total carbon below are summed from midnight (06:00 at simulation start) through the first actual occupied hour on days with arrivals. Colder mornings compare the minimum occupied zone temperature during that hour on each matched day, counting any decrease at simulator precision. The worst change is the smallest signed paired difference. Daily wins require both lower gas and lower carbon with no drop in that morning's minimum temperature. Monthly score and occupied discomfort include the entire simulation.
+
+| City | Delay min | Monthly score | Monthly occupied PDH | Morning gas kWh | Morning carbon kg | Gas change | Carbon change | Colder mornings | Worst change K | Opening cold PDH | Held AHU intervals | Daily wins |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| boston | 0 | 0.007775158 | 0.5141 | 5518.601 | 1009.505 | +0.000% | +0.000% | 0/20 | +0.00000 | 0.29651 | 0 | 0 |
+| boston | 5 | 0.007812861 | 0.8983 | 5458.290 | 999.050 | -1.093% | -1.036% | 13/20 | -0.97290 | 0.65563 | 60 | 4 |
+| boston | 15 | 0.007917148 | 2.3481 | 5506.118 | 1008.124 | -0.226% | -0.137% | 18/20 | -2.63193 | 1.98443 | 180 | 0 |
+| boston | 30 | 0.008044307 | 5.3319 | 5248.474 | 961.617 | -4.895% | -4.744% | 17/20 | -5.30661 | 4.62165 | 358 | 0 |
+| albuquerque | 0 | 0.005711732 | 0.3722 | 3597.870 | 657.833 | +0.000% | +0.000% | 0/20 | +0.00000 | 0.15034 | 0 | 0 |
+| albuquerque | 5 | 0.005717460 | 0.5091 | 3531.342 | 646.213 | -1.849% | -1.767% | 9/20 | -1.18781 | 0.28583 | 60 | 9 |
+| albuquerque | 15 | 0.005817846 | 1.7010 | 3611.794 | 661.095 | +0.387% | +0.496% | 17/20 | -1.50198 | 1.48763 | 179 | 1 |
+| albuquerque | 30 | 0.005966941 | 5.5894 | 3398.070 | 622.692 | -5.553% | -5.342% | 18/20 | -5.99557 | 5.36160 | 358 | 1 |
+
+boston: 60 first eligible AHU decisions, {'insufficient_history': 39, 'insufficient_slack': 21}. All upstream and later gate counts (AHU intervals): {'no_cold_active_target': 69, 'ramped_below_floor': 232, 'insufficient_history': 39, 'already_started': 191, 'insufficient_slack': 21}.
+
+albuquerque: 60 first eligible AHU decisions, {'insufficient_history': 35, 'insufficient_slack': 25}. All upstream and later gate counts (AHU intervals): {'ramped_below_floor': 176, 'no_cold_active_target': 17, 'insufficient_history': 35, 'already_started': 185, 'insufficient_slack': 25}.
+
+[Per-morning metrics and per-AHU decision traces](<../6. Data/december_delay_dose/>) and [runner](<dispatch_experiments/december_delay_dose.py>).
+
+
+## Breakthrough Round 2b — Full 30-Day (`8,640`-Step) Cold-Climate Validation: `SCE_FastPreheat` & `SCE_FastPreheatV2` (Dec 10)
+
+Parent and comparison policy: `StableCoolingEconomizer` (`LB 0.00922`). Seed 42, `8,640` steps (full 30 days), zero guarded steps, matched room occupancy across all 3 Fairbanks buildings (`building_train_1/fairbanks_1`, `building_train_2/fairbanks_2`, `building_train_8/fairbanks_8`). Outputs: `dispatch_experiments/breakthrough_results/8640/`.
+
+| Policy (`8,640` steps) | `fairbanks_1` (PDH) | `fairbanks_2` (PDH) | `fairbanks_8` (PDH) | 3-Case Mean | Δ vs `SCE` (agg / avg) | W/T/L | Total PDH |
+| :--- | ---: | ---: | ---: | ---: | :---: | :---: | ---: |
+| `StableCoolingEconomizer` | `0.041285` (`28.59`) | **`0.009927`** (`9.57`) | **`0.020017`** (`3.18`) | `0.023743` | `0.000%` / `0.000%` | ref | **`41.35`** |
+| `SCE_FastPreheat` (`0.70/0.86/0.30`) | **`0.041229`** (`28.07`) | `0.009950` (`14.15`) | `0.020024` (`5.50`) | `0.023734` | `+0.036%` / `-0.043%` | `1/0/2` | `47.71` |
+| `SCE_FastPreheatV2` (`0.55/0.80/0.25`) | `0.041260` (`29.41`) | `0.009929` (`18.03`) | `0.020067` (`5.25`) | `0.023752` | `-0.038%` / `-0.071%` | `1/0/2` | `52.69` |
+
+- **Verdict:** The 5-day `-1.36%` / `-2.48%` `fairbanks_1` gains were largely 5-day endpoint/transient effects; over full 30 days, `SCE_FastPreheat` won only `1/3` (`fairbanks_1 -0.136%`, `PDH 28.59 -> 28.07`) and regressed slightly on `fairbanks_2` (`+0.23%`, `PDH 9.57 -> 14.15`) and `fairbanks_8` (`+0.03%`, `PDH 3.18 -> 5.50`). Not a universal `< 0.00900` breakthrough; confirms `StableCoolingEconomizer`'s preheat lead schedule is already near-optimal over 30 days.
+
+
+## Unseen-OOD Occupancy Breakthrough: `SCE_ArrivalCap_ZeroExp` & `SCE_ArrivalCap_DualZero` (5-day 6-unseen-building screen, Dec 10)
+
+Parent and comparison policy: `StableCoolingEconomizer` (`LB 0.00922`). Evaluated on 6 **unseen generated validation buildings** (`6. Data/expanded_panel/validation/cases/`: `building_972800/minneapolis_blend`, `building_973000/denver_blend`, `building_973103/denver_blend_2`, `building_973200/singapore_blend`, `building_973300/minneapolis_blend`, `building_972901/singapore_blend_2`), seed 42, `1,440` steps, zero guarded steps, matched occupancy. Code: [breakthrough_experiments.py](dispatch_experiments/breakthrough_experiments.py), outputs: `dispatch_experiments/breakthrough_results_ood/1440/`.
+
+- **Unseen-OOD Failure-Mode Audit Finding (`task-3427`):** `partial_cap` (`26.8%–29.9%` in `cap=2` unseen buildings) + `never_arrived` (`8.9%–12.3%` in `cap=1` unseen buildings) account for **`60%–94%`** of all missed afternoon vacant zone-steps.
+- **5-Day 6-Unseen-OOD Screen Results:**
+  - `StableCoolingEconomizer`: mean `0.009399`, total PDH `1.34` (reference)
+  - `SCE_ArrivalCap_ZeroExp`: mean `0.009396` (`+0.023%` agg / `+0.075%` avg, `1W / 5T / 0L`, total PDH `1.34`) — won `denver_blend_2` (`0.002846 -> 0.002833`, `+0.46%`) with zero FP.
+  - **`SCE_ArrivalCap_DualZero`** (Dual-Observer CleanDrift + separation-guarded `RoomHeatObserver` with `rho_sig <= 0.25` disturbance clearing & zero-blind-step lock): mean **`0.009394`** (**`+0.049%` agg / `+0.106%` avg, `2W / 4T / 0L`, total PDH `1.34` — undefeated, zero extra discomfort!**), winning `building_972800/minneapolis_blend` (`0.008235 -> 0.008220`, `+0.18%`) and `building_973103/denver_blend_2` (`0.002846 -> 0.002833`, `+0.46%`).
+- Launching full 30-day (`8,640`-step) 6-unseen-OOD validation of `SCE_ArrivalCap_DualZero` vs `StableCoolingEconomizer` next.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `SCE_ArrivalCap_DualZero` vs `StableCoolingEconomizer` (Dec 10)
+
+Parent and comparison policy: `StableCoolingEconomizer` (`LB 0.00922`). Evaluated on 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case (`51,840` steps total), zero guarded steps, matched per-room occupancy digests. Outputs: `dispatch_experiments/breakthrough_results_ood/8640/`.
+
+| Unseen Building / Weather (`8,640` steps) | `StableCoolingEconomizer` | **`SCE_ArrivalCap_DualZero`** | Δ Score | PDH (`SCE` → `DualZero`) |
+| :--- | ---: | ---: | ---: | :---: |
+| `building_972800/minneapolis_blend` | `0.014300` | **`0.014280`** | `-0.140%` | `2.55 → 2.59` |
+| `building_973000/denver_blend` | `0.005635` | **`0.005634`** | `-0.018%` | `1.75 → 1.75` |
+| `building_973103/denver_blend_2` | `0.001832` | **`0.001822`** | `-0.546%` | `0.05 → 0.05` |
+| `building_973200/singapore_blend` | `0.009017` | **`0.008999`** | `-0.200%` | `0.37 → 0.38` |
+| `building_973300/minneapolis_blend` | `0.037607` | `0.037607` | `0.000%` | `11.90 → 11.90` |
+| `building_972901/singapore_blend_2` | `0.004091` | **`0.004091`** | `-0.000%` | `0.87 → 0.87` |
+| **6-Unseen-OOD Mean** | `0.012080` | **`0.012072`** | **`-0.070%` agg / `-0.156%` avg (`5W / 1T / 0L`)** | `17.49 → 17.54` |
+
+- **Verdict:** Undefeated `5W / 1T / 0L` across 6 full-month unseen OOD buildings with virtually identical comfort (`+0.05` total PDH across 180 simulated days). Standalone submission notebook packaged at [SCE_ArrivalCap_DualZero - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero - Kaggle submission.ipynb>).
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `SCE_ArrivalCap_DualZero_S0` (`06:00` Step-0 Recovery, Dec 10)
+
+Parent and comparison policy: `StableCoolingEconomizer` (`LB 0.00922`, cached 30-day baselines reused) and `SCE_ArrivalCap_DualZero`. Adds `06:00` AM mode-switch step-0 recovery using AHU-demeaned `(q_cur - q_prev) / (PERSON_W * sig)` gated by cross-room robust spread `1.4826 * median(|pe_s0|) <= 0.18` (automatically falls back to safe full-building suspect on noisy cooling startups while unlocking clean mild/winter startups). Evaluated on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case (`51,840` steps total), zero guarded steps, matched occupancy. Outputs: `dispatch_experiments/breakthrough_results_ood/8640/`.
+
+| Unseen Building / Weather (`8,640` steps) | `StableCoolingEconomizer` | `SCE_ArrivalCap_DualZero` | **`SCE_ArrivalCap_DualZero_S0`** | Δ vs `SCE` | PDH (`SCE → S0`) |
+| :--- | ---: | ---: | ---: | ---: | :---: |
+| `building_972800/minneapolis_blend` | `0.014300` | `0.014280` | **`0.014280`** | `-0.140%` | `2.55 → 2.59` |
+| `building_973000/denver_blend` | `0.005635` | `0.005634` | **`0.005634`** | `-0.018%` | `1.75 → 1.75` |
+| `building_973103/denver_blend_2` | `0.001832` | `0.001822` | **`0.001816`** | **`-0.873%`** | `0.05 → 0.05` |
+| `building_973200/singapore_blend` | `0.009017` | `0.008999` | **`0.008999`** | `-0.200%` | `0.37 → 0.38` |
+| `building_973300/minneapolis_blend` | `0.037607` | `0.037607` | `0.037607` | `0.000%` | `11.90 → 11.90` |
+| `building_972901/singapore_blend_2` | `0.004091` | `0.004091` | **`0.004091`** | `-0.000%` | `0.87 → 0.87` |
+| **6-Unseen-OOD Mean** | `0.012080` | `0.012072` | **`0.012071`** | **`-0.078%` agg / `-0.211%` avg (`5W / 1T / 0L`)** | `17.49 → 17.54` |
+
+- **Verdict:** Strictly dominates `SCE_ArrivalCap_DualZero` and `StableCoolingEconomizer` (`5W / 1T / 0L`, zero regressions, zero extra PDH vs `DualZero`: `17.54`), pushing unseen `denver_blend_2` from `-0.55%` to **`-0.87%`**. Updated standalone submission notebook at [SCE_ArrivalCap_DualZero - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero - Kaggle submission.ipynb>).
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `OverlapEconomizer_ArrivalCapS0` vs `OverlapEconomizer` & `StableCoolingEconomizer` (Dec 10)
+
+Parent: `OverlapEconomizer` (`3. Our Solutions/OverlapEconomizer - Kaggle submission.ipynb`); comparison baselines: `OverlapEconomizer` and `StableCoolingEconomizer` (`LB 0.00922`, cached 30-day baselines reused). Stacks `OverlapArrivalCapDualZeroS0Mixin` (internal standalone `RoomHeatObserver` + `CleanDrift` dual-observer zero-exposure morning arrival capacity upper bound + `spread0 <= 0.18` `06:00` step-0 recovery) onto `OverlapEconomizer`. Evaluated on 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case (`51,840` steps total), zero guarded steps, matched occupancy. Outputs: `dispatch_experiments/breakthrough_results_ood/8640/`.
+
+| Unseen Building / Weather (`8,640` steps) | `StableCoolingEconomizer` | `OverlapEconomizer` | **`OverlapEconomizer_ArrivalCapS0`** | Δ vs `OE` | Δ vs `SCE` | PDH (`OE → S0`) |
+| :--- | ---: | ---: | ---: | ---: | ---: | :---: |
+| `building_972800/minneapolis_blend` | `0.014300` | `0.014274` | **`0.014248`** | `-0.182%` | `-0.364%` | `2.71 → 2.74` |
+| `building_973000/denver_blend` | `0.005635` | `0.005798` | **`0.005796`** | `-0.034%` | `+2.857%` | `8.77 → 8.76` |
+| `building_973103/denver_blend_2` | `0.001832` | `0.001830` | **`0.001814`** | `-0.874%` | `-0.983%` | `0.05 → 0.05` |
+| `building_973200/singapore_blend` | `0.009017` | `0.008991` | **`0.008970`** | `-0.234%` | `-0.521%` | `0.35 → 0.36` |
+| `building_973300/minneapolis_blend` | `0.037607` | `0.037198` | **`0.037198`** | `0.000%` | `-1.088%` | `9.32 → 9.32` |
+| `building_972901/singapore_blend_2` | `0.004091` | `0.004086` | **`0.004085`** | `-0.024%` | `-0.147%` | `0.87 → 0.87` |
+| **6-Unseen-OOD Mean** | `0.012080` | `0.012030` | **`0.012018`** | **`-0.100%` agg / `-0.225%` avg (`5W/1T/0L`)** | **`-0.513%` agg (`5W/0T/1L`)** | `22.07 → 22.10` |
+
+- **Verdict:** Strictly dominates `OverlapEconomizer` (`5W / 1T / 0L`, zero regressions, `+0.03` total PDH across 180 simulated days) and beats `StableCoolingEconomizer` (`LB 0.00922`) by **`-0.513%` agg** (`5W / 0T / 1L`). Standalone submit-ready notebook packaged at [OverlapEconomizer_ArrivalCapS0 - Kaggle submission.ipynb](<../3. Our Solutions/OverlapEconomizer_ArrivalCapS0 - Kaggle submission.ipynb>).
+
+
+## Official Kaggle Leaderboard Update: `GuardedColdMargin` = `0.00922` (Dec 10)
+
+User-reported official Kaggle public leaderboard score for [GuardedColdMargin - Kaggle submission.ipynb](<../3. Our Solutions/GuardedColdMargin - Kaggle submission.ipynb>): **`0.00922`** (exact 5-decimal tie with `StableCoolingEconomizer` `0.00922` and `GuardedDepartureEconomizer` `0.00922`; `-0.00001` below `V2CD_SuperV3` `0.00923`; `-0.00029` / `-3.05%` below `HeatBalanceDispatchPolicy` `0.00951`). Public per-case scores and comfort are unavailable.

@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "SCE_EmptyPosterior",
+  "steps": 1440,
+  "reward": -71.04072271827317,
+  "score": 0.04933383522102304,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 46.77194221271202,
+    "natural_gas_energy_cost": 502.9081067466177,
+    "normalized_productivity_regret": -25.385624979560475
+  },
+  "person_hours": 1550.083333333314,
+  "outside_person_hours": 63.66666666666708,
+  "person_degree_hours": 142.39172617594403,
+  "seed": 42,
+  "source_file": "breakthrough_experiments.py",
+  "source_sha256": "97e17a74cc88a13f31a02d3ed22a96debf6f86e4ce4dfa3bec35b53c7c5bd64e",
+  "occupancy_sha256": "23ff3e91308b590b84f1f68bb3d9395aa6a06297c7b41d66ad24b4dadc260902",
+  "elapsed_sec": 125.1,
+  "cached": false
+}

@@ -1,0 +1,20 @@
+{
+  "scenario": "seattle_winter",
+  "policy": "V2CD_SuperV4c_C7",
+  "steps": 288,
+  "reward": -0.16918818876729347,
+  "score": 0.0005874589887753245,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 0.11391344876028597,
+    "natural_gas_energy_cost": 1.100568264722824,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 0.0,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "building": "building_972800",
+  "seed": 42,
+  "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+  "occupancy_sha256": "7bc2e3a66be154befef21a91a6fad85db1263898b0fb66a90c12de285c76e411"
+}

@@ -1,4 +1,0 @@
-convection_coefficient: 17.6
-name: singapore_audit
-start_timestamp: '2023-03-05 06:00:00'
-weather_csv: ../../../../6. Data/peer_audit/weather/singapore_audit.csv

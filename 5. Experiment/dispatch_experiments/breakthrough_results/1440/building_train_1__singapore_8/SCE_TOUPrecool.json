@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_1/singapore_8",
+  "policy": "SCE_TOUPrecool",
+  "steps": 1440,
+  "reward": -10.508885229937732,
+  "score": 0.007297836965234537,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 291.11695459485054,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.00485807965225149
+  },
+  "person_hours": 2079.916666666696,
+  "outside_person_hours": 7.166666666666669,
+  "person_degree_hours": 0.12247975667317708,
+  "seed": 42,
+  "source_file": "breakthrough_experiments.py",
+  "source_sha256": "97e17a74cc88a13f31a02d3ed22a96debf6f86e4ce4dfa3bec35b53c7c5bd64e",
+  "occupancy_sha256": "96a2a0912519d23e4094e461986379953b86bdc9f3ad11e6cf5217b7697b6264",
+  "elapsed_sec": 99.7,
+  "cached": false
+}

@@ -1,0 +1,4 @@
+convection_coefficient: 12.0
+name: boston_2023-02-20
+start_timestamp: 2023-02-20 06:00
+weather_csv: ../../../../6. Data/observed_weather_2023/csv/boston.csv

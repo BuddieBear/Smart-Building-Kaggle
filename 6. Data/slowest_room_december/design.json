@@ -1,0 +1,17 @@
+{
+  "cases": [
+    "cases/building_842622/boston_2023-12-01",
+    "cases/building_842921/albuquerque_2023-12-01"
+  ],
+  "occupancy_seeds": [
+    39071,
+    75169
+  ],
+  "policies": [
+    "StableCoolingEconomizer",
+    "SlowestRoomStart"
+  ],
+  "parent_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "steps": 8640,
+  "script_sha256": "74da8a1e59fa30d8eec1b0d77bcfeac0788c98c04ec7541f8b246a603d3a1e86"
+}

@@ -1,0 +1,4 @@
+convection_coefficient: 12.0
+name: albuquerque_2023-12-01
+start_timestamp: 2023-12-01 06:00
+weather_csv: ../../../../6. Data/observed_weather_2023/csv/albuquerque.csv

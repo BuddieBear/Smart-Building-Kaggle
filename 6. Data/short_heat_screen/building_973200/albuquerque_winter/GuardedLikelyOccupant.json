@@ -1,0 +1,19 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\guarded_departure_depth\\cases\\building_973200\\albuquerque_winter",
+  "policy": "GuardedLikelyOccupant",
+  "steps": 864,
+  "reward": -14.535085305105895,
+  "score": 0.01682301539942812,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 11.30402523954399,
+    "natural_gas_energy_cost": 62.83704536035657,
+    "normalized_productivity_regret": -0.007360001466395261
+  },
+  "person_hours": 236.25000000000074,
+  "outside_person_hours": 1.7499999999999996,
+  "person_degree_hours": 0.04155731201171876,
+  "occupancy_sha256": "1460d1cb0ec3c868b5c43bac71e021c5768f3ea01af85309e9fa29e6b93cd01a",
+  "protected": 41,
+  "occupied_protected": 0
+}

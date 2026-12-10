@@ -1,0 +1,78 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\guarded_departure_depth\\cases\\building_972901\\seattle_winter",
+  "policy": "GuardedLikelyOccupant",
+  "steps": 2016,
+  "reward": -12.512990286453714,
+  "score": 0.006206840419867914,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 13.271398945711553,
+    "natural_gas_energy_cost": 111.73646361470674,
+    "normalized_productivity_regret": -0.023303377181719043
+  },
+  "person_hours": 1974.5000000000289,
+  "outside_person_hours": 16.75000000000001,
+  "person_degree_hours": 0.30927022298177087,
+  "notebook_sha256": "1c8af78c8886f6afafbeb4ff28bb637fd73ae9f36d032b1f9c1d8f1885c68a89",
+  "occupancy_sha256": "f768a42394bb0a5dc72389e2ee497a2fb444c1f0106513cbcf220b9a42c5f3e5",
+  "protected": 535,
+  "occupied_protected": 0,
+  "days": [
+    {
+      "reward": -0.42438411040348,
+      "electricity": 0.31725744996219873,
+      "gas": 3.702592507004738,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.9870112594217062,
+      "electricity": 0.7029160959646106,
+      "gas": 8.64534891396761,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -2.830480966826144,
+      "electricity": 3.231091083958745,
+      "gas": 25.275455026509007,
+      "regret": -0.0043592264412382065,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -2.3313759305856365,
+      "electricity": 2.9073427501134574,
+      "gas": 20.703679945727345,
+      "regret": -0.0027365302635189437,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -2.9721275380215957,
+      "electricity": 3.0544139514677227,
+      "gas": 26.6250014831312,
+      "regret": -0.009251542527636047,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -2.95009359697724,
+      "electricity": 3.0583776142448187,
+      "gas": 26.62564710096558,
+      "regret": -0.006956077949325845,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.017516884217911866,
+      "electricity": 0.0,
+      "gas": 0.1587386374012567,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    }
+  ]
+}

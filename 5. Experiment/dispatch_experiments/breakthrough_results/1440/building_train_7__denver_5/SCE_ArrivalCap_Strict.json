@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "policy": "SCE_ArrivalCap_Strict",
+  "steps": 1440,
+  "reward": -2.472428341017803,
+  "score": 0.0017169641257068077,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 67.20219445321709,
+    "natural_gas_energy_cost": 0.08751294249668717,
+    "normalized_productivity_regret": -0.0032831839704385857
+  },
+  "person_hours": 731.1666666667197,
+  "outside_person_hours": 3.0833333333333344,
+  "person_degree_hours": 0.03212992350260416,
+  "seed": 42,
+  "source_file": "breakthrough_experiments.py",
+  "source_sha256": "f957b3d0ffca18969eace12461bc56b31676b9a6903cbfa4d5c052b1ac07eee8",
+  "occupancy_sha256": "883c3eef62783744225d230e54300baaf3e907350ff4da83ed51c30405590209",
+  "elapsed_sec": 42.4,
+  "cached": false
+}

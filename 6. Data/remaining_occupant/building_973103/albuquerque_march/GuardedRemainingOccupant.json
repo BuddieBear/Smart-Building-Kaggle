@@ -1,0 +1,262 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\guarded_holdout_diagnosis\\cases\\building_973103\\albuquerque_march",
+  "policy": "GuardedRemainingOccupant",
+  "steps": 8640,
+  "reward": -16.83599499700358,
+  "score": 0.0019486105320605997,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 40.551198774715886,
+    "natural_gas_energy_cost": 125.82298527422245,
+    "normalized_productivity_regret": -0.08916937886715459
+  },
+  "person_hours": 4904.166666666706,
+  "outside_person_hours": 5.9166666666666625,
+  "person_degree_hours": 0.14214070638020834,
+  "notebook_sha256": "bd1e405ecd2e825229d6b7cdc6341b71358ca998c66e4054a59555539ca6425d",
+  "occupancy_sha256": "d1bebe5abc4e9a70a8bec10a7ad9ae599bd64aa85b62c4bea346bf5e991fb040",
+  "protected": 0,
+  "occupied_protected": 0,
+  "days": [
+    {
+      "reward": -0.27778793874313124,
+      "electricity": 1.060833580326289,
+      "gas": 1.9633753602392972,
+      "regret": -0.005515065051440615,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.6959690937146661,
+      "electricity": 1.6190684018656611,
+      "gas": 5.218611186195631,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -1.1562400550756138,
+      "electricity": 1.7868584468960762,
+      "gas": 9.062219886109233,
+      "regret": -0.00037733637509518303,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": 0.0,
+      "electricity": 0.0,
+      "gas": 0.0,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.2822272613411769,
+      "electricity": 0.2116336217150092,
+      "gas": 2.185854494571686,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.7608941424114164,
+      "electricity": 1.6469891883898526,
+      "gas": 5.778629788896069,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.202948028982064,
+      "electricity": 1.6554090059362352,
+      "gas": 1.1770218113670126,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.3568333390285261,
+      "electricity": 1.9061556365340948,
+      "gas": 2.3901755269616842,
+      "regret": -8.146866457536817e-05,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.12357572722612531,
+      "electricity": 2.0745687671005726,
+      "gas": 0.3947796849242877,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.3544058773841243,
+      "electricity": 1.780802353285253,
+      "gas": 2.4073171243071556,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": 0.0,
+      "electricity": 0.0,
+      "gas": 0.0,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.1374326302902773,
+      "electricity": 0.11776489950716496,
+      "gas": 1.0593218952417374,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.6932860679225996,
+      "electricity": 1.5496831454802305,
+      "gas": 5.253452757373452,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.5147588113832171,
+      "electricity": 1.5685412830207497,
+      "gas": 3.785204781219363,
+      "regret": -0.0023514429121860303,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.18011187784577487,
+      "electricity": 1.7209666490089148,
+      "gas": 0.9704897560004611,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.36088475882206694,
+      "electricity": 2.0869418950751424,
+      "gas": 2.3182149934582412,
+      "regret": -5.945276279817335e-05,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.7260588848148473,
+      "electricity": 1.6228523347526789,
+      "gas": 5.528120626986492,
+      "regret": -0.002498002504580654,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": 0.0,
+      "electricity": 0.0,
+      "gas": 0.0,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.6265093237161636,
+      "electricity": 0.7408947348594666,
+      "gas": 4.767982065677643,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -2.2645263115082344,
+      "electricity": 2.5674117989838123,
+      "gas": 17.640585098299198,
+      "regret": -0.041271971189416945,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.7564687453850638,
+      "electricity": 1.6545272036455572,
+      "gas": 5.752367959357798,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.5065925841190619,
+      "electricity": 1.578793496824801,
+      "gas": 3.661801247857511,
+      "regret": -0.0047363280318677425,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.4500980932498351,
+      "electricity": 1.8327718102373183,
+      "gas": 3.1643317649140954,
+      "regret": -0.00016909193800529465,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.7289236833094037,
+      "electricity": 1.6350616407580674,
+      "gas": 5.487214760796633,
+      "regret": -0.01334131432849972,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": 0.0,
+      "electricity": 0.0,
+      "gas": 0.0,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.5945500060915947,
+      "electricity": 0.7081153392791748,
+      "gas": 4.523542523384094,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -2.255544761137571,
+      "electricity": 2.3491512299515307,
+      "gas": 17.74800479412079,
+      "regret": -0.01765467588484171,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -1.169637197512202,
+      "electricity": 1.8561525009572506,
+      "gas": 9.094935469329357,
+      "regret": -0.001002261498797452,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.5528528327122331,
+      "electricity": 1.584845616016537,
+      "gas": 4.0997065143310465,
+      "regret": 0.0,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    },
+    {
+      "reward": -0.10687696327659069,
+      "electricity": 1.6344041943084449,
+      "gas": 0.38972340230247937,
+      "regret": -0.00011096772504970431,
+      "retrospective_credits": 0,
+      "extra_preheat_latched_steps": 0
+    }
+  ]
+}

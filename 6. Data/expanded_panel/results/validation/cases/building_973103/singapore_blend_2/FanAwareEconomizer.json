@@ -1,0 +1,22 @@
+{
+  "scenario": "validation/cases/building_973103/singapore_blend_2",
+  "policy": "FanAwareEconomizer",
+  "steps": 8640,
+  "reward": -33.29773295947689,
+  "score": 0.0038539042777172325,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 939.239822357893,
+    "natural_gas_energy_cost": 0.5778504544405223,
+    "normalized_productivity_regret": -0.010812635921524816
+  },
+  "person_hours": 4491.0833333348755,
+  "outside_person_hours": 12.583333333333353,
+  "person_degree_hours": 0.11986796061197923,
+  "notebook_sha256": "c0378766394322a87c881e13ccf5933a819fb2de1786e452db7bf74415121a2c",
+  "occupancy_sha256": "1d5dc3681adf7562abbfe016410d467703c9acc691b280b0ff153869c81191fa",
+  "controller_counts": {
+    "economizer_steps": 0,
+    "airflow_refinements": 0
+  }
+}

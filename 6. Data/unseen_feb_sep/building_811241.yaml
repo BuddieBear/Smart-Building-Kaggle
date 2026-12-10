@@ -1,0 +1,25 @@
+ahu:
+  num_ahus: 3
+floor_plan:
+  building_shape: composite
+  composite_coverage: 0.7490603095567796
+  composite_style: architectural
+  height: 197
+  max_room_size: 52
+  min_room_size: 36
+  num_floors: 2
+  shape_ratio: 0.30110538625749533
+  width: 249
+materials:
+  exterior_cv_conductivity: 0.1837
+  exterior_cv_density: 1239.0941
+  exterior_cv_heat_capacity: 957.1861
+  interior_mass_cv_density: 12.7611
+  interior_wall_cv_conductivity: 0.5243
+  interior_wall_cv_density: 254.3425
+name: building_811241
+seed: 811241
+simulation:
+  num_days_in_episode: 30
+  occupants_per_zone: 1
+  start_timestamp: 2023-07-10 06:00

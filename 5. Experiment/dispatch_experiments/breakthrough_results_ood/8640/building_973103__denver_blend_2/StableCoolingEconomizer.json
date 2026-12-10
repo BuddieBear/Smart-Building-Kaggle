@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_973103\\denver_blend_2",
+  "policy": "StableCoolingEconomizer",
+  "steps": 8640,
+  "reward": -15.82892842793808,
+  "score": 0.0018320519013817224,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 425.64557928510476,
+    "natural_gas_energy_cost": 1.2338587203339557,
+    "normalized_productivity_regret": -0.004864981210175756
+  },
+  "person_hours": 4699.083333334119,
+  "outside_person_hours": 6.916666666666659,
+  "person_degree_hours": 0.05070749918619792,
+  "seed": 42,
+  "source_file": "StableCoolingEconomizer - Kaggle submission.ipynb",
+  "source_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "7fc59ca1c7d61332bb3e97cb15a45e4fef079d92aa08880e83193d57b5f905d7",
+  "elapsed_sec": 224.0,
+  "cached": false
+}
