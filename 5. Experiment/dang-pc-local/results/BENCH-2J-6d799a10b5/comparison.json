@@ -1,0 +1,3732 @@
+{
+  "parallel": {
+    "seconds": 67.0682491,
+    "jobs": {
+      "A": {
+        "command": [
+          "C:\\Users\\dat\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+          "-u",
+          "-c",
+          "import site,random,runpy; site.addsitedir('C:\\\\Users\\\\dat\\\\Documents\\\\Codex\\\\2026-11-29\\\\https-docs-google-com-document-d\\\\work\\\\starter-kit\\\\.venv\\\\Lib\\\\site-packages'); import numpy as np; random.seed(42); np.random.seed(42); runpy.run_module('smart_buildings.evaluate',run_name='__main__')",
+          "--policies",
+          "pid_water",
+          "--buildings",
+          "building_train_1",
+          "--weathers",
+          "fairbanks_1",
+          "--steps",
+          "288",
+          "--results-dir",
+          "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\BENCH-2J-6d799a10b5\\parallel\\A"
+        ],
+        "seconds": 47.986343300000044,
+        "exit_code": 0,
+        "reward": -0.014595494139939547,
+        "score": 5.0678799097012314e-05,
+        "steps": 288
+      },
+      "B": {
+        "command": [
+          "C:\\Users\\dat\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+          "-u",
+          "-c",
+          "import site,random,runpy; site.addsitedir('C:\\\\Users\\\\dat\\\\Documents\\\\Codex\\\\2026-11-29\\\\https-docs-google-com-document-d\\\\work\\\\starter-kit\\\\.venv\\\\Lib\\\\site-packages'); import numpy as np; random.seed(42); np.random.seed(42); runpy.run_module('smart_buildings.evaluate',run_name='__main__')",
+          "--policies",
+          "pid_water",
+          "--buildings",
+          "building_train_2",
+          "--weathers",
+          "phoenix_6",
+          "--steps",
+          "288",
+          "--results-dir",
+          "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\BENCH-2J-6d799a10b5\\parallel\\B"
+        ],
+        "seconds": 67.05138569999997,
+        "exit_code": 0,
+        "reward": -1.3137231401633471,
+        "score": 0.004561538681122733,
+        "steps": 288
+      }
+    },
+    "samples": [
+      {
+        "elapsed": 0.028770699999995486,
+        "cpu_system_pct": 25.0,
+        "ram_system_used": 8987979776,
+        "jobs_rss": 10940416
+      },
+      {
+        "elapsed": 0.2795798999999306,
+        "cpu_system_pct": 29.2,
+        "ram_system_used": 9013575680,
+        "jobs_rss": 50176000
+      },
+      {
+        "elapsed": 0.530367100000035,
+        "cpu_system_pct": 22.5,
+        "ram_system_used": 9034350592,
+        "jobs_rss": 68730880
+      },
+      {
+        "elapsed": 0.7810574000000088,
+        "cpu_system_pct": 19.4,
+        "ram_system_used": 9023225856,
+        "jobs_rss": 75149312
+      },
+      {
+        "elapsed": 1.0317989000000125,
+        "cpu_system_pct": 18.5,
+        "ram_system_used": 9037934592,
+        "jobs_rss": 83120128
+      },
+      {
+        "elapsed": 1.2826437999999598,
+        "cpu_system_pct": 14.1,
+        "ram_system_used": 9044553728,
+        "jobs_rss": 94646272
+      },
+      {
+        "elapsed": 1.5330929000000424,
+        "cpu_system_pct": 16.8,
+        "ram_system_used": 8984903680,
+        "jobs_rss": 108171264
+      },
+      {
+        "elapsed": 1.783599900000013,
+        "cpu_system_pct": 27.1,
+        "ram_system_used": 8992223232,
+        "jobs_rss": 123961344
+      },
+      {
+        "elapsed": 2.0341263000000254,
+        "cpu_system_pct": 23.7,
+        "ram_system_used": 9012301824,
+        "jobs_rss": 137523200
+      },
+      {
+        "elapsed": 2.2848344000000225,
+        "cpu_system_pct": 16.9,
+        "ram_system_used": 9028272128,
+        "jobs_rss": 152690688
+      },
+      {
+        "elapsed": 2.5356795999999804,
+        "cpu_system_pct": 24.2,
+        "ram_system_used": 9041526784,
+        "jobs_rss": 165941248
+      },
+      {
+        "elapsed": 2.7861583999999766,
+        "cpu_system_pct": 12.7,
+        "ram_system_used": 9041711104,
+        "jobs_rss": 165941248
+      },
+      {
+        "elapsed": 3.0367244000000255,
+        "cpu_system_pct": 16.2,
+        "ram_system_used": 9034248192,
+        "jobs_rss": 166502400
+      },
+      {
+        "elapsed": 3.287464699999987,
+        "cpu_system_pct": 16.7,
+        "ram_system_used": 9043017728,
+        "jobs_rss": 166670336
+      },
+      {
+        "elapsed": 3.5381046999999626,
+        "cpu_system_pct": 19.0,
+        "ram_system_used": 9045946368,
+        "jobs_rss": 166670336
+      },
+      {
+        "elapsed": 3.7889239999999518,
+        "cpu_system_pct": 21.9,
+        "ram_system_used": 9046048768,
+        "jobs_rss": 166940672
+      },
+      {
+        "elapsed": 4.039774399999942,
+        "cpu_system_pct": 12.9,
+        "ram_system_used": 9034706944,
+        "jobs_rss": 167399424
+      },
+      {
+        "elapsed": 4.290364199999999,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9033211904,
+        "jobs_rss": 168886272
+      },
+      {
+        "elapsed": 4.540867700000035,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9034534912,
+        "jobs_rss": 168898560
+      },
+      {
+        "elapsed": 4.791583199999991,
+        "cpu_system_pct": 13.8,
+        "ram_system_used": 9033482240,
+        "jobs_rss": 167403520
+      },
+      {
+        "elapsed": 5.0423481000000265,
+        "cpu_system_pct": 13.1,
+        "ram_system_used": 9035710464,
+        "jobs_rss": 167755776
+      },
+      {
+        "elapsed": 5.29271719999997,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9034928128,
+        "jobs_rss": 168804352
+      },
+      {
+        "elapsed": 5.543157199999996,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9042083840,
+        "jobs_rss": 168808448
+      },
+      {
+        "elapsed": 5.793562199999997,
+        "cpu_system_pct": 15.1,
+        "ram_system_used": 9028268032,
+        "jobs_rss": 168861696
+      },
+      {
+        "elapsed": 6.0441842999999835,
+        "cpu_system_pct": 13.0,
+        "ram_system_used": 9031716864,
+        "jobs_rss": 166334464
+      },
+      {
+        "elapsed": 6.294917999999939,
+        "cpu_system_pct": 15.1,
+        "ram_system_used": 9029591040,
+        "jobs_rss": 169013248
+      },
+      {
+        "elapsed": 6.545501800000011,
+        "cpu_system_pct": 21.7,
+        "ram_system_used": 8991567872,
+        "jobs_rss": 177025024
+      },
+      {
+        "elapsed": 6.795986200000016,
+        "cpu_system_pct": 28.7,
+        "ram_system_used": 9008132096,
+        "jobs_rss": 192417792
+      },
+      {
+        "elapsed": 7.0464498999999705,
+        "cpu_system_pct": 18.6,
+        "ram_system_used": 9008848896,
+        "jobs_rss": 200671232
+      },
+      {
+        "elapsed": 7.297174700000028,
+        "cpu_system_pct": 20.9,
+        "ram_system_used": 9017352192,
+        "jobs_rss": 224874496
+      },
+      {
+        "elapsed": 7.547881999999959,
+        "cpu_system_pct": 21.7,
+        "ram_system_used": 9040478208,
+        "jobs_rss": 240635904
+      },
+      {
+        "elapsed": 7.798850700000003,
+        "cpu_system_pct": 18.8,
+        "ram_system_used": 9087074304,
+        "jobs_rss": 241115136
+      },
+      {
+        "elapsed": 8.04949160000001,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9086185472,
+        "jobs_rss": 241115136
+      },
+      {
+        "elapsed": 8.299858399999948,
+        "cpu_system_pct": 10.2,
+        "ram_system_used": 9043398656,
+        "jobs_rss": 242581504
+      },
+      {
+        "elapsed": 8.550636899999972,
+        "cpu_system_pct": 15.7,
+        "ram_system_used": 9047011328,
+        "jobs_rss": 245157888
+      },
+      {
+        "elapsed": 8.801215500000012,
+        "cpu_system_pct": 16.2,
+        "ram_system_used": 9046540288,
+        "jobs_rss": 248672256
+      },
+      {
+        "elapsed": 9.05201790000001,
+        "cpu_system_pct": 15.5,
+        "ram_system_used": 9052176384,
+        "jobs_rss": 251138048
+      },
+      {
+        "elapsed": 9.302627899999948,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9043537920,
+        "jobs_rss": 254074880
+      },
+      {
+        "elapsed": 9.553448799999956,
+        "cpu_system_pct": 23.6,
+        "ram_system_used": 9054298112,
+        "jobs_rss": 258641920
+      },
+      {
+        "elapsed": 9.804023499999971,
+        "cpu_system_pct": 21.8,
+        "ram_system_used": 9057505280,
+        "jobs_rss": 268304384
+      },
+      {
+        "elapsed": 10.054626999999982,
+        "cpu_system_pct": 11.9,
+        "ram_system_used": 9061138432,
+        "jobs_rss": 274608128
+      },
+      {
+        "elapsed": 10.305247000000008,
+        "cpu_system_pct": 17.5,
+        "ram_system_used": 9055895552,
+        "jobs_rss": 277266432
+      },
+      {
+        "elapsed": 10.55578719999994,
+        "cpu_system_pct": 19.5,
+        "ram_system_used": 9067438080,
+        "jobs_rss": 280940544
+      },
+      {
+        "elapsed": 10.806728499999963,
+        "cpu_system_pct": 13.2,
+        "ram_system_used": 9074577408,
+        "jobs_rss": 286605312
+      },
+      {
+        "elapsed": 11.05759820000003,
+        "cpu_system_pct": 16.7,
+        "ram_system_used": 9078767616,
+        "jobs_rss": 290271232
+      },
+      {
+        "elapsed": 11.308378299999958,
+        "cpu_system_pct": 13.7,
+        "ram_system_used": 9072123904,
+        "jobs_rss": 295051264
+      },
+      {
+        "elapsed": 11.559152899999958,
+        "cpu_system_pct": 17.5,
+        "ram_system_used": 9078009856,
+        "jobs_rss": 302657536
+      },
+      {
+        "elapsed": 11.810000400000035,
+        "cpu_system_pct": 16.3,
+        "ram_system_used": 9082847232,
+        "jobs_rss": 305483776
+      },
+      {
+        "elapsed": 12.060606499999949,
+        "cpu_system_pct": 22.5,
+        "ram_system_used": 9092214784,
+        "jobs_rss": 316174336
+      },
+      {
+        "elapsed": 12.311068299999988,
+        "cpu_system_pct": 17.2,
+        "ram_system_used": 9097572352,
+        "jobs_rss": 320688128
+      },
+      {
+        "elapsed": 12.561599099999967,
+        "cpu_system_pct": 20.0,
+        "ram_system_used": 9100402688,
+        "jobs_rss": 330862592
+      },
+      {
+        "elapsed": 12.812025500000004,
+        "cpu_system_pct": 23.8,
+        "ram_system_used": 9119576064,
+        "jobs_rss": 349253632
+      },
+      {
+        "elapsed": 13.062530599999945,
+        "cpu_system_pct": 23.7,
+        "ram_system_used": 9141805056,
+        "jobs_rss": 368250880
+      },
+      {
+        "elapsed": 13.313036000000011,
+        "cpu_system_pct": 22.1,
+        "ram_system_used": 9157906432,
+        "jobs_rss": 384122880
+      },
+      {
+        "elapsed": 13.56379149999998,
+        "cpu_system_pct": 27.5,
+        "ram_system_used": 9166356480,
+        "jobs_rss": 393297920
+      },
+      {
+        "elapsed": 13.814426599999933,
+        "cpu_system_pct": 34.1,
+        "ram_system_used": 9176780800,
+        "jobs_rss": 399228928
+      },
+      {
+        "elapsed": 14.064898299999982,
+        "cpu_system_pct": 18.6,
+        "ram_system_used": 9186070528,
+        "jobs_rss": 406622208
+      },
+      {
+        "elapsed": 14.315452700000037,
+        "cpu_system_pct": 15.5,
+        "ram_system_used": 9185062912,
+        "jobs_rss": 410628096
+      },
+      {
+        "elapsed": 14.565887399999951,
+        "cpu_system_pct": 16.4,
+        "ram_system_used": 9190060032,
+        "jobs_rss": 416628736
+      },
+      {
+        "elapsed": 14.816331499999933,
+        "cpu_system_pct": 24.2,
+        "ram_system_used": 9200836608,
+        "jobs_rss": 423419904
+      },
+      {
+        "elapsed": 15.067007900000021,
+        "cpu_system_pct": 17.6,
+        "ram_system_used": 9207508992,
+        "jobs_rss": 430579712
+      },
+      {
+        "elapsed": 15.31775689999995,
+        "cpu_system_pct": 16.1,
+        "ram_system_used": 9216622592,
+        "jobs_rss": 439828480
+      },
+      {
+        "elapsed": 15.568287700000042,
+        "cpu_system_pct": 14.4,
+        "ram_system_used": 9229283328,
+        "jobs_rss": 475934720
+      },
+      {
+        "elapsed": 15.818867100000034,
+        "cpu_system_pct": 21.4,
+        "ram_system_used": 9294282752,
+        "jobs_rss": 533340160
+      },
+      {
+        "elapsed": 16.069618600000013,
+        "cpu_system_pct": 24.6,
+        "ram_system_used": 9337958400,
+        "jobs_rss": 570540032
+      },
+      {
+        "elapsed": 16.320115500000043,
+        "cpu_system_pct": 25.2,
+        "ram_system_used": 9341378560,
+        "jobs_rss": 572899328
+      },
+      {
+        "elapsed": 16.57056769999997,
+        "cpu_system_pct": 27.0,
+        "ram_system_used": 9361932288,
+        "jobs_rss": 599674880
+      },
+      {
+        "elapsed": 16.82119679999994,
+        "cpu_system_pct": 26.9,
+        "ram_system_used": 9386225664,
+        "jobs_rss": 640434176
+      },
+      {
+        "elapsed": 17.07171119999998,
+        "cpu_system_pct": 27.3,
+        "ram_system_used": 9427152896,
+        "jobs_rss": 686149632
+      },
+      {
+        "elapsed": 17.32236249999994,
+        "cpu_system_pct": 26.2,
+        "ram_system_used": 9467641856,
+        "jobs_rss": 717398016
+      },
+      {
+        "elapsed": 17.572845099999995,
+        "cpu_system_pct": 27.1,
+        "ram_system_used": 9496064000,
+        "jobs_rss": 746262528
+      },
+      {
+        "elapsed": 17.823524799999973,
+        "cpu_system_pct": 29.7,
+        "ram_system_used": 9530507264,
+        "jobs_rss": 783015936
+      },
+      {
+        "elapsed": 18.074062400000003,
+        "cpu_system_pct": 25.6,
+        "ram_system_used": 9600475136,
+        "jobs_rss": 851775488
+      },
+      {
+        "elapsed": 18.324640899999963,
+        "cpu_system_pct": 25.4,
+        "ram_system_used": 9594789888,
+        "jobs_rss": 844185600
+      },
+      {
+        "elapsed": 18.575021099999958,
+        "cpu_system_pct": 29.6,
+        "ram_system_used": 9612976128,
+        "jobs_rss": 854904832
+      },
+      {
+        "elapsed": 18.82541649999996,
+        "cpu_system_pct": 26.7,
+        "ram_system_used": 9611624448,
+        "jobs_rss": 856109056
+      },
+      {
+        "elapsed": 19.075829,
+        "cpu_system_pct": 29.2,
+        "ram_system_used": 9643593728,
+        "jobs_rss": 892424192
+      },
+      {
+        "elapsed": 19.326622799999996,
+        "cpu_system_pct": 26.6,
+        "ram_system_used": 9721532416,
+        "jobs_rss": 953036800
+      },
+      {
+        "elapsed": 19.577084000000013,
+        "cpu_system_pct": 27.0,
+        "ram_system_used": 9766645760,
+        "jobs_rss": 1014878208
+      },
+      {
+        "elapsed": 19.827563800000007,
+        "cpu_system_pct": 27.7,
+        "ram_system_used": 9781346304,
+        "jobs_rss": 1028263936
+      },
+      {
+        "elapsed": 20.078127499999937,
+        "cpu_system_pct": 26.0,
+        "ram_system_used": 9779650560,
+        "jobs_rss": 1029210112
+      },
+      {
+        "elapsed": 20.32886689999998,
+        "cpu_system_pct": 26.8,
+        "ram_system_used": 9777991680,
+        "jobs_rss": 1036091392
+      },
+      {
+        "elapsed": 20.579501700000037,
+        "cpu_system_pct": 28.1,
+        "ram_system_used": 9826914304,
+        "jobs_rss": 1082810368
+      },
+      {
+        "elapsed": 20.830464199999938,
+        "cpu_system_pct": 27.9,
+        "ram_system_used": 9727369216,
+        "jobs_rss": 971952128
+      },
+      {
+        "elapsed": 21.081251199999997,
+        "cpu_system_pct": 30.0,
+        "ram_system_used": 9732448256,
+        "jobs_rss": 995790848
+      },
+      {
+        "elapsed": 21.3319477,
+        "cpu_system_pct": 25.8,
+        "ram_system_used": 9761316864,
+        "jobs_rss": 1024512000
+      },
+      {
+        "elapsed": 21.58273369999995,
+        "cpu_system_pct": 25.6,
+        "ram_system_used": 9789460480,
+        "jobs_rss": 1050984448
+      },
+      {
+        "elapsed": 21.833279100000027,
+        "cpu_system_pct": 28.6,
+        "ram_system_used": 9823711232,
+        "jobs_rss": 1066336256
+      },
+      {
+        "elapsed": 22.08386399999995,
+        "cpu_system_pct": 37.9,
+        "ram_system_used": 9826054144,
+        "jobs_rss": 1064312832
+      },
+      {
+        "elapsed": 22.334728499999983,
+        "cpu_system_pct": 44.2,
+        "ram_system_used": 9826746368,
+        "jobs_rss": 1064558592
+      },
+      {
+        "elapsed": 22.58563240000001,
+        "cpu_system_pct": 38.8,
+        "ram_system_used": 9805557760,
+        "jobs_rss": 1065324544
+      },
+      {
+        "elapsed": 22.836559999999963,
+        "cpu_system_pct": 46.9,
+        "ram_system_used": 9812942848,
+        "jobs_rss": 1067843584
+      },
+      {
+        "elapsed": 23.087516400000027,
+        "cpu_system_pct": 47.3,
+        "ram_system_used": 9896865792,
+        "jobs_rss": 1116983296
+      },
+      {
+        "elapsed": 23.33853179999994,
+        "cpu_system_pct": 39.1,
+        "ram_system_used": 9766486016,
+        "jobs_rss": 1008967680
+      },
+      {
+        "elapsed": 23.589174500000013,
+        "cpu_system_pct": 23.1,
+        "ram_system_used": 9702338560,
+        "jobs_rss": 952418304
+      },
+      {
+        "elapsed": 23.83969819999993,
+        "cpu_system_pct": 42.0,
+        "ram_system_used": 9858146304,
+        "jobs_rss": 1149784064
+      },
+      {
+        "elapsed": 24.09026819999997,
+        "cpu_system_pct": 27.3,
+        "ram_system_used": 9945116672,
+        "jobs_rss": 1230725120
+      },
+      {
+        "elapsed": 24.3408273,
+        "cpu_system_pct": 25.8,
+        "ram_system_used": 9989894144,
+        "jobs_rss": 1276301312
+      },
+      {
+        "elapsed": 24.591552500000034,
+        "cpu_system_pct": 27.9,
+        "ram_system_used": 9913700352,
+        "jobs_rss": 1183719424
+      },
+      {
+        "elapsed": 24.842626399999972,
+        "cpu_system_pct": 29.6,
+        "ram_system_used": 9984151552,
+        "jobs_rss": 1262346240
+      },
+      {
+        "elapsed": 25.093285000000037,
+        "cpu_system_pct": 29.0,
+        "ram_system_used": 9981444096,
+        "jobs_rss": 1268740096
+      },
+      {
+        "elapsed": 25.344010899999944,
+        "cpu_system_pct": 31.2,
+        "ram_system_used": 9980076032,
+        "jobs_rss": 1264025600
+      },
+      {
+        "elapsed": 25.594696,
+        "cpu_system_pct": 26.9,
+        "ram_system_used": 9978793984,
+        "jobs_rss": 1271144448
+      },
+      {
+        "elapsed": 25.84538729999997,
+        "cpu_system_pct": 28.5,
+        "ram_system_used": 9981022208,
+        "jobs_rss": 1268801536
+      },
+      {
+        "elapsed": 26.096227,
+        "cpu_system_pct": 29.1,
+        "ram_system_used": 9900474368,
+        "jobs_rss": 1170558976
+      },
+      {
+        "elapsed": 26.346842899999956,
+        "cpu_system_pct": 27.1,
+        "ram_system_used": 9906864128,
+        "jobs_rss": 1182130176
+      },
+      {
+        "elapsed": 26.59766079999997,
+        "cpu_system_pct": 27.8,
+        "ram_system_used": 9919627264,
+        "jobs_rss": 1199251456
+      },
+      {
+        "elapsed": 26.84842960000003,
+        "cpu_system_pct": 27.7,
+        "ram_system_used": 9933422592,
+        "jobs_rss": 1208872960
+      },
+      {
+        "elapsed": 27.099286399999983,
+        "cpu_system_pct": 27.7,
+        "ram_system_used": 9933504512,
+        "jobs_rss": 1208442880
+      },
+      {
+        "elapsed": 27.349960099999976,
+        "cpu_system_pct": 28.5,
+        "ram_system_used": 9926737920,
+        "jobs_rss": 1197056000
+      },
+      {
+        "elapsed": 27.60085159999994,
+        "cpu_system_pct": 25.0,
+        "ram_system_used": 9926250496,
+        "jobs_rss": 1197109248
+      },
+      {
+        "elapsed": 27.85181709999995,
+        "cpu_system_pct": 28.0,
+        "ram_system_used": 9924390912,
+        "jobs_rss": 1200529408
+      },
+      {
+        "elapsed": 28.10281569999995,
+        "cpu_system_pct": 32.0,
+        "ram_system_used": 9937756160,
+        "jobs_rss": 1201692672
+      },
+      {
+        "elapsed": 28.353699499999948,
+        "cpu_system_pct": 29.5,
+        "ram_system_used": 9937666048,
+        "jobs_rss": 1201643520
+      },
+      {
+        "elapsed": 28.604270000000042,
+        "cpu_system_pct": 31.2,
+        "ram_system_used": 9930964992,
+        "jobs_rss": 1196933120
+      },
+      {
+        "elapsed": 28.854730399999994,
+        "cpu_system_pct": 28.7,
+        "ram_system_used": 9935654912,
+        "jobs_rss": 1204645888
+      },
+      {
+        "elapsed": 29.10563179999997,
+        "cpu_system_pct": 26.6,
+        "ram_system_used": 9932734464,
+        "jobs_rss": 1204658176
+      },
+      {
+        "elapsed": 29.356179399999974,
+        "cpu_system_pct": 25.0,
+        "ram_system_used": 9933369344,
+        "jobs_rss": 1204670464
+      },
+      {
+        "elapsed": 29.60688200000004,
+        "cpu_system_pct": 28.3,
+        "ram_system_used": 9936343040,
+        "jobs_rss": 1215696896
+      },
+      {
+        "elapsed": 29.85769289999996,
+        "cpu_system_pct": 34.1,
+        "ram_system_used": 9929289728,
+        "jobs_rss": 1204629504
+      },
+      {
+        "elapsed": 30.10843950000003,
+        "cpu_system_pct": 35.2,
+        "ram_system_used": 9950253056,
+        "jobs_rss": 1211838464
+      },
+      {
+        "elapsed": 30.35918479999998,
+        "cpu_system_pct": 36.9,
+        "ram_system_used": 9948745728,
+        "jobs_rss": 1196896256
+      },
+      {
+        "elapsed": 30.60989459999996,
+        "cpu_system_pct": 27.0,
+        "ram_system_used": 9952641024,
+        "jobs_rss": 1204092928
+      },
+      {
+        "elapsed": 30.860562200000004,
+        "cpu_system_pct": 28.2,
+        "ram_system_used": 9956237312,
+        "jobs_rss": 1205153792
+      },
+      {
+        "elapsed": 31.111489199999937,
+        "cpu_system_pct": 35.2,
+        "ram_system_used": 9950060544,
+        "jobs_rss": 1197043712
+      },
+      {
+        "elapsed": 31.362084099999947,
+        "cpu_system_pct": 34.1,
+        "ram_system_used": 9958117376,
+        "jobs_rss": 1201668096
+      },
+      {
+        "elapsed": 31.612706499999945,
+        "cpu_system_pct": 36.8,
+        "ram_system_used": 9954521088,
+        "jobs_rss": 1196990464
+      },
+      {
+        "elapsed": 31.86360549999995,
+        "cpu_system_pct": 27.5,
+        "ram_system_used": 9958514688,
+        "jobs_rss": 1204174848
+      },
+      {
+        "elapsed": 32.11413500000003,
+        "cpu_system_pct": 32.6,
+        "ram_system_used": 9960947712,
+        "jobs_rss": 1202962432
+      },
+      {
+        "elapsed": 32.3651873,
+        "cpu_system_pct": 28.7,
+        "ram_system_used": 9964498944,
+        "jobs_rss": 1204101120
+      },
+      {
+        "elapsed": 32.616159100000004,
+        "cpu_system_pct": 26.2,
+        "ram_system_used": 9959305216,
+        "jobs_rss": 1201876992
+      },
+      {
+        "elapsed": 32.86700129999997,
+        "cpu_system_pct": 30.8,
+        "ram_system_used": 9957752832,
+        "jobs_rss": 1196945408
+      },
+      {
+        "elapsed": 33.11764310000001,
+        "cpu_system_pct": 36.2,
+        "ram_system_used": 9974734848,
+        "jobs_rss": 1215700992
+      },
+      {
+        "elapsed": 33.368258699999956,
+        "cpu_system_pct": 26.8,
+        "ram_system_used": 9958522880,
+        "jobs_rss": 1207541760
+      },
+      {
+        "elapsed": 33.61901829999999,
+        "cpu_system_pct": 31.3,
+        "ram_system_used": 9968447488,
+        "jobs_rss": 1208541184
+      },
+      {
+        "elapsed": 33.86984010000003,
+        "cpu_system_pct": 37.9,
+        "ram_system_used": 9961848832,
+        "jobs_rss": 1213304832
+      },
+      {
+        "elapsed": 34.12092180000002,
+        "cpu_system_pct": 40.5,
+        "ram_system_used": 9951866880,
+        "jobs_rss": 1204690944
+      },
+      {
+        "elapsed": 34.37159550000001,
+        "cpu_system_pct": 33.1,
+        "ram_system_used": 9960443904,
+        "jobs_rss": 1209446400
+      },
+      {
+        "elapsed": 34.62244989999999,
+        "cpu_system_pct": 27.3,
+        "ram_system_used": 9966948352,
+        "jobs_rss": 1204666368
+      },
+      {
+        "elapsed": 34.87324130000002,
+        "cpu_system_pct": 35.9,
+        "ram_system_used": 9964843008,
+        "jobs_rss": 1211854848
+      },
+      {
+        "elapsed": 35.123995599999944,
+        "cpu_system_pct": 55.7,
+        "ram_system_used": 9970941952,
+        "jobs_rss": 1208500224
+      },
+      {
+        "elapsed": 35.374544300000025,
+        "cpu_system_pct": 50.8,
+        "ram_system_used": 9967652864,
+        "jobs_rss": 1201963008
+      },
+      {
+        "elapsed": 35.62531620000004,
+        "cpu_system_pct": 38.1,
+        "ram_system_used": 9958289408,
+        "jobs_rss": 1201983488
+      },
+      {
+        "elapsed": 35.875835499999994,
+        "cpu_system_pct": 33.6,
+        "ram_system_used": 9969418240,
+        "jobs_rss": 1213321216
+      },
+      {
+        "elapsed": 36.12647609999999,
+        "cpu_system_pct": 60.3,
+        "ram_system_used": 9973518336,
+        "jobs_rss": 1196990464
+      },
+      {
+        "elapsed": 36.37805249999997,
+        "cpu_system_pct": 47.0,
+        "ram_system_used": 9965969408,
+        "jobs_rss": 1204670464
+      },
+      {
+        "elapsed": 36.62860720000003,
+        "cpu_system_pct": 35.2,
+        "ram_system_used": 9979236352,
+        "jobs_rss": 1211826176
+      },
+      {
+        "elapsed": 36.87940830000002,
+        "cpu_system_pct": 28.1,
+        "ram_system_used": 9965367296,
+        "jobs_rss": 1209966592
+      },
+      {
+        "elapsed": 37.13036950000003,
+        "cpu_system_pct": 28.2,
+        "ram_system_used": 9967017984,
+        "jobs_rss": 1213313024
+      },
+      {
+        "elapsed": 37.38096619999999,
+        "cpu_system_pct": 27.9,
+        "ram_system_used": 9956532224,
+        "jobs_rss": 1208508416
+      },
+      {
+        "elapsed": 37.63183989999993,
+        "cpu_system_pct": 28.5,
+        "ram_system_used": 9959477248,
+        "jobs_rss": 1211830272
+      },
+      {
+        "elapsed": 37.88245559999996,
+        "cpu_system_pct": 35.2,
+        "ram_system_used": 9955942400,
+        "jobs_rss": 1209454592
+      },
+      {
+        "elapsed": 38.13349210000001,
+        "cpu_system_pct": 25.4,
+        "ram_system_used": 9958768640,
+        "jobs_rss": 1207980032
+      },
+      {
+        "elapsed": 38.38419920000001,
+        "cpu_system_pct": 29.7,
+        "ram_system_used": 9961046016,
+        "jobs_rss": 1204744192
+      },
+      {
+        "elapsed": 38.63508200000001,
+        "cpu_system_pct": 25.8,
+        "ram_system_used": 9960660992,
+        "jobs_rss": 1204740096
+      },
+      {
+        "elapsed": 38.88566049999997,
+        "cpu_system_pct": 28.9,
+        "ram_system_used": 9961009152,
+        "jobs_rss": 1210314752
+      },
+      {
+        "elapsed": 39.13675950000004,
+        "cpu_system_pct": 31.2,
+        "ram_system_used": 9959608320,
+        "jobs_rss": 1209454592
+      },
+      {
+        "elapsed": 39.38774779999994,
+        "cpu_system_pct": 34.9,
+        "ram_system_used": 9959923712,
+        "jobs_rss": 1204629504
+      },
+      {
+        "elapsed": 39.63831909999999,
+        "cpu_system_pct": 31.2,
+        "ram_system_used": 9962840064,
+        "jobs_rss": 1204113408
+      },
+      {
+        "elapsed": 39.88902350000001,
+        "cpu_system_pct": 29.1,
+        "ram_system_used": 9964310528,
+        "jobs_rss": 1197088768
+      },
+      {
+        "elapsed": 40.139825299999984,
+        "cpu_system_pct": 26.9,
+        "ram_system_used": 9968082944,
+        "jobs_rss": 1197355008
+      },
+      {
+        "elapsed": 40.39030279999997,
+        "cpu_system_pct": 31.0,
+        "ram_system_used": 9972842496,
+        "jobs_rss": 1198477312
+      },
+      {
+        "elapsed": 40.6411531,
+        "cpu_system_pct": 31.2,
+        "ram_system_used": 9975328768,
+        "jobs_rss": 1198645248
+      },
+      {
+        "elapsed": 40.89205370000002,
+        "cpu_system_pct": 34.1,
+        "ram_system_used": 9974935552,
+        "jobs_rss": 1203609600
+      },
+      {
+        "elapsed": 41.17651769999998,
+        "cpu_system_pct": 57.0,
+        "ram_system_used": 9977733120,
+        "jobs_rss": 1210331136
+      },
+      {
+        "elapsed": 41.467159899999956,
+        "cpu_system_pct": 41.1,
+        "ram_system_used": 9978691584,
+        "jobs_rss": 1215062016
+      },
+      {
+        "elapsed": 41.71775990000003,
+        "cpu_system_pct": 29.8,
+        "ram_system_used": 9977188352,
+        "jobs_rss": 1206501376
+      },
+      {
+        "elapsed": 41.96847200000002,
+        "cpu_system_pct": 27.6,
+        "ram_system_used": 9978531840,
+        "jobs_rss": 1206394880
+      },
+      {
+        "elapsed": 42.219468000000006,
+        "cpu_system_pct": 35.7,
+        "ram_system_used": 9974927360,
+        "jobs_rss": 1211183104
+      },
+      {
+        "elapsed": 42.47026979999998,
+        "cpu_system_pct": 36.6,
+        "ram_system_used": 9967390720,
+        "jobs_rss": 1198620672
+      },
+      {
+        "elapsed": 42.72124169999995,
+        "cpu_system_pct": 32.0,
+        "ram_system_used": 9968582656,
+        "jobs_rss": 1203449856
+      },
+      {
+        "elapsed": 42.97189449999996,
+        "cpu_system_pct": 30.2,
+        "ram_system_used": 9968201728,
+        "jobs_rss": 1198981120
+      },
+      {
+        "elapsed": 43.2224645,
+        "cpu_system_pct": 29.1,
+        "ram_system_used": 9969795072,
+        "jobs_rss": 1205821440
+      },
+      {
+        "elapsed": 43.47329669999999,
+        "cpu_system_pct": 29.2,
+        "ram_system_used": 9972047872,
+        "jobs_rss": 1207836672
+      },
+      {
+        "elapsed": 43.72402809999994,
+        "cpu_system_pct": 35.1,
+        "ram_system_used": 9974206464,
+        "jobs_rss": 1214676992
+      },
+      {
+        "elapsed": 43.974786300000005,
+        "cpu_system_pct": 42.0,
+        "ram_system_used": 9970466816,
+        "jobs_rss": 1198706688
+      },
+      {
+        "elapsed": 44.22550920000003,
+        "cpu_system_pct": 40.8,
+        "ram_system_used": 9972731904,
+        "jobs_rss": 1203474432
+      },
+      {
+        "elapsed": 44.47629789999996,
+        "cpu_system_pct": 37.3,
+        "ram_system_used": 9968791552,
+        "jobs_rss": 1198915584
+      },
+      {
+        "elapsed": 44.72681399999999,
+        "cpu_system_pct": 34.6,
+        "ram_system_used": 9971208192,
+        "jobs_rss": 1203589120
+      },
+      {
+        "elapsed": 44.977531399999975,
+        "cpu_system_pct": 38.2,
+        "ram_system_used": 9984835584,
+        "jobs_rss": 1210392576
+      },
+      {
+        "elapsed": 45.22811360000003,
+        "cpu_system_pct": 29.5,
+        "ram_system_used": 9991344128,
+        "jobs_rss": 1217523712
+      },
+      {
+        "elapsed": 45.47907120000002,
+        "cpu_system_pct": 33.6,
+        "ram_system_used": 9970130944,
+        "jobs_rss": 1207939072
+      },
+      {
+        "elapsed": 45.72975919999999,
+        "cpu_system_pct": 43.7,
+        "ram_system_used": 9948659712,
+        "jobs_rss": 1208709120
+      },
+      {
+        "elapsed": 45.980358000000024,
+        "cpu_system_pct": 48.9,
+        "ram_system_used": 9941643264,
+        "jobs_rss": 1212395520
+      },
+      {
+        "elapsed": 46.23111189999997,
+        "cpu_system_pct": 59.4,
+        "ram_system_used": 9937272832,
+        "jobs_rss": 1235783680
+      },
+      {
+        "elapsed": 46.48286770000004,
+        "cpu_system_pct": 56.2,
+        "ram_system_used": 9940549632,
+        "jobs_rss": 1222942720
+      },
+      {
+        "elapsed": 46.7335769,
+        "cpu_system_pct": 26.4,
+        "ram_system_used": 9937403904,
+        "jobs_rss": 1224560640
+      },
+      {
+        "elapsed": 46.984164899999996,
+        "cpu_system_pct": 28.1,
+        "ram_system_used": 9925615616,
+        "jobs_rss": 1228877824
+      },
+      {
+        "elapsed": 47.235028299999954,
+        "cpu_system_pct": 27.5,
+        "ram_system_used": 9938157568,
+        "jobs_rss": 1237172224
+      },
+      {
+        "elapsed": 47.485726399999976,
+        "cpu_system_pct": 25.4,
+        "ram_system_used": 9923293184,
+        "jobs_rss": 1216389120
+      },
+      {
+        "elapsed": 47.73661519999996,
+        "cpu_system_pct": 27.7,
+        "ram_system_used": 9675530240,
+        "jobs_rss": 954662912
+      },
+      {
+        "elapsed": 47.987631299999975,
+        "cpu_system_pct": 37.5,
+        "ram_system_used": 9486737408,
+        "jobs_rss": 685277184
+      },
+      {
+        "elapsed": 48.238519999999994,
+        "cpu_system_pct": 23.3,
+        "ram_system_used": 9486614528,
+        "jobs_rss": 685228032
+      },
+      {
+        "elapsed": 48.489344800000026,
+        "cpu_system_pct": 21.4,
+        "ram_system_used": 9491337216,
+        "jobs_rss": 692936704
+      },
+      {
+        "elapsed": 48.73996729999999,
+        "cpu_system_pct": 13.1,
+        "ram_system_used": 9485680640,
+        "jobs_rss": 685387776
+      },
+      {
+        "elapsed": 48.99063990000002,
+        "cpu_system_pct": 19.2,
+        "ram_system_used": 9484955648,
+        "jobs_rss": 685174784
+      },
+      {
+        "elapsed": 49.24140139999997,
+        "cpu_system_pct": 14.1,
+        "ram_system_used": 9490501632,
+        "jobs_rss": 692944896
+      },
+      {
+        "elapsed": 49.49174199999993,
+        "cpu_system_pct": 13.4,
+        "ram_system_used": 9484656640,
+        "jobs_rss": 685191168
+      },
+      {
+        "elapsed": 49.742387399999984,
+        "cpu_system_pct": 13.1,
+        "ram_system_used": 9486647296,
+        "jobs_rss": 687763456
+      },
+      {
+        "elapsed": 49.99318170000004,
+        "cpu_system_pct": 31.7,
+        "ram_system_used": 9497694208,
+        "jobs_rss": 687665152
+      },
+      {
+        "elapsed": 50.244125499999996,
+        "cpu_system_pct": 34.8,
+        "ram_system_used": 9505181696,
+        "jobs_rss": 692973568
+      },
+      {
+        "elapsed": 50.49501499999997,
+        "cpu_system_pct": 44.6,
+        "ram_system_used": 9498734592,
+        "jobs_rss": 685174784
+      },
+      {
+        "elapsed": 50.74578729999996,
+        "cpu_system_pct": 47.4,
+        "ram_system_used": 9507618816,
+        "jobs_rss": 685142016
+      },
+      {
+        "elapsed": 50.997121900000025,
+        "cpu_system_pct": 48.5,
+        "ram_system_used": 9543933952,
+        "jobs_rss": 687013888
+      },
+      {
+        "elapsed": 51.24839059999999,
+        "cpu_system_pct": 44.2,
+        "ram_system_used": 9562185728,
+        "jobs_rss": 692920320
+      },
+      {
+        "elapsed": 51.499549499999944,
+        "cpu_system_pct": 43.0,
+        "ram_system_used": 9545736192,
+        "jobs_rss": 688750592
+      },
+      {
+        "elapsed": 51.75139630000001,
+        "cpu_system_pct": 32.0,
+        "ram_system_used": 9548824576,
+        "jobs_rss": 685191168
+      },
+      {
+        "elapsed": 52.00213359999998,
+        "cpu_system_pct": 22.5,
+        "ram_system_used": 9553100800,
+        "jobs_rss": 689037312
+      },
+      {
+        "elapsed": 52.253045199999974,
+        "cpu_system_pct": 27.3,
+        "ram_system_used": 9554317312,
+        "jobs_rss": 687665152
+      },
+      {
+        "elapsed": 52.503583599999956,
+        "cpu_system_pct": 21.9,
+        "ram_system_used": 9558368256,
+        "jobs_rss": 690298880
+      },
+      {
+        "elapsed": 52.75414690000002,
+        "cpu_system_pct": 24.8,
+        "ram_system_used": 9557757952,
+        "jobs_rss": 685228032
+      },
+      {
+        "elapsed": 53.004602699999964,
+        "cpu_system_pct": 28.9,
+        "ram_system_used": 9564094464,
+        "jobs_rss": 685150208
+      },
+      {
+        "elapsed": 53.25574319999998,
+        "cpu_system_pct": 24.3,
+        "ram_system_used": 9565921280,
+        "jobs_rss": 685260800
+      },
+      {
+        "elapsed": 53.506461299999955,
+        "cpu_system_pct": 25.6,
+        "ram_system_used": 9571495936,
+        "jobs_rss": 685215744
+      },
+      {
+        "elapsed": 53.75687140000002,
+        "cpu_system_pct": 33.8,
+        "ram_system_used": 9580744704,
+        "jobs_rss": 685289472
+      },
+      {
+        "elapsed": 54.00754740000002,
+        "cpu_system_pct": 26.8,
+        "ram_system_used": 9588076544,
+        "jobs_rss": 685256704
+      },
+      {
+        "elapsed": 54.2583396,
+        "cpu_system_pct": 29.1,
+        "ram_system_used": 9599352832,
+        "jobs_rss": 685256704
+      },
+      {
+        "elapsed": 54.5089567,
+        "cpu_system_pct": 22.6,
+        "ram_system_used": 9606852608,
+        "jobs_rss": 685461504
+      },
+      {
+        "elapsed": 54.75942399999997,
+        "cpu_system_pct": 24.6,
+        "ram_system_used": 9607540736,
+        "jobs_rss": 686125056
+      },
+      {
+        "elapsed": 55.01048259999993,
+        "cpu_system_pct": 24.0,
+        "ram_system_used": 9628270592,
+        "jobs_rss": 699199488
+      },
+      {
+        "elapsed": 55.26138389999994,
+        "cpu_system_pct": 24.0,
+        "ram_system_used": 9622216704,
+        "jobs_rss": 695373824
+      },
+      {
+        "elapsed": 55.51190589999999,
+        "cpu_system_pct": 32.8,
+        "ram_system_used": 9613520896,
+        "jobs_rss": 695394304
+      },
+      {
+        "elapsed": 55.76278339999999,
+        "cpu_system_pct": 43.4,
+        "ram_system_used": 9615048704,
+        "jobs_rss": 687869952
+      },
+      {
+        "elapsed": 56.01383850000002,
+        "cpu_system_pct": 37.4,
+        "ram_system_used": 9639563264,
+        "jobs_rss": 699252736
+      },
+      {
+        "elapsed": 56.2643855,
+        "cpu_system_pct": 36.4,
+        "ram_system_used": 9655136256,
+        "jobs_rss": 695386112
+      },
+      {
+        "elapsed": 56.51514359999999,
+        "cpu_system_pct": 58.0,
+        "ram_system_used": 9698881536,
+        "jobs_rss": 687665152
+      },
+      {
+        "elapsed": 56.76654580000002,
+        "cpu_system_pct": 39.8,
+        "ram_system_used": 9709309952,
+        "jobs_rss": 695422976
+      },
+      {
+        "elapsed": 57.01756009999997,
+        "cpu_system_pct": 33.6,
+        "ram_system_used": 9717645312,
+        "jobs_rss": 691523584
+      },
+      {
+        "elapsed": 57.268578599999955,
+        "cpu_system_pct": 23.4,
+        "ram_system_used": 9726722048,
+        "jobs_rss": 691625984
+      },
+      {
+        "elapsed": 57.51994149999996,
+        "cpu_system_pct": 22.7,
+        "ram_system_used": 9724006400,
+        "jobs_rss": 689266688
+      },
+      {
+        "elapsed": 57.7801647,
+        "cpu_system_pct": 48.3,
+        "ram_system_used": 9726423040,
+        "jobs_rss": 687943680
+      },
+      {
+        "elapsed": 58.04093590000002,
+        "cpu_system_pct": 29.5,
+        "ram_system_used": 9730347008,
+        "jobs_rss": 687869952
+      },
+      {
+        "elapsed": 58.291835900000024,
+        "cpu_system_pct": 34.1,
+        "ram_system_used": 9735450624,
+        "jobs_rss": 695611392
+      },
+      {
+        "elapsed": 58.54343600000004,
+        "cpu_system_pct": 38.5,
+        "ram_system_used": 9743396864,
+        "jobs_rss": 695119872
+      },
+      {
+        "elapsed": 58.79426599999999,
+        "cpu_system_pct": 38.0,
+        "ram_system_used": 9737940992,
+        "jobs_rss": 688107520
+      },
+      {
+        "elapsed": 59.04507049999995,
+        "cpu_system_pct": 32.8,
+        "ram_system_used": 9748815872,
+        "jobs_rss": 699490304
+      },
+      {
+        "elapsed": 59.29595280000001,
+        "cpu_system_pct": 36.2,
+        "ram_system_used": 9740066816,
+        "jobs_rss": 687886336
+      },
+      {
+        "elapsed": 59.54665249999994,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9742483456,
+        "jobs_rss": 695603200
+      },
+      {
+        "elapsed": 59.79723219999994,
+        "cpu_system_pct": 17.2,
+        "ram_system_used": 9742323712,
+        "jobs_rss": 691740672
+      },
+      {
+        "elapsed": 60.047754499999996,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9735176192,
+        "jobs_rss": 687960064
+      },
+      {
+        "elapsed": 60.29835890000004,
+        "cpu_system_pct": 18.0,
+        "ram_system_used": 9738489856,
+        "jobs_rss": 691363840
+      },
+      {
+        "elapsed": 60.54912469999999,
+        "cpu_system_pct": 18.0,
+        "ram_system_used": 9740533760,
+        "jobs_rss": 695545856
+      },
+      {
+        "elapsed": 60.799944799999935,
+        "cpu_system_pct": 24.0,
+        "ram_system_used": 9740791808,
+        "jobs_rss": 695517184
+      },
+      {
+        "elapsed": 61.050940800000035,
+        "cpu_system_pct": 43.7,
+        "ram_system_used": 9742036992,
+        "jobs_rss": 699404288
+      },
+      {
+        "elapsed": 61.30146300000001,
+        "cpu_system_pct": 25.2,
+        "ram_system_used": 9744166912,
+        "jobs_rss": 699424768
+      },
+      {
+        "elapsed": 61.55219290000002,
+        "cpu_system_pct": 19.7,
+        "ram_system_used": 9738817536,
+        "jobs_rss": 687960064
+      },
+      {
+        "elapsed": 61.802628700000014,
+        "cpu_system_pct": 17.8,
+        "ram_system_used": 9738620928,
+        "jobs_rss": 687788032
+      },
+      {
+        "elapsed": 62.05299249999996,
+        "cpu_system_pct": 22.6,
+        "ram_system_used": 9740738560,
+        "jobs_rss": 687837184
+      },
+      {
+        "elapsed": 62.303425999999945,
+        "cpu_system_pct": 12.9,
+        "ram_system_used": 9742487552,
+        "jobs_rss": 692486144
+      },
+      {
+        "elapsed": 62.55390479999994,
+        "cpu_system_pct": 16.9,
+        "ram_system_used": 9732468736,
+        "jobs_rss": 687771648
+      },
+      {
+        "elapsed": 62.80459799999994,
+        "cpu_system_pct": 15.6,
+        "ram_system_used": 9731895296,
+        "jobs_rss": 688058368
+      },
+      {
+        "elapsed": 63.05503739999995,
+        "cpu_system_pct": 15.4,
+        "ram_system_used": 9739431936,
+        "jobs_rss": 695554048
+      },
+      {
+        "elapsed": 63.305852699999946,
+        "cpu_system_pct": 16.3,
+        "ram_system_used": 9734963200,
+        "jobs_rss": 699375616
+      },
+      {
+        "elapsed": 63.556352699999934,
+        "cpu_system_pct": 13.5,
+        "ram_system_used": 9728430080,
+        "jobs_rss": 687984640
+      },
+      {
+        "elapsed": 63.80720120000001,
+        "cpu_system_pct": 30.0,
+        "ram_system_used": 9732915200,
+        "jobs_rss": 699203584
+      },
+      {
+        "elapsed": 64.05784500000004,
+        "cpu_system_pct": 20.5,
+        "ram_system_used": 9730547712,
+        "jobs_rss": 695558144
+      },
+      {
+        "elapsed": 64.30866219999996,
+        "cpu_system_pct": 14.1,
+        "ram_system_used": 9725501440,
+        "jobs_rss": 688300032
+      },
+      {
+        "elapsed": 64.55932359999997,
+        "cpu_system_pct": 12.8,
+        "ram_system_used": 9739952128,
+        "jobs_rss": 705871872
+      },
+      {
+        "elapsed": 64.80975309999997,
+        "cpu_system_pct": 13.8,
+        "ram_system_used": 9746960384,
+        "jobs_rss": 712560640
+      },
+      {
+        "elapsed": 65.0602232,
+        "cpu_system_pct": 13.5,
+        "ram_system_used": 9731743744,
+        "jobs_rss": 696983552
+      },
+      {
+        "elapsed": 65.3110868,
+        "cpu_system_pct": 15.2,
+        "ram_system_used": 9747902464,
+        "jobs_rss": 714342400
+      },
+      {
+        "elapsed": 65.56212240000002,
+        "cpu_system_pct": 34.4,
+        "ram_system_used": 9743519744,
+        "jobs_rss": 710094848
+      },
+      {
+        "elapsed": 65.81285539999999,
+        "cpu_system_pct": 22.1,
+        "ram_system_used": 9739771904,
+        "jobs_rss": 708448256
+      },
+      {
+        "elapsed": 66.0646587,
+        "cpu_system_pct": 66.7,
+        "ram_system_used": 9557569536,
+        "jobs_rss": 715821056
+      },
+      {
+        "elapsed": 66.31551439999998,
+        "cpu_system_pct": 14.1,
+        "ram_system_used": 9499574272,
+        "jobs_rss": 712974336
+      },
+      {
+        "elapsed": 66.56638520000001,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9069690880,
+        "jobs_rss": 282333184
+      },
+      {
+        "elapsed": 66.81702819999998,
+        "cpu_system_pct": 51.6,
+        "ram_system_used": 9044705280,
+        "jobs_rss": 267407360
+      },
+      {
+        "elapsed": 67.06784779999998,
+        "cpu_system_pct": 10.5,
+        "ram_system_used": 8782954496,
+        "jobs_rss": 0
+      }
+    ]
+  },
+  "sequential": {
+    "seconds": 83.99232930000005,
+    "jobs": {
+      "A": {
+        "command": [
+          "C:\\Users\\dat\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+          "-u",
+          "-c",
+          "import site,random,runpy; site.addsitedir('C:\\\\Users\\\\dat\\\\Documents\\\\Codex\\\\2026-11-29\\\\https-docs-google-com-document-d\\\\work\\\\starter-kit\\\\.venv\\\\Lib\\\\site-packages'); import numpy as np; random.seed(42); np.random.seed(42); runpy.run_module('smart_buildings.evaluate',run_name='__main__')",
+          "--policies",
+          "pid_water",
+          "--buildings",
+          "building_train_1",
+          "--weathers",
+          "fairbanks_1",
+          "--steps",
+          "288",
+          "--results-dir",
+          "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\BENCH-2J-6d799a10b5\\sequential\\A"
+        ],
+        "seconds": 31.231771300000105,
+        "exit_code": 0,
+        "reward": -0.014595494139939547,
+        "score": 5.0678799097012314e-05,
+        "steps": 288
+      },
+      "B": {
+        "command": [
+          "C:\\Users\\dat\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+          "-u",
+          "-c",
+          "import site,random,runpy; site.addsitedir('C:\\\\Users\\\\dat\\\\Documents\\\\Codex\\\\2026-11-29\\\\https-docs-google-com-document-d\\\\work\\\\starter-kit\\\\.venv\\\\Lib\\\\site-packages'); import numpy as np; random.seed(42); np.random.seed(42); runpy.run_module('smart_buildings.evaluate',run_name='__main__')",
+          "--policies",
+          "pid_water",
+          "--buildings",
+          "building_train_2",
+          "--weathers",
+          "phoenix_6",
+          "--steps",
+          "288",
+          "--results-dir",
+          "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\BENCH-2J-6d799a10b5\\sequential\\B"
+        ],
+        "seconds": 52.75763789999996,
+        "exit_code": 0,
+        "reward": -1.3137231401633471,
+        "score": 0.004561538681122733,
+        "steps": 288
+      }
+    },
+    "samples": [
+      {
+        "elapsed": 0.016021799999975883,
+        "cpu_system_pct": 0.0,
+        "ram_system_used": 8783650816,
+        "jobs_rss": 2043904
+      },
+      {
+        "elapsed": 0.2665736999999808,
+        "cpu_system_pct": 11.7,
+        "ram_system_used": 8795017216,
+        "jobs_rss": 22786048
+      },
+      {
+        "elapsed": 0.5171185000000378,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 8810319872,
+        "jobs_rss": 38019072
+      },
+      {
+        "elapsed": 0.7675433000000567,
+        "cpu_system_pct": 23.5,
+        "ram_system_used": 8833134592,
+        "jobs_rss": 52310016
+      },
+      {
+        "elapsed": 1.0180463000000373,
+        "cpu_system_pct": 43.5,
+        "ram_system_used": 8837144576,
+        "jobs_rss": 59969536
+      },
+      {
+        "elapsed": 1.268464999999992,
+        "cpu_system_pct": 10.2,
+        "ram_system_used": 8857829376,
+        "jobs_rss": 73969664
+      },
+      {
+        "elapsed": 1.5190791999999647,
+        "cpu_system_pct": 15.0,
+        "ram_system_used": 8855187456,
+        "jobs_rss": 85540864
+      },
+      {
+        "elapsed": 1.7694932000000563,
+        "cpu_system_pct": 15.1,
+        "ram_system_used": 8877613056,
+        "jobs_rss": 96100352
+      },
+      {
+        "elapsed": 2.019976300000053,
+        "cpu_system_pct": 15.4,
+        "ram_system_used": 8883617792,
+        "jobs_rss": 111374336
+      },
+      {
+        "elapsed": 2.270639000000074,
+        "cpu_system_pct": 16.9,
+        "ram_system_used": 8904609792,
+        "jobs_rss": 123506688
+      },
+      {
+        "elapsed": 2.521145899999965,
+        "cpu_system_pct": 12.1,
+        "ram_system_used": 8914219008,
+        "jobs_rss": 134270976
+      },
+      {
+        "elapsed": 2.7719139000000723,
+        "cpu_system_pct": 15.0,
+        "ram_system_used": 8912314368,
+        "jobs_rss": 148692992
+      },
+      {
+        "elapsed": 3.022321799999986,
+        "cpu_system_pct": 15.3,
+        "ram_system_used": 8927899648,
+        "jobs_rss": 160731136
+      },
+      {
+        "elapsed": 3.27317579999999,
+        "cpu_system_pct": 13.0,
+        "ram_system_used": 8944799744,
+        "jobs_rss": 174284800
+      },
+      {
+        "elapsed": 3.523813799999971,
+        "cpu_system_pct": 13.4,
+        "ram_system_used": 8958865408,
+        "jobs_rss": 184868864
+      },
+      {
+        "elapsed": 3.7743067999999766,
+        "cpu_system_pct": 16.2,
+        "ram_system_used": 8967385088,
+        "jobs_rss": 192884736
+      },
+      {
+        "elapsed": 4.0250178000000005,
+        "cpu_system_pct": 20.5,
+        "ram_system_used": 8981573632,
+        "jobs_rss": 207249408
+      },
+      {
+        "elapsed": 4.2763704999999845,
+        "cpu_system_pct": 11.9,
+        "ram_system_used": 9002672128,
+        "jobs_rss": 232673280
+      },
+      {
+        "elapsed": 4.526842299999998,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9035870208,
+        "jobs_rss": 266440704
+      },
+      {
+        "elapsed": 4.777384999999981,
+        "cpu_system_pct": 16.5,
+        "ram_system_used": 9047953408,
+        "jobs_rss": 278798336
+      },
+      {
+        "elapsed": 5.027964300000008,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9046982656,
+        "jobs_rss": 279154688
+      },
+      {
+        "elapsed": 5.2787199000000555,
+        "cpu_system_pct": 15.5,
+        "ram_system_used": 9072095232,
+        "jobs_rss": 309420032
+      },
+      {
+        "elapsed": 5.5294145999999955,
+        "cpu_system_pct": 13.1,
+        "ram_system_used": 9090543616,
+        "jobs_rss": 333979648
+      },
+      {
+        "elapsed": 5.780282300000067,
+        "cpu_system_pct": 15.0,
+        "ram_system_used": 9120190464,
+        "jobs_rss": 359448576
+      },
+      {
+        "elapsed": 6.030653099999995,
+        "cpu_system_pct": 16.9,
+        "ram_system_used": 9124765696,
+        "jobs_rss": 363180032
+      },
+      {
+        "elapsed": 6.281115800000066,
+        "cpu_system_pct": 12.6,
+        "ram_system_used": 9123381248,
+        "jobs_rss": 363581440
+      },
+      {
+        "elapsed": 6.5315526000000546,
+        "cpu_system_pct": 14.5,
+        "ram_system_used": 9129291776,
+        "jobs_rss": 369811456
+      },
+      {
+        "elapsed": 6.782261800000015,
+        "cpu_system_pct": 14.4,
+        "ram_system_used": 9161580544,
+        "jobs_rss": 403243008
+      },
+      {
+        "elapsed": 7.033400700000016,
+        "cpu_system_pct": 14.2,
+        "ram_system_used": 9177034752,
+        "jobs_rss": 425766912
+      },
+      {
+        "elapsed": 7.283997900000031,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9176997888,
+        "jobs_rss": 426852352
+      },
+      {
+        "elapsed": 7.534318699999972,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9193734144,
+        "jobs_rss": 443326464
+      },
+      {
+        "elapsed": 7.784847799999966,
+        "cpu_system_pct": 27.7,
+        "ram_system_used": 9218347008,
+        "jobs_rss": 464801792
+      },
+      {
+        "elapsed": 8.035426799999982,
+        "cpu_system_pct": 12.6,
+        "ram_system_used": 9242562560,
+        "jobs_rss": 489492480
+      },
+      {
+        "elapsed": 8.28602090000004,
+        "cpu_system_pct": 13.7,
+        "ram_system_used": 9267167232,
+        "jobs_rss": 507113472
+      },
+      {
+        "elapsed": 8.53673260000005,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9263816704,
+        "jobs_rss": 510926848
+      },
+      {
+        "elapsed": 8.787224400000014,
+        "cpu_system_pct": 15.7,
+        "ram_system_used": 9262981120,
+        "jobs_rss": 511524864
+      },
+      {
+        "elapsed": 9.038003900000035,
+        "cpu_system_pct": 13.8,
+        "ram_system_used": 9246912512,
+        "jobs_rss": 518815744
+      },
+      {
+        "elapsed": 9.288682300000005,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9271214080,
+        "jobs_rss": 542183424
+      },
+      {
+        "elapsed": 9.539112400000022,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9140912128,
+        "jobs_rss": 409915392
+      },
+      {
+        "elapsed": 9.789637500000026,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9219665920,
+        "jobs_rss": 493932544
+      },
+      {
+        "elapsed": 10.04024579999998,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9270919168,
+        "jobs_rss": 548024320
+      },
+      {
+        "elapsed": 10.291149000000019,
+        "cpu_system_pct": 14.4,
+        "ram_system_used": 9271074816,
+        "jobs_rss": 554934272
+      },
+      {
+        "elapsed": 10.541970500000048,
+        "cpu_system_pct": 15.4,
+        "ram_system_used": 9215254528,
+        "jobs_rss": 496717824
+      },
+      {
+        "elapsed": 10.79264969999997,
+        "cpu_system_pct": 25.4,
+        "ram_system_used": 9240240128,
+        "jobs_rss": 509255680
+      },
+      {
+        "elapsed": 11.043179200000054,
+        "cpu_system_pct": 23.7,
+        "ram_system_used": 9243049984,
+        "jobs_rss": 509378560
+      },
+      {
+        "elapsed": 11.294105800000011,
+        "cpu_system_pct": 19.5,
+        "ram_system_used": 9246818304,
+        "jobs_rss": 509329408
+      },
+      {
+        "elapsed": 11.544712300000015,
+        "cpu_system_pct": 27.3,
+        "ram_system_used": 9244438528,
+        "jobs_rss": 512827392
+      },
+      {
+        "elapsed": 11.795858899999985,
+        "cpu_system_pct": 26.8,
+        "ram_system_used": 9248706560,
+        "jobs_rss": 516415488
+      },
+      {
+        "elapsed": 12.046705900000006,
+        "cpu_system_pct": 24.6,
+        "ram_system_used": 9247318016,
+        "jobs_rss": 516415488
+      },
+      {
+        "elapsed": 12.29750869999998,
+        "cpu_system_pct": 30.0,
+        "ram_system_used": 9236529152,
+        "jobs_rss": 514031616
+      },
+      {
+        "elapsed": 12.548420599999986,
+        "cpu_system_pct": 15.1,
+        "ram_system_used": 9242464256,
+        "jobs_rss": 516415488
+      },
+      {
+        "elapsed": 12.798992099999964,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9237798912,
+        "jobs_rss": 509362176
+      },
+      {
+        "elapsed": 13.049419700000044,
+        "cpu_system_pct": 14.5,
+        "ram_system_used": 9233842176,
+        "jobs_rss": 509284352
+      },
+      {
+        "elapsed": 13.300004599999966,
+        "cpu_system_pct": 13.5,
+        "ram_system_used": 9235124224,
+        "jobs_rss": 513236992
+      },
+      {
+        "elapsed": 13.550924900000041,
+        "cpu_system_pct": 16.3,
+        "ram_system_used": 9235460096,
+        "jobs_rss": 513896448
+      },
+      {
+        "elapsed": 13.801458600000046,
+        "cpu_system_pct": 16.3,
+        "ram_system_used": 9236271104,
+        "jobs_rss": 516419584
+      },
+      {
+        "elapsed": 14.052331600000002,
+        "cpu_system_pct": 15.3,
+        "ram_system_used": 9233252352,
+        "jobs_rss": 509333504
+      },
+      {
+        "elapsed": 14.30287599999997,
+        "cpu_system_pct": 15.8,
+        "ram_system_used": 9232568320,
+        "jobs_rss": 509251584
+      },
+      {
+        "elapsed": 14.553498900000022,
+        "cpu_system_pct": 19.5,
+        "ram_system_used": 9233240064,
+        "jobs_rss": 509255680
+      },
+      {
+        "elapsed": 14.804071700000009,
+        "cpu_system_pct": 32.6,
+        "ram_system_used": 9229103104,
+        "jobs_rss": 513024000
+      },
+      {
+        "elapsed": 15.054762400000072,
+        "cpu_system_pct": 15.5,
+        "ram_system_used": 9228021760,
+        "jobs_rss": 509284352
+      },
+      {
+        "elapsed": 15.305491200000006,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9227788288,
+        "jobs_rss": 509280256
+      },
+      {
+        "elapsed": 15.55622619999997,
+        "cpu_system_pct": 12.8,
+        "ram_system_used": 9231200256,
+        "jobs_rss": 514039808
+      },
+      {
+        "elapsed": 15.807094600000028,
+        "cpu_system_pct": 18.8,
+        "ram_system_used": 9230618624,
+        "jobs_rss": 516431872
+      },
+      {
+        "elapsed": 16.057542099999978,
+        "cpu_system_pct": 14.7,
+        "ram_system_used": 9228120064,
+        "jobs_rss": 509349888
+      },
+      {
+        "elapsed": 16.307977499999993,
+        "cpu_system_pct": 21.4,
+        "ram_system_used": 9232117760,
+        "jobs_rss": 509272064
+      },
+      {
+        "elapsed": 16.558659900000066,
+        "cpu_system_pct": 38.6,
+        "ram_system_used": 9241329664,
+        "jobs_rss": 514035712
+      },
+      {
+        "elapsed": 16.809420300000056,
+        "cpu_system_pct": 27.3,
+        "ram_system_used": 9244323840,
+        "jobs_rss": 514031616
+      },
+      {
+        "elapsed": 17.060294500000055,
+        "cpu_system_pct": 33.1,
+        "ram_system_used": 9262641152,
+        "jobs_rss": 509280256
+      },
+      {
+        "elapsed": 17.310829900000044,
+        "cpu_system_pct": 32.5,
+        "ram_system_used": 9283575808,
+        "jobs_rss": 509284352
+      },
+      {
+        "elapsed": 17.56113460000006,
+        "cpu_system_pct": 33.3,
+        "ram_system_used": 9255161856,
+        "jobs_rss": 516444160
+      },
+      {
+        "elapsed": 17.811646100000075,
+        "cpu_system_pct": 14.3,
+        "ram_system_used": 9251885056,
+        "jobs_rss": 509276160
+      },
+      {
+        "elapsed": 18.062580300000036,
+        "cpu_system_pct": 18.0,
+        "ram_system_used": 9252642816,
+        "jobs_rss": 509276160
+      },
+      {
+        "elapsed": 18.313429100000008,
+        "cpu_system_pct": 14.3,
+        "ram_system_used": 9248174080,
+        "jobs_rss": 509284352
+      },
+      {
+        "elapsed": 18.56394369999998,
+        "cpu_system_pct": 13.0,
+        "ram_system_used": 9244508160,
+        "jobs_rss": 514031616
+      },
+      {
+        "elapsed": 18.814497200000005,
+        "cpu_system_pct": 14.3,
+        "ram_system_used": 9243942912,
+        "jobs_rss": 516423680
+      },
+      {
+        "elapsed": 19.064887,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9239851008,
+        "jobs_rss": 509349888
+      },
+      {
+        "elapsed": 19.315391699999964,
+        "cpu_system_pct": 15.3,
+        "ram_system_used": 9239105536,
+        "jobs_rss": 509267968
+      },
+      {
+        "elapsed": 19.56582930000002,
+        "cpu_system_pct": 12.5,
+        "ram_system_used": 9237544960,
+        "jobs_rss": 514056192
+      },
+      {
+        "elapsed": 19.816526899999985,
+        "cpu_system_pct": 15.0,
+        "ram_system_used": 9237454848,
+        "jobs_rss": 516423680
+      },
+      {
+        "elapsed": 20.067287100000044,
+        "cpu_system_pct": 15.5,
+        "ram_system_used": 9238253568,
+        "jobs_rss": 516435968
+      },
+      {
+        "elapsed": 20.31785350000007,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9235734528,
+        "jobs_rss": 509300736
+      },
+      {
+        "elapsed": 20.56854910000004,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9237319680,
+        "jobs_rss": 510955520
+      },
+      {
+        "elapsed": 20.818995400000063,
+        "cpu_system_pct": 14.3,
+        "ram_system_used": 9238294528,
+        "jobs_rss": 516407296
+      },
+      {
+        "elapsed": 21.069489400000066,
+        "cpu_system_pct": 12.7,
+        "ram_system_used": 9235361792,
+        "jobs_rss": 509353984
+      },
+      {
+        "elapsed": 21.320110399999976,
+        "cpu_system_pct": 17.0,
+        "ram_system_used": 9234661376,
+        "jobs_rss": 509251584
+      },
+      {
+        "elapsed": 21.571237500000052,
+        "cpu_system_pct": 25.6,
+        "ram_system_used": 9235988480,
+        "jobs_rss": 512425984
+      },
+      {
+        "elapsed": 21.82207649999998,
+        "cpu_system_pct": 31.0,
+        "ram_system_used": 9248182272,
+        "jobs_rss": 516419584
+      },
+      {
+        "elapsed": 22.072570499999983,
+        "cpu_system_pct": 20.5,
+        "ram_system_used": 9248964608,
+        "jobs_rss": 514035712
+      },
+      {
+        "elapsed": 22.323037099999965,
+        "cpu_system_pct": 20.1,
+        "ram_system_used": 9248849920,
+        "jobs_rss": 514035712
+      },
+      {
+        "elapsed": 22.57366920000004,
+        "cpu_system_pct": 16.4,
+        "ram_system_used": 9246105600,
+        "jobs_rss": 509267968
+      },
+      {
+        "elapsed": 22.825132499999995,
+        "cpu_system_pct": 26.6,
+        "ram_system_used": 9255555072,
+        "jobs_rss": 516419584
+      },
+      {
+        "elapsed": 23.07770210000001,
+        "cpu_system_pct": 45.7,
+        "ram_system_used": 9290760192,
+        "jobs_rss": 514035712
+      },
+      {
+        "elapsed": 23.328554899999972,
+        "cpu_system_pct": 40.8,
+        "ram_system_used": 9379344384,
+        "jobs_rss": 509358080
+      },
+      {
+        "elapsed": 23.579052700000034,
+        "cpu_system_pct": 17.7,
+        "ram_system_used": 9380061184,
+        "jobs_rss": 509251584
+      },
+      {
+        "elapsed": 23.829519600000026,
+        "cpu_system_pct": 17.4,
+        "ram_system_used": 9379422208,
+        "jobs_rss": 514039808
+      },
+      {
+        "elapsed": 24.113625500000012,
+        "cpu_system_pct": 44.2,
+        "ram_system_used": 9378484224,
+        "jobs_rss": 509423616
+      },
+      {
+        "elapsed": 24.392782900000043,
+        "cpu_system_pct": 45.1,
+        "ram_system_used": 9379676160,
+        "jobs_rss": 509509632
+      },
+      {
+        "elapsed": 24.644103400000063,
+        "cpu_system_pct": 19.8,
+        "ram_system_used": 9378992128,
+        "jobs_rss": 510803968
+      },
+      {
+        "elapsed": 24.894947399999978,
+        "cpu_system_pct": 57.6,
+        "ram_system_used": 9419698176,
+        "jobs_rss": 514433024
+      },
+      {
+        "elapsed": 25.145778800000016,
+        "cpu_system_pct": 36.4,
+        "ram_system_used": 9471561728,
+        "jobs_rss": 515989504
+      },
+      {
+        "elapsed": 25.396490700000072,
+        "cpu_system_pct": 17.2,
+        "ram_system_used": 9469063168,
+        "jobs_rss": 511664128
+      },
+      {
+        "elapsed": 25.647328600000037,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9467494400,
+        "jobs_rss": 511578112
+      },
+      {
+        "elapsed": 25.914552500000013,
+        "cpu_system_pct": 48.4,
+        "ram_system_used": 9493651456,
+        "jobs_rss": 516349952
+      },
+      {
+        "elapsed": 26.219128899999987,
+        "cpu_system_pct": 30.8,
+        "ram_system_used": 9494106112,
+        "jobs_rss": 518737920
+      },
+      {
+        "elapsed": 26.47005020000006,
+        "cpu_system_pct": 19.4,
+        "ram_system_used": 9493504000,
+        "jobs_rss": 515043328
+      },
+      {
+        "elapsed": 26.720742400000063,
+        "cpu_system_pct": 15.6,
+        "ram_system_used": 9492983808,
+        "jobs_rss": 511561728
+      },
+      {
+        "elapsed": 26.971479600000066,
+        "cpu_system_pct": 21.6,
+        "ram_system_used": 9497477120,
+        "jobs_rss": 516349952
+      },
+      {
+        "elapsed": 27.222180699999967,
+        "cpu_system_pct": 15.6,
+        "ram_system_used": 9503293440,
+        "jobs_rss": 516349952
+      },
+      {
+        "elapsed": 27.472902100000056,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9502314496,
+        "jobs_rss": 515682304
+      },
+      {
+        "elapsed": 27.72357820000002,
+        "cpu_system_pct": 20.3,
+        "ram_system_used": 9502777344,
+        "jobs_rss": 518799360
+      },
+      {
+        "elapsed": 27.974070600000005,
+        "cpu_system_pct": 18.1,
+        "ram_system_used": 9500061696,
+        "jobs_rss": 511733760
+      },
+      {
+        "elapsed": 28.224573899999996,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9498542080,
+        "jobs_rss": 511655936
+      },
+      {
+        "elapsed": 28.475463999999988,
+        "cpu_system_pct": 13.2,
+        "ram_system_used": 9500450816,
+        "jobs_rss": 518840320
+      },
+      {
+        "elapsed": 28.72647410000002,
+        "cpu_system_pct": 17.1,
+        "ram_system_used": 9497305088,
+        "jobs_rss": 511766528
+      },
+      {
+        "elapsed": 28.977010800000016,
+        "cpu_system_pct": 12.6,
+        "ram_system_used": 9496489984,
+        "jobs_rss": 513327104
+      },
+      {
+        "elapsed": 29.227482500000065,
+        "cpu_system_pct": 13.0,
+        "ram_system_used": 9495248896,
+        "jobs_rss": 515690496
+      },
+      {
+        "elapsed": 29.47830650000003,
+        "cpu_system_pct": 13.7,
+        "ram_system_used": 9509396480,
+        "jobs_rss": 529481728
+      },
+      {
+        "elapsed": 29.729227700000024,
+        "cpu_system_pct": 15.7,
+        "ram_system_used": 9505374208,
+        "jobs_rss": 535834624
+      },
+      {
+        "elapsed": 29.979959399999984,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9496154112,
+        "jobs_rss": 523653120
+      },
+      {
+        "elapsed": 30.230508699999973,
+        "cpu_system_pct": 13.0,
+        "ram_system_used": 9508745216,
+        "jobs_rss": 537407488
+      },
+      {
+        "elapsed": 30.481009299999982,
+        "cpu_system_pct": 11.9,
+        "ram_system_used": 9504473088,
+        "jobs_rss": 533798912
+      },
+      {
+        "elapsed": 30.73140269999999,
+        "cpu_system_pct": 14.1,
+        "ram_system_used": 9504468992,
+        "jobs_rss": 534261760
+      },
+      {
+        "elapsed": 30.981986699999993,
+        "cpu_system_pct": 14.5,
+        "ram_system_used": 9243312128,
+        "jobs_rss": 270999552
+      },
+      {
+        "elapsed": 31.232719299999985,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 8979607552,
+        "jobs_rss": 0
+      },
+      {
+        "elapsed": 31.252511400000003,
+        "cpu_system_pct": 12.5,
+        "ram_system_used": 8980054016,
+        "jobs_rss": 2039808
+      },
+      {
+        "elapsed": 31.502931800000056,
+        "cpu_system_pct": 15.7,
+        "ram_system_used": 8987185152,
+        "jobs_rss": 24162304
+      },
+      {
+        "elapsed": 31.75366489999999,
+        "cpu_system_pct": 17.3,
+        "ram_system_used": 9016475648,
+        "jobs_rss": 43393024
+      },
+      {
+        "elapsed": 32.00426560000005,
+        "cpu_system_pct": 13.2,
+        "ram_system_used": 8935292928,
+        "jobs_rss": 57950208
+      },
+      {
+        "elapsed": 32.25465540000005,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 8953761792,
+        "jobs_rss": 70520832
+      },
+      {
+        "elapsed": 32.50540220000005,
+        "cpu_system_pct": 21.1,
+        "ram_system_used": 8970248192,
+        "jobs_rss": 84025344
+      },
+      {
+        "elapsed": 32.75594550000005,
+        "cpu_system_pct": 17.8,
+        "ram_system_used": 8961843200,
+        "jobs_rss": 93040640
+      },
+      {
+        "elapsed": 33.00673460000007,
+        "cpu_system_pct": 16.9,
+        "ram_system_used": 8982290432,
+        "jobs_rss": 110891008
+      },
+      {
+        "elapsed": 33.257358299999964,
+        "cpu_system_pct": 14.2,
+        "ram_system_used": 8983150592,
+        "jobs_rss": 123187200
+      },
+      {
+        "elapsed": 33.50790500000005,
+        "cpu_system_pct": 15.9,
+        "ram_system_used": 8993923072,
+        "jobs_rss": 134623232
+      },
+      {
+        "elapsed": 33.75860769999997,
+        "cpu_system_pct": 15.3,
+        "ram_system_used": 9013596160,
+        "jobs_rss": 149606400
+      },
+      {
+        "elapsed": 34.00904460000004,
+        "cpu_system_pct": 11.6,
+        "ram_system_used": 9013432320,
+        "jobs_rss": 160706560
+      },
+      {
+        "elapsed": 34.259659599999964,
+        "cpu_system_pct": 9.2,
+        "ram_system_used": 9012436992,
+        "jobs_rss": 174002176
+      },
+      {
+        "elapsed": 34.51016019999997,
+        "cpu_system_pct": 13.1,
+        "ram_system_used": 9024712704,
+        "jobs_rss": 183869440
+      },
+      {
+        "elapsed": 34.76082300000007,
+        "cpu_system_pct": 11.1,
+        "ram_system_used": 9034383360,
+        "jobs_rss": 192692224
+      },
+      {
+        "elapsed": 35.011273500000016,
+        "cpu_system_pct": 20.9,
+        "ram_system_used": 9048653824,
+        "jobs_rss": 208375808
+      },
+      {
+        "elapsed": 35.261858000000075,
+        "cpu_system_pct": 11.5,
+        "ram_system_used": 9081188352,
+        "jobs_rss": 235806720
+      },
+      {
+        "elapsed": 35.512397899999996,
+        "cpu_system_pct": 16.4,
+        "ram_system_used": 9102475264,
+        "jobs_rss": 269692928
+      },
+      {
+        "elapsed": 35.76301650000005,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9119141888,
+        "jobs_rss": 288444416
+      },
+      {
+        "elapsed": 36.013670700000034,
+        "cpu_system_pct": 12.5,
+        "ram_system_used": 9118265344,
+        "jobs_rss": 288743424
+      },
+      {
+        "elapsed": 36.264611400000035,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9111785472,
+        "jobs_rss": 288997376
+      },
+      {
+        "elapsed": 36.51542089999998,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9102721024,
+        "jobs_rss": 305283072
+      },
+      {
+        "elapsed": 36.76622110000005,
+        "cpu_system_pct": 14.2,
+        "ram_system_used": 9093804032,
+        "jobs_rss": 331067392
+      },
+      {
+        "elapsed": 37.01699050000002,
+        "cpu_system_pct": 13.2,
+        "ram_system_used": 9119625216,
+        "jobs_rss": 356204544
+      },
+      {
+        "elapsed": 37.267738699999995,
+        "cpu_system_pct": 12.7,
+        "ram_system_used": 9145585664,
+        "jobs_rss": 384819200
+      },
+      {
+        "elapsed": 37.51806810000005,
+        "cpu_system_pct": 13.4,
+        "ram_system_used": 9168220160,
+        "jobs_rss": 410398720
+      },
+      {
+        "elapsed": 37.76877509999997,
+        "cpu_system_pct": 14.3,
+        "ram_system_used": 9186291712,
+        "jobs_rss": 421752832
+      },
+      {
+        "elapsed": 38.01918060000003,
+        "cpu_system_pct": 18.8,
+        "ram_system_used": 9190084608,
+        "jobs_rss": 424841216
+      },
+      {
+        "elapsed": 38.26991410000005,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9189527552,
+        "jobs_rss": 425099264
+      },
+      {
+        "elapsed": 38.52025309999999,
+        "cpu_system_pct": 13.5,
+        "ram_system_used": 9191911424,
+        "jobs_rss": 426065920
+      },
+      {
+        "elapsed": 38.77109440000004,
+        "cpu_system_pct": 12.3,
+        "ram_system_used": 9204695040,
+        "jobs_rss": 442986496
+      },
+      {
+        "elapsed": 39.02156750000006,
+        "cpu_system_pct": 14.3,
+        "ram_system_used": 9248931840,
+        "jobs_rss": 489959424
+      },
+      {
+        "elapsed": 39.27220310000007,
+        "cpu_system_pct": 13.1,
+        "ram_system_used": 9281126400,
+        "jobs_rss": 515592192
+      },
+      {
+        "elapsed": 39.52270599999997,
+        "cpu_system_pct": 13.8,
+        "ram_system_used": 9274834944,
+        "jobs_rss": 515104768
+      },
+      {
+        "elapsed": 39.77328580000005,
+        "cpu_system_pct": 15.7,
+        "ram_system_used": 9278668800,
+        "jobs_rss": 515317760
+      },
+      {
+        "elapsed": 40.02377039999999,
+        "cpu_system_pct": 14.7,
+        "ram_system_used": 9276338176,
+        "jobs_rss": 515620864
+      },
+      {
+        "elapsed": 40.27432680000004,
+        "cpu_system_pct": 12.3,
+        "ram_system_used": 9309925376,
+        "jobs_rss": 549044224
+      },
+      {
+        "elapsed": 40.525058400000034,
+        "cpu_system_pct": 15.7,
+        "ram_system_used": 9333542912,
+        "jobs_rss": 573644800
+      },
+      {
+        "elapsed": 40.775800000000004,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9363480576,
+        "jobs_rss": 601051136
+      },
+      {
+        "elapsed": 41.026550900000075,
+        "cpu_system_pct": 12.0,
+        "ram_system_used": 9401610240,
+        "jobs_rss": 630861824
+      },
+      {
+        "elapsed": 41.27713630000005,
+        "cpu_system_pct": 13.5,
+        "ram_system_used": 9412677632,
+        "jobs_rss": 644009984
+      },
+      {
+        "elapsed": 41.52788650000002,
+        "cpu_system_pct": 18.6,
+        "ram_system_used": 9437716480,
+        "jobs_rss": 649609216
+      },
+      {
+        "elapsed": 41.778526599999964,
+        "cpu_system_pct": 14.6,
+        "ram_system_used": 9436884992,
+        "jobs_rss": 649871360
+      },
+      {
+        "elapsed": 42.02909269999998,
+        "cpu_system_pct": 18.0,
+        "ram_system_used": 9436921856,
+        "jobs_rss": 650620928
+      },
+      {
+        "elapsed": 42.280107799999996,
+        "cpu_system_pct": 26.8,
+        "ram_system_used": 9435926528,
+        "jobs_rss": 653643776
+      },
+      {
+        "elapsed": 42.53048810000007,
+        "cpu_system_pct": 17.8,
+        "ram_system_used": 9497993216,
+        "jobs_rss": 717398016
+      },
+      {
+        "elapsed": 42.781264700000065,
+        "cpu_system_pct": 16.4,
+        "ram_system_used": 9280925696,
+        "jobs_rss": 490868736
+      },
+      {
+        "elapsed": 43.0321447,
+        "cpu_system_pct": 6.2,
+        "ram_system_used": 9278922752,
+        "jobs_rss": 491241472
+      },
+      {
+        "elapsed": 43.28260160000002,
+        "cpu_system_pct": 11.7,
+        "ram_system_used": 9396543488,
+        "jobs_rss": 614735872
+      },
+      {
+        "elapsed": 43.53306229999998,
+        "cpu_system_pct": 12.7,
+        "ram_system_used": 9444016128,
+        "jobs_rss": 667475968
+      },
+      {
+        "elapsed": 43.783803900000066,
+        "cpu_system_pct": 16.2,
+        "ram_system_used": 9506140160,
+        "jobs_rss": 714608640
+      },
+      {
+        "elapsed": 44.03459900000007,
+        "cpu_system_pct": 17.7,
+        "ram_system_used": 9446486016,
+        "jobs_rss": 652468224
+      },
+      {
+        "elapsed": 44.28508350000004,
+        "cpu_system_pct": 14.1,
+        "ram_system_used": 9504866304,
+        "jobs_rss": 712806400
+      },
+      {
+        "elapsed": 44.53559430000007,
+        "cpu_system_pct": 15.0,
+        "ram_system_used": 9536565248,
+        "jobs_rss": 749412352
+      },
+      {
+        "elapsed": 44.786127599999986,
+        "cpu_system_pct": 17.7,
+        "ram_system_used": 9534033920,
+        "jobs_rss": 750694400
+      },
+      {
+        "elapsed": 45.03654930000005,
+        "cpu_system_pct": 12.5,
+        "ram_system_used": 9533575168,
+        "jobs_rss": 750706688
+      },
+      {
+        "elapsed": 45.28721010000004,
+        "cpu_system_pct": 12.7,
+        "ram_system_used": 9445605376,
+        "jobs_rss": 660066304
+      },
+      {
+        "elapsed": 45.538189399999965,
+        "cpu_system_pct": 12.2,
+        "ram_system_used": 9449754624,
+        "jobs_rss": 665669632
+      },
+      {
+        "elapsed": 45.78898370000002,
+        "cpu_system_pct": 18.9,
+        "ram_system_used": 9455349760,
+        "jobs_rss": 676655104
+      },
+      {
+        "elapsed": 46.039809200000036,
+        "cpu_system_pct": 13.6,
+        "ram_system_used": 9473609728,
+        "jobs_rss": 683302912
+      },
+      {
+        "elapsed": 46.29070630000001,
+        "cpu_system_pct": 12.8,
+        "ram_system_used": 9477672960,
+        "jobs_rss": 688156672
+      },
+      {
+        "elapsed": 46.54126859999997,
+        "cpu_system_pct": 11.8,
+        "ram_system_used": 9477464064,
+        "jobs_rss": 694915072
+      },
+      {
+        "elapsed": 46.792171499999995,
+        "cpu_system_pct": 26.6,
+        "ram_system_used": 9482792960,
+        "jobs_rss": 683331584
+      },
+      {
+        "elapsed": 47.04274440000006,
+        "cpu_system_pct": 13.5,
+        "ram_system_used": 9488252928,
+        "jobs_rss": 691048448
+      },
+      {
+        "elapsed": 47.29375930000003,
+        "cpu_system_pct": 13.3,
+        "ram_system_used": 9485885440,
+        "jobs_rss": 694890496
+      },
+      {
+        "elapsed": 47.5445886,
+        "cpu_system_pct": 12.5,
+        "ram_system_used": 9480790016,
+        "jobs_rss": 683524096
+      },
+      {
+        "elapsed": 47.795055700000034,
+        "cpu_system_pct": 20.9,
+        "ram_system_used": 9479225344,
+        "jobs_rss": 683307008
+      },
+      {
+        "elapsed": 48.045714400000065,
+        "cpu_system_pct": 12.7,
+        "ram_system_used": 9480269824,
+        "jobs_rss": 683311104
+      },
+      {
+        "elapsed": 48.29615780000006,
+        "cpu_system_pct": 15.0,
+        "ram_system_used": 9485967360,
+        "jobs_rss": 691048448
+      },
+      {
+        "elapsed": 48.54674290000003,
+        "cpu_system_pct": 15.4,
+        "ram_system_used": 9484206080,
+        "jobs_rss": 694910976
+      },
+      {
+        "elapsed": 48.7975467,
+        "cpu_system_pct": 20.0,
+        "ram_system_used": 9478688768,
+        "jobs_rss": 683528192
+      },
+      {
+        "elapsed": 49.04828770000006,
+        "cpu_system_pct": 14.3,
+        "ram_system_used": 9477701632,
+        "jobs_rss": 683253760
+      },
+      {
+        "elapsed": 49.29914770000005,
+        "cpu_system_pct": 12.6,
+        "ram_system_used": 9483350016,
+        "jobs_rss": 691052544
+      },
+      {
+        "elapsed": 49.549930399999994,
+        "cpu_system_pct": 12.4,
+        "ram_system_used": 9483845632,
+        "jobs_rss": 694894592
+      },
+      {
+        "elapsed": 49.800584500000014,
+        "cpu_system_pct": 14.6,
+        "ram_system_used": 9474224128,
+        "jobs_rss": 683331584
+      },
+      {
+        "elapsed": 50.0510041,
+        "cpu_system_pct": 12.7,
+        "ram_system_used": 9474785280,
+        "jobs_rss": 684433408
+      },
+      {
+        "elapsed": 50.30147380000005,
+        "cpu_system_pct": 18.3,
+        "ram_system_used": 9479106560,
+        "jobs_rss": 691044352
+      },
+      {
+        "elapsed": 50.552024200000005,
+        "cpu_system_pct": 28.7,
+        "ram_system_used": 9478373376,
+        "jobs_rss": 691052544
+      },
+      {
+        "elapsed": 50.802637600000025,
+        "cpu_system_pct": 17.2,
+        "ram_system_used": 9478164480,
+        "jobs_rss": 691048448
+      },
+      {
+        "elapsed": 51.05336590000002,
+        "cpu_system_pct": 23.6,
+        "ram_system_used": 9478402048,
+        "jobs_rss": 691052544
+      },
+      {
+        "elapsed": 51.30415030000006,
+        "cpu_system_pct": 17.3,
+        "ram_system_used": 9474719744,
+        "jobs_rss": 687755264
+      },
+      {
+        "elapsed": 51.55478149999999,
+        "cpu_system_pct": 39.0,
+        "ram_system_used": 9482338304,
+        "jobs_rss": 691052544
+      },
+      {
+        "elapsed": 51.80560860000003,
+        "cpu_system_pct": 20.5,
+        "ram_system_used": 9485631488,
+        "jobs_rss": 691048448
+      },
+      {
+        "elapsed": 52.0563406,
+        "cpu_system_pct": 50.7,
+        "ram_system_used": 9502744576,
+        "jobs_rss": 683298816
+      },
+      {
+        "elapsed": 52.30713950000006,
+        "cpu_system_pct": 20.2,
+        "ram_system_used": 9503633408,
+        "jobs_rss": 683552768
+      },
+      {
+        "elapsed": 52.55755799999997,
+        "cpu_system_pct": 18.0,
+        "ram_system_used": 9501290496,
+        "jobs_rss": 683233280
+      },
+      {
+        "elapsed": 52.80826730000001,
+        "cpu_system_pct": 29.3,
+        "ram_system_used": 9530580992,
+        "jobs_rss": 683384832
+      },
+      {
+        "elapsed": 53.06743770000003,
+        "cpu_system_pct": 63.8,
+        "ram_system_used": 9552351232,
+        "jobs_rss": 694898688
+      },
+      {
+        "elapsed": 53.32171160000007,
+        "cpu_system_pct": 31.3,
+        "ram_system_used": 9550462976,
+        "jobs_rss": 694923264
+      },
+      {
+        "elapsed": 53.57262349999996,
+        "cpu_system_pct": 43.8,
+        "ram_system_used": 9551073280,
+        "jobs_rss": 691032064
+      },
+      {
+        "elapsed": 53.82317550000005,
+        "cpu_system_pct": 29.1,
+        "ram_system_used": 9551003648,
+        "jobs_rss": 691056640
+      },
+      {
+        "elapsed": 54.07376469999997,
+        "cpu_system_pct": 24.0,
+        "ram_system_used": 9551241216,
+        "jobs_rss": 691032064
+      },
+      {
+        "elapsed": 54.32425169999999,
+        "cpu_system_pct": 16.2,
+        "ram_system_used": 9550712832,
+        "jobs_rss": 694923264
+      },
+      {
+        "elapsed": 54.57507620000001,
+        "cpu_system_pct": 22.6,
+        "ram_system_used": 9545719808,
+        "jobs_rss": 683298816
+      },
+      {
+        "elapsed": 54.82562370000005,
+        "cpu_system_pct": 17.8,
+        "ram_system_used": 9545031680,
+        "jobs_rss": 683384832
+      },
+      {
+        "elapsed": 55.07601239999997,
+        "cpu_system_pct": 12.5,
+        "ram_system_used": 9549967360,
+        "jobs_rss": 688877568
+      },
+      {
+        "elapsed": 55.32674199999997,
+        "cpu_system_pct": 18.1,
+        "ram_system_used": 9550807040,
+        "jobs_rss": 691048448
+      },
+      {
+        "elapsed": 55.57730379999998,
+        "cpu_system_pct": 13.2,
+        "ram_system_used": 9549729792,
+        "jobs_rss": 694931456
+      },
+      {
+        "elapsed": 55.82787240000005,
+        "cpu_system_pct": 18.8,
+        "ram_system_used": 9534742528,
+        "jobs_rss": 683515904
+      },
+      {
+        "elapsed": 56.0783275,
+        "cpu_system_pct": 23.6,
+        "ram_system_used": 9534418944,
+        "jobs_rss": 683462656
+      },
+      {
+        "elapsed": 56.32883430000004,
+        "cpu_system_pct": 12.3,
+        "ram_system_used": 9533997056,
+        "jobs_rss": 683245568
+      },
+      {
+        "elapsed": 56.579345200000034,
+        "cpu_system_pct": 17.3,
+        "ram_system_used": 9538211840,
+        "jobs_rss": 690839552
+      },
+      {
+        "elapsed": 56.834609200000045,
+        "cpu_system_pct": 44.7,
+        "ram_system_used": 9581158400,
+        "jobs_rss": 683372544
+      },
+      {
+        "elapsed": 57.104076400000054,
+        "cpu_system_pct": 79.9,
+        "ram_system_used": 9639743488,
+        "jobs_rss": 687345664
+      },
+      {
+        "elapsed": 57.35472379999999,
+        "cpu_system_pct": 66.2,
+        "ram_system_used": 9693106176,
+        "jobs_rss": 687194112
+      },
+      {
+        "elapsed": 57.60559950000004,
+        "cpu_system_pct": 62.8,
+        "ram_system_used": 9761263616,
+        "jobs_rss": 683376640
+      },
+      {
+        "elapsed": 57.856340000000046,
+        "cpu_system_pct": 49.6,
+        "ram_system_used": 9747279872,
+        "jobs_rss": 694923264
+      },
+      {
+        "elapsed": 58.106871700000056,
+        "cpu_system_pct": 39.2,
+        "ram_system_used": 9777782784,
+        "jobs_rss": 691052544
+      },
+      {
+        "elapsed": 58.35787419999997,
+        "cpu_system_pct": 48.8,
+        "ram_system_used": 9821011968,
+        "jobs_rss": 683335680
+      },
+      {
+        "elapsed": 58.60881619999998,
+        "cpu_system_pct": 58.1,
+        "ram_system_used": 9818537984,
+        "jobs_rss": 683446272
+      },
+      {
+        "elapsed": 58.86056480000002,
+        "cpu_system_pct": 51.1,
+        "ram_system_used": 9759080448,
+        "jobs_rss": 691036160
+      },
+      {
+        "elapsed": 59.111958500000014,
+        "cpu_system_pct": 79.2,
+        "ram_system_used": 9805303808,
+        "jobs_rss": 694923264
+      },
+      {
+        "elapsed": 59.36368519999996,
+        "cpu_system_pct": 82.2,
+        "ram_system_used": 9854898176,
+        "jobs_rss": 694927360
+      },
+      {
+        "elapsed": 59.61551140000006,
+        "cpu_system_pct": 50.8,
+        "ram_system_used": 9872723968,
+        "jobs_rss": 691036160
+      },
+      {
+        "elapsed": 59.86613280000006,
+        "cpu_system_pct": 34.9,
+        "ram_system_used": 9852452864,
+        "jobs_rss": 683257856
+      },
+      {
+        "elapsed": 60.11668159999999,
+        "cpu_system_pct": 62.4,
+        "ram_system_used": 9890721792,
+        "jobs_rss": 691052544
+      },
+      {
+        "elapsed": 60.3675442,
+        "cpu_system_pct": 45.4,
+        "ram_system_used": 9890152448,
+        "jobs_rss": 683270144
+      },
+      {
+        "elapsed": 60.61824079999997,
+        "cpu_system_pct": 22.9,
+        "ram_system_used": 9896153088,
+        "jobs_rss": 683229184
+      },
+      {
+        "elapsed": 60.86938520000001,
+        "cpu_system_pct": 51.9,
+        "ram_system_used": 9919320064,
+        "jobs_rss": 694902784
+      },
+      {
+        "elapsed": 61.120632500000056,
+        "cpu_system_pct": 47.3,
+        "ram_system_used": 9910898688,
+        "jobs_rss": 683253760
+      },
+      {
+        "elapsed": 61.371075200000064,
+        "cpu_system_pct": 45.8,
+        "ram_system_used": 9918873600,
+        "jobs_rss": 694939648
+      },
+      {
+        "elapsed": 61.621898399999964,
+        "cpu_system_pct": 29.5,
+        "ram_system_used": 9918058496,
+        "jobs_rss": 694935552
+      },
+      {
+        "elapsed": 61.87298450000003,
+        "cpu_system_pct": 26.4,
+        "ram_system_used": 9918844928,
+        "jobs_rss": 694919168
+      },
+      {
+        "elapsed": 62.12358740000002,
+        "cpu_system_pct": 24.8,
+        "ram_system_used": 9917956096,
+        "jobs_rss": 694923264
+      },
+      {
+        "elapsed": 62.37404140000001,
+        "cpu_system_pct": 16.5,
+        "ram_system_used": 9912639488,
+        "jobs_rss": 683364352
+      },
+      {
+        "elapsed": 62.62443589999998,
+        "cpu_system_pct": 22.1,
+        "ram_system_used": 9912590336,
+        "jobs_rss": 683335680
+      },
+      {
+        "elapsed": 62.87508120000007,
+        "cpu_system_pct": 15.5,
+        "ram_system_used": 9910517760,
+        "jobs_rss": 683302912
+      },
+      {
+        "elapsed": 63.12544430000003,
+        "cpu_system_pct": 16.4,
+        "ram_system_used": 9909604352,
+        "jobs_rss": 691060736
+      },
+      {
+        "elapsed": 63.37597410000001,
+        "cpu_system_pct": 14.7,
+        "ram_system_used": 9909547008,
+        "jobs_rss": 691036160
+      },
+      {
+        "elapsed": 63.626535800000056,
+        "cpu_system_pct": 30.4,
+        "ram_system_used": 9935249408,
+        "jobs_rss": 691060736
+      },
+      {
+        "elapsed": 63.87725420000004,
+        "cpu_system_pct": 14.2,
+        "ram_system_used": 9934716928,
+        "jobs_rss": 694902784
+      },
+      {
+        "elapsed": 64.1276097,
+        "cpu_system_pct": 22.7,
+        "ram_system_used": 9909202944,
+        "jobs_rss": 694968320
+      },
+      {
+        "elapsed": 64.3783588,
+        "cpu_system_pct": 26.2,
+        "ram_system_used": 9909280768,
+        "jobs_rss": 694960128
+      },
+      {
+        "elapsed": 64.62879970000006,
+        "cpu_system_pct": 30.3,
+        "ram_system_used": 9909755904,
+        "jobs_rss": 694968320
+      },
+      {
+        "elapsed": 64.87942010000006,
+        "cpu_system_pct": 26.4,
+        "ram_system_used": 9905344512,
+        "jobs_rss": 683343872
+      },
+      {
+        "elapsed": 65.12978370000008,
+        "cpu_system_pct": 18.0,
+        "ram_system_used": 9903710208,
+        "jobs_rss": 683417600
+      },
+      {
+        "elapsed": 65.38056449999999,
+        "cpu_system_pct": 20.6,
+        "ram_system_used": 9901379584,
+        "jobs_rss": 683278336
+      },
+      {
+        "elapsed": 65.63112569999998,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9905762304,
+        "jobs_rss": 691093504
+      },
+      {
+        "elapsed": 65.88204940000003,
+        "cpu_system_pct": 16.4,
+        "ram_system_used": 9905483776,
+        "jobs_rss": 694964224
+      },
+      {
+        "elapsed": 66.13267600000006,
+        "cpu_system_pct": 29.0,
+        "ram_system_used": 9902645248,
+        "jobs_rss": 694980608
+      },
+      {
+        "elapsed": 66.38307900000007,
+        "cpu_system_pct": 13.0,
+        "ram_system_used": 9896497152,
+        "jobs_rss": 683405312
+      },
+      {
+        "elapsed": 66.63411280000003,
+        "cpu_system_pct": 13.6,
+        "ram_system_used": 9902067712,
+        "jobs_rss": 691077120
+      },
+      {
+        "elapsed": 66.88455420000003,
+        "cpu_system_pct": 25.8,
+        "ram_system_used": 9897775104,
+        "jobs_rss": 691101696
+      },
+      {
+        "elapsed": 67.13517720000004,
+        "cpu_system_pct": 31.2,
+        "ram_system_used": 9861480448,
+        "jobs_rss": 691093504
+      },
+      {
+        "elapsed": 67.38635999999997,
+        "cpu_system_pct": 18.2,
+        "ram_system_used": 9845768192,
+        "jobs_rss": 694968320
+      },
+      {
+        "elapsed": 67.63711239999998,
+        "cpu_system_pct": 17.5,
+        "ram_system_used": 9825103872,
+        "jobs_rss": 683524096
+      },
+      {
+        "elapsed": 67.88778950000005,
+        "cpu_system_pct": 33.6,
+        "ram_system_used": 9794228224,
+        "jobs_rss": 683364352
+      },
+      {
+        "elapsed": 68.13843900000006,
+        "cpu_system_pct": 18.8,
+        "ram_system_used": 9785913344,
+        "jobs_rss": 683319296
+      },
+      {
+        "elapsed": 68.38948640000001,
+        "cpu_system_pct": 12.2,
+        "ram_system_used": 9789448192,
+        "jobs_rss": 691093504
+      },
+      {
+        "elapsed": 68.63993990000006,
+        "cpu_system_pct": 14.2,
+        "ram_system_used": 9786736640,
+        "jobs_rss": 694976512
+      },
+      {
+        "elapsed": 68.8905949,
+        "cpu_system_pct": 18.0,
+        "ram_system_used": 9780998144,
+        "jobs_rss": 683405312
+      },
+      {
+        "elapsed": 69.14096460000007,
+        "cpu_system_pct": 16.3,
+        "ram_system_used": 9787043840,
+        "jobs_rss": 691101696
+      },
+      {
+        "elapsed": 69.39167320000001,
+        "cpu_system_pct": 15.3,
+        "ram_system_used": 9785995264,
+        "jobs_rss": 694943744
+      },
+      {
+        "elapsed": 69.64234390000001,
+        "cpu_system_pct": 13.8,
+        "ram_system_used": 9780776960,
+        "jobs_rss": 683270144
+      },
+      {
+        "elapsed": 69.89285970000003,
+        "cpu_system_pct": 24.4,
+        "ram_system_used": 9784614912,
+        "jobs_rss": 683364352
+      },
+      {
+        "elapsed": 70.14368560000003,
+        "cpu_system_pct": 17.2,
+        "ram_system_used": 9791971328,
+        "jobs_rss": 691113984
+      },
+      {
+        "elapsed": 70.39415140000006,
+        "cpu_system_pct": 14.8,
+        "ram_system_used": 9787138048,
+        "jobs_rss": 687595520
+      },
+      {
+        "elapsed": 70.64502830000004,
+        "cpu_system_pct": 21.9,
+        "ram_system_used": 9785729024,
+        "jobs_rss": 683393024
+      },
+      {
+        "elapsed": 70.89565879999998,
+        "cpu_system_pct": 16.1,
+        "ram_system_used": 9789788160,
+        "jobs_rss": 691101696
+      },
+      {
+        "elapsed": 71.14617190000001,
+        "cpu_system_pct": 23.5,
+        "ram_system_used": 9787305984,
+        "jobs_rss": 691093504
+      },
+      {
+        "elapsed": 71.39654470000005,
+        "cpu_system_pct": 22.8,
+        "ram_system_used": 9787072512,
+        "jobs_rss": 694968320
+      },
+      {
+        "elapsed": 71.64739559999998,
+        "cpu_system_pct": 16.3,
+        "ram_system_used": 9777258496,
+        "jobs_rss": 683360256
+      },
+      {
+        "elapsed": 71.8979822,
+        "cpu_system_pct": 17.8,
+        "ram_system_used": 9776918528,
+        "jobs_rss": 683397120
+      },
+      {
+        "elapsed": 72.14876100000004,
+        "cpu_system_pct": 21.3,
+        "ram_system_used": 9771995136,
+        "jobs_rss": 683307008
+      },
+      {
+        "elapsed": 72.39937280000004,
+        "cpu_system_pct": 17.5,
+        "ram_system_used": 9767178240,
+        "jobs_rss": 686514176
+      },
+      {
+        "elapsed": 72.65042740000001,
+        "cpu_system_pct": 16.2,
+        "ram_system_used": 9765236736,
+        "jobs_rss": 683749376
+      },
+      {
+        "elapsed": 72.90108700000008,
+        "cpu_system_pct": 19.4,
+        "ram_system_used": 9766428672,
+        "jobs_rss": 685785088
+      },
+      {
+        "elapsed": 73.15184160000001,
+        "cpu_system_pct": 20.0,
+        "ram_system_used": 9767542784,
+        "jobs_rss": 685985792
+      },
+      {
+        "elapsed": 73.4025924,
+        "cpu_system_pct": 22.7,
+        "ram_system_used": 9772765184,
+        "jobs_rss": 693694464
+      },
+      {
+        "elapsed": 73.65344470000002,
+        "cpu_system_pct": 17.1,
+        "ram_system_used": 9769439232,
+        "jobs_rss": 696025088
+      },
+      {
+        "elapsed": 73.90397670000004,
+        "cpu_system_pct": 45.5,
+        "ram_system_used": 9851072512,
+        "jobs_rss": 686026752
+      },
+      {
+        "elapsed": 74.1545903,
+        "cpu_system_pct": 25.8,
+        "ram_system_used": 9848680448,
+        "jobs_rss": 686051328
+      },
+      {
+        "elapsed": 74.40507960000002,
+        "cpu_system_pct": 25.2,
+        "ram_system_used": 9852489728,
+        "jobs_rss": 689348608
+      },
+      {
+        "elapsed": 74.67724240000007,
+        "cpu_system_pct": 48.7,
+        "ram_system_used": 9850339328,
+        "jobs_rss": 686194688
+      },
+      {
+        "elapsed": 74.96984150000003,
+        "cpu_system_pct": 27.3,
+        "ram_system_used": 9860947968,
+        "jobs_rss": 690229248
+      },
+      {
+        "elapsed": 75.22045839999998,
+        "cpu_system_pct": 15.6,
+        "ram_system_used": 9863442432,
+        "jobs_rss": 697716736
+      },
+      {
+        "elapsed": 75.47092880000002,
+        "cpu_system_pct": 20.6,
+        "ram_system_used": 9864835072,
+        "jobs_rss": 697692160
+      },
+      {
+        "elapsed": 75.72153790000004,
+        "cpu_system_pct": 24.6,
+        "ram_system_used": 9857736704,
+        "jobs_rss": 686350336
+      },
+      {
+        "elapsed": 75.97190890000002,
+        "cpu_system_pct": 13.2,
+        "ram_system_used": 9854459904,
+        "jobs_rss": 686051328
+      },
+      {
+        "elapsed": 76.22251840000001,
+        "cpu_system_pct": 21.9,
+        "ram_system_used": 9852596224,
+        "jobs_rss": 686194688
+      },
+      {
+        "elapsed": 76.4731471,
+        "cpu_system_pct": 17.2,
+        "ram_system_used": 9857204224,
+        "jobs_rss": 693923840
+      },
+      {
+        "elapsed": 76.72366729999999,
+        "cpu_system_pct": 17.7,
+        "ram_system_used": 9858600960,
+        "jobs_rss": 693907456
+      },
+      {
+        "elapsed": 76.97444580000001,
+        "cpu_system_pct": 20.2,
+        "ram_system_used": 9859739648,
+        "jobs_rss": 697790464
+      },
+      {
+        "elapsed": 77.22507440000004,
+        "cpu_system_pct": 16.5,
+        "ram_system_used": 9856770048,
+        "jobs_rss": 686407680
+      },
+      {
+        "elapsed": 77.47592180000004,
+        "cpu_system_pct": 13.7,
+        "ram_system_used": 9857712128,
+        "jobs_rss": 686125056
+      },
+      {
+        "elapsed": 77.72624129999997,
+        "cpu_system_pct": 22.4,
+        "ram_system_used": 9860120576,
+        "jobs_rss": 686157824
+      },
+      {
+        "elapsed": 77.97703980000006,
+        "cpu_system_pct": 32.8,
+        "ram_system_used": 9878020096,
+        "jobs_rss": 686141440
+      },
+      {
+        "elapsed": 78.22763380000004,
+        "cpu_system_pct": 20.9,
+        "ram_system_used": 9882116096,
+        "jobs_rss": 686174208
+      },
+      {
+        "elapsed": 78.47817210000005,
+        "cpu_system_pct": 20.6,
+        "ram_system_used": 9888169984,
+        "jobs_rss": 693915648
+      },
+      {
+        "elapsed": 78.7290802,
+        "cpu_system_pct": 19.0,
+        "ram_system_used": 9892556800,
+        "jobs_rss": 693891072
+      },
+      {
+        "elapsed": 78.97943329999998,
+        "cpu_system_pct": 32.3,
+        "ram_system_used": 9893130240,
+        "jobs_rss": 689807360
+      },
+      {
+        "elapsed": 79.23025259999997,
+        "cpu_system_pct": 13.4,
+        "ram_system_used": 9895342080,
+        "jobs_rss": 693907456
+      },
+      {
+        "elapsed": 79.48111080000001,
+        "cpu_system_pct": 17.8,
+        "ram_system_used": 9878106112,
+        "jobs_rss": 697782272
+      },
+      {
+        "elapsed": 79.73189639999998,
+        "cpu_system_pct": 24.0,
+        "ram_system_used": 9880809472,
+        "jobs_rss": 697757696
+      },
+      {
+        "elapsed": 79.98253840000007,
+        "cpu_system_pct": 16.5,
+        "ram_system_used": 9876316160,
+        "jobs_rss": 686182400
+      },
+      {
+        "elapsed": 80.23291030000007,
+        "cpu_system_pct": 17.3,
+        "ram_system_used": 9875775488,
+        "jobs_rss": 686338048
+      },
+      {
+        "elapsed": 80.48352190000003,
+        "cpu_system_pct": 15.4,
+        "ram_system_used": 9875578880,
+        "jobs_rss": 686194688
+      },
+      {
+        "elapsed": 80.73412960000007,
+        "cpu_system_pct": 15.0,
+        "ram_system_used": 9881075712,
+        "jobs_rss": 693923840
+      },
+      {
+        "elapsed": 80.98484480000002,
+        "cpu_system_pct": 16.5,
+        "ram_system_used": 9880801280,
+        "jobs_rss": 697794560
+      },
+      {
+        "elapsed": 81.2354163,
+        "cpu_system_pct": 25.2,
+        "ram_system_used": 9880915968,
+        "jobs_rss": 697790464
+      },
+      {
+        "elapsed": 81.48608920000004,
+        "cpu_system_pct": 14.1,
+        "ram_system_used": 9872826368,
+        "jobs_rss": 686358528
+      },
+      {
+        "elapsed": 81.73643900000002,
+        "cpu_system_pct": 19.7,
+        "ram_system_used": 9876844544,
+        "jobs_rss": 693440512
+      },
+      {
+        "elapsed": 81.98708950000002,
+        "cpu_system_pct": 14.0,
+        "ram_system_used": 9880289280,
+        "jobs_rss": 711176192
+      },
+      {
+        "elapsed": 82.23789959999999,
+        "cpu_system_pct": 27.0,
+        "ram_system_used": 9861713920,
+        "jobs_rss": 711987200
+      },
+      {
+        "elapsed": 82.48843650000003,
+        "cpu_system_pct": 15.3,
+        "ram_system_used": 9861632000,
+        "jobs_rss": 708313088
+      },
+      {
+        "elapsed": 82.7388843,
+        "cpu_system_pct": 13.8,
+        "ram_system_used": 9862389760,
+        "jobs_rss": 708861952
+      },
+      {
+        "elapsed": 82.98955469999999,
+        "cpu_system_pct": 13.8,
+        "ram_system_used": 9863950336,
+        "jobs_rss": 710066176
+      },
+      {
+        "elapsed": 83.24010110000006,
+        "cpu_system_pct": 35.9,
+        "ram_system_used": 9872068608,
+        "jobs_rss": 715079680
+      },
+      {
+        "elapsed": 83.49065440000004,
+        "cpu_system_pct": 17.3,
+        "ram_system_used": 9781334016,
+        "jobs_rss": 598777856
+      },
+      {
+        "elapsed": 83.74146140000005,
+        "cpu_system_pct": 24.8,
+        "ram_system_used": 9455333376,
+        "jobs_rss": 272183296
+      },
+      {
+        "elapsed": 83.99203069999999,
+        "cpu_system_pct": 16.9,
+        "ram_system_used": 9192632320,
+        "jobs_rss": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "num_steps": 600,
+  "total_reward": -6.35240557306679,
+  "mean_reward": -0.010587342621777983,
+  "seconds_per_step": 0.08099974234898885,
+  "seconds": 49.66742809999778,
+  "scenario": "building_train_1/fairbanks_1",
+  "seed": 42,
+  "simulator_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "policy_sha256": "2231a3f431e46eaf879265823844aecc72c299de050fdcc66ca9b6953216c56f",
+  "config_sha256": "81f3fbcd5657e7afe2eb098a340334c667a77c1aa188b158a64ec9fb9d36d9d3",
+  "observation_fields_sha256": "372bb4e753602107fac5485c812008d0f30e7dd11072b3b8ff4743c4651446cd",
+  "diagnostics": {
+    "occupancy_departures_seen": 0,
+    "occupancy_departures_credited": 0,
+    "occupancy_released_zone_steps": 0,
+    "occupancy_ahu_on_steps": 264,
+    "occupancy_ahu_off_steps": 2136,
+    "occupancy_shortfall_k": 2.406750671964801,
+    "occupancy_signature": 0.4729596139812048,
+    "occupancy_capacity": 1,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 1.0,
+    "partial_release_rejected": 0,
+    "partial_people_rejected": 0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "steps": 8640,
+  "seed": 42,
+  "a": {
+    "score": 0.04135246480632304,
+    "comfort": 3.7094826254677002,
+    "energy": 509.81784526827687,
+    "carbon": 1265.4801868001305,
+    "gas": 3180.011486574891,
+    "electricity": 320.91233120812103
+  },
+  "b": {
+    "score": 0.04135246480632304,
+    "comfort": 3.7094826254677002,
+    "energy": 509.81784526827687,
+    "carbon": 1265.4801868001305,
+    "gas": 3180.011486574891,
+    "electricity": 320.91233120812103
+  },
+  "delta_pct": 0.0,
+  "protected_zone_steps": 52,
+  "first_different_reward": null,
+  "audits": [
+    {
+      "num_steps": 8640,
+      "total_reward": -357.2852959266311,
+      "mean_reward": -0.04135246480632304,
+      "seconds_per_step": 0.06617545987720842,
+      "scenario": "building_train_1/fairbanks_1",
+      "seed": 42,
+      "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+      "config_sha256": "81f3fbcd5657e7afe2eb098a340334c667a77c1aa188b158a64ec9fb9d36d9d3",
+      "wall_seconds": 591.6026476999996
+    },
+    {
+      "num_steps": 8640,
+      "total_reward": -357.2852959266311,
+      "mean_reward": -0.04135246480632304,
+      "seconds_per_step": 0.06573970259891616,
+      "scenario": "building_train_1/fairbanks_1",
+      "variant": "B",
+      "policy_sha256": "d6e491b255d5bdf170870b2618cfa655ffbdbee0155ed44053bfabc83d535562",
+      "protected_zone_steps": 52,
+      "seed": 42,
+      "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+      "config_sha256": "81f3fbcd5657e7afe2eb098a340334c667a77c1aa188b158a64ec9fb9d36d9d3",
+      "wall_seconds": 584.9639509000008
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\smart_buildings\evaluate.py", line 891, in <module>
+    main()
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\smart_buildings\evaluate.py", line 853, in main
+    config_dirs = resolve_config_dirs(
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\smart_buildings\evaluate.py", line 249, in resolve_config_dirs
+    config_dirs = discover_config_dirs(scenarios_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\smart_buildings\evaluate.py", line 130, in discover_config_dirs
+    raise FileNotFoundError(
+FileNotFoundError: No scenario directory found: C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\smart_buildings\training_scenarios

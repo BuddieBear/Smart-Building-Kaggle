@@ -1,0 +1,19 @@
+{
+  "num_steps": 8640,
+  "total_reward": -357.2852959266311,
+  "mean_reward": -0.04135246480632304,
+  "seconds_per_step": 0.14091476204770584,
+  "manifest": {
+    "scenario": "building_train_1/fairbanks_1",
+    "arm": "A",
+    "steps": 8640,
+    "seed": 42,
+    "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+    "config_sha256": "81f3fbcd5657e7afe2eb098a340334c667a77c1aa188b158a64ec9fb9d36d9d3",
+    "policy_sha256": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+    "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_1\\fairbanks_1\\config.gin",
+    "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-check-20261209\\fairbanks1-A"
+  },
+  "wall_seconds": 1252.5547729999998
+}

@@ -1,0 +1,93 @@
+{
+  "a": {
+    "score": 0.015225077774674968,
+    "comfort": 0.1873335072223199,
+    "energy": 181.04320961696794,
+    "carbon": 476.11815020637005,
+    "gas": 794.4190171995433,
+    "electricity": 104.69651978998445
+  },
+  "b": {
+    "score": 0.015229932612229883,
+    "comfort": 0.161210804764778,
+    "energy": 181.08167632140976,
+    "carbon": 476.3677799158031,
+    "gas": 794.8627269509307,
+    "electricity": 104.61049527698196
+  },
+  "delta_pct": 0.03188711169008762,
+  "first_action_difference_step": 677,
+  "first_action_reward_timestamp": "2023-02-21T14:25:00",
+  "audits": [
+    {
+      "num_steps": 8640,
+      "total_reward": -131.54467197319173,
+      "mean_reward": -0.015225077774674968,
+      "seconds_per_step": 0.055368194122005394,
+      "manifest": {
+        "scenario": "building_train_8/minneapolis_2",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "2ec6c901008cffa0985802c9a099cc2f201400795cb55192cb8a41b5a3fcd7cd",
+        "policy_sha256": {
+          "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+          "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_2\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\B"
+        }
+      },
+      "arm": "A",
+      "gain_sensor_calls": 8638,
+      "departure_stats": {
+        "departures_seen": 940,
+        "departures_credited": 421,
+        "released_zone_steps": 4329,
+        "ahu_on_steps": 10166,
+        "ahu_off_steps": 15754,
+        "shortfall_k": 170673.09440234056,
+        "restored_ahu_steps": 24
+      },
+      "wall_seconds": 496.56544120000035
+    },
+    {
+      "num_steps": 8640,
+      "total_reward": -131.5866177696662,
+      "mean_reward": -0.015229932612229883,
+      "seconds_per_step": 0.05527684059407976,
+      "manifest": {
+        "scenario": "building_train_8/minneapolis_2",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "2ec6c901008cffa0985802c9a099cc2f201400795cb55192cb8a41b5a3fcd7cd",
+        "policy_sha256": {
+          "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+          "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_2\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\B"
+        }
+      },
+      "arm": "B",
+      "gain_sensor_calls": 8638,
+      "departure_stats": {
+        "departures_seen": 940,
+        "departures_credited": 349,
+        "released_zone_steps": 3121,
+        "ahu_on_steps": 10165,
+        "ahu_off_steps": 15755,
+        "shortfall_k": 171054.2239475936,
+        "restored_ahu_steps": 24
+      },
+      "wall_seconds": 495.84563349999735
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "requested": 288,
+  "seed": 42,
+  "torch": "2.5.1+cpu",
+  "python": "3.12.14",
+  "numpy": "2.0.2",
+  "device": "cpu",
+  "gnn_sha256": "e5483721a48a99d50e1684d28c9dff48da00fe5894908a214b0ceaf70c7e4c51",
+  "ppo_sha256": "8b1b4d0a4ff045760be670fbae2d559e02e63494439029bc3feb33af9bbb3e66",
+  "forward_calls": 288,
+  "cfg": {
+    "d": 64,
+    "rounds": 2
+  },
+  "hold": 1,
+  "supervisor": false,
+  "wall_seconds": 29.09795370000029,
+  "scenario_score": null,
+  "policy": "gnn",
+  "total_reward": -1.3528254324086917,
+  "total_steps": 288,
+  "avg_reward": -0.004697310529196846,
+  "avg_occupancy": 0.0,
+  "avg_zone_temp": 292.17029667055175,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": 0.0,
+  "total_normalized_energy_cost": 2.1210427880146874,
+  "total_normalized_carbon_emission": 4.643084258032479
+}

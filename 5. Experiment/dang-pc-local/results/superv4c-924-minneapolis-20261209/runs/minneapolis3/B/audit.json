@@ -1,0 +1,20 @@
+{
+  "num_steps": 8640,
+  "total_reward": -53.0037788630907,
+  "mean_reward": -0.006134696627672535,
+  "seconds_per_step": 0.08351097639512133,
+  "manifest": {
+    "case": "building_train_8/minneapolis_3",
+    "arm": "B",
+    "policy": "V2CD_SuperV4c_C7",
+    "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+    "code_sha256": "2d8a28cef2a98c0fc09efd8ddf3b58be8aad0db5a9518f38f646717e60b0c40f",
+    "original_config_sha256": "2dbc37f0f23cbcf0fd64f4e770501615a7fdbb7b4de8355a27a8272e0efa56df",
+    "resolved_config_sha256": "3dedac11111cdb076491d0f04bfc6f73b4d5acc8d3320126ee39de089c93a59b",
+    "seed": 42,
+    "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "steps": 8640,
+    "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-minneapolis-20261209\\runs\\minneapolis3\\B"
+  },
+  "wall_seconds": 754.011686400001
+}

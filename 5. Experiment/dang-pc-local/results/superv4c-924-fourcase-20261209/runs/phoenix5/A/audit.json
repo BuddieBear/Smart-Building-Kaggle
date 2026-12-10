@@ -1,0 +1,20 @@
+{
+  "num_steps": 8640,
+  "total_reward": -95.46425169240683,
+  "mean_reward": -0.011049103205139679,
+  "seconds_per_step": 0.16354439556598663,
+  "manifest": {
+    "case": "building_train_4/phoenix_5",
+    "arm": "A",
+    "policy": "V2CD_SuperV3",
+    "notebook_sha256": "5558b56c3e379e841bae399b515b0929d81c3896e0dcb8cb8d650b71eba6979d",
+    "code_sha256": "1280cd1a8ff73f223605add25968b3d0bd234bd1db925d7a26855614c74e44bc",
+    "original_config_sha256": "af5a9f8a6dd434b6704a70a141ce0655c9602256d7f8696f48995f6b20004e7d",
+    "resolved_config_sha256": "aa7403d9e3afb02254863bbc2ef7ab5d89a0a140bb8d88ef49102cc40a9c5f03",
+    "seed": 42,
+    "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "steps": 8640,
+    "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-fourcase-20261209\\runs\\phoenix5\\A"
+  },
+  "wall_seconds": 1477.0506908999996
+}

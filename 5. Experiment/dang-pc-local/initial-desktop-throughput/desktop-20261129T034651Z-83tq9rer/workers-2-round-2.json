@@ -1,0 +1,72 @@
+{
+  "workers": 2,
+  "round": 2,
+  "wall_seconds": 0.1270682999993369,
+  "steps_per_second": 6043.9936632819345,
+  "jobs": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "job_seconds": 0.03125420000014856,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    },
+    {
+      "scenario": "building_train_2/phoenix_6",
+      "job_seconds": 0.03121110000029148,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "job_seconds": 0.031310800000028394,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "job_seconds": 0.031529199999567936,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "job_seconds": 0.03144570000040403,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    },
+    {
+      "scenario": "building_train_2/phoenix_6",
+      "job_seconds": 0.030895500000042375,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    },
+    {
+      "scenario": "building_train_4/denver_2",
+      "job_seconds": 0.031410800000230665,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "job_seconds": 0.03132629999981873,
+      "num_steps": 96,
+      "total_reward": -96,
+      "mean_reward": -1,
+      "seconds_per_step": 0.0003125
+    }
+  ]
+}

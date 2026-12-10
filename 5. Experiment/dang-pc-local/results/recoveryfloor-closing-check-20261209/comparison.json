@@ -1,0 +1,58 @@
+[
+  {
+    "case": "fairbanks1",
+    "closing_comfort": {
+      "score": 0.04135246480632304,
+      "agent_reward": -357.2852959266311,
+      "normalized_productivity_regret": -3.7094826254677002,
+      "normalized_energy_cost": 509.81784526827687,
+      "normalized_carbon_emission": 1265.4801868001305,
+      "natural_gas_energy_cost": 3180.011486574891,
+      "electricity_energy_cost": 320.91233120812103
+    },
+    "recoveryfloor": {
+      "score": 0.041427980292388825,
+      "agent_reward": -357.9377497262394,
+      "normalized_productivity_regret": -4.073261248164783,
+      "normalized_energy_cost": 510.6468663834239,
+      "normalized_carbon_emission": 1266.8220992668794,
+      "natural_gas_energy_cost": 3183.1988836003584,
+      "electricity_energy_cost": 322.2741742783692
+    },
+    "closing_delta_pct": -0.18228136040621123,
+    "first_action_difference_step": 732,
+    "first_reward_timestamp": "2023-01-03T19:00:00",
+    "wall_seconds": {
+      "A": 1252.5547729999998,
+      "B": 1250.5724271000036
+    }
+  },
+  {
+    "case": "phoenix8",
+    "closing_comfort": {
+      "score": 0.0010873457631850178,
+      "agent_reward": -9.394667393918553,
+      "normalized_productivity_regret": -0.030498758848807483,
+      "normalized_energy_cost": 26.928211385644772,
+      "normalized_carbon_emission": 19.953629341325723,
+      "natural_gas_energy_cost": 54.12864937620907,
+      "electricity_energy_cost": 230.46571035590023
+    },
+    "recoveryfloor": {
+      "score": 0.0010839472328679858,
+      "agent_reward": -9.365304091979397,
+      "normalized_productivity_regret": -0.024052229995504604,
+      "normalized_energy_cost": 26.896504621800432,
+      "normalized_carbon_emission": 19.857859207884758,
+      "natural_gas_energy_cost": 53.76464670596033,
+      "electricity_energy_cost": 230.41502448916435
+    },
+    "closing_delta_pct": 0.3135328191244069,
+    "first_action_difference_step": 444,
+    "first_reward_timestamp": "2023-11-20T19:00:00",
+    "wall_seconds": {
+      "A": 1539.9068526999981,
+      "B": 1543.9116213000016
+    }
+  }
+]

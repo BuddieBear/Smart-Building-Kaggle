@@ -1,0 +1,14 @@
+{
+  "policy": "A",
+  "total_reward": -0.1922674301022198,
+  "total_steps": 600,
+  "avg_reward": -0.000320445716837033,
+  "avg_occupancy": 11.253333333333334,
+  "avg_zone_temp": 294.82663670103074,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": 0.0,
+  "total_normalized_energy_cost": 0.5227072593988851,
+  "total_normalized_carbon_emission": 0.4386298925674055
+}

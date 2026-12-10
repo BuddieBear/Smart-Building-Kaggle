@@ -1,0 +1,11 @@
+# SuperV3 và RecoveryFloor gốc theo từng bước tại Minneapolis
+
+A là RecoveryFloor gốc, được xác minh lại bằng manifest và SHA-256 `5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f`. B là SuperV3. Xem [đối chiếu với RecoveryFloor gốc](../superv3-dedup-log-review/README.md) cho bảng cập nhật. Đối chiếu 8.640 bước mỗi ca, timestamp, tổng số người và nhiệt độ ngoài trời khớp. Tính chênh lệch tổng phạt B trừ A, dương là xấu hơn. Tính lại reward theo trọng số 0,6 tiện nghi / 0,2 năng lượng / 0,2 carbon và kiểm tra từng bước trong sai số 1e-7. Cột start là giờ ra action, trước timestamp kết thúc đúng 5 phút. Nhiệt độ và người dùng để phân nhóm lấy tại dòng log sau action nên nhóm này chỉ phục vụ phân tích.
+
+Minneapolis 3 có 503 bước có người ở từ 22°C trở lên. Tổng phạt giảm 2,343% trong nhóm, đóng góp khoảng 63,3% mức giảm cả ca. Chi phí điện 86,962 xuống 84,752, chi phí gas trùng. Lưu lượng gió trung bình tăng từ 3,549 lên 3,586, nhiệt độ gió cấp có trọng số theo lưu lượng tăng 0,36 K. Log điện tổng chưa tách quạt và thiết bị làm lạnh. Chưa gán chênh lệch này cho SAT, damper hoặc một lớp riêng trong SuperV3.
+
+Ở các bước dưới 0°C có người, tổng phạt Minneapolis 3 tăng 0,141% trên 202 bước; Minneapolis 2 giảm 0,053% trên 2.010 bước. Trong cả 21 ngày đủ dữ liệu mỗi ca có AHU chạy trước 06:00, giờ bật đầu tiên theo từng AHU giống nhau. Bước Minneapolis 3 mất điểm nhiều nhất là 04:55 ngày 6/4, SuperV3 có thêm AHU 2 chạy dù AHU này đã bật từ 04:45 ở cả hai bản. Cộng từ đầu ngày đến 06:00 và riêng 06:00–08:00 có người, B vẫn giảm tổng phạt ngày đó. Một bước xấu chưa đủ căn cứ sửa giờ bật.
+
+Rà 454 bản ghi kết quả đủ kỳ của 52 nhãn policy trong năm thư mục combined_results, staged_cleandrift_results, research_results, long_ratio_results và closing_results ở Dung-PC 9ed9228. Chưa tìm được đối chứng cho một thay đổi riêng trên RecoveryFloor hoặc SuperV3 đạt 0,3% có đủ sáu vùng. Các bản ghi Minneapolis khác ở repo nhóm chủ yếu thuộc Minneapolis 1 và controller đời trước. Kho đã rà có kết quả tổng Phoenix/Singapore cho SuperV3 nhưng bộ file đối chứng có trace từng bước để kiểm cơ chế này hiện là Minneapolis 2/3. Chưa đủ căn cứ đề xuất B mới.
+
+Xem audit.py, các CSV theo nhóm nhiệt/occupancy, ngày, giờ và bước. Các CSV morning ghi giờ bắt đầu AHU trên ngày đủ 288 bước.

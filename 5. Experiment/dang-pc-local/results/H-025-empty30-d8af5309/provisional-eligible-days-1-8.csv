@@ -1,0 +1,4 @@
+"scenario","date","early_empty_steps","day_loss_delta","comfort_delta"
+"building_train_1/fairbanks_1","2023-01-02","5","-0.3372867129801307","0"
+"building_train_1/fairbanks_1","2023-01-16","5","-1.7516897935711313","0"
+"building_train_8/fairbanks_8","2023-11-10","5","-0.5337856174010085","0"

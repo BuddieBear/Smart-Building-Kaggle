@@ -1,0 +1,5 @@
+case,floor_ahu_steps,screen_steps,signature_steps,zone_steps,flow_pct,step_score_pct,first
+building_train_1-fairbanks_1,10716,1424,0,0,0.0,0.0,
+building_train_2-fairbanks_2,30043,2939,4,35,0.0010823595673226576,0.3016147365244941,2023-02-15T03:05:00
+superv3-minneapolis2,9095,1184,0,0,0.0,0.0,
+superv3-minneapolis3,9938,1887,0,0,0.0,0.0,

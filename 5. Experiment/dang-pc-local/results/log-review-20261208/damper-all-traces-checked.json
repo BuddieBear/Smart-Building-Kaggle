@@ -1,0 +1,226 @@
+[
+  {
+    "scenario": "building_train_1/denver_7",
+    "model": "CleanDrift",
+    "steps_with_signal": 2975,
+    "zone_steps": 24895,
+    "estimate_in_target_steps": 2303,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-denver_7"
+  },
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "model": "CleanDrift",
+    "steps_with_signal": 2284,
+    "zone_steps": 5363,
+    "estimate_in_target_steps": 2204,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-fairbanks_1"
+  },
+  {
+    "scenario": "building_train_1/phoenix_5",
+    "model": "CleanDrift",
+    "steps_with_signal": 3414,
+    "zone_steps": 118580,
+    "estimate_in_target_steps": 3258,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-phoenix_5"
+  },
+  {
+    "scenario": "building_train_1/singapore_8",
+    "model": "CleanDrift",
+    "steps_with_signal": 3244,
+    "zone_steps": 111714,
+    "estimate_in_target_steps": 3134,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-singapore_8"
+  },
+  {
+    "scenario": "building_train_2/atlanta_3",
+    "model": "CleanDrift",
+    "steps_with_signal": 3382,
+    "zone_steps": 193506,
+    "estimate_in_target_steps": 3014,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-atlanta_3"
+  },
+  {
+    "scenario": "building_train_2/denver_8",
+    "model": "CleanDrift",
+    "steps_with_signal": 3145,
+    "zone_steps": 88049,
+    "estimate_in_target_steps": 2883,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-denver_8"
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "model": "CleanDrift",
+    "steps_with_signal": 3415,
+    "zone_steps": 48898,
+    "estimate_in_target_steps": 2663,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-fairbanks_2"
+  },
+  {
+    "scenario": "building_train_2/phoenix_6",
+    "model": "CleanDrift",
+    "steps_with_signal": 3328,
+    "zone_steps": 238807,
+    "estimate_in_target_steps": 2680,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-phoenix_6"
+  },
+  {
+    "scenario": "building_train_2/singapore_1",
+    "model": "CleanDrift",
+    "steps_with_signal": 3251,
+    "zone_steps": 228363,
+    "estimate_in_target_steps": 2649,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-singapore_1"
+  },
+  {
+    "scenario": "building_train_4/atlanta_5",
+    "model": "CleanDrift",
+    "steps_with_signal": 3388,
+    "zone_steps": 141231,
+    "estimate_in_target_steps": 3206,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_4-atlanta_5"
+  },
+  {
+    "scenario": "building_train_4/denver_2",
+    "model": "CleanDrift",
+    "steps_with_signal": 2881,
+    "zone_steps": 23914,
+    "estimate_in_target_steps": 1533,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_4-denver_2"
+  },
+  {
+    "scenario": "building_train_4/fairbanks_4",
+    "model": "CleanDrift",
+    "steps_with_signal": 3182,
+    "zone_steps": 59721,
+    "estimate_in_target_steps": 2258,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_4-fairbanks_4"
+  },
+  {
+    "scenario": "building_train_5/atlanta_6",
+    "model": "CleanDrift",
+    "steps_with_signal": 3244,
+    "zone_steps": 210393,
+    "estimate_in_target_steps": 3108,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_5-atlanta_6"
+  },
+  {
+    "scenario": "building_train_5/denver_3",
+    "model": "CleanDrift",
+    "steps_with_signal": 2811,
+    "zone_steps": 38448,
+    "estimate_in_target_steps": 2387,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_5-denver_3"
+  },
+  {
+    "scenario": "building_train_7/atlanta_8",
+    "model": "CleanDrift",
+    "steps_with_signal": 2501,
+    "zone_steps": 14070,
+    "estimate_in_target_steps": 2100,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_7-atlanta_8"
+  },
+  {
+    "scenario": "building_train_7/denver_5",
+    "model": "CleanDrift",
+    "steps_with_signal": 3235,
+    "zone_steps": 77414,
+    "estimate_in_target_steps": 2839,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_7-denver_5"
+  },
+  {
+    "scenario": "building_train_8/atlanta_1",
+    "model": "CleanDrift",
+    "steps_with_signal": 2180,
+    "zone_steps": 10800,
+    "estimate_in_target_steps": 1355,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-atlanta_1"
+  },
+  {
+    "scenario": "building_train_8/denver_6",
+    "model": "CleanDrift",
+    "steps_with_signal": 3244,
+    "zone_steps": 57297,
+    "estimate_in_target_steps": 2410,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-denver_6"
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "model": "CleanDrift",
+    "steps_with_signal": 1233,
+    "zone_steps": 1712,
+    "estimate_in_target_steps": 1224,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-fairbanks_8"
+  },
+  {
+    "scenario": "building_train_8/phoenix_4",
+    "model": "CleanDrift",
+    "steps_with_signal": 3310,
+    "zone_steps": 86107,
+    "estimate_in_target_steps": 2618,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-phoenix_4"
+  },
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 2240,
+    "zone_steps": 5093,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks1-full\\A"
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 3086,
+    "zone_steps": 47825,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks2\\A"
+  },
+  {
+    "scenario": "building_train_4/fairbanks_4",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 3167,
+    "zone_steps": 59442,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks4-full\\A"
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 1173,
+    "zone_steps": 1630,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks8\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_2",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 1410,
+    "zone_steps": 2395,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_3",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 1987,
+    "zone_steps": 15625,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis3\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_2",
+    "model": "closing comfort",
+    "steps_with_signal": 1390,
+    "zone_steps": 2217,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-minneapolis2\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_3",
+    "model": "closing comfort",
+    "steps_with_signal": 2000,
+    "zone_steps": 15374,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-minneapolis3\\A"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "baseline_log_policy": "CleanDriftRecoveryFloor",
+    "a_score": 0.04135246480632304,
+    "b_score": 0.04133257657448902,
+    "delta_pct": -0.048094429019318596,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_1/fairbanks_1/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_1/fairbanks_1/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "baseline_log_policy": "CleanDriftRecoveryFloor",
+    "a_score": 0.009957106030359835,
+    "b_score": 0.00994215744899773,
+    "delta_pct": -0.15012977984291132,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_2/fairbanks_2/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_2/fairbanks_2/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "baseline_log_policy": "CleanDriftRecoveryFloor",
+    "a_score": 0.02011643090881147,
+    "b_score": 0.020109176806494766,
+    "delta_pct": -0.036060583259478474,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_8/fairbanks_8/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_8/fairbanks_8/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "random/building_rand_1457/fairbanks_8",
+    "baseline_log_policy": "CleanDriftRecoveryFloor",
+    "a_score": 0.027044039614786554,
+    "b_score": 0.02695122474274622,
+    "delta_pct": -0.34319899453773006,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/random/building_rand_1457/fairbanks_8/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/random/building_rand_1457/fairbanks_8/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_1/phoenix_5",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.013778085990014477,
+    "b_score": 0.013760662995951457,
+    "delta_pct": -0.12645438615819238,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_1/phoenix_5/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_1/phoenix_5/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_2/phoenix_6",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.006977663880729279,
+    "b_score": 0.006967478909535069,
+    "delta_pct": -0.1459653455411991,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_2/phoenix_6/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_2/phoenix_6/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_4/phoenix_8",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.0010873457631850178,
+    "b_score": 0.0010732573979821167,
+    "delta_pct": -1.2956656180490245,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_4/phoenix_8/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_4/phoenix_8/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_8/phoenix_4",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.009203164571997404,
+    "b_score": 0.009162376393093797,
+    "delta_pct": -0.4431973217963958,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_8/phoenix_4/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_8/phoenix_4/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "random/building_rand_6776/phoenix_7",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.004043582256264612,
+    "b_score": 0.003943849771768323,
+    "delta_pct": -2.466438869687304,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/random/building_rand_6776/phoenix_7/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/random/building_rand_6776/phoenix_7/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_7/denver_5",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.0038916083606900893,
+    "b_score": 0.003816907692533665,
+    "delta_pct": -1.919532009207059,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_7/denver_5/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_7/denver_5/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_7/atlanta_8",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.0056455074514393765,
+    "b_score": 0.005610083619590914,
+    "delta_pct": -0.6274694020540261,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_7/atlanta_8/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_7/atlanta_8/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "random/building_rand_5739/atlanta_4",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.007881416531049472,
+    "b_score": 0.007871106007391339,
+    "delta_pct": -0.13082069216258096,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/random/building_rand_5739/atlanta_4/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/random/building_rand_5739/atlanta_4/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "random/building_rand_7158/denver_5",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.005075619484028909,
+    "b_score": 0.00506883226503046,
+    "delta_pct": -0.13372198250490852,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/random/building_rand_7158/denver_5/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/random/building_rand_7158/denver_5/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_1/singapore_8",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.006042950376572073,
+    "b_score": 0.0060238579876584954,
+    "delta_pct": -0.31594482370063126,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_1/singapore_8/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_1/singapore_8/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_5/singapore_4",
+    "baseline_log_policy": "CleanDriftStaged",
+    "a_score": 0.005186313122015628,
+    "b_score": 0.005164127783934078,
+    "delta_pct": -0.4277670391202193,
+    "matches_table": true,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_5/singapore_4/8640/CleanDriftStaged.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_5/singapore_4/8640/V2CD_SuperV3.json"
+  }
+]

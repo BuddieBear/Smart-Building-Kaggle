@@ -1,0 +1,2 @@
+timestamp,outside_air,recirculation_temp,ahu_supply_temps_0,ahu_supply_temps_1,ahu_supply_temps_2,ahu_run_cmds_0,ahu_run_cmds_1,ahu_run_cmds_2,ahu_flow_rates_0,ahu_flow_rates_1,ahu_flow_rates_2
+2023-02-19 06:05:00,269.25,294.0599522094693,286.61696625087086,286.61696625087086,286.61696625087086,0,0,0,0.0,0.0,0.0

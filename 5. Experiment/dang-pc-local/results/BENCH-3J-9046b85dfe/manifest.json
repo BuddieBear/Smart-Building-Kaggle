@@ -1,0 +1,28 @@
+{
+  "jobs": {
+    "A": [
+      "building_train_1",
+      "fairbanks_1"
+    ],
+    "B": [
+      "building_train_2",
+      "phoenix_6"
+    ],
+    "C": [
+      "building_train_4",
+      "denver_2"
+    ]
+  },
+  "steps": 1440,
+  "policy": "pid_water",
+  "seed": 42,
+  "python": "C:\\Users\\dat\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "env": {
+    "PYTHONHASHSEED": "42",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "python_version": "Python 3.12.16",
+  "commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5"
+}

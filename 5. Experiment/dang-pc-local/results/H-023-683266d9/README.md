@@ -1,0 +1,7 @@
+# E-023 • Sàng lọc H-023
+
+A là nmindui gốc, cell 2 của notebook (chỉ số từ 0), hash 43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b. [Chẩn đoán A](../boost-diagnostic-39865de0/low-pressure-runs.csv) và [manifest A](../nmindui-scan30-268e2b67/manifest.json) là nguồn của giả thuyết. AI dùng lại runner A, thêm điều kiện kết thúc boost. Sau 60 phút có người liên tục trong giờ tiện nghi, khi mọi nhiệt độ phòng ước tính trong dải và pressure <= 9 trong ba bước liên tiếp, B đặt bộ đếm boost về hết hạn. Lệnh nước về 332 K tại bước đó. Quy tắc kích hoạt lại khi pressure > 9 vẫn được áp dụng. Ba bước là tham số nhóm thử, chọn trước khi chạy.
+
+Hai job B 1.440 bước chạy song song trên PC, seed 42, simulator 1fb7560, với bốn biến môi trường giới hạn native thread ở 1 như lượt A. Khớp hash notebook, hash config, scenario, seed, số bước, timestamp và occupancy từng bước. Lệnh, stdout, stderr, code thực thi, log startup và reward đầy đủ nằm trong thư mục từng ca.
+
+[So sánh](comparison.csv) dùng score = -mean_reward, comfort = tổng âm normalized_productivity_regret trên các bước reward có người; energy và carbon là tổng chuẩn hóa. Giữ B nếu trung bình score giảm ít nhất 1%, mỗi ca xấu đi tối đa 1% và comfort tăng tối đa 0,001. Score trung bình tăng 0,05927%, hai ca đều xấu hơn. Mức tăng comfort lớn nhất 0,00000125. Số bước boost giảm ở cả hai ca và chi phí điện tăng ở cả hai ca; chưa phân rã phần chi phí điện theo thiết bị. Đề xuất giữ A. Phạm vi kết luận là cấu hình B này trên hai cửa sổ 5 ngày.

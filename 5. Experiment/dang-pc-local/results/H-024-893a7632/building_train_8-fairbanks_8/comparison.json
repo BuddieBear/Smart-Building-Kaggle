@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_8/fairbanks_8",
+  "seconds": 103.89215160000094,
+  "charge_steps": 146,
+  "release_steps": 44,
+  "heating_steps": 700,
+  "rewards_exact": false,
+  "score_a": 0.015338417174684258,
+  "score_b": 0.015246162260720869,
+  "score_delta_pct": -0.6014630643613875,
+  "gas_a": 122.98557908640942,
+  "electricity_a": 14.726079303771257,
+  "carbon_a": 81.9396257729677,
+  "energy_a": 28.468927004476427,
+  "comfort_a": 0.009350254144806058,
+  "gas_b": 122.18199827329954,
+  "electricity_b": 14.914780966937542,
+  "carbon_b": 81.4008211051405,
+  "energy_b": 28.343553691738634,
+  "comfort_b": 0.009331066165259472,
+  "comfort_delta": -1.9187979546586575e-05
+}

@@ -1,0 +1,21 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "seconds": 138.2715924999975,
+  "reused": false,
+  "changed_zone_steps": 15183,
+  "rewards_exact": false,
+  "score_a": 0.002144839611906314,
+  "score_b": 0.0021426670155304034,
+  "score_delta_pct": -0.10129411839703242,
+  "gas_a": 1.2211748747213278,
+  "electricity_a": 80.24049352575094,
+  "carbon_a": 3.4065908027696423,
+  "energy_a": 12.036187969279126,
+  "comfort_a": 2.2153501049615443e-05,
+  "gas_b": 1.2011711327650119,
+  "electricity_b": 80.23041744809598,
+  "carbon_b": 3.3956819282029755,
+  "energy_b": 12.031454158845008,
+  "comfort_b": 2.2153501049615443e-05,
+  "comfort_delta": 0.0
+}

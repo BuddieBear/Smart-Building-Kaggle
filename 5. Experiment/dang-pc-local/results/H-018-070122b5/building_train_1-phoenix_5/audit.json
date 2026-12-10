@@ -1,0 +1,27 @@
+{
+  "num_steps": 1440,
+  "total_reward": -19.487540579400957,
+  "mean_reward": -0.013533014291250664,
+  "seconds_per_step": 0.08286446531613668,
+  "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "variant_sha256": "8e7d9f9fc14a86923bb5e485c17b663db742c0cd28082b4b16dcd5c0e941f933",
+  "arm": "H-018",
+  "controller_diagnostics": {
+    "occupancy_departures_seen": 266,
+    "occupancy_departures_credited": 80,
+    "occupancy_released_zone_steps": 350,
+    "occupancy_ahu_on_steps": 2644,
+    "occupancy_ahu_off_steps": 3116,
+    "occupancy_shortfall_k": 0.14796028481828216,
+    "occupancy_signature": 0.9588658692666834,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 0.84934656
+  },
+  "scenario": "smart_buildings\\training_scenarios\\building_train_1\\phoenix_5",
+  "seed": 42,
+  "config_sha256": "1c9d3e36b0cd5604995fa3a37281b59e653626d3b16638c27056f4d854d06283",
+  "boost_steps": 0,
+  "boost_340_steps": 0,
+  "recirc_60_ahu_steps": 0
+}

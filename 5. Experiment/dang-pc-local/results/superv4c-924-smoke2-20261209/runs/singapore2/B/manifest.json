@@ -1,0 +1,13 @@
+{
+  "case": "building_train_7/singapore_2",
+  "arm": "B",
+  "policy": "V2CD_SuperV4c_C7",
+  "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+  "code_sha256": "2d8a28cef2a98c0fc09efd8ddf3b58be8aad0db5a9518f38f646717e60b0c40f",
+  "original_config_sha256": "71e3de93feaa4690413b361e69f2c575f808fea140f86b74b22086f02bc4f28c",
+  "resolved_config_sha256": "399b1b36080159f5959fbb6cf88633d12fc090f41ece3612153a4b1f44ecede5",
+  "seed": 42,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "steps": 1,
+  "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-smoke2-20261209\\runs\\singapore2\\B"
+}

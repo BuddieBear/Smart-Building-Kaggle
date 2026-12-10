@@ -1,0 +1,10 @@
+{
+  "num_steps": 600,
+  "total_reward": -0.1922674301022198,
+  "mean_reward": -0.000320445716837033,
+  "seconds_per_step": 0.1717900558312734,
+  "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "scenario": "smart_buildings\\training_scenarios\\building_train_1\\atlanta_2",
+  "seed": 42,
+  "config_sha256": "702e6153c9d76cbd524143c6121ba2ef4837ea06518b20ff720dda675521c026"
+}

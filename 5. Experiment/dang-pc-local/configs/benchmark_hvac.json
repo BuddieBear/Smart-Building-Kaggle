@@ -1,0 +1,18 @@
+{
+  "experiment_id": "BENCH-HVAC-001",
+  "policy": "pid_water",
+  "seed": 42,
+  "steps": 96,
+  "rounds": 3,
+  "copies_per_scenario": 2,
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/phoenix_6",
+    "building_train_4/denver_2",
+    "building_train_8/singapore_7"
+  ],
+  "workers": {
+    "desktop": [1, 2, 4, 8],
+    "laptop": [1, 2, 4]
+  }
+}

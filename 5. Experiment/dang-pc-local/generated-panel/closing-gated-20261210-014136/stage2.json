@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "pairs": [
+    {
+      "case": "phoenix5",
+      "original": 0.013778085990014477,
+      "closing": 0.013805429521906061,
+      "delta_pct": 0.19845667904381248,
+      "seconds_original": 783.3233508999983,
+      "seconds_closing": 777.4324941999948
+    },
+    {
+      "case": "phoenix6",
+      "original": 0.00697766388072928,
+      "closing": 0.006963675211601852,
+      "delta_pct": -0.20047782992329566,
+      "seconds_original": 1353.2784214999992,
+      "seconds_closing": 1352.2371079000004
+    }
+  ]
+}

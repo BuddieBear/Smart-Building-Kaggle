@@ -820,3 +820,46 @@ A là V2Safe_CleanDrift. B giữ ngưỡng nóng của lúc trống cho các ph�
 ## X-18 ObservationGuard | 2 ca cực đoan tiếp theo (7/12/2026)
 
 A = V2Safe_CleanDrift; B = bản chỉ dùng observation đã xuất Kaggle, policy SHA-256 `2231a3f431e46eaf879265823844aecc72c299de050fdcc66ca9b6953216c56f`. Smoke 600/600 và full 8640/8640 cho Fairbanks 1, Phoenix 6; seed 42, simulator 1fb7560, config/timestamp/occupancy khớp A. Score B−A tại 6480: −0,025% / +0,029%; tại 8640: −0,072% / +0,025%. Fairbanks 1 tốt hơn rất nhẹ, Phoenix 6 xấu hơn rất nhẹ; cả hai gần hòa theo ngưỡng 0,1%. Phạt tiện nghi giảm nhưng energy/carbon tăng ở cả hai ca. Oracle dùng occupancy thật giảm score 0,146% / 0,305% nhưng không phải bản submission. Hồ sơ, reward và action từng bước: `C:/Users/dat/Documents/Codex/2026-11-29/https-docs-google-com-document-d/outputs/ML-Competition/results/X-18-observation-next-two/README.md`; `comparison.json`. Không đổi baseline, không submit.
+
+## Dang-PC local supplement (December 10)
+
+See [PC research log, hypotheses, insights and archive index](dang-pc-local/README.md). This supplement carries the PC's original evidence alongside the team's Dung-PC records. Results include PID benchmarks, nmindui and H-021 baseline/ablation runs, CleanDrift and X-18, RecoveryFloor fixed gain and closing experiments, and SuperV3/SuperV4c_C7 diagnostics.
+
+- [288 scenario panel](../6.%20Data/local-test-288/): six original building layouts by six stations by eight recorded windows. The dataset includes training combinations and does not provide a building holdout.
+- [Generated layouts](dang-pc-local/generated-panel/README.md): 12 configurations from two new layouts. The [separate archive index](dang-pc-local/generated-panel/artifact-index.csv) also covers the PC diagnostics stored with those inputs.
+- [A/B horizon audit](dang-pc-local/results/ab-horizon-review-20261207/): 0/33 full-horizon local pairs changed class from 6,480 to 8,640 under the audit's near-tie threshold. This is retrospective evidence on those 33 pairs.
+- [RecoveryFloor fixed gain0](dang-pc-local/research.md): score increased in all six completed cold pairs, including both Minneapolis windows. This was the single-mechanism ablation on RecoveryFloor.
+- [X-18 observation-only trace](dang-pc-local/results/X-18-observation-next-two/): Fairbanks 1 and Phoenix 6 ran for 8,640 steps each. Oracle results used simulator state and belong to the separately archived diagnostic.
+
+### SuperV4c_C7 local counterexample and Singapore 3 trace
+
+A = SuperV3. B = SuperV4c_C7. Seed 42, simulator 1fb75606. Negative score change favors B. The component columns below are B minus A, summed before reward weighting. Singapore 3 is counted once: the trace rerun reproduced the prior result exactly.
+
+| Building and weather | Steps | Score A | Score B | Score change | Δ signed comfort | Δ energy | Δ carbon |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [building_train_7/singapore_2](dang-pc-local/results/superv4c-924-fourcase-20261209/runs/singapore2/) | 8,640 | 0.005307229 | 0.005300504 | -0.1267% | +0.002370 | -0.229532 | -0.053875 |
+| [building_train_4/phoenix_5](dang-pc-local/results/superv4c-924-fourcase-20261209/runs/phoenix5/) | 8,640 | 0.011049103 | 0.011041438 | -0.0694% | +0.000199 | -0.270191 | -0.060349 |
+| [building_train_8/minneapolis_2](dang-pc-local/results/superv4c-924-minneapolis-20261209/runs/minneapolis2/) | 8,640 | 0.015214420 | 0.015120625 | -0.6165% | -0.021445 | -0.824029 | -3.292279 |
+| [building_train_8/minneapolis_3](dang-pc-local/results/superv4c-924-minneapolis-20261209/runs/minneapolis3/) | 8,640 | 0.006152426 | 0.006134697 | -0.2882% | -0.026044 | -0.220565 | -0.623477 |
+| [building_train_7/singapore_5](dang-pc-local/results/superv4c-924-retry-20261210-113213/runs/singapore5/) | 8,640 | 0.005380546 | 0.005379606 | -0.0175% | +0.001503 | -0.028181 | -0.007932 |
+| [building_train_7/singapore_7](dang-pc-local/results/superv4c-924-retry-20261210-113213/runs/singapore7/) | 8,640 | 0.004729899 | 0.004726944 | -0.0625% | -0.003348 | -0.110995 | -0.026713 |
+| [building_train_7/singapore_3](dang-pc-local/results/superv4c-924-singapore3-traced-20261210/jobroots/runs/singapore3/) | 8,640 | 0.005335577 | 0.005337907 | +0.0437% | +0.000890 | +0.084569 | +0.018777 |
+
+On building 7 / Singapore 3, B kept AHU 2 on from the log timestamp 16:10 through 18:55 on May 24, while A turned it off. Over the 35 logged steps ending at 19:00, the electricity cost increased by 1.81585, gas cost was unchanged and weighted total penalty increased by 0.06449. The full-month penalty increased by 0.02013, so other steps partly offset this window. The controllers inferred different room release states. Room-level true occupancy is absent from the trace, so the trace cannot confirm which inference was correct. [Decision, action and reward evidence](dang-pc-local/results/superv4c-924-singapore3-traced-20261210/jobroots/runs/singapore3/).
+
+### RecoveryFloor ClosingComfort local follow-up
+
+A = original RecoveryFloor. B = ClosingComfort, which keeps the comfort band in the last five minutes. All six pairs below finished at 8,640 steps. The separate Atlanta room 35 trace stopped at 8,568 steps per arm and serves as a diagnostic.
+
+| Weather window | Score A | Score B | Score change |
+|---|---:|---:|---:|
+| Atlanta 8 | 0.005645507 | 0.005596798 | -0.8628% |
+| Phoenix 5 | 0.013778086 | 0.013805430 | +0.1985% |
+| Phoenix 6 | 0.006977664 | 0.006963675 | -0.2005% |
+| Singapore 4 | 0.005186313 | 0.005196938 | +0.2049% |
+| Singapore 1 | 0.004577586 | 0.004581917 | +0.0946% |
+| Singapore 7 | 0.005131271 | 0.005134975 | +0.0722% |
+
+[First four pairs and energy/comfort audit](dang-pc-local/generated-panel/closing-gated-20261210-014136/) · [Additional Singapore pairs](dang-pc-local/generated-panel/closing-singapore-20261210-022240/) · [Atlanta room 35 trace](dang-pc-local/generated-panel/atlanta-room35-20261210-025945/).
+
+[Initial desktop worker benchmark logs](dang-pc-local/initial-desktop-throughput/) are preserved separately from the later exact-controller concurrency benchmarks. Check each run manifest before interpreting the timing.

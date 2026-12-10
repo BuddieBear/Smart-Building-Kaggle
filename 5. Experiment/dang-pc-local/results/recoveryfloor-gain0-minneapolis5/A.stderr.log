@@ -1,0 +1,48 @@
+<unknown>:1: SyntaxWarning: invalid escape sequence '\w'
+Traceback (most recent call last):
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config_parser.py", line 527, in _maybe_parse_basic_type
+    value = ast.literal_eval(token_value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1205-1369-0_26.1205.1369.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\ast.py", line 66, in literal_eval
+    node_or_string = parse(node_or_string.lstrip(" \t"), mode='eval')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1205-1369-0_26.1205.1369.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\ast.py", line 52, in parse
+    return compile(source, filename, mode, flags,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<unknown>", line 1
+    "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\recoveryfloor-minneapolis-fixtures\building_train_8/minneapolis_5\floor_plan.npy"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\recoveryfloor-gain0-minneapolis5\run.py", line 53, in <module>
+    env=ev.load_hybrid_environment(config)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\smart_buildings\evaluate.py", line 288, in load_hybrid_environment
+    gin.parse_config_file(str(gin_config_file))
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config.py", line 2450, in parse_config_file
+    includes, imports = parse_config(f, skip_unknown=skip_unknown)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config.py", line 2322, in parse_config
+    for statement in parser:
+                     ^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config_parser.py", line 211, in __next__
+    statement = self.parse_statement()
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config_parser.py", line 240, in parse_statement
+    value = self.parse_value()
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config_parser.py", line 280, in parse_value
+    success, value = parser()
+                     ^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config_parser.py", line 530, in _maybe_parse_basic_type
+    self._raise_syntax_error(err_str.format(e, token_value))
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\.venv\Lib\site-packages\gin\config_parser.py", line 331, in _raise_syntax_error
+    raise SyntaxError(msg, location)
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\recoveryfloor-minneapolis-fixtures\building_train_8\minneapolis_5\config.gin", line 27
+    floor_plan_filepath = "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\recoveryfloor-minneapolis-fixtures\building_train_8/minneapolis_5\floor_plan.npy"
+                         ^
+SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape (<unknown>, line 1)
+    Failed to parse token '"C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\recoveryfloor-minneapolis-fixtures\building_train_8/minneapolis_5\floor_plan.npy"'

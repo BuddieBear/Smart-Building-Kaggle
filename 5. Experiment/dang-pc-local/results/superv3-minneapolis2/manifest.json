@@ -1,0 +1,18 @@
+{
+  "source_revision": "9ed9228cc84ad6c6646e97c2eb3232f0667fe0eb",
+  "scenario": "building_train_8/minneapolis_2",
+  "seed": 42,
+  "steps": 8640,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+  "config_sha256": "2ec6c901008cffa0985802c9a099cc2f201400795cb55192cb8a41b5a3fcd7cd",
+  "policy_sha256": {
+    "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+    "B": "1280cd1a8ff73f223605add25968b3d0bd234bd1db925d7a26855614c74e44bc"
+  },
+  "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_2\\config.gin",
+  "outputs": {
+    "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv3-minneapolis2\\A",
+    "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv3-minneapolis2\\B"
+  }
+}

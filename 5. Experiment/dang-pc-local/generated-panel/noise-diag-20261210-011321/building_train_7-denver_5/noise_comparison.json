@@ -1,0 +1,30 @@
+{
+  "lag": -3,
+  "alignment": {
+    "-6": 24,
+    "-5": 33,
+    "-4": 35,
+    "-3": 144,
+    "-2": 35,
+    "-1": 33,
+    "0": 24,
+    "1": 25,
+    "2": 25,
+    "3": 31,
+    "4": 30,
+    "5": 26,
+    "6": 30
+  },
+  "aligned_events": 144,
+  "events": 144,
+  "single_departures": 49,
+  "usable": 49,
+  "old_hits": 49,
+  "new_hits": 49,
+  "fixes": 0,
+  "breaks": 0,
+  "actual_hit": 42,
+  "actual_wrong": 0,
+  "actual_abstain": 7,
+  "examples": []
+}

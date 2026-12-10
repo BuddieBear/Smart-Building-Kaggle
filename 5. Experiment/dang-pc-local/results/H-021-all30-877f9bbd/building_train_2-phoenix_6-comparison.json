@@ -1,0 +1,21 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "seconds": 418.09619699999894,
+  "reused": false,
+  "changed_zone_steps": 48109,
+  "rewards_exact": true,
+  "score_a": 0.008628007057187562,
+  "score_b": 0.008628007057187562,
+  "score_delta_pct": 0.0,
+  "gas_a": 0.0,
+  "electricity_a": 749.8492641448975,
+  "carbon_a": 11.608538145199418,
+  "energy_a": 50.50134296901524,
+  "comfort_a": 0.003923260303338338,
+  "gas_b": 0.0,
+  "electricity_b": 749.8492641448975,
+  "carbon_b": 11.608538145199418,
+  "energy_b": 50.50134296901524,
+  "comfort_b": 0.003923260303338338,
+  "comfort_delta": 0.0
+}

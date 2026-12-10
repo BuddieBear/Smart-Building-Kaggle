@@ -1,0 +1,971 @@
+{
+  "Singapore 4": {
+    "weighted": {
+      "productivity": 8.531744259665272e-06,
+      "energy": 1.672033058460548e-06,
+      "carbon": 4.213768056194601e-07
+    },
+    "delta_score": 1.0625152037004294e-05,
+    "total": {
+      "agent_reward": 0.0918013135997171,
+      "normalized_productivity_regret": 0.12285711733917992,
+      "normalized_energy_cost": 0.07223182812549567,
+      "normalized_carbon_emission": 0.018203478002760676,
+      "electricity_energy_cost": 0.25971975922584534,
+      "natural_gas_energy_cost": 0.0
+    },
+    "action_hours": {
+      "19": 19,
+      "05": 106,
+      "06": 241,
+      "07": 218,
+      "08": 216,
+      "09": 216,
+      "10": 216,
+      "11": 216,
+      "12": 216,
+      "13": 216,
+      "14": 216,
+      "15": 216,
+      "16": 216,
+      "17": 216,
+      "18": 216
+    },
+    "first_actions": [
+      "2023-06-12T19:00:00",
+      "2023-06-13T05:35:00",
+      "2023-06-13T05:40:00",
+      "2023-06-13T05:45:00"
+    ],
+    "closing_reward_loss": 0.1389260938485677,
+    "top_days": [
+      [
+        "2023-06-28",
+        {
+          "agent_reward": 0.022841563913971186,
+          "normalized_productivity_regret": 0.008312073921842966,
+          "normalized_energy_cost": 0.0726212915033102,
+          "normalized_carbon_emission": 0.01665032934397459,
+          "electricity_energy_cost": 0.9514822661876678,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-07-03",
+        {
+          "agent_reward": 0.019847246880090097,
+          "normalized_productivity_regret": 0.02094449631886164,
+          "normalized_energy_cost": 0.029632246925302752,
+          "normalized_carbon_emission": 0.0067705488472711295,
+          "electricity_energy_cost": 0.32910946011543274,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-07-06",
+        {
+          "agent_reward": 0.011816955397989659,
+          "normalized_productivity_regret": 4.053116026625503e-05,
+          "normalized_energy_cost": 0.047897953296342166,
+          "normalized_carbon_emission": 0.01106520367648045,
+          "electricity_energy_cost": 0.6195403337478638,
+          "natural_gas_energy_cost": 0.0
+        }
+      ]
+    ],
+    "closing_components": {
+      "agent_reward": 0.1389260938485677,
+      "normalized_productivity_regret": 0.0,
+      "normalized_energy_cost": 0.5656354063025901,
+      "normalized_carbon_emission": 0.1289950680675247,
+      "electricity_energy_cost": 6.630059033632278,
+      "natural_gas_energy_cost": 0.0
+    },
+    "worst_closing_steps": [
+      {
+        "timestamp": "2023-06-26T19:00:00",
+        "delta_reward_loss": 0.0090867318212986,
+        "occupancy": 0.0,
+        "electricity_delta": 0.4339800775051117,
+        "ahu_on": [
+          0,
+          8
+        ]
+      },
+      {
+        "timestamp": "2023-06-21T19:00:00",
+        "delta_reward_loss": 0.00855399388819933,
+        "occupancy": 0.0,
+        "electricity_delta": 0.4085366427898407,
+        "ahu_on": [
+          0,
+          8
+        ]
+      },
+      {
+        "timestamp": "2023-06-20T19:00:00",
+        "delta_reward_loss": 0.008419551886618137,
+        "occupancy": 0.0,
+        "electricity_delta": 0.40211570262908936,
+        "ahu_on": [
+          0,
+          8
+        ]
+      }
+    ],
+    "closing_harm_count": 19,
+    "hours": [
+      [
+        "19",
+        0.1389260938485677
+      ],
+      [
+        "06",
+        0.02536933310329914
+      ],
+      [
+        "20",
+        0.0
+      ],
+      [
+        "21",
+        0.0
+      ],
+      [
+        "22",
+        0.0
+      ]
+    ]
+  },
+  "Singapore 1": {
+    "weighted": {
+      "productivity": 1.5557187857753421e-07,
+      "energy": 3.307979430823488e-06,
+      "carbon": 8.673828900403654e-07
+    },
+    "delta_score": 4.330931780369038e-06,
+    "total": {
+      "agent_reward": 0.037419250582388486,
+      "normalized_productivity_regret": 0.0022402350515164926,
+      "normalized_energy_cost": 0.14290471141157468,
+      "normalized_carbon_emission": 0.037470940849743783,
+      "electricity_energy_cost": 1.623197615146637,
+      "natural_gas_energy_cost": 0.0
+    },
+    "action_hours": {
+      "19": 20,
+      "05": 108,
+      "06": 241,
+      "07": 229,
+      "08": 228,
+      "09": 228,
+      "10": 228,
+      "11": 228,
+      "12": 228,
+      "13": 228,
+      "14": 228,
+      "15": 228,
+      "16": 228,
+      "17": 228,
+      "18": 228
+    },
+    "first_actions": [
+      "2023-02-06T19:00:00",
+      "2023-02-07T05:35:00",
+      "2023-02-07T05:40:00",
+      "2023-02-07T05:45:00"
+    ],
+    "closing_reward_loss": 0.12194231978901371,
+    "top_days": [
+      [
+        "2023-02-27",
+        {
+          "agent_reward": 0.00576189987214093,
+          "normalized_productivity_regret": 0.0018173217540606856,
+          "normalized_energy_cost": 0.018694576748202962,
+          "normalized_carbon_emission": 0.004662983079469996,
+          "electricity_energy_cost": 0.26079559326171875,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-02-06",
+        {
+          "agent_reward": 0.005512222182005644,
+          "normalized_productivity_regret": 0.0,
+          "normalized_energy_cost": 0.022194772958755493,
+          "normalized_carbon_emission": 0.005366339348256588,
+          "electricity_energy_cost": 0.31029513478279114,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-02-21",
+        {
+          "agent_reward": 0.00549454628753665,
+          "normalized_productivity_regret": 0.0,
+          "normalized_energy_cost": 0.022083353131165495,
+          "normalized_carbon_emission": 0.005389365735027241,
+          "electricity_energy_cost": 0.30596306920051575,
+          "natural_gas_energy_cost": 0.0
+        }
+      ]
+    ],
+    "closing_components": {
+      "agent_reward": 0.12194231978901371,
+      "normalized_productivity_regret": 0.0,
+      "normalized_energy_cost": 0.49139250581083616,
+      "normalized_carbon_emission": 0.11831909546162933,
+      "electricity_energy_cost": 6.84150505065918,
+      "natural_gas_energy_cost": 0.0
+    },
+    "worst_closing_steps": [
+      {
+        "timestamp": "2023-02-17T19:00:00",
+        "delta_reward_loss": 0.0069265710189938545,
+        "occupancy": 0.0,
+        "electricity_delta": 0.3899119198322296,
+        "ahu_on": [
+          0,
+          9
+        ]
+      },
+      {
+        "timestamp": "2023-02-22T19:00:00",
+        "delta_reward_loss": 0.006748755855369382,
+        "occupancy": 0.0,
+        "electricity_delta": 0.37990230321884155,
+        "ahu_on": [
+          0,
+          9
+        ]
+      },
+      {
+        "timestamp": "2023-03-01T19:00:00",
+        "delta_reward_loss": 0.006710591486807971,
+        "occupancy": 0.0,
+        "electricity_delta": 0.37110501527786255,
+        "ahu_on": [
+          0,
+          9
+        ]
+      }
+    ],
+    "closing_harm_count": 20,
+    "hours": [
+      [
+        "19",
+        0.12194231978901371
+      ],
+      [
+        "20",
+        0.0
+      ],
+      [
+        "21",
+        0.0
+      ],
+      [
+        "22",
+        0.0
+      ],
+      [
+        "23",
+        0.0
+      ]
+    ]
+  },
+  "Singapore 7": {
+    "weighted": {
+      "productivity": 8.267617141536713e-07,
+      "energy": 2.2683963242410825e-06,
+      "carbon": 6.091464121237989e-07
+    },
+    "delta_score": 3.7042955608723315e-06,
+    "total": {
+      "agent_reward": 0.032005113645936945,
+      "normalized_productivity_regret": 0.011905368683812867,
+      "normalized_energy_cost": 0.09799472120721475,
+      "normalized_carbon_emission": 0.026315125003748108,
+      "electricity_energy_cost": 0.25725606083869934,
+      "natural_gas_energy_cost": 0.0
+    },
+    "action_hours": {
+      "19": 20,
+      "05": 107,
+      "06": 241,
+      "07": 229,
+      "08": 228,
+      "09": 228,
+      "10": 228,
+      "11": 228,
+      "12": 228,
+      "13": 228,
+      "14": 228,
+      "15": 228,
+      "16": 228,
+      "17": 228,
+      "18": 228
+    },
+    "first_actions": [
+      "2023-10-16T19:00:00",
+      "2023-10-17T05:30:00",
+      "2023-10-17T05:35:00",
+      "2023-10-17T05:40:00"
+    ],
+    "closing_reward_loss": 0.13694529477834294,
+    "top_days": [
+      [
+        "2023-10-18",
+        {
+          "agent_reward": 0.017517841421067715,
+          "normalized_productivity_regret": 8.134408744808752e-06,
+          "normalized_energy_cost": 0.0709155723452568,
+          "normalized_carbon_emission": 0.016649276949465275,
+          "electricity_energy_cost": 0.35277584195137024,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-11-06",
+        {
+          "agent_reward": 0.013348787962968345,
+          "normalized_productivity_regret": 0.00565287284553051,
+          "normalized_energy_cost": 0.04020507775203441,
+          "normalized_carbon_emission": 0.009580269601428881,
+          "electricity_energy_cost": 0.1890561729669571,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-10-30",
+        {
+          "agent_reward": 0.007235603407025337,
+          "normalized_productivity_regret": 0.0038818358443677425,
+          "normalized_energy_cost": 0.019756507128477097,
+          "normalized_carbon_emission": 0.004776051267981529,
+          "electricity_energy_cost": 0.08370378613471985,
+          "natural_gas_energy_cost": 0.0
+        }
+      ]
+    ],
+    "closing_components": {
+      "agent_reward": 0.13694529477834294,
+      "normalized_productivity_regret": 0.0,
+      "normalized_energy_cost": 0.5549112378539576,
+      "normalized_carbon_emission": 0.12981523975759046,
+      "electricity_energy_cost": 2.502080276608467,
+      "natural_gas_energy_cost": 0.0
+    },
+    "worst_closing_steps": [
+      {
+        "timestamp": "2023-10-27T19:00:00",
+        "delta_reward_loss": 0.009022031910717487,
+        "occupancy": 0.0,
+        "electricity_delta": 0.1633051037788391,
+        "ahu_on": [
+          0,
+          3
+        ]
+      },
+      {
+        "timestamp": "2023-10-30T19:00:00",
+        "delta_reward_loss": 0.008433512412011623,
+        "occupancy": 0.0,
+        "electricity_delta": 0.15265248715877533,
+        "ahu_on": [
+          0,
+          3
+        ]
+      },
+      {
+        "timestamp": "2023-10-18T19:00:00",
+        "delta_reward_loss": 0.008325564675033092,
+        "occupancy": 0.0,
+        "electricity_delta": 0.15069855749607086,
+        "ahu_on": [
+          0,
+          3
+        ]
+      }
+    ],
+    "closing_harm_count": 20,
+    "hours": [
+      [
+        "19",
+        0.13694529477834294
+      ],
+      [
+        "14",
+        0.002082481049001217
+      ],
+      [
+        "13",
+        0.0008988156914710999
+      ],
+      [
+        "20",
+        0.0
+      ],
+      [
+        "21",
+        0.0
+      ]
+    ]
+  },
+  "Phoenix 5": {
+    "weighted": {
+      "productivity": 1.6863768323705444e-05,
+      "energy": 8.642309716109324e-06,
+      "carbon": 1.8374430860772176e-06
+    },
+    "delta_score": 2.7343531891582877e-05,
+    "total": {
+      "agent_reward": 0.23624811554327607,
+      "normalized_productivity_regret": 0.24283826386135843,
+      "normalized_energy_cost": 0.3733477797359228,
+      "normalized_carbon_emission": 0.0793775413185358,
+      "electricity_energy_cost": 1.927890583872795,
+      "natural_gas_energy_cost": 0.0
+    },
+    "action_hours": {
+      "19": 21,
+      "05": 133,
+      "06": 241,
+      "07": 240,
+      "08": 240,
+      "09": 240,
+      "10": 240,
+      "11": 240,
+      "12": 240,
+      "13": 240,
+      "14": 240,
+      "15": 240,
+      "16": 240,
+      "17": 240,
+      "18": 240,
+      "04": 1
+    },
+    "first_actions": [
+      "2023-07-17T19:00:00",
+      "2023-07-18T05:25:00",
+      "2023-07-18T05:30:00",
+      "2023-07-18T05:35:00"
+    ],
+    "closing_reward_loss": 0.3714897148311138,
+    "top_days": [
+      [
+        "2023-08-08",
+        {
+          "agent_reward": 0.375659367069602,
+          "normalized_productivity_regret": 0.0007914224988780916,
+          "normalized_energy_cost": 1.5309013798832893,
+          "normalized_carbon_emission": 0.34502133168280125,
+          "electricity_energy_cost": 10.48901903629303,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-08-02",
+        {
+          "agent_reward": 0.09313684515655041,
+          "normalized_productivity_regret": 0.04713811748661101,
+          "normalized_energy_cost": 0.26368285715579987,
+          "normalized_carbon_emission": 0.06058702524751425,
+          "electricity_energy_cost": 1.7851209342479706,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-07-31",
+        {
+          "agent_reward": 0.022742755711078644,
+          "normalized_productivity_regret": 0.013431564162601717,
+          "normalized_energy_cost": 0.059813760221004486,
+          "normalized_carbon_emission": 0.013605157844722271,
+          "electricity_energy_cost": 0.34592582285404205,
+          "natural_gas_energy_cost": 0.0
+        }
+      ]
+    ],
+    "closing_components": {
+      "agent_reward": 0.3714897148311138,
+      "normalized_productivity_regret": 0.0,
+      "normalized_energy_cost": 1.5133175030350685,
+      "normalized_carbon_emission": 0.34413106832653284,
+      "electricity_energy_cost": 8.843785047531128,
+      "natural_gas_energy_cost": 0.0
+    },
+    "worst_closing_steps": [
+      {
+        "timestamp": "2023-08-08T19:00:00",
+        "delta_reward_loss": 0.02764018066227436,
+        "occupancy": 0.0,
+        "electricity_delta": 0.6579065918922424,
+        "ahu_on": [
+          0,
+          4
+        ]
+      },
+      {
+        "timestamp": "2023-08-14T19:00:00",
+        "delta_reward_loss": 0.021380102261900902,
+        "occupancy": 0.0,
+        "electricity_delta": 0.5089008212089539,
+        "ahu_on": [
+          0,
+          4
+        ]
+      },
+      {
+        "timestamp": "2023-07-27T19:00:00",
+        "delta_reward_loss": 0.0212794728577137,
+        "occupancy": 0.0,
+        "electricity_delta": 0.5066702365875244,
+        "ahu_on": [
+          0,
+          4
+        ]
+      }
+    ],
+    "closing_harm_count": 21,
+    "hours": [
+      [
+        "19",
+        0.3714897148311138
+      ],
+      [
+        "18",
+        0.11438027862459421
+      ],
+      [
+        "17",
+        0.10580755211412907
+      ],
+      [
+        "16",
+        0.04115132801234722
+      ],
+      [
+        "05",
+        0.015573113691061735
+      ]
+    ]
+  },
+  "Atlanta 8": {
+    "weighted": {
+      "productivity": 1.39942630812505e-06,
+      "energy": -1.3170574055436646e-05,
+      "carbon": -3.6938481790011116e-05
+    },
+    "delta_score": -4.870962549990441e-05,
+    "total": {
+      "agent_reward": -0.42085116431917413,
+      "normalized_productivity_regret": 0.02015173883700072,
+      "normalized_energy_cost": -0.5689687991948631,
+      "normalized_carbon_emission": -1.5957424133284803,
+      "electricity_energy_cost": -0.372075367718935,
+      "natural_gas_energy_cost": -4.114338764320564
+    },
+    "action_hours": {
+      "19": 35,
+      "05": 153,
+      "06": 241,
+      "07": 240,
+      "08": 240,
+      "09": 228,
+      "10": 228,
+      "11": 228,
+      "12": 228,
+      "13": 228,
+      "14": 228,
+      "15": 228,
+      "16": 228,
+      "17": 228,
+      "18": 228,
+      "04": 1,
+      "20": 1
+    },
+    "first_actions": [
+      "2023-11-13T19:00:00",
+      "2023-11-14T05:05:00",
+      "2023-11-14T05:10:00",
+      "2023-11-14T05:15:00"
+    ],
+    "closing_reward_loss": 0.06571185246866662,
+    "top_days": [
+      [
+        "2023-12-05",
+        {
+          "agent_reward": 0.1665048198956356,
+          "normalized_productivity_regret": 2.666896762093529e-05,
+          "normalized_energy_cost": 0.2382690247541177,
+          "normalized_carbon_emission": 0.5941750334604876,
+          "electricity_energy_cost": 0.1512290332466364,
+          "natural_gas_energy_cost": 1.4835595356998965
+        }
+      ],
+      [
+        "2023-11-17",
+        {
+          "agent_reward": 0.0546790625412541,
+          "normalized_productivity_regret": 0.0030514973559547798,
+          "normalized_energy_cost": 0.07494282977859257,
+          "normalized_carbon_emission": 0.1892979075346375,
+          "electricity_energy_cost": 0.08698878437280655,
+          "natural_gas_energy_cost": 0.42081493689329363
+        }
+      ],
+      [
+        "2023-12-12",
+        {
+          "agent_reward": 0.021199176087975502,
+          "normalized_productivity_regret": 0.0,
+          "normalized_energy_cost": 0.03418687544763088,
+          "normalized_carbon_emission": 0.07180894538760185,
+          "electricity_energy_cost": 0.04583438113331795,
+          "natural_gas_energy_cost": 0.1748354285955429
+        }
+      ]
+    ],
+    "closing_components": {
+      "agent_reward": 0.06571185246866662,
+      "normalized_productivity_regret": 0.0,
+      "normalized_energy_cost": 0.11094885045167757,
+      "normalized_carbon_emission": 0.21761041757417843,
+      "electricity_energy_cost": 0.20535885449498892,
+      "natural_gas_energy_cost": 0.481385648046853
+    },
+    "worst_closing_steps": [
+      {
+        "timestamp": "2023-11-27T19:00:00",
+        "delta_reward_loss": 0.010695912860683165,
+        "occupancy": 0.0,
+        "electricity_delta": 0.013957103714346886,
+        "ahu_on": [
+          0,
+          4
+        ]
+      },
+      {
+        "timestamp": "2023-11-20T19:00:00",
+        "delta_reward_loss": 0.009433659372007241,
+        "occupancy": 0.0,
+        "electricity_delta": 0.013201379217207432,
+        "ahu_on": [
+          0,
+          4
+        ]
+      },
+      {
+        "timestamp": "2023-11-24T19:00:00",
+        "delta_reward_loss": 0.007570184130599955,
+        "occupancy": 0.0,
+        "electricity_delta": 0.013432971201837063,
+        "ahu_on": [
+          0,
+          4
+        ]
+      }
+    ],
+    "closing_harm_count": 20,
+    "hours": [
+      [
+        "06",
+        0.1149645554869494
+      ],
+      [
+        "19",
+        0.05811567120326799
+      ],
+      [
+        "13",
+        0.035271271015517414
+      ],
+      [
+        "05",
+        0.035130766285874415
+      ],
+      [
+        "12",
+        0.01489871961530298
+      ]
+    ]
+  },
+  "Phoenix 6": {
+    "weighted": {
+      "productivity": -4.907432587211405e-07,
+      "energy": -1.110116744269118e-05,
+      "carbon": -2.3967609799426643e-06
+    },
+    "delta_score": -1.3988669127426887e-05,
+    "total": {
+      "agent_reward": -0.1208621012609683,
+      "normalized_productivity_regret": -0.007066702925584423,
+      "normalized_energy_cost": -0.479570433524259,
+      "normalized_carbon_emission": -0.10354007433352308,
+      "electricity_energy_cost": -9.155786089599133,
+      "natural_gas_energy_cost": 0.0
+    },
+    "action_hours": {
+      "19": 20,
+      "05": 134,
+      "06": 241,
+      "07": 229,
+      "08": 228,
+      "09": 228,
+      "10": 228,
+      "11": 228,
+      "12": 228,
+      "13": 228,
+      "14": 228,
+      "15": 228,
+      "16": 228,
+      "17": 228,
+      "18": 228
+    },
+    "first_actions": [
+      "2023-08-28T19:00:00",
+      "2023-08-29T05:15:00",
+      "2023-08-29T05:20:00",
+      "2023-08-29T05:25:00"
+    ],
+    "closing_reward_loss": 0.22181356320118084,
+    "top_days": [
+      [
+        "2023-09-06",
+        {
+          "agent_reward": 0.09687383333221078,
+          "normalized_productivity_regret": 0.006070821496450662,
+          "normalized_energy_cost": 0.37925878446549177,
+          "normalized_carbon_emission": 0.08689790219068527,
+          "electricity_energy_cost": 5.715050205588341,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-09-18",
+        {
+          "agent_reward": 0.025836538523435593,
+          "normalized_productivity_regret": 0.0020475405740398855,
+          "normalized_energy_cost": 0.0999075323343277,
+          "normalized_carbon_emission": 0.02313254028558731,
+          "electricity_energy_cost": 1.3776079416275024,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-09-11",
+        {
+          "agent_reward": 0.015463344287127256,
+          "normalized_productivity_regret": 3.4756121749524027e-06,
+          "normalized_energy_cost": 0.062445370480418205,
+          "normalized_carbon_emission": 0.014860875438898802,
+          "electricity_energy_cost": 0.8628182411193848,
+          "natural_gas_energy_cost": 0.0
+        }
+      ]
+    ],
+    "closing_components": {
+      "agent_reward": 0.22181356320118084,
+      "normalized_productivity_regret": 0.0,
+      "normalized_energy_cost": 0.9024296942830006,
+      "normalized_carbon_emission": 0.20663811520489617,
+      "electricity_energy_cost": 11.948330998420715,
+      "natural_gas_energy_cost": 0.0
+    },
+    "worst_closing_steps": [
+      {
+        "timestamp": "2023-08-30T19:00:00",
+        "delta_reward_loss": 0.014082875102758408,
+        "occupancy": 0.0,
+        "electricity_delta": 0.754218578338623,
+        "ahu_on": [
+          0,
+          9
+        ]
+      },
+      {
+        "timestamp": "2023-09-06T19:00:00",
+        "delta_reward_loss": 0.013566389679908752,
+        "occupancy": 0.0,
+        "electricity_delta": 0.7319818735122681,
+        "ahu_on": [
+          0,
+          9
+        ]
+      },
+      {
+        "timestamp": "2023-08-29T19:00:00",
+        "delta_reward_loss": 0.013298006728291512,
+        "occupancy": 0.0,
+        "electricity_delta": 0.7121843695640564,
+        "ahu_on": [
+          0,
+          9
+        ]
+      }
+    ],
+    "closing_harm_count": 20,
+    "hours": [
+      [
+        "19",
+        0.22181356320118084
+      ],
+      [
+        "10",
+        0.0035442160442471504
+      ],
+      [
+        "11",
+        0.003142319619655609
+      ],
+      [
+        "09",
+        0.002856941893696785
+      ],
+      [
+        "12",
+        0.002632015384733677
+      ]
+    ]
+  },
+  "Phoenix 8": {
+    "weighted": {
+      "productivity": -4.4767561481269997e-07,
+      "energy": -7.339528667671403e-07,
+      "carbon": -2.216901237059372e-06
+    },
+    "delta_score": -3.3985303170319877e-06,
+    "total": {
+      "agent_reward": -0.029363301939156372,
+      "normalized_productivity_regret": -0.00644652885330288,
+      "normalized_energy_cost": -0.03170676384434046,
+      "normalized_carbon_emission": -0.09577013344096486,
+      "electricity_energy_cost": -0.05068586673587561,
+      "natural_gas_energy_cost": -0.36400267024873756
+    },
+    "action_hours": {
+      "19": 20,
+      "05": 105,
+      "06": 241,
+      "07": 229,
+      "08": 228,
+      "09": 228,
+      "10": 228,
+      "11": 228,
+      "12": 228,
+      "13": 228,
+      "14": 228,
+      "15": 228,
+      "16": 228,
+      "17": 228,
+      "18": 228
+    },
+    "first_actions": [
+      "2023-11-20T19:00:00",
+      "2023-11-21T05:35:00",
+      "2023-11-21T05:40:00",
+      "2023-11-21T05:45:00"
+    ],
+    "closing_reward_loss": 0.014820389995293226,
+    "top_days": [
+      [
+        "2023-12-06",
+        {
+          "agent_reward": 0.030807432125584455,
+          "normalized_productivity_regret": -0.004763108669067151,
+          "normalized_energy_cost": 0.06284427399077686,
+          "normalized_carbon_emission": 0.10548222436773358,
+          "electricity_energy_cost": 0.26818205043673515,
+          "natural_gas_energy_cost": 0.3723235836660024
+        }
+      ],
+      [
+        "2023-11-20",
+        {
+          "agent_reward": 0.0034669439774006605,
+          "normalized_productivity_regret": 0.0,
+          "normalized_energy_cost": 0.01399942021816969,
+          "normalized_carbon_emission": 0.0033352989703416824,
+          "electricity_energy_cost": 0.12857019901275635,
+          "natural_gas_energy_cost": 0.0
+        }
+      ],
+      [
+        "2023-12-04",
+        {
+          "agent_reward": 0.0013623341801576316,
+          "normalized_productivity_regret": 0.0011236535256102798,
+          "normalized_energy_cost": 0.03503666608594358,
+          "normalized_carbon_emission": -0.03159600342041813,
+          "electricity_energy_cost": 0.5946701876819134,
+          "natural_gas_energy_cost": -0.1630241977982223
+        }
+      ]
+    ],
+    "closing_components": {
+      "agent_reward": 0.014820389995293226,
+      "normalized_productivity_regret": 0.0,
+      "normalized_energy_cost": 0.05940186914267542,
+      "normalized_carbon_emission": 0.014700079569593072,
+      "electricity_energy_cost": 0.555493239313364,
+      "natural_gas_energy_cost": 0.0009763754496816546
+    },
+    "worst_closing_steps": [
+      {
+        "timestamp": "2023-11-20T19:00:00",
+        "delta_reward_loss": 0.0034669439774006605,
+        "occupancy": 0.0,
+        "electricity_delta": 0.12857019901275635,
+        "ahu_on": [
+          0,
+          6
+        ]
+      },
+      {
+        "timestamp": "2023-12-13T19:00:00",
+        "delta_reward_loss": 0.0009428174798813416,
+        "occupancy": 0.0,
+        "electricity_delta": 0.03605268523097038,
+        "ahu_on": [
+          0,
+          6
+        ]
+      },
+      {
+        "timestamp": "2023-12-11T19:00:00",
+        "delta_reward_loss": 0.0008024471462704241,
+        "occupancy": 0.0,
+        "electricity_delta": 0.030685022473335266,
+        "ahu_on": [
+          0,
+          6
+        ]
+      }
+    ],
+    "closing_harm_count": 20,
+    "hours": [
+      [
+        "11",
+        0.026836274308152497
+      ],
+      [
+        "19",
+        0.014820389995293226
+      ],
+      [
+        "20",
+        0.0
+      ],
+      [
+        "21",
+        0.0
+      ],
+      [
+        "22",
+        0.0
+      ]
+    ]
+  }
+}

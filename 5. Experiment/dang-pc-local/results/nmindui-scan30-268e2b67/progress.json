@@ -1,0 +1,222 @@
+{
+  "commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "policy_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "steps": 1440,
+  "seed": 42,
+  "queue": [
+    "building_train_1\\atlanta_2",
+    "building_train_1\\denver_7",
+    "building_train_1\\fairbanks_1",
+    "building_train_1\\phoenix_5",
+    "building_train_1\\singapore_8",
+    "building_train_2\\atlanta_3",
+    "building_train_2\\denver_8",
+    "building_train_2\\fairbanks_2",
+    "building_train_2\\phoenix_6",
+    "building_train_2\\singapore_1",
+    "building_train_4\\atlanta_5",
+    "building_train_4\\denver_2",
+    "building_train_4\\fairbanks_4",
+    "building_train_4\\phoenix_8",
+    "building_train_4\\singapore_3",
+    "building_train_5\\atlanta_6",
+    "building_train_5\\denver_3",
+    "building_train_5\\fairbanks_5",
+    "building_train_5\\phoenix_1",
+    "building_train_5\\singapore_4",
+    "building_train_7\\atlanta_8",
+    "building_train_7\\denver_5",
+    "building_train_7\\fairbanks_7",
+    "building_train_7\\phoenix_3",
+    "building_train_7\\singapore_6",
+    "building_train_8\\atlanta_1",
+    "building_train_8\\denver_6",
+    "building_train_8\\fairbanks_8",
+    "building_train_8\\phoenix_4",
+    "building_train_8\\singapore_7"
+  ],
+  "laptop": "SSH timeout 192.168.120.12:22, PC fallback",
+  "records": {
+    "building_train_5/fairbanks_5": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-020-eval1440-261c291a\\A\\building_train_5-fairbanks_5",
+      "reused": true,
+      "machine": "PC"
+    },
+    "building_train_7/fairbanks_7": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-020-eval1440-261c291a\\A\\building_train_7-fairbanks_7",
+      "reused": true,
+      "machine": "PC"
+    },
+    "building_train_1/fairbanks_1": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_1-fairbanks_1",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 228.61886009999944
+    },
+    "building_train_1/denver_7": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_1-denver_7",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 229.77869009999995
+    },
+    "building_train_1/atlanta_2": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_1-atlanta_2",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 230.9009514999998
+    },
+    "building_train_1/phoenix_5": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_1-phoenix_5",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 230.87178210000002
+    },
+    "building_train_1/singapore_8": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_1-singapore_8",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 235.94252200000028
+    },
+    "building_train_2/atlanta_3": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_2-atlanta_3",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 418.3870933999997
+    },
+    "building_train_2/denver_8": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_2-denver_8",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 418.3676791000007
+    },
+    "building_train_2/fairbanks_2": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_2-fairbanks_2",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 420.5060432
+    },
+    "building_train_2/phoenix_6": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_2-phoenix_6",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 385.4375451999995
+    },
+    "building_train_4/atlanta_5": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_4-atlanta_5",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 269.97535010000047
+    },
+    "building_train_4/denver_2": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_4-denver_2",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 269.9356084000001
+    },
+    "building_train_2/singapore_1": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_2-singapore_1",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 373.6478670000006
+    },
+    "building_train_4/fairbanks_4": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_4-fairbanks_4",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 293.1839659999996
+    },
+    "building_train_4/phoenix_8": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_4-phoenix_8",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 311.3359209
+    },
+    "building_train_4/singapore_3": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_4-singapore_3",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 312.35862369999995
+    },
+    "building_train_5/atlanta_6": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_5-atlanta_6",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 316.31311879999976
+    },
+    "building_train_5/denver_3": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_5-denver_3",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 302.26991200000066
+    },
+    "building_train_7/atlanta_8": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_7-atlanta_8",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 130.52905590000046
+    },
+    "building_train_5/phoenix_1": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_5-phoenix_1",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 278.22475510000004
+    },
+    "building_train_5/singapore_4": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_5-singapore_4",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 277.2056155999999
+    },
+    "building_train_7/denver_5": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_7-denver_5",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 128.7035095000001
+    },
+    "building_train_7/phoenix_3": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_7-phoenix_3",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 129.69858430000022
+    },
+    "building_train_8/atlanta_1": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_8-atlanta_1",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 121.57224530000076
+    },
+    "building_train_7/singapore_6": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_7-singapore_6",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 134.8368233000001
+    },
+    "building_train_8/denver_6": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_8-denver_6",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 126.73839709999993
+    },
+    "building_train_8/fairbanks_8": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_8-fairbanks_8",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 126.7056834999994
+    },
+    "building_train_8/phoenix_4": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_8-phoenix_4",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 119.62377860000015
+    },
+    "building_train_8/singapore_7": {
+      "folder": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_8-singapore_7",
+      "reused": false,
+      "machine": "PC",
+      "seconds": 114.54556030000003
+    }
+  },
+  "active": [],
+  "pending": 0,
+  "elapsed": 1758.2831098999995
+}

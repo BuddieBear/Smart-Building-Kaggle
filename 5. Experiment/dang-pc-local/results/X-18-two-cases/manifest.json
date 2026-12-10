@@ -1,0 +1,15 @@
+{
+  "scenarios": [
+    "building_train_2/fairbanks_2",
+    "building_train_2/phoenix_6"
+  ],
+  "steps": 8640,
+  "seed": 42,
+  "native_threads": 1,
+  "max_jobs": 4,
+  "simulator_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "policy_sha256": "8b0c51e43bedaf03bf89f3f9282b8468f0841ab4ad46ca74e25e585dea8ec39e",
+  "notebook_sha256": "0ceba902199bb3c72e294315df8a00d4c64a05bff1b2adfb1bf0925eb62d3b31",
+  "selection": "All six full-horizon extreme weather cases plus building coverage, fixed before runs",
+  "baseline": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid"
+}

@@ -1,0 +1,19 @@
+{
+  "num_steps": 288,
+  "total_reward": -0.37195202987641096,
+  "mean_reward": -0.001291500103737538,
+  "seconds_per_step": 0.052877729965580836,
+  "policy": "base",
+  "total_steps": 288,
+  "avg_reward": -0.001291500103737538,
+  "avg_occupancy": 0.0,
+  "avg_zone_temp": 296.79314155024474,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": 0.0,
+  "total_normalized_energy_cost": 1.52381132543087,
+  "total_normalized_carbon_emission": 0.33594884257763624,
+  "checkpoint": "d13785b0dc6db75c2b1048cd60e517ccb93f72ed421be7eab04edac9d4240319",
+  "score": 0.001291500103737538
+}

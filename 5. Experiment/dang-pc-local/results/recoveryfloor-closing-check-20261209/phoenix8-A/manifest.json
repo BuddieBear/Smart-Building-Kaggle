@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_4/phoenix_8",
+  "arm": "A",
+  "steps": 8640,
+  "seed": 42,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+  "config_sha256": "52f2ce3b9f03ca66c806b78f3d2490c92214b15ff794891797d9d43ecc61f8f0",
+  "policy_sha256": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+  "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_4\\phoenix_8\\config.gin",
+  "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-check-20261209\\phoenix8-A"
+}

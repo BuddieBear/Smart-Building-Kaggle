@@ -1,0 +1,20 @@
+{
+  "num_steps": 8640,
+  "total_reward": -46.09938589551348,
+  "mean_reward": -0.005335577071239986,
+  "seconds_per_step": 0.04376243496382678,
+  "manifest": {
+    "case": "building_train_7/singapore_3",
+    "arm": "A",
+    "policy": "V2CD_SuperV3",
+    "notebook_sha256": "5558b56c3e379e841bae399b515b0929d81c3896e0dcb8cb8d650b71eba6979d",
+    "code_sha256": "1280cd1a8ff73f223605add25968b3d0bd234bd1db925d7a26855614c74e44bc",
+    "original_config_sha256": "ec6cb1a283e076a6d10ee6632c66e881edb60ce24c3641ff1d4649cf0631c8ae",
+    "resolved_config_sha256": "43c864be493d8e0baaf08ed7aa291e7a6f98ea87c2c937498c16b9135a5c1546",
+    "seed": 42,
+    "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "steps": 8640,
+    "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-singapore3-traced-20261210\\jobroots\\runs\\singapore3\\A"
+  },
+  "wall_seconds": 415.7265332999996
+}

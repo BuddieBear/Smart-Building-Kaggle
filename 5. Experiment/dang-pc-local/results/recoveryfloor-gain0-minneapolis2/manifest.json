@@ -1,0 +1,17 @@
+{
+  "scenario": "building_train_8/minneapolis_2",
+  "seed": 42,
+  "steps": 8640,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+  "config_sha256": "2ec6c901008cffa0985802c9a099cc2f201400795cb55192cb8a41b5a3fcd7cd",
+  "policy_sha256": {
+    "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+    "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+  },
+  "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_2\\config.gin",
+  "outputs": {
+    "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\A",
+    "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\B"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mean_a": 0.006701650148283652,
+  "mean_b": 0.006683776958438169,
+  "improvement_pct": 0.26669834219950145,
+  "worst_score_delta_pct": 0.0,
+  "worst_comfort_delta": 0.07293446865151054,
+  "seconds": 1443.0472761,
+  "better": 17,
+  "worse": 0,
+  "tied": 13,
+  "comfort_violations": 11,
+  "reused": 7
+}

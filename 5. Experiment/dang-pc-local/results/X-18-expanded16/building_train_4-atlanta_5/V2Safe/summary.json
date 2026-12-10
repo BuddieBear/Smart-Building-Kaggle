@@ -1,0 +1,14 @@
+{
+  "policy": "V2Safe",
+  "total_reward": -52.35196471828931,
+  "total_steps": 8640,
+  "avg_reward": -0.006059255175727929,
+  "avg_occupancy": 10.374074074074073,
+  "avg_zone_temp": 298.38483196806783,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": -0.001922543148339173,
+  "total_normalized_energy_cost": 212.4821399043317,
+  "total_normalized_carbon_emission": 49.27191593941279
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\experiments\v2safe_scan.py", line 72, in <module>
+    if sys.argv[1]=='worker':worker(sys.argv[2],sys.argv[3])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\experiments\v2safe_scan.py", line 49, in worker
+    result=ev.run_policy(env,tracker,policy,8640)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\smart_buildings\evaluate.py", line 549, in run_policy
+    obs, _, terminated, truncated, _ = tracker.step(action)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

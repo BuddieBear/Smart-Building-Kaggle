@@ -1,0 +1,21 @@
+{
+  "scenario": "building_train_1/singapore_8",
+  "seconds": 207.21196469999995,
+  "reused": false,
+  "changed_zone_steps": 21909,
+  "rewards_exact": true,
+  "score_a": 0.0074022122930424905,
+  "score_b": 0.0074022122930424905,
+  "score_delta_pct": 0.0,
+  "gas_a": 0.0,
+  "electricity_a": 297.0109811462462,
+  "carbon_a": 10.345542756840587,
+  "energy_a": 42.94934812095016,
+  "comfort_a": 0.00034586588753882097,
+  "gas_b": 0.0,
+  "electricity_b": 297.0109811462462,
+  "carbon_b": 10.345542756840587,
+  "energy_b": 42.94934812095016,
+  "comfort_b": 0.00034586588753882097,
+  "comfort_delta": 0.0
+}

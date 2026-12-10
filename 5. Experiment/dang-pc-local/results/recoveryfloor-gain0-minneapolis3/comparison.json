@@ -1,0 +1,91 @@
+{
+  "a": {
+    "score": 0.006170330102310749,
+    "comfort": 0.1453758591727592,
+    "energy": 83.61377557846572,
+    "carbon": 182.50835742654453,
+    "gas": 267.04920885319007,
+    "electricity": 142.20349023514427
+  },
+  "b": {
+    "score": 0.0061903252069420754,
+    "comfort": 0.13577672546205122,
+    "energy": 83.91972046289447,
+    "carbon": 183.09499876013433,
+    "gas": 267.90326337885926,
+    "electricity": 143.08153576380573
+  },
+  "delta_pct": 0.3240524299313874,
+  "first_action_difference_step": 959,
+  "first_action_reward_timestamp": "2023-04-05T13:55:00",
+  "audits": [
+    {
+      "num_steps": 8640,
+      "total_reward": -53.31165208396487,
+      "mean_reward": -0.006170330102310749,
+      "seconds_per_step": 0.051560865039074866,
+      "manifest": {
+        "scenario": "building_train_8/minneapolis_3",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "6d05cb114d0b79ad407696fcdbe9f9dc3e1772feda0369ff49036fdbea49bbdc",
+        "policy_sha256": {
+          "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+          "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_3\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis3\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis3\\B"
+        }
+      },
+      "arm": "A",
+      "gain_sensor_calls": 8638,
+      "departure_stats": {
+        "departures_seen": 986,
+        "departures_credited": 716,
+        "released_zone_steps": 8441,
+        "ahu_on_steps": 10219,
+        "ahu_off_steps": 15701,
+        "shortfall_k": 6510.349005277181
+      },
+      "wall_seconds": 465.50861879999866
+    },
+    {
+      "num_steps": 8640,
+      "total_reward": -53.48440978797953,
+      "mean_reward": -0.0061903252069420754,
+      "seconds_per_step": 0.05142212438362616,
+      "manifest": {
+        "scenario": "building_train_8/minneapolis_3",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "6d05cb114d0b79ad407696fcdbe9f9dc3e1772feda0369ff49036fdbea49bbdc",
+        "policy_sha256": {
+          "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+          "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_3\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis3\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis3\\B"
+        }
+      },
+      "arm": "B",
+      "gain_sensor_calls": 8638,
+      "departure_stats": {
+        "departures_seen": 986,
+        "departures_credited": 569,
+        "released_zone_steps": 5830,
+        "ahu_on_steps": 10217,
+        "ahu_off_steps": 15703,
+        "shortfall_k": 6377.209292142197
+      },
+      "wall_seconds": 463.94594789999974
+    }
+  ]
+}

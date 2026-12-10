@@ -1,0 +1,19 @@
+Found 1 scenario config directories.
+
+================================================================================
+Scenario: smart_buildings\training_scenarios\building_train_2\fairbanks_2
+Config: smart_buildings\training_scenarios\building_train_2\fairbanks_2\config.gin
+================================================================================
+Running pid_water...
+Saving charts...
+Saving data...
+Total reward: -239.80
+
+============================================================
+FINAL RESULTS SUMMARY
+============================================================
+
+building_train_2\fairbanks_2:
+  pid_water   : reward= -239.80
+
+All results saved to: C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\BENCH-8J-CHECK-05189bc0c3\limit-5\F

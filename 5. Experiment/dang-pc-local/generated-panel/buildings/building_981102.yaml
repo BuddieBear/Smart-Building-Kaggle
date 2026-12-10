@@ -1,0 +1,25 @@
+name: building_981102
+seed: 981102
+floor_plan:
+  width: 535
+  height: 499
+  num_floors: 4
+  min_room_size: 59
+  max_room_size: 74
+  building_shape: composite
+  shape_ratio: 0.37141907222096193
+  composite_coverage: 0.7590685707731426
+  composite_style: architectural
+ahu:
+  num_ahus: 3
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 1
+materials:
+  exterior_cv_conductivity: 0.332
+  exterior_cv_density: 522.9659
+  interior_mass_cv_density: 11.0281
+  interior_wall_cv_conductivity: 0.5107
+  interior_wall_cv_density: 439.3103
+  exterior_cv_heat_capacity: 951.2711

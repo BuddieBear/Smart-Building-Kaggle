@@ -20,3 +20,7 @@ Viết đề xuất bằng tiếng Việt như cho người vừa quay lại bà
 Khi trình phép thử, ghi số ca, số bước mỗi ca, số job chạy mới và log dùng lại. Nêu rõ chọn ngẫu nhiên hay chọn đích danh; nếu chọn đích danh, ghi tên và lý do.
 Khi đóng hoặc tạm gác một hướng, tự chuyển sang phân tích log sẵn có của hướng kế tiếp. Chỉ dừng khi có một giả thuyết cụ thể để người dùng duyệt, gặp giới hạn phạm vi, hoặc đã rà mà chưa đủ bằng chứng và giải thích được lý do.
 Ưu tiên giảm score trong chọn giả thuyết và đánh giá A/B. Khi báo kết quả, dùng cách nói score giảm (tốt hơn) hoặc score tăng (xấu hơn). Nêu riêng các đánh đổi về tiện nghi, điện, gas và carbon nếu có. Ưu tiên đề xuất có bằng chứng liên quan cho thấy thay đổi có khả năng giảm score.
+
+## Trace và tiến độ
+
+Với job dài hơn 288 bước, cập nhật progress tối đa mỗi 288 bước, ghi ca, policy, PID, số bước đã xong, thời gian và trạng thái. Ghi observation và action đúng thứ tự trước/sau bước. Khi phân tích một cơ chế, thêm đúng tín hiệu liên quan như nhiệt độ đo/ước tính, occupancy tổng, trạng thái release, dải nhiệt từng phòng, lệnh và lưu lượng AHU, rồi đối chiếu với reward. Ghi riêng trạng thái thật của simulator nếu dùng để chẩn đoán. Sau khi chạy, kiểm số bước, timestamp và các trường trace cần thiết trước khi dùng log để kết luận.

@@ -1,0 +1,22 @@
+{
+  "pairs": [
+    {
+      "case": "singapore1",
+      "original": 0.004577585838744948,
+      "closing": 0.004581916770525317,
+      "delta_pct": 0.09461169998630226,
+      "seconds_original": 1244.8309956000012,
+      "seconds_closing": 1241.9631108999965
+    },
+    {
+      "case": "singapore7",
+      "original": 0.005131271144490926,
+      "closing": 0.005134975440051798,
+      "delta_pct": 0.07219060261216548,
+      "seconds_original": 476.52911160000076,
+      "seconds_closing": 458.33263330000045
+    }
+  ],
+  "status": "complete",
+  "mean_delta_pct": 0.08276182618733863
+}

@@ -1,0 +1,10 @@
+First occupied hour: steps, comfort share: 241 0.22796668208105184
+Steps, zones, max residual: 8640 30 5.960464499743523e-08
+Mean loss by component: {'Comfort': 0.03067582559343867, 'Energy': 0.016271716566710323, 'Carbon': 0.030284263313483193}
+Occupied steps: 3119 empty steps: 5521
+Empty share of each component: {'Comfort': 0.0, 'Energy': 0.4089044559708986, 'Carbon': 0.44176587315504334}
+Worst simulator day: 2023-11-20 00:00:00 totals: {'Comfort': 18.270561685413117, 'Energy': 10.240995170641689, 'Carbon': 17.88397467706818}
+Peak comfort loss: 2023-11-13 06:00:00 0.7731902360916137
+At peak comfort loss (people, zone min/mean/max C): 1.0 13.081411908351868 16.20533837326282 22.917712012213087
+Energy bill by source: {'electricity_energy_cost': 1380.705492730718, 'natural_gas_energy_cost': 2017.2510944638052}
+Gas share of energy bill: 0.5936659408969439

@@ -1,0 +1,27 @@
+{
+  "num_steps": 1440,
+  "total_reward": -9.231704623252881,
+  "mean_reward": -0.0064109059883700565,
+  "seconds_per_step": 0.1688807318607966,
+  "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "variant_sha256": "1e674a288def2c661bfb8e475512d7de5d844ab1429c68da75a4b56cac78da68",
+  "arm": "H-024",
+  "controller_diagnostics": {
+    "occupancy_departures_seen": 537,
+    "occupancy_departures_credited": 113,
+    "occupancy_released_zone_steps": 443,
+    "occupancy_ahu_on_steps": 6489,
+    "occupancy_ahu_off_steps": 6471,
+    "occupancy_shortfall_k": 2.9356442173381083,
+    "occupancy_signature": 1.0253238139203076,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 1.1501568
+  },
+  "scenario": "smart_buildings\\training_scenarios\\building_train_2\\denver_8",
+  "seed": 42,
+  "config_sha256": "d5ccca10bcd203468393017e839a4fc9570b7297fbad6b55dc3a0d94663d3d04",
+  "boost_steps": 204,
+  "boost_340_steps": 0,
+  "recirc_60_ahu_steps": 0
+}

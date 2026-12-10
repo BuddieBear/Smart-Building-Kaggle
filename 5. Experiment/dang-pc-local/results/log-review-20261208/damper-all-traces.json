@@ -1,0 +1,186 @@
+[
+  {
+    "scenario": "building_train_1/denver_7",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-denver_7"
+  },
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-fairbanks_1"
+  },
+  {
+    "scenario": "building_train_1/phoenix_5",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-phoenix_5"
+  },
+  {
+    "scenario": "building_train_1/singapore_8",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-singapore_8"
+  },
+  {
+    "scenario": "building_train_2/atlanta_3",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-atlanta_3"
+  },
+  {
+    "scenario": "building_train_2/denver_8",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-denver_8"
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-fairbanks_2"
+  },
+  {
+    "scenario": "building_train_2/phoenix_6",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-phoenix_6"
+  },
+  {
+    "scenario": "building_train_2/singapore_1",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-singapore_1"
+  },
+  {
+    "scenario": "building_train_4/atlanta_5",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_4-atlanta_5"
+  },
+  {
+    "scenario": "building_train_4/denver_2",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_4-denver_2"
+  },
+  {
+    "scenario": "building_train_4/fairbanks_4",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_4-fairbanks_4"
+  },
+  {
+    "scenario": "building_train_5/atlanta_6",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_5-atlanta_6"
+  },
+  {
+    "scenario": "building_train_5/denver_3",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_5-denver_3"
+  },
+  {
+    "scenario": "building_train_7/atlanta_8",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_7-atlanta_8"
+  },
+  {
+    "scenario": "building_train_7/denver_5",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_7-denver_5"
+  },
+  {
+    "scenario": "building_train_8/atlanta_1",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-atlanta_1"
+  },
+  {
+    "scenario": "building_train_8/denver_6",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-denver_6"
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-fairbanks_8"
+  },
+  {
+    "scenario": "building_train_8/phoenix_4",
+    "model": "CleanDrift",
+    "error": "too many values to unpack (expected 3)",
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_8-phoenix_4"
+  },
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 2240,
+    "zone_steps": 5093,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks1-full\\A"
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 3086,
+    "zone_steps": 47825,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks2\\A"
+  },
+  {
+    "scenario": "building_train_4/fairbanks_4",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 3167,
+    "zone_steps": 59442,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks4-full\\A"
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 1173,
+    "zone_steps": 1630,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks8\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_2",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 1410,
+    "zone_steps": 2395,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis2\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_3",
+    "model": "RecoveryFloor",
+    "steps_with_signal": 1987,
+    "zone_steps": 15625,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-minneapolis3\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_2",
+    "model": "RecoveryFloor closing comfort",
+    "steps_with_signal": 1390,
+    "zone_steps": 2217,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-minneapolis2\\A"
+  },
+  {
+    "scenario": "building_train_8/minneapolis_3",
+    "model": "RecoveryFloor closing comfort",
+    "steps_with_signal": 2000,
+    "zone_steps": 15374,
+    "estimate_in_target_steps": null,
+    "log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-minneapolis3\\A"
+  }
+]

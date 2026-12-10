@@ -1,0 +1,8 @@
+scenario,steps,occupied,any_off_occupied,all_off_occupied,penalty_any_off
+building_train_1/fairbanks_1,8640,2964,0,0,0
+building_train_1/phoenix_5,8640,3276,0,0,0
+building_train_2/fairbanks_2,8640,3120,0,0,0
+building_train_2/phoenix_6,8640,3120,0,0,0
+building_train_5/denver_3,8640,3277,235,24,1
+building_train_8/fairbanks_8,8640,3113,0,0,0
+building_train_8/phoenix_4,8640,3112,0,0,0

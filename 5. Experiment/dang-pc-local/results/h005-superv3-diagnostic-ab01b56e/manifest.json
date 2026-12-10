@@ -1,0 +1,14 @@
+{
+  "case": "building_train_2/fairbanks_2",
+  "steps": 1440,
+  "seed": 42,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "policy": "1280cd1a8ff73f223605add25968b3d0bd234bd1db925d7a26855614c74e44bc",
+  "config": "d5a9d39fc178a35d6247ae805b44613bc223aa53d8f21f3f80d3e17235e5680a",
+  "comfort": [
+    294.0,
+    297.0
+  ],
+  "score": 0.017333405372205055,
+  "parity": true
+}

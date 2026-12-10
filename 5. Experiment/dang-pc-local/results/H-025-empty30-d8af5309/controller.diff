@@ -1,0 +1,5 @@
+--- baseline.py
++++ policy.py
+@@
+-    EMPTY_CONFIRM_HOURS = 1.0
++    EMPTY_CONFIRM_HOURS = 0.5

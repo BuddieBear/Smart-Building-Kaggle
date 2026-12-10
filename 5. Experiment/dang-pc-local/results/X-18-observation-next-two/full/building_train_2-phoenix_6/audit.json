@@ -1,0 +1,27 @@
+{
+  "num_steps": 8640,
+  "total_reward": -60.60597696488299,
+  "mean_reward": -0.007014580667231827,
+  "seconds_per_step": 0.12613679515542808,
+  "seconds": 1144.9439447999976,
+  "scenario": "building_train_2/phoenix_6",
+  "seed": 42,
+  "simulator_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "policy_sha256": "2231a3f431e46eaf879265823844aecc72c299de050fdcc66ca9b6953216c56f",
+  "config_sha256": "589684fee670dc20f15a4faffe6bb9bd3de1f8337a615af87141d8521fe0af21",
+  "observation_fields_sha256": "45b17b2d437493683a5f92273d282342c71538c95e857e79fa7556cdbc122ae1",
+  "diagnostics": {
+    "occupancy_departures_seen": 2671,
+    "occupancy_departures_credited": 1285,
+    "occupancy_released_zone_steps": 8805,
+    "occupancy_ahu_on_steps": 29952,
+    "occupancy_ahu_off_steps": 47808,
+    "occupancy_shortfall_k": 48414.29104850112,
+    "occupancy_signature": 1.0146643182715989,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 0.9940603102918141,
+    "partial_release_rejected": 41,
+    "partial_people_rejected": 101
+  }
+}

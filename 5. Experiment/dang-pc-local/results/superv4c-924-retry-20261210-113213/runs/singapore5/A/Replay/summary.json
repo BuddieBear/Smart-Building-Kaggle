@@ -1,0 +1,14 @@
+{
+  "policy": "Replay",
+  "total_reward": -46.48791834109625,
+  "total_steps": 8640,
+  "avg_reward": -0.005380546104293547,
+  "avg_occupancy": 6.769560185185185,
+  "avg_zone_temp": 298.78030401329903,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": -0.034167084873061526,
+  "total_normalized_energy_cost": 188.63407252198112,
+  "total_normalized_carbon_emission": 43.70301774392192
+}

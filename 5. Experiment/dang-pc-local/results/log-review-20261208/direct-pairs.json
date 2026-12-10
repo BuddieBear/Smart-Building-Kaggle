@@ -1,0 +1,34 @@
+[
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "score_a": 0.04135246480632304,
+    "score_b": 0.04133257657448902,
+    "delta_pct": -0.0480944290193297,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_1/fairbanks_1/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_1/fairbanks_1/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "score_a": 0.009957106030359835,
+    "score_b": 0.00994215744899773,
+    "delta_pct": -0.15012977984292242,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_2/fairbanks_2/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_2/fairbanks_2/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "score_a": 0.02011643090881147,
+    "score_b": 0.020109176806494766,
+    "delta_pct": -0.03606058325946737,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/building_train_8/fairbanks_8/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/building_train_8/fairbanks_8/8640/V2CD_SuperV3.json"
+  },
+  {
+    "scenario": "random/building_rand_1457/fairbanks_8",
+    "score_a": 0.027044039614786554,
+    "score_b": 0.02695122474274622,
+    "delta_pct": -0.34319899453773006,
+    "a_log": "5. Experiment/dispatch_experiments/staged_cleandrift_results/random/building_rand_1457/fairbanks_8/8640/CleanDriftRecoveryFloor.json",
+    "b_log": "5. Experiment/dispatch_experiments/combined_results/random/building_rand_1457/fairbanks_8/8640/V2CD_SuperV3.json"
+  }
+]

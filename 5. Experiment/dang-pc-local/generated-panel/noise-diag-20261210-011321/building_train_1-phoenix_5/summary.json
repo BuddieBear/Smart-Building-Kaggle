@@ -1,0 +1,20 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "policy": "ObservedSuperV3",
+  "steps": 1440,
+  "reward": -18.68211781512946,
+  "score": 0.012973692927173236,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 500.1394200325012,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.010707374668186276
+  },
+  "person_hours": 2079.916666666696,
+  "outside_person_hours": 2.916666666666666,
+  "person_degree_hours": 0.014747619628906248,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "notebook_sha256": "5558b56c3e379e841bae399b515b0929d81c3896e0dcb8cb8d650b71eba6979d",
+  "seed": 42,
+  "occupancy_sha256": "96a2a0912519d23e4094e461986379953b86bdc9f3ad11e6cf5217b7697b6264"
+}

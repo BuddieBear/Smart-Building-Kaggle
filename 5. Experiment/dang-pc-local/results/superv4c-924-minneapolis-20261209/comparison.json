@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "case": "building_train_8/minneapolis_2",
+      "score_A": 0.015214420344796475,
+      "score_B": 0.01512062464319494,
+      "delta_pct": -0.6164921139017676,
+      "first_action_difference_step": 683,
+      "first_reward_timestamp": "2023-02-21T14:55:00",
+      "components_A": {
+        "normalized_productivity_regret": -0.18730143537914046,
+        "normalized_energy_cost": 180.8832116700214,
+        "normalized_carbon_emission": 475.8178422957135,
+        "natural_gas_energy_cost": 793.9464408151689,
+        "electricity_energy_cost": 104.36657164385542
+      },
+      "components_B": {
+        "normalized_productivity_regret": -0.20874633351439797,
+        "normalized_energy_cost": 180.05918228989322,
+        "normalized_carbon_emission": 472.5255637262162,
+        "natural_gas_energy_cost": 788.207700798026,
+        "electricity_energy_cost": 105.4475051346235
+      },
+      "wall_seconds_A": 749.6389052000013,
+      "wall_seconds_B": 752.1230319000024
+    },
+    {
+      "case": "building_train_8/minneapolis_3",
+      "score_A": 0.006152426019784545,
+      "score_B": 0.006134696627672535,
+      "delta_pct": -0.2881691231231054,
+      "first_action_difference_step": 397,
+      "first_reward_timestamp": "2023-04-03T15:05:00",
+      "components_A": {
+        "normalized_productivity_regret": -0.1494842719768883,
+        "normalized_energy_cost": 83.08574123872313,
+        "normalized_carbon_emission": 182.25061013481172,
+        "natural_gas_energy_cost": 266.8243212528323,
+        "electricity_energy_cost": 139.68494947231375
+      },
+      "components_B": {
+        "normalized_productivity_regret": -0.17552824928230848,
+        "normalized_energy_cost": 82.86517581458247,
+        "normalized_carbon_emission": 181.6271335841011,
+        "natural_gas_energy_cost": 265.87482672986516,
+        "electricity_energy_cost": 139.31802207021974
+      },
+      "wall_seconds_A": 755.1721115999972,
+      "wall_seconds_B": 754.011686400001
+    }
+  ],
+  "mean_score_A": 0.01068342318229051,
+  "mean_score_B": 0.010627660635433737,
+  "mean_delta_pct": -0.5219539271757778
+}

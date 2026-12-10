@@ -1,0 +1,21 @@
+{
+  "scenario": "building_train_7/atlanta_8",
+  "seconds": 0.0,
+  "reused": true,
+  "changed_zone_steps": 20581,
+  "rewards_exact": false,
+  "score_a": 0.00580116024412847,
+  "score_b": 0.005750969190563005,
+  "score_delta_pct": -0.8651899181075756,
+  "gas_a": 65.40408486203523,
+  "electricity_a": 12.90952083747834,
+  "carbon_a": 29.78868277912261,
+  "energy_a": 11.860529644334747,
+  "comfort_a": 0.0397137721429317,
+  "gas_b": 64.47465897997608,
+  "electricity_b": 12.878103060647845,
+  "carbon_b": 29.371855121222325,
+  "energy_b": 11.712304544249491,
+  "comfort_b": 0.10760616124866829,
+  "comfort_delta": 0.06789238910573658
+}
