@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_973103\\denver_blend_2",
+  "policy": "Port_AlifeLead_Safe",
+  "steps": 8640,
+  "reward": -15.670702733130383,
+  "score": 0.001813738742260461,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 421.02258702530526,
+    "natural_gas_energy_cost": 1.255830925940245,
+    "normalized_productivity_regret": -0.004435316876879369
+  },
+  "person_hours": 4699.083333334119,
+  "outside_person_hours": 6.583333333333327,
+  "person_degree_hours": 0.046015421549479164,
+  "seed": 42,
+  "source_file": "competitor_ports.py",
+  "source_sha256": "76e7a93e28451a501f05028a866193e7033017873ca4601ac1b6ca53f6b72679",
+  "occupancy_sha256": "7fc59ca1c7d61332bb3e97cb15a45e4fef079d92aa08880e83193d57b5f905d7",
+  "elapsed_sec": 433.5,
+  "cached": false
+}

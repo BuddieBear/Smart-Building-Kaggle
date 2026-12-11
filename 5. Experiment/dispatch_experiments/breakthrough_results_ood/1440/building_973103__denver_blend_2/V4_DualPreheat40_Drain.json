@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_973103\\denver_blend_2",
+  "policy": "V4_DualPreheat40_Drain",
+  "steps": 1440,
+  "reward": -4.017449337130529,
+  "score": 0.002789895373007312,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 108.88771688798442,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.0012801302868865605
+  },
+  "person_hours": 1162.5833333333935,
+  "outside_person_hours": 1.9999999999999991,
+  "person_degree_hours": 0.013300577799479168,
+  "seed": 42,
+  "source_file": "breakthrough_v4.py",
+  "source_sha256": "6c0ad17b2cbd9aa0a83b847b46d4383aa889b677cba447e2cff0223295c1cb94",
+  "occupancy_sha256": "d876149e6ef1fc0cabe6d052c31ace33daf8f47b6c75634b6aad23c2791931b3",
+  "elapsed_sec": 39.4,
+  "cached": false
+}

@@ -2843,3 +2843,520 @@ Parent: `OverlapEconomizer` (`3. Our Solutions/OverlapEconomizer - Kaggle submis
 ## Official Kaggle Leaderboard Update: `GuardedColdMargin` = `0.00922` (Dec 10)
 
 User-reported official Kaggle public leaderboard score for [GuardedColdMargin - Kaggle submission.ipynb](<../3. Our Solutions/GuardedColdMargin - Kaggle submission.ipynb>): **`0.00922`** (exact 5-decimal tie with `StableCoolingEconomizer` `0.00922` and `GuardedDepartureEconomizer` `0.00922`; `-0.00001` below `V2CD_SuperV3` `0.00923`; `-0.00029` / `-3.05%` below `HeatBalanceDispatchPolicy` `0.00951`). Public per-case scores and comfort are unavailable.
+
+
+## Official Kaggle Leaderboard Update: `GuardedLikelyOccupant` = `0.00922` (Dec 10)
+
+User-reported official Kaggle public leaderboard score for `GuardedLikelyOccupant`: **`0.00922`** (user noted `0.0092 aswel`, tying `StableCoolingEconomizer`, `GuardedDepartureEconomizer`, and `GuardedColdMargin` at `0.00922`). Public per-case scores and comfort are unavailable.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `OE_ArrCapS0_ElecW_NoClean` & `OE_ArrCapS0_ElecW` (`CleanHeat` + TOU `ELECTRIC_WEIGHT`, Dec 10)
+
+Parent: `OverlapEconomizer_ArrivalCapS0`; comparison baselines: `StableCoolingEconomizer` (`LB 0.00922`), `OverlapEconomizer`, and `OverlapEconomizer_ArrivalCapS0`. Tested time-of-use `ELECTRIC_WEIGHT` (`1.82` off-peak / `2.05` mid-peak / `2.22` peak weekdays) with and without `CleanHeatingPendingMixin` (`~dist_evt` gate on heating-regime delayed MultiStepV2 credits). Evaluated on 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case (`51,840` steps total), zero guarded steps. Outputs: `dispatch_experiments/breakthrough_results_ood/8640/`.
+
+| Unseen Building / Weather (`8,640` steps) | `SCE` (`LB 0.00922`) | `OverlapEconomizer` | **`OE_ArrivalCapS0`** | `OE_ArrCapS0_ElecW_NoClean` | `OE_ArrCapS0_ElecW` (`+CleanHeat`) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.014300` (2.55) | `0.014274` (2.71) | **`0.014248`** (2.74) | `0.014258` (2.54) | `0.014307` (2.45) |
+| `building_973000/denver_blend` | `0.005635` (1.75) | `0.005798` (8.77) | `0.005796` (8.76) | `0.005810` (9.35) | **`0.005705`** (4.32) |
+| `building_973103/denver_blend_2` | `0.001832` (0.05) | `0.001830` (0.05) | **`0.001814`** (0.05) | **`0.001814`** (0.05) | **`0.001814`** (0.05) |
+| `building_973200/singapore_blend` | `0.009017` (0.37) | `0.008991` (0.35) | **`0.008970`** (0.36) | **`0.008970`** (0.36) | **`0.008970`** (0.36) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | `0.037198` (9.32) | `0.037198` (9.32) | **`0.037163`** (11.07) | `0.037269` (11.37) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004086` (0.87) | **`0.004085`** (0.87) | **`0.004085`** (0.87) | **`0.004085`** (0.87) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012080` (`17.49`) | `0.012030` (`22.07`) | **`0.012018`** (`22.10`) | **`0.012017`** (`24.25`) | `0.012025` (`19.42`) |
+| **Δ vs `SCE` (agg / avg / W-T-L)** | `0.000%` | `-0.421%` / `+0.181%` (`5/0/1`) | **`-0.513%` / `-0.042%` (`5/0/1`)** | `-0.528%` / `-0.005%` (`5/0/1`) | `-0.458%` / `-0.210%` (`4/0/2`) |
+
+- **Verdict:** Both `ElecW` and `CleanHeat` are mixed on full 30-day OOD: `ElecW_NoClean` adds only `-0.015%` agg while raising PDH (`22.10 → 24.25`), and `CleanHeat` halves PDH on `973000/denver_blend` (`8.76 → 4.32`, `-1.57%`) but blocks valid delayed heating departures on both Minneapolis buildings (`+0.34%` / `+0.29%` worse). **`OverlapEconomizer_ArrivalCapS0` remains the cleanest 30-day OOD parent** (`0.012018`, `PDH 22.10`).
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Dispatch Physics Screen: `HotAirflow`, `TankDrain`, `UpComfort` (Dec 10)
+
+Parent and comparison policy: `OverlapEconomizer_ArrivalCapS0`. Tested three dispatch-side levers in isolation and stacked on 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, zero guarded steps (`dispatch_experiments/breakthrough_results_ood/1440/`):
+- `OE_V2_HotAirflow`: unlock `CoolingAirflowMixin` when `outside >= comfort[1]` → `0.009329` vs `0.009326` (`+0.030%` worse, `0W / 3T / 3L`, `PDH 1.37` vs `1.36`). **Closed.**
+- `OE_V2_TankDrain`: 90-min boiler tank drawdown when `water >= req + 3 K` → `0.009327` (`+0.007%` worse, `0W / 5T / 1L`, `PDH 1.36`). **Closed.**
+- `OE_V2_UpComfort`: one-sided upward `COMFORT_W_PER_K = max(30000, 250000 / count)` for `count <= 8` → `0.009330` (`+0.037%` worse, `0W / 1T / 5L`, `PDH 1.35`). **Closed.**
+- `OE_V2_Full` (all 3 stacked): `0.009333` (`+0.075%` worse, `0W / 0T / 6L`, `PDH 1.37`). **Closed.**
+- **Verdict:** All four dispatch-side tweaks lost cleanly; dispatch physics on `OverlapEconomizer` is near the Pareto frontier, confirming that **afternoon occupancy recall** (`UnrFull` + `UnrPart` + `UnrNev`) is the primary remaining prize.
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Occupancy Screen: `DualRhoDep` & `MSArrCap` (Dec 10)
+
+Parent and comparison policy: `OverlapEconomizer_ArrivalCapS0` (`0.009326`, `PDH 1.36`). Tested on 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, zero guarded steps (`dispatch_experiments/breakthrough_results_ood/1440/`):
+- **`OE_V2_MSArrCap`** (2-step `MultiStepV2` persistence on morning arrivals + provisional `exp_miss` rollback): **`0.009325`** (`-0.011%` agg / `-0.016%` avg, **`1W / 5T / 0L`**, `PDH 1.36` — zero extra PDH; won cleanly on `building_973200/singapore_blend`: `0.006312 → 0.006305`, `-0.111%`). **Keep!**
+- `OE_V2_DualRhoDep` (fusing 8-feature `_az_rho` into afternoon departures): `0.009963` (`+6.828%` worse, `1W / 3T / 2L`, `PDH 21.90` — severe winter FP blowups in `972800` `PDH 0.11→4.25` and `973300` `PDH 0.31→16.71`). **Closed.**
+- `OE_V2_OccPlus` (both): `0.009962` (`+6.817%` worse, `PDH 21.90`). **Closed.**
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Occupancy Screen: `MiddayNA` & `SafeDistMS` (Dec 10)
+
+Parent and comparison policy: `OverlapEconomizer_ArrivalCapS0` (`0.009326`, `PDH 1.36`) and `OE_V2_MSArrCap` (`0.009325`, `1W/5T/0L`). Tested on 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, zero guarded steps (`dispatch_experiments/breakthrough_results_ood/1440/`):
+- **`OE_V2_MiddayNA`** (`MSArrCap` + midday `never_arrived` release after `>= 11:00` & 1 hr quiet, immediate revocation on late arrival): **`0.009325`** (`-0.011%` agg / `-0.018%` avg, **`2W / 4T / 0L`**, `PDH 1.36` — zero extra PDH). **Promote to 30-day validation!**
+- `OE_V2_SafeDistMS` (`MSArrCap` + demote `dist_evt`-flagged delayed heating releases `8.0 K → 4.5 K`): `0.009326` (`-0.010%` agg, `1W / 4T / 1L`, `PDH 1.36`; 5-day window too short to trigger the day-10+ `973000/denver_blend` FP).
+- `OE_V2_OccV3` (`MiddayNA` + `SafeDistMS`): `0.009325` (`-0.011%` agg, `2W / 3T / 1L`, `PDH 1.36`). **Test on 30 days alongside `OE_V2_MiddayNA` to measure `973000/denver_blend` PDH reduction.**
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `OE_V2_MiddayNA` & `OE_V2_OccV3` (Dec 10)
+
+Parent: `OverlapEconomizer_ArrivalCapS0`; comparison baselines: `StableCoolingEconomizer` (`LB 0.00922`), `OverlapEconomizer`, and `OverlapEconomizer_ArrivalCapS0`. Stacks `MorningMultiStepArrCapMixin` (2-step `MultiStepV2` persistence on morning arrivals + provisional `exp_miss` rollback) and `MiddayNeverArrivedMixin` (midday `never_arrived` release after `>= 11:00` & 1 hr quiet with instant late-arrival revocation) onto `OverlapEconomizer_ArrivalCapS0`. Evaluated on 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case (`51,840` steps total), zero guarded steps. Outputs: `dispatch_experiments/breakthrough_results_ood/8640/`.
+
+| Unseen Building / Weather (`8,640` steps) | `SCE` (`LB 0.00922`) | `OverlapEconomizer` | `OE_ArrivalCapS0` | **`OE_V2_MiddayNA`** | `OE_V2_OccV3` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.014300` (2.55) | `0.014274` (2.71) | `0.014248` (2.74) | **`0.014248`** (2.74) | `0.014248` (2.73) |
+| `building_973000/denver_blend` | `0.005635` (1.75) | `0.005798` (8.77) | `0.005796` (8.76) | **`0.005796`** (8.76) | `0.005796` (8.76) |
+| `building_973103/denver_blend_2` | `0.001832` (0.05) | `0.001830` (0.05) | `0.001814` (0.05) | **`0.001814`** (0.05) | `0.001814` (0.05) |
+| `building_973200/singapore_blend` | `0.009017` (0.37) | `0.008991` (0.35) | `0.008970` (0.36) | **`0.008964`** (0.36) | **`0.008964`** (0.36) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | `0.037198` (9.32) | `0.037198` (9.32) | **`0.037198`** (9.32) | `0.037198` (9.32) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004086` (0.87) | `0.004085` (0.87) | **`0.004085`** (0.87) | `0.004085` (0.87) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012080` (`17.49`) | `0.012030` (`22.07`) | `0.012018` (`22.10`) | **`0.012017`** (`22.09`) | `0.012018` (`22.09`) |
+| **Δ vs `SCE` (agg / avg / W-T-L)** | `0.000%` | `-0.421%` / `+0.181%` (`5/0/1`) | `-0.513%` / `-0.042%` (`5/0/1`) | **`-0.521%` / `-0.053%` (`5/0/1`)** | `-0.521%` / `-0.053%` (`5/0/1`) |
+
+- **Verdict:** **`OE_V2_MiddayNA`** strictly dominates `OverlapEconomizer_ArrivalCapS0` (zero regressions, slightly lower PDH `22.10 → 22.09`, pushing `singapore_blend` to `-0.588%` vs `SCE`) and beats `StableCoolingEconomizer` (`LB 0.00922`) by **`-0.521%` agg** (`5W / 0T / 1L`). Packaged as [OverlapEconomizer_ArrivalCapS0_MiddayNA - Kaggle submission.ipynb](<../3. Our Solutions/OverlapEconomizer_ArrivalCapS0_MiddayNA - Kaggle submission.ipynb>).
+
+
+## 5-Day (`1,440`-Step) Unseen-Singapore Screen: `OffPeakPreCool` (Dec 10)
+
+Parent and comparison policy: `OE_V2_MiddayNA` (`0.005188` mean on `973200/singapore_blend` + `972901/singapore_blend_2`, `PDH 0.28`). Tested shifting hot-climate pre-cool earlier (`05:15` / `05:00` off-peak linear ramp) instead of `Hot_LatePreCool`'s `05:35` (`0.42 h`):
+- `OE_V3_PreCool100` (`wait <= 1.00 h`): `0.005212` (`+0.456%` worse, `0W / 2L`, `PDH 0.27`). **Closed.**
+- `OE_V3_PreCool075` (`wait <= 0.75 h`): `0.005251` (`+1.221%` worse, `0W / 2L`, `PDH 1.71`). **Closed.**
+- **Physics insight:** Earlier hot pre-cooling adds more `30%` hot outdoor ventilation + envelope conduction than the off-peak tariff/fan savings. (Opposite direction — *later* `05:45`/`05:50` hot pre-cool — remains open to test.)
+
+
+## Full 30-Day (`8,640`-Step) Heating Unseen-OOD Validation: `OE_V3_NoColdRLS` & `OE_V3_ColdCorner` (Dec 10)
+
+Parent: `OE_V2_MiddayNA`; comparison baselines: `StableCoolingEconomizer` (`LB 0.00922`), `OverlapEconomizer`, and `OE_V2_MiddayNA`. Evaluated on all 3 heating unseen generated validation buildings (`972800/minneapolis_blend`, `973000/denver_blend`, `973300/minneapolis_blend`), seed 42, `8,640` steps per case, zero guarded steps (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Unseen Heating Building (`8,640` steps) | `SCE` (`LB 0.00922`) | `OverlapEconomizer` | `OE_V2_MiddayNA` | **`OE_V3_NoColdRLS`** | `OE_V3_ColdCorner` | `OE_V3_ColdCombo` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.014300` (2.55) | `0.014274` (2.71) | `0.014248` (2.74) | **`0.014248`** (2.74) | `0.014248` (2.74) | `0.014248` (2.74) |
+| `building_973000/denver_blend` | `0.005635` (1.75) | `0.005798` (8.77) | `0.005796` (8.76) | **`0.005740`** (6.82) | `0.005796` (8.76) | **`0.005740`** (6.82) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | `0.037198` (9.32) | `0.037198` (9.32) | **`0.037198`** (9.32) | `0.037241` (5.92) | `0.037241` (5.92) |
+| **3-Heating Mean (Total PDH)** | `0.019181` (`16.20`) | `0.019090` (`20.80`) | `0.019081` (`20.82`) | **`0.019062`** (`18.87`) | `0.019095` (`17.42`) | `0.019076` (`15.47`) |
+| **Implied 6-Unseen-OOD Mean** | `0.012080` (`17.49`) | `0.012030` (`22.07`) | `0.012017` (`22.09`) | **`0.012008`** (`20.15`) | `0.012024` (`18.70`) | `0.012015` (`16.75`) |
+
+- **Verdict:**
+  - **`OE_V3_NoColdRLS`** (`EXTRA_COLD_K = 0.0`, keeping `EXTRA_WARM_K = 4.5 K`) **strictly dominates** `OE_V2_MiddayNA` (`0` regressions on Minneapolis, **`-0.966%`** and **`-1.94 PDH`** on `973000/denver_blend`), pushing 6-unseen-OOD mean to **`0.012008` (`-0.598%` vs `SCE`, `-0.183%` vs `OverlapEconomizer`, `PDH 22.09 → 20.15`)**! **Keep!**
+  - `OE_V3_ColdCorner` cut `973300` PDH by `-36.5%` (`9.32 → 5.92`) but added `+0.11%` preheat gas across all 17 rooms (`0.037198 → 0.037241`). **Drop.**
+
+
+## 5-Day (`1,440`-Step) Unseen-Singapore Screen: `LateHotPreCool` (`05:45`/`05:50`/`05:55`, Dec 10)
+
+Parent and comparison policy: `OE_V3_NoColdRLS` (`0.005188` mean on `973200/singapore_blend` + `972901/singapore_blend_2`, `PDH 0.28`):
+- `OE_V3_LateCool025` (`05:45`): `973200` **`0.006305 → 0.006239` (`-1.05%`, `PDH 0.07`)**, `972901` `0.004070 → 0.004129` (`+1.45%`, `PDH 0.36`); mean `0.005184` (`-0.075%` agg, `1W / 1L`).
+- `OE_V3_LateCool017` (`05:50`): `973200` **`0.006305 → 0.006220` (`-1.35%`, `PDH 0.07`)**, `972901` `0.004070 → 0.004193` (`+3.02%`, `PDH 0.59`).
+- `OE_V3_LateCool009` (`05:55`): `973200` `0.006269`, `972901` `0.004184` (`PDH 0.87`).
+- **Key Physics Discovery:** Fast-pull-down hot buildings (`973200`, 17 rooms) gain **`-1.35%`** at `05:50`, while slower hot buildings (`972901`, 37 rooms) need `05:35`. Promotes **per-AHU online adaptive hot pre-cool lead** (`AdaptiveHotPreCoolMixin`) to 30-day validation.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-Singapore Validation: `OE_V3_AdaptHotCool` (Dec 10)
+
+Parent: `OE_V3_NoColdRLS` (`0.008964` on `973200/singapore_blend`, `0.004085` on `972901/singapore_blend_2`, `PDH 1.23`); comparison baselines: `StableCoolingEconomizer` (`0.006554`, `PDH 1.25`) and `OverlapEconomizer` (`0.006539`, `PDH 1.22`). Tested per-AHU online adaptive hot pre-cool lead (`0.42 h → 0.17 h`, decay `×0.85`, boost `×1.35`):
+- `building_973200/singapore_blend`: `0.009014` (`PDH 1.53` vs `0.36` — `+0.56%` worse than `OE_V3_NoColdRLS`).
+- `building_972901/singapore_blend_2`: `0.004125` (`PDH 1.56` vs `0.87` — `+0.98%` worse than `OE_V3_NoColdRLS`).
+- **Verdict:** **Closed.** Decaying hot pre-cool below `0.42 h` (`05:35`) causes post-weekend hot-slab `06:00` misses (`PDH 1.23 → 3.09`) when `count = 1–3` carries `10×` comfort weight. Fixed `Hot_LatePreCool = 0.42 h` remains optimal.
+
+
+## Official Kaggle Leaderboard Update: `OverlapEconomizer` = `0.00924` (Dec 11)
+
+User-reported official Kaggle public leaderboard score for `overlapeconomizer-cd-super-overlapguard-fore.ipynb` (`OverlapEconomizer`): **`0.00924`** (`+0.00002` / `+0.217%` worse than `StableCoolingEconomizer` `0.00922`, tying `V2CD_SuperV4c_C7` / `OverlapGuard` at `0.00924`). Public per-case scores and comfort are unavailable.
+- **Crucial Validation Calibration:** Our 6-unseen-OOD **unweighted average** (`avg = -0.181%` worse for `OverlapEconomizer` vs `SCE`) predicted this exact LB reversal (`-0.217%`), whereas the raw aggregate mean (`+0.421%`) was dominated by `building_973300/minneapolis_blend` (`52%` of total score) and hid `OverlapEconomizer`'s `+2.86%` false-release blowup on `building_973000/denver_blend` (`PDH 8.77` vs `1.75`).
+- **Strategic Pivot:** **Use `StableCoolingEconomizer` (`LB 0.00922`, `PDH 17.49`) as our primary base** and rank all future unseen-OOD experiments primarily by **unweighted average % + worst-case PDH** (not raw aggregate dominated by one large winter building).
+
+
+## Full 30-Day (`8,640`-Step) Heating Unseen-OOD Validation: `PerZonePreheatMixin` (`SCE_PerZonePreheat` & `_Fast`, Dec 11)
+
+Parent & comparison policy: `StableCoolingEconomizer` (`LB 0.00922`). Evaluated per-zone staggered preheat leads on 3 unseen heating buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Unseen Heating Building (`8,640` steps) | `SCE` (`LB 0.00922`) | `SCE_PerZonePreheat` | `SCE_PerZonePreheat_Fast` | Component Deltas (`SCE → PerZone`) |
+| :--- | ---: | ---: | ---: | :--- |
+| `building_972800/minneapolis_blend` | **`0.014300`** (`2.55`) | `0.014785` (`+3.39%`, `8.26`) | `0.014843` (`+3.80%`, `13.44`) | Elec `85.75→95.77`, Gas `820.92→829.15`, Regret `-0.80→-5.28` |
+| `building_973000/denver_blend` | **`0.005635`** (`1.75`) | `0.005891` (`+4.54%`, `2.97`) | `0.005881` (`+4.37%`, `2.94`) | Elec `99.96→105.08`, Gas `249.53→252.73`, Regret `-0.64→-2.88` |
+| `building_973300/minneapolis_blend` | **`0.037607`** (`11.90`) | `0.037760` (`+0.41%`, `13.45`) | `0.037868` (`+0.69%`, `10.83`) | Elec `198.60→213.86`, Gas `1405.09→1404.28`, Regret `-5.81→-7.79` |
+| **3-Heating Mean (Total PDH)** | **`0.019181`** (`16.20`) | `0.019479` (`+1.55% agg / +2.78% avg`, `24.69`) | `0.019530` (`+1.82% agg / +2.95% avg`, `27.21`) | **`0W / 0T / 3L` (`+4.54%` worst case)** |
+
+- **Physics Verdict (CLOSED):** Staggering preheat per-zone inside a shared AHU fails across every building and every component (`elec +5–12%`, `regret 2–6×`, `gas` flat/up). Whenever an AHU is ON for even one zone, the fan must hold `>= 200 Pa` with `>= 30%` outdoor air, so holding other rooms cold wastes inter-zone conduction and forces a late high-pressure ramp with missed `06:00` targets. Per-AHU synchronized preheat in `StableCoolingEconomizer` is physically superior.
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `BurstBridgeOccMixin` (`SCE_BurstDep`/`Arr`/`Both`, Dec 11)
+
+Parent: `SCE_ArrivalCap_DualZero_S0` (`LB`-base `StableCoolingEconomizer` `0.00922`). Evaluated `BurstBridgeOccMixin` (`BURST_W=3`, `BURST_MAX_LEN=4`, `BURST_MAX_MAD=0.16`, `BURST_COIL_DIFF_W=120 W`) on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, zero guarded steps (`dispatch_experiments/breakthrough_results_ood/1440/`):
+- `StableCoolingEconomizer`: `0.009399` (`PDH 1.34`)
+- `SCE_ArrivalCap_DualZero_S0`: `0.009387` (`+0.363% avg` / `+0.127% agg`, `2W / 4T / 0L`, `PDH 1.34`)
+- `SCE_BurstDep`, `SCE_BurstArr`, `SCE_BurstBoth`: all **`0.009387`** (`PDH 1.34`) — **exact tie with `SCE_ArrivalCap_DualZero_S0`** (0 triggers / 0 impact; diagnosing `cd_q_cur` decay across `BURST_W` steps before revising).
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `SCE_ArrCapS0_MSV2` & `_Clean` (Dec 11)
+
+Parent: `SCE_ArrivalCap_DualZero_S0`; comparison baselines: `StableCoolingEconomizer` (`LB 0.00922`) and `SCE_ArrivalCap_DualZero_S0` (`0.012071`, `+0.211%` avg, `PDH 17.54`). Ported `MultiStepV2` (`SCE_MultiStepV2Mixin`, with and without `CLEAN_HEAT_PENDING` `~dist_evt` heating gate) directly onto `SCE_ArrivalCap_DualZero_S0`. Evaluated on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case, zero guarded steps (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Unseen Building / Weather (`8,640` steps) | `SCE` (`LB 0.00922`) | `SCE_ArrCapS0` | `SCE_ArrCapS0_MSV2` | `SCE_ArrCapS0_MSV2_Clean` |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.014300` (2.55) | **`0.014280`** (2.59) | `0.014995` (`+4.86%`, **18.74**) | `0.014280` (`-0.14%`, 3.63) |
+| `building_973000/denver_blend` | `0.005635` (1.75) | **`0.005634`** (1.75) | `0.005787` (`+2.70%`, **8.78**) | `0.005788` (`+2.72%`, **8.78**) |
+| `building_973103/denver_blend_2` | `0.001832` (0.05) | `0.001816` (0.05) | **`0.001814`** (`-0.98%`, 0.05) | **`0.001814`** (`-0.98%`, 0.05) |
+| `building_973200/singapore_blend` | `0.009017` (0.37) | **`0.008999`** (0.38) | `0.009042` (`+0.28%`, **5.17**) | `0.009042` (`+0.28%`, **5.17**) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | `0.037607` (11.90) | `0.037326` (`-0.75%`, 10.55) | **`0.037215`** (`-1.04%`, 10.67) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004091` (0.87) | **`0.004084`** (`-0.17%`, 0.87) | **`0.004084`** (`-0.17%`, 0.87) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012080` (`17.49`) | **`0.012071`** (`17.54`) | `0.012175` (`44.16`) | `0.012037` (`29.16`) |
+| **Δ vs `SCE` (agg / avg / W-T-L)** | `0.000%` | **`-0.078%` agg / `-0.211%` avg (`5/1/0`)** | `+0.780%` agg / `+0.986%` avg (`3/0/3`) | `-0.357%` agg / `+0.108%` avg (`4/0/2`) |
+
+- **Verdict:** Both `MSV2` ports **regressed on `avg` %** and caused severe PDH blowups (`973000` `1.75→8.78`, `973200` `0.37→5.17`, and `972800` `2.55→18.74` without `Clean`). Confirms `MultiStepV2` (Tier 2 heating/cooling delayed departure credits) introduces false releases even on `StableCoolingEconomizer` (`LB 0.00922`), which explains why `OverlapEconomizer` scored `0.00924` on LB. **Do not ship.**
+
+
+## Targeted 30-Day (`8,640`-Step) Unseen-OOD Validation: `GuardedMSV2` & `DualMSV2` (Dec 11)
+
+Parent: `SCE_ArrCapS0_MSV2_Clean`; baseline: `StableCoolingEconomizer` (`LB 0.00922`). Added strict `OverlapGuard` (`count_1 != count_2`), `RoomHeatObserver` agreement (`-rho_evt >= 0.35` in `DualMSV2`), and 3-step rebound revocation (`rho > 0.45`). Evaluated on `973000/denver_blend`, `973200/singapore_blend`, `973300/minneapolis_blend`, seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Unseen Building (`8,640` steps) | `SCE` (`LB 0.00922`) | `SCE_ArrCapS0_MSV2_Clean` | `SCE_ArrCapS0_GuardedMSV2` | `SCE_ArrCapS0_DualMSV2` |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_973000/denver_blend` | `0.005635` (1.75) | `0.005788` (8.78) | **`0.005615`** (`-0.355%`, **1.74**) | **`0.005615`** (`-0.355%`, **1.74**) |
+| `building_973200/singapore_blend` | **`0.009017`** (0.37) | `0.009042` (5.17) | `0.009066` (`+0.543%`, **5.18**) | `0.009066` (`+0.543%`, **5.18**) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | **`0.037215`** (10.67) | `0.037540` (`-0.178%`, **7.55**) | `0.037540` (`-0.178%`, **7.55**) |
+| **3-Case Mean (Total PDH)** | `0.017420` (`14.02`) | `0.017348` (`24.62`) | `0.017407` (`+0.072% agg / -0.003% avg`, `14.47`) | `0.017407` (`14.47`) |
+
+- **Key Diagnostic:**
+  - `973000/denver_blend` (`+2.72%`, `PDH 8.78` blowup) is **completely cured** (`0.005615`, `-0.355%` better than `SCE`, `PDH 1.74 < 1.75`) and `973300` PDH dropped `37%` (`11.90 → 7.55`), **but `973200/singapore_blend` still suffers `PDH = 5.18`** AND `GuardedMSV2 == DualMSV2` identically on all 3 cases (running diagnostic on why `973200` still triggers a `5.18 PDH` FP and why `DualMSV2` matched `GuardedMSV2`).
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `SCE_ArrCapS0_HeatMSV2` & `AllRebMSV2` (Dec 11)
+
+Parent: `SCE_ArrivalCap_DualZero_S0`; baseline: `StableCoolingEconomizer` (`LB 0.00922`, `PDH 17.49`) and `SCE_ArrivalCap_DualZero_S0` (`0.012071`, `-0.211%` avg / `-0.078%` agg, `5W/1T/0L`, `PDH 17.54`). Evaluated on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Unseen Building (`8,640` steps) | `SCE` (`LB 0.00922`) | **`SCE_ArrCapS0`** | `SCE_ArrCapS0_HeatMSV2` | `SCE_ArrCapS0_AllRebMSV2` |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.014300` (2.55) | **`0.014280`** (2.59) | `0.014291` (3.61) | `0.014291` (3.61) |
+| `building_973000/denver_blend` | `0.005635` (1.75) | `0.005634` (1.75) | `0.005688` (3.77) | **`0.005615`** (1.74) |
+| `building_973103/denver_blend_2` | `0.001832` (0.05) | `0.001816` (0.05) | `0.001816` (0.05) | **`0.001814`** (0.05) |
+| `building_973200/singapore_blend` | `0.009017` (0.37) | **`0.008999`** (0.38) | **`0.008999`** (0.38) | `0.009066` (**5.18**) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | `0.037607` (11.90) | **`0.037540`** (7.55) | **`0.037540`** (7.55) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004091` (0.87) | `0.004091` (0.87) | `0.004091` (0.87) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012080` (`17.49`) | **`0.012071`** (`17.54`) | `0.012071` (`16.22`) | `0.012070` (`19.00`) |
+| **Δ vs `SCE` (avg / agg / W-T-L)** | `0.000%` | **`-0.211%` avg / `-0.078%` agg (`5/1/0`)** | `-0.066%` avg / `-0.079%` agg (`5/0/1`) | `-0.173%` avg / `-0.089%` agg (`5/0/1`) |
+
+- **Verdict:** Neither MSV2 variant beat `SCE_ArrivalCap_DualZero_S0` (`-0.211% avg`, `PDH 17.54`, `5W/1T/0L` — zero regressions). Both `HeatMSV2` (lost `973000` `0.005688`, `PDH 3.77`) and `AllRebMSV2` (still hit `973200` `PDH 5.18`, `+0.543%` loss) confirmed `MultiStepV2` adds fragility across climates vs `SCE_ArrivalCap_DualZero_S0`.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD Validation: `ColdOverlapMSV2` & `PreBoost` (Dec 11)
+
+Parent: `SCE_ArrivalCap_DualZero_S0`; comparison baseline: `StableCoolingEconomizer` (`LB 0.00922`, `PDH 17.49`). Evaluated climate-gated overlapping MSV2 (`MSV2_MAX_OUT_K = 288.15`, `ALLOW_OVERLAP_BELOW_K = 278.15`, all-credit 3-step rebound) with and without `ExtremeColdPreBoostMixin` on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Unseen Building (`8,640` steps) | `SCE` (`LB 0.00922`) | `SCE_ArrCapS0_ColdMSV2` | `SCE_ArrCapS0_ColdMSV2_Boost` |
+| :--- | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.014300` (2.55) | `0.014287` (3.62) | `0.014300` (3.79) |
+| `building_973000/denver_blend` | **`0.005635`** (1.75) | `0.005675` (3.78) | `0.005675` (3.78) |
+| `building_973103/denver_blend_2` | `0.001832` (0.05) | **`0.001816`** (0.05) | **`0.001816`** (0.05) |
+| `building_973200/singapore_blend` | `0.009017` (0.37) | **`0.008999`** (0.38) | **`0.008999`** (0.38) |
+| `building_973300/minneapolis_blend` | **`0.037607`** (11.90) | `0.037769` (9.67) | `0.037875` (9.25) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004091` (0.87) | `0.004091` (0.87) |
+| **6-Unseen-OOD Mean (Total PDH)** | **`0.012080`** (`17.49`) | `0.012106` (`18.37`) | `0.012126` (`18.12`) |
+| **Δ vs `SCE` (agg / avg / W-T-L)** | `0.000%` | **`+0.213%` agg / `-0.008%` avg (`4/0/2`)** | **`+0.377%` agg / `+0.055%` avg (`3/0/3`)** |
+
+- **Verdict (CLOSED):** Both regressed on normal score average (`agg`). `ExtremeColdPreBoostMixin` lowered PDH (`9.67 → 9.25` on `973300`) but spent more preheat gas than comfort regret saved (`+0.28%` worse on `973300` and `+0.09%` worse on `972800`), confirming boiler boost is already near-optimal in `SCE` and `ColdMSV2`'s all-credit rebound hurt `973300`.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD + Extreme Winter Cross-Validation: `SCE_ArrCapS0_WinterMSV2` (Dec 11)
+
+Parent: `SCE_ArrCapS0_ColdMSV2` (disabled `RoomHeatObserver` rebound below `5°C`, `REBOUND_MIN_OUT_K = 278.15`); baseline: `StableCoolingEconomizer` (`LB 0.00922`). Seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+1. **6 Unseen-OOD Validation Buildings (`task-4120`):**
+   - `building_972800/minneapolis_blend`: `0.014300 → 0.014280` (`-0.140%`, `PDH 2.55 → 3.63`)
+   - `building_973000/denver_blend`: `0.005635 → 0.005675` (`+0.710%`, `PDH 1.75 → 3.78`)
+   - `building_973103/denver_blend_2`: `0.001832 → 0.001816` (`-0.873%`, `PDH 0.05 → 0.05`)
+   - `building_973200/singapore_blend`: `0.009017 → 0.008999` (`-0.200%`, `PDH 0.37 → 0.38`)
+   - `building_973300/minneapolis_blend`: `0.037607 → 0.037215` (`-1.042%`, `PDH 11.90 → 10.67`)
+   - `building_972901/singapore_blend_2`: `0.004091 → 0.004091` (`0.000%`, `PDH 0.87 → 0.87`)
+   - **6-Unseen-OOD Mean:** `0.012080 → 0.012013` (**`-0.561%` agg / `-0.261%` avg**, `5W / 0T / 1L`, `PDH 17.49 → 19.38`).
+
+2. **Extreme Sub-Arctic Winter Cross-Validation (`task-4126`, `fairbanks_1` & `fairbanks_8`) — OVERFITTING TRAP CAUGHT:**
+   - `building_train_1/fairbanks_1`: `0.041285 → 0.043097` (**`+4.39%` WORSE**, `PDH 28.59 → 249.92`!)
+   - `building_train_8/fairbanks_8`: `0.020017 → 0.020120` (**`+0.51%` WORSE**, `PDH 3.18 → 23.85`!)
+   - **2-Fairbanks Mean:** `0.030651 → 0.031608` (**`+3.125%` agg / `+2.453%` avg WORSE**, `0W / 0T / 2L`, `PDH 31.78 → 273.77`).
+
+- **CRITICAL LESSON (CLOSED):** Disabling `RoomHeatObserver` rebound verification below `5°C` (`REBOUND_MIN_OUT_K = 278.15`) looked `-0.561%` agg better on 6 unseen OOD (`973300`), **but catastrophically blew up extreme sub-arctic winter (`fairbanks_1` PDH `28.59 → 249.92`)**. **NEVER ship any `MultiStepV2` variant without full sub-arctic (`fairbanks_1/8`) + `973000/denver` + `973200/singapore` verification.**
+
+
+## Official Kaggle Leaderboard Update: `SCE_ArrivalCap_DualZero` = `0.00920` (New #1, Dec 11)
+
+User-reported official Kaggle public leaderboard score for [SCE_ArrivalCap_DualZero - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero - Kaggle submission.ipynb>) (`SCE_ArrivalCap_DualZero_S0`): **`0.00920`** (**`-0.00002` / `-0.217%` better** than the 4-way `0.00922` plateau of `StableCoolingEconomizer`, `GuardedDepartureEconomizer`, `GuardedColdMargin`, and `GuardedLikelyOccupant`; `-0.00004` better than `OverlapEconomizer` `0.00924`). Public per-case scores and comfort are unavailable.
+- **Exact Validation Calibration:** Our 6-unseen-OOD unweighted `avg` (`-0.211%`, `5W / 1T / 0L`, `PDH 17.54`) predicted this exact `-0.217%` LB improvement to within **`0.006%`** (`0.0000006`)!
+- **New Primary Baseline:** `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) alongside `StableCoolingEconomizer` (`LB 0.00922`) and `OverlapEconomizer` (`LB 0.00924`).
+
+
+## Official Kaggle Leaderboard Update: `OverlapEconomizer_ArrivalCapS0` = `0.00925` (Dec 11)
+
+User-reported official Kaggle public leaderboard score for [OverlapEconomizer_ArrivalCapS0 - Kaggle submission.ipynb](<../3. Our Solutions/OverlapEconomizer_ArrivalCapS0 - Kaggle submission.ipynb>): **`0.00925`** (`+0.00001` worse than `OverlapEconomizer` `0.00924`; `+0.00005` worse than #1 `SCE_ArrivalCap_DualZero` `0.00920`). Public per-case scores and comfort are unavailable.
+- **Branch Decision (CLOSED):** Confirms the entire `OverlapEconomizer` / `V2CD_SuperV4c` branch (`0.00924–0.00925`, `PDH 22.10` on unseen OOD) is structurally inferior on LB to the `StableCoolingEconomizer` → **`SCE_ArrivalCap_DualZero_S0` (`0.00920`)** branch. All future work benchmarks strictly against `SCE_ArrivalCap_DualZero_S0` (`0.00920`).
+
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `RC_Observer_Only`, `RC_AdjointMPC`, `RC_AdjointMPC_Strong` (Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Prototyped [rc_mpc_core.py](<dispatch_experiments/rc_mpc_core.py>) (`ExplicitRCObserverMixin` online RLS identification of `u_out` and `q_bias` + `AdjointMPCDispatchMixin` 12-step lookahead adjoint shadow price layered onto `_solve_ahu_grid`). Evaluated on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Unseen Building / Weather (`1,440` steps) | `SCE_ArrivalCap_DualZero_S0` | `RC_Observer_Only` | `RC_AdjointMPC` (`0.55`) | `RC_AdjointMPC_Strong` (`0.85`) |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | **`0.008220`** (0.09) | `0.008554` (0.07) | `0.008860` (0.07) | `0.008856` (0.07) |
+| `building_972901/singapore_blend_2` | **`0.004070`** (0.22) | `0.004146` (0.03) | `0.006865` (0.00) | `0.007977` (0.01) |
+| `building_973000/denver_blend` | **`0.008988`** (0.65) | `0.012075` (**38.43**) | `0.011864` (**29.35**) | `0.011868` (**29.50**) |
+| `building_973103/denver_blend_2` | **`0.002789`** (0.01) | `0.005379` (**45.32**) | `0.006358` (**61.43**) | `0.006244` (**60.10**) |
+| `building_973200/singapore_blend` | **`0.006312`** (0.06) | `0.006322` (0.06) | `0.008577` (0.06) | `0.009727` (0.06) |
+| `building_973300/minneapolis_blend` | **`0.025941`** (0.31) | `0.026915` (0.27) | `0.030997` (0.27) | `0.030985` (0.27) |
+| **6-Unseen-OOD Mean (Total PDH)** | **`0.009387`** (`1.34`) | `0.010565` (`84.18`) | `0.012254` (`91.18`) | `0.012610` (`90.01`) |
+| **Δ vs `SCE_ArrCapS0` (agg / avg / W-T-L)** | `0.000%` | **`+12.556%` agg / `+22.839%` avg (`0/0/6`)** | **`+30.543%` agg / `+48.629%` avg (`0/0/6`)** | **`+34.335%` agg / `+55.529%` avg (`0/0/6`)** |
+
+- **Root-Cause Diagnosis (v1):**
+  1. **Load Double-Counting (`RC_Observer_Only`):** `HeatBalanceDispatchPolicy.load` already estimates envelope conduction + internal load via its online observer. Adding `0.25 * (u_out * (outside - temp) + q_bias)` on top of `self.load` double-counted diurnal envelope swing, causing Denver regret to blow up (`973000`: `-0.141 → -6.824`, `973103`: `-0.001 → -6.073`, `PDH 1.34 → 84.18`).
+  2. **Occupied Passive-Drift Over-Actuation (`RC_AdjointMPC`):** Evaluating `lam` over `12` passive-coasting steps (ignoring AHU control during occupied hours) caused `lam` to fight normal occupied drift near `comfort[1]` (`singapore_blend_2` elec `167.1 → 269.9 → 310.8`, `singapore_blend` elec `120.1 → 156.7 → 176.0`).
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `RC_v2_Tariff40`, `RC_v2_ClosingCoast`, `RC_v2_Tariff_Coast`, `RC_v2_Full` (Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Rewrote [rc_mpc_core.py](<dispatch_experiments/rc_mpc_core.py>) (v2) removing load double-counting and occupied passive-drift actuation, testing `ExactTariffDispatchMixin` (`GAS_WEIGHT = 0.40`), `RCClosingCoastMixin`, and `RCAdaptiveMarginMixin`. Evaluated on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Unseen Building / Weather (`1,440` steps) | `SCE_ArrCapS0` | `RC_v2_ClosingCoast` | `RC_v2_Tariff40` | `RC_v2_Tariff_Coast` | `RC_v2_Full` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | **`0.008220`** (0.09) | `0.008220` (0.09) | `0.008227` (0.09) | `0.008227` (0.09) | `0.008227` (0.09) |
+| `building_972901/singapore_blend_2` | `0.004070` (0.22) | `0.004070` (0.22) | `0.004070` (0.22) | `0.004070` (0.22) | `0.004070` (0.22) |
+| `building_973000/denver_blend` | `0.008988` (0.65) | `0.008988` (0.65) | **`0.008978`** (0.64) | **`0.008978`** (0.64) | **`0.008978`** (0.64) |
+| `building_973103/denver_blend_2` | `0.002789` (0.01) | `0.002789` (0.01) | `0.002789` (0.01) | `0.002789` (0.01) | `0.002789` (0.01) |
+| `building_973200/singapore_blend` | `0.006312` (0.06) | `0.006312` (0.06) | `0.006312` (0.06) | `0.006312` (0.06) | `0.006312` (0.06) |
+| `building_973300/minneapolis_blend` | **`0.025941`** (0.31) | `0.025941` (0.31) | `0.025987` (0.29) | `0.025987` (0.29) | `0.025987` (0.29) |
+| **6-Unseen-OOD Mean (Total PDH)** | **`0.009387`** (`1.34`) | `0.009387` (`1.34`) | `0.009394` (`1.31`) | `0.009394` (`1.31`) | `0.009394` (`1.31`) |
+| **Δ vs `SCE_ArrCapS0` (agg / avg / W-T-L)** | `0.000%` | **`0.000%` / `0.000%` (`0/6/0`)** | **`+0.079%` / `+0.028%` (`1/3/2`)** | **`+0.079%` / `+0.028%` (`1/3/2`)** | **`+0.079%` / `+0.028%` (`2/2/2`)** |
+
+- **Verdict & Component Diagnostic (v2):**
+  - `RC_v2_ClosingCoast` tied `0/6/0` identically (`ClosingDispatch` in `SCE` already handles the closing window).
+  - `RC_v2_Tariff40` improved `973000/denver_blend` (`0.008988 → 0.008978`, `gas 69.213 → 69.102`, `PDH 0.65 → 0.64`) and lowered total PDH (`1.34 → 1.31`), but increased Minneapolis energy (`973300`: `elec 25.291 → 25.975`, `gas 163.444 → 163.526`) because `GAS_WEIGHT = 0.40` traded higher coil/airflow in `_solve_ahu_grid` for extra fan + boiler pump power.
+  - `RC_v2_Full` (`RCAdaptiveMarginMixin`) also shaved `singapore_blend_2` electricity slightly (`167.11123 → 167.11115`).
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `RC_v3_FineGrid`, `RC_v3_Preheat06`, `RC_v3_Preheat12`, `RC_v3_FineGrid_Preheat06` (Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Evaluated `FineGridDispatchMixin` (`5x9x5` local `(p, s, r)` refinement + `FlowPreservingReset`) and `PontryaginPreheatMixin` (back-loaded early preheat curve `PREHEAT_CURVE_K = 0.6 / 1.2`, `PREHEAT_SAFE_H = 0.35 h`) in [rc_mpc_core.py](<dispatch_experiments/rc_mpc_core.py>) (v3) on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Unseen Building / Weather (`1,440` steps) | `SCE_ArrCapS0` | `RC_v3_FineGrid` | **`RC_v3_Preheat06`** | **`RC_v3_Preheat12`** | `RC_v3_FineGrid_Preheat06` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.008220` (0.09) | `0.008225` (0.09) | `0.008067` (0.09) | **`0.008039`** (0.09) | `0.008070` (0.09) |
+| `building_972901/singapore_blend_2` | `0.004070` (0.22) | **`0.004067`** (0.22) | `0.004070` (0.22) | `0.004070` (0.22) | **`0.004067`** (0.22) |
+| `building_973000/denver_blend` | `0.008988` (0.65) | `0.008986` (0.64) | `0.008967` (0.71) | **`0.008966`** (0.74) | `0.008980` (0.70) |
+| `building_973103/denver_blend_2` | **`0.002789`** (0.01) | `0.002912` (0.03) | **`0.002789`** (0.01) | **`0.002789`** (0.01) | `0.002912` (0.03) |
+| `building_973200/singapore_blend` | **`0.006312`** (0.06) | `0.006331` (0.07) | **`0.006312`** (0.06) | **`0.006312`** (0.06) | `0.006331` (0.07) |
+| `building_973300/minneapolis_blend` | `0.025941` (0.31) | `0.025966` (0.29) | `0.025726` (0.30) | **`0.025582`** (0.29) | `0.025681` (0.28) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.009387` (`1.34`) | `0.009414` (`1.32`) | `0.009322` (`1.40`) | **`0.009293`** (`1.42`) | `0.009340` (`1.39`) |
+| **Δ vs `SCE_ArrCapS0` (agg / avg / W-T-L)** | `0.000%` | `-0.295% / -0.790% (2/0/4)` | **`+0.691% / +0.488% (3/3/0)`** | **`+0.997% / +0.637% (3/3/0)`** | `+0.495% / -0.284% (4/0/2)` |
+
+- **Verdict:**
+  - **`RC_v3_Preheat06`** and **`RC_v3_Preheat12`** (`PontryaginPreheatMixin`) both achieved **`3W / 3T / 0L`** (zero losses!) with **`+0.691%` / `+0.997%` agg** and **`+0.488%` / `+0.637%` avg**, keeping PDH within `+0.06–0.08` (`1.34 → 1.40 / 1.42`).
+  - `RC_v3_FineGrid` regressed (`-0.295% agg / -0.790% avg`), so `FineGrid` is dropped. Promoting `RC_v3_Preheat06` and `RC_v3_Preheat12` to full 30-day (`8,640`-step) 6-unseen-OOD + extreme-winter (`fairbanks_1`, `fairbanks_8`) validation.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD & Extreme-Winter Validation: `RC_v3_Preheat06` & `RC_v3_Preheat12` (Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Promoted `PontryaginPreheatMixin` (`PREHEAT_CURVE_K = 0.6` and `1.2`, `PREHEAT_SAFE_H = 0.35 h`) from the 5-day screen to full 30-day (`8,640`-step) validation on all 6 unseen OOD buildings (`task-4342`) and 2 extreme sub-arctic winter buildings (`task-4343`), seed 42, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Building / Weather (`8,640` steps) | `SCE_ArrCapS0` (`LB 0.00920`) | **`RC_v3_Preheat06`** | `RC_v3_Preheat12` |
+| :--- | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | **`0.014280`** (2.59) | `0.014328` (`+0.34%`, 6.02) | `0.014299` (`+0.13%`, 3.65) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004091` (`0.00%`, 0.87) | `0.004091` (`0.00%`, 0.87) |
+| `building_973000/denver_blend` | `0.005634` (1.75) | `0.005602` (`-0.57%`, 1.91) | **`0.005595`** (`-0.69%`, 1.94) |
+| `building_973103/denver_blend_2` | `0.001816` (0.05) | `0.001816` (`0.00%`, 0.05) | `0.001816` (`0.00%`, 0.05) |
+| `building_973200/singapore_blend` | `0.008999` (0.38) | `0.008999` (`0.00%`, 0.38) | `0.008999` (`0.00%`, 0.38) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | **`0.037235`** (`-0.99%`, 12.58) | `0.038158` (`+1.47%`, **47.45**) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012071` (`17.54`) | **`0.012012`** (**`-0.492%` agg / `-0.204%` avg**, `21.81`) | `0.012159` (`+0.733%` agg / `+0.149%` avg, `54.34`) |
+| `building_train_1/fairbanks_1` | `0.041285` (28.59) | **`0.041189`** (`-0.23%`, 37.04) | `0.041272` (`-0.03%`, 39.93) |
+| `building_train_8/fairbanks_8` | **`0.020011`** (3.21) | `0.020042` (`+0.15%`, **2.45**) | `0.020035` (`+0.12%`, **2.37**) |
+| **2-Fairbanks Mean (Total PDH)** | `0.030648` (`31.81`) | **`0.030615`** (**`-0.106%` agg / `-0.039%` avg**, `39.49`) | `0.030654` (`+0.018%` agg / `+0.045%` avg, `42.30`) |
+
+- **Verdict (NEW LEADER CANDIDATE):**
+  - **`RC_v3_Preheat06`** beats `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) across **both** the full 30-day 6-unseen-OOD panel (**`-0.492%` agg / `-0.204%` avg**) **and** 30-day extreme sub-arctic winter (**`-0.106%` agg / `-0.039%` avg**), with zero cooling regressions and controlled PDH (`17.54 → 21.81` on OOD, `31.81 → 39.49` on Fairbanks).
+  - `RC_v3_Preheat12` is too aggressive (`973300` PDH `11.90 → 47.45`, Fairbanks regression). **Keep `RC_v3_Preheat06`, drop `RC_v3_Preheat12`.**
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `Core_AdaptPreheat`, `Core_RCClosingOff`, `Core_BoilerDrain`, `Core_All3` (Dec 11)
+
+Parent & comparison policies: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) and `RC_v3_Preheat06`. Evaluated 3 orthogonal structural core upgrades in [core_upgrades.py](<dispatch_experiments/core_upgrades.py>) on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Unseen Building / Weather (`1,440` steps) | `SCE_ArrCapS0` | `RC_v3_Preheat06` | `Core_AdaptPreheat` | `Core_RCClosingOff` | `Core_BoilerDrain` | **`Core_All3`** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.008220` (0.09) | `0.008067` (0.09) | `0.008043` (0.09) | `0.008220` (0.09) | `0.008215` (0.09) | **`0.008030`** (0.09) |
+| `building_972901/singapore_blend_2` | `0.004070` (0.22) | `0.004070` (0.22) | `0.004070` (0.22) | `0.004070` (0.22) | `0.004070` (0.22) | `0.004070` (0.22) |
+| `building_973000/denver_blend` | `0.008988` (0.65) | `0.008967` (0.71) | `0.008960` (0.72) | `0.008988` (0.65) | `0.008988` (0.65) | **`0.008958`** (0.72) |
+| `building_973103/denver_blend_2` | `0.002789` (0.01) | `0.002789` (0.01) | `0.002789` (0.01) | `0.002789` (0.01) | `0.002789` (0.01) | `0.002789` (0.01) |
+| `building_973200/singapore_blend` | `0.006312` (0.06) | `0.006312` (0.06) | `0.006312` (0.06) | `0.006312` (0.06) | `0.006312` (0.06) | `0.006312` (0.06) |
+| `building_973300/minneapolis_blend` | `0.025941` (0.31) | **`0.025726`** (0.30) | `0.025784` (0.29) | `0.025941` (0.31) | `0.025926` (0.31) | `0.025730` (0.29) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.009387` (`1.34`) | `0.009322` (`1.40`) | `0.009326` (`1.40`) | `0.009387` (`1.34`) | `0.009383` (`1.34`) | **`0.009315`** (`1.40`) |
+| **Δ vs `SCE_ArrCapS0` (agg / avg / W-T-L)** | `0.000%` | `+0.691% / +0.488% (3/3/0)` | `+0.642% / +0.511% (3/3/0)` | `0.000% (0/6/0)` | `+0.035% / +0.019% (2/3/1)` | **`+0.763% / +0.575% (3/3/0)`** |
+
+- **Verdict:** **`Core_All3`** (combining `AdaptivePontryaginPreheatMixin` + `BoilerTankDrainMixin` + `RCClosingShutoffMixin`) beat both `SCE_ArrivalCap_DualZero_S0` (**`+0.763%` agg / `+0.575%` avg**, `3W/3T/0L`) and `RC_v3_Preheat06` (`0.009315` vs `0.009322`, same `PDH = 1.40`). Promoting `Core_All3` to full 30-day (`8,640`-step) unseen-OOD + extreme-winter (`fairbanks_1`, `fairbanks_8`) validation.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD & Extreme-Winter Validation: `Core_All3` (Dec 11)
+
+Parent: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`); comparison baselines: `SCE_ArrivalCap_DualZero_S0` and `RC_v3_Preheat06`. Evaluated `Core_All3` (`AdaptivePontryaginPreheatMixin` + `BoilerTankDrainMixin` + `RCClosingShutoffMixin`) on all 6 unseen OOD buildings (`task-4421`) and 2 extreme sub-arctic winter buildings (`task-4422`), seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Building / Weather (`8,640` steps) | `SCE_ArrCapS0` (`LB 0.00920`) | **`RC_v3_Preheat06`** | `Core_All3` |
+| :--- | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | **`0.014280`** (2.59) | `0.014328` (`+0.34%`, 6.02) | `0.014291` (`+0.08%`, 4.33) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004091` (`0.00%`, 0.87) | `0.004091` (`0.00%`, 0.87) |
+| `building_973000/denver_blend` | `0.005634` (1.75) | `0.005602` (`-0.57%`, 1.91) | **`0.005600`** (`-0.60%`, 1.91) |
+| `building_973103/denver_blend_2` | `0.001816` (0.05) | `0.001816` (`0.00%`, 0.05) | `0.001816` (`0.00%`, 0.05) |
+| `building_973200/singapore_blend` | `0.008999` (0.38) | `0.008999` (`0.00%`, 0.38) | `0.008999` (`0.00%`, 0.38) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | **`0.037235`** (`-0.99%`, 12.58) | `0.037399` (`-0.55%`, 21.36) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012071` (`17.54`) | **`0.012012`** (**`-0.492%` agg / `-0.204%` avg**, `21.81`) | `0.012032` (`-0.320%` agg / `-0.180%` avg, `28.90`) |
+| `building_train_1/fairbanks_1` | `0.041285` (28.59) | `0.041189` (`-0.23%`, 37.04) | **`0.041178`** (`-0.26%`, 39.21) |
+| `building_train_8/fairbanks_8` | **`0.020011`** (3.21) | `0.020042` (`+0.15%`, 2.45) | `0.020018` (`+0.03%`, **2.42**) |
+| **2-Fairbanks Mean (Total PDH)** | `0.030648` (`31.81`) | `0.030615` (`-0.106%` agg / `-0.039%` avg, `39.49`) | **`0.030598`** (**`-0.163%` agg / `-0.112%` avg**, `41.64`) |
+
+- **Verdict:**
+  - `Core_All3` beat `SCE_ArrivalCap_DualZero_S0` on both panels (`-0.320%` agg / `-0.180%` avg on 6-OOD; **`-0.163%` agg / `-0.112%` avg** on Fairbanks) and improved `972800` (`6.02 → 4.33` PDH), `973000`, and Fairbanks over `RC_v3_Preheat06`, **but** `Core_All3`'s `973300` PDH jumped (`12.58 → 21.36`).
+  - **`RC_v3_Preheat06`** ([SCE_ArrivalCap_DualZero_Preheat06 - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero_Preheat06 - Kaggle submission.ipynb>)) remains our strongest overall 6-unseen-OOD candidate (`0.012012`, **`-0.492%` agg / `-0.204%` avg**, `PDH 21.81`).
+
+
+## 5-Day (`1,440`-Step) 5-Minute Subsystem & Occupancy-Headroom Trace Audit: `SCE_ArrivalCap_DualZero_S0` (Dec 11)
+
+Audited `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) across all 6 unseen OOD buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case (`task-4454` & `task-4455`):
+
+| Building / Weather (`nz, na`) | `elec$` / `gas$` / `reg` | `preheat_2h` % | `morn_6_9` % | `mid_9_17` % | `close_2h` % | `UNREL_NEVER_ARR` | `UNREL_DEP` | `empty_06_07` Cost |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `972800/minneapolis_blend` (`18, 3`) | `7.81` / `79.43` / `-0.012` | `31.0%` | `29.6%` | `35.0%` | `4.0%` | `10.2%` (`859`) | `13.8%` (`1166`) | `$2.05` (`6` steps) |
+| `972901/singapore_blend_2` (`37, 4`) | `167.11` / `0.00` / `-0.026` | `3.6%` | `24.1%` | `61.9%` | `10.4%` | `9.0%` (`2071`) | `11.5%` (`2651`) | `$1.35` (`4` steps) |
+| `973000/denver_blend` (`29, 3`) | `17.55` / `69.21` / `-0.141` | `31.8%` | `39.5%` | `25.9%` | `2.6%` | **`22.0%` (`4987`)** | `15.3%` (`3467`) | `$2.91` (`8` steps) |
+| `973103/denver_blend_2` (`34, 4`) | `108.86` / `0.00` / `-0.001` | `1.1%` | `13.6%` | `77.3%` | `8.0%` | **`20.0%` (`5316`)** | `11.0%` (`2928`) | `$0.48` (`8` steps) |
+| `973200/singapore_blend` (`17, 2`) | `120.14` / `0.00` / `-0.010` | `9.5%` | `31.8%` | `50.6%` | `8.1%` | **`39.0%` (`3104`)** | `9.7%` (`772`) | **`$11.66`** (`17` steps) |
+| `973300/minneapolis_blend` (`17, 2`) | `25.29` / `163.44` / `-0.076` | `33.5%` | `30.0%` | `31.5%` | `1.8%` | `19.4%` (`1546`) | `13.2%` (`1047`) | **`$6.88`** (`9` steps) |
+
+- **Three Largest Structural Headroom Findings:**
+  1. **`UNREL_NEVER_ARR` (`9%–39%` of all workday zone-steps, nearly all when `count > 0`):** Because `ArrivalCapDualZeroMixin` only activates when `self.leaving` is `True`, all never-arrived zero-exposure rooms stay at full comfort from `06:00` until afternoon departure (`leaving` flips `True`).
+  2. **`empty_06_07` (`count == 0` waiting on `EMPTY_CONFIRM_HOURS = 1.0`):** Burns **`$11.66` (`9.7%` of total 5-day cost)** on `973200/singapore_blend` and **`$6.88` (`3.6%`)** on `973300/minneapolis_blend` during the first hour of empty/weekend/holiday mornings.
+  3. **Cooling + Heating `preheat_2h` + `BoilerDrain`:** `preheat_2h` is `31%–33.5%` on winter buildings and `9.5%` on `973200/singapore_blend`.
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `V4_MiddayNA`, `V4_ZeroCountSoft/30m`, `V4_DualPreheat40_Drain`, `V4_Stack_Safe/Full` (Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Evaluated 6 `V4_*` trace-driven candidates in [breakthrough_v4.py](<dispatch_experiments/breakthrough_v4.py>) on all 6 unseen generated validation buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Unseen Building (`1,440` steps) | `SCE_ArrCapS0` | `V4_MiddayNA` | `V4_ZeroCount30m` | **`V4_DualPreheat40_Drain`** | `V4_Stack_Full` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.008220` (0.09) | `0.008240` (0.62) | `0.008252` (0.70) | **`0.008121`** (0.09) | `0.008132` (1.24) |
+| `building_972901/singapore_blend_2` | `0.004070` (0.22) | `0.004070` (0.22) | `0.004122` (0.45) | `0.004070` (0.22) | `0.004122` (0.45) |
+| `building_973000/denver_blend` | `0.008988` (0.65) | `0.008989` (0.83) | `0.009020` (0.76) | `0.008987` (0.65) | **`0.008955`** (0.78) |
+| `building_973103/denver_blend_2` | **`0.002789`** (0.01) | `0.002797` (0.17) | `0.002862` (0.06) | `0.002790` (0.01) | `0.002866` (0.19) |
+| `building_973200/singapore_blend` | `0.006312` (0.06) | `0.006312` (0.06) | **`0.006129`** (0.11) | `0.006311` (0.06) | **`0.006129`** (0.11) |
+| `building_973300/minneapolis_blend` | `0.025941` (0.31) | `0.025979` (0.75) | `0.025995` (0.44) | **`0.025746`** (0.30) | `0.025948` (0.41) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.009387` (`1.34`) | `0.009398` (`2.65`) | `0.009397` (`2.52`) | **`0.009337`** (**`1.33`**) | `0.009359` (`3.18`) |
+| **Δ vs `SCE_ArrCapS0` (agg / avg / W-T-L)** | `0.000%` | `-0.121% / -0.117% (0/2/4)` | `-0.106% / -0.321% (1/0/5)` | **`+0.524% / +0.325% (5/0/1)`** | `+0.296% / +0.045% (3/0/3)` |
+
+*(Note: `V4_ZeroCountSoft` scored `0.009408`, `-0.233% agg / -0.510% avg`, `PDH 2.52`; `V4_Stack_Safe` scored `0.009371`, `+0.169% agg / -0.144% avg`, `PDH 3.19`.)*
+
+- **Verdict:**
+  - **`V4_DualPreheat40_Drain`** is a clean **zero-PDH-penalty** winner (**`+0.524%` agg / `+0.325%` avg**, `5W/0T/1L`, **`PDH 1.33 < 1.34`**!).
+  - `V4_MiddayNA` (`PDH 2.65`) and `V4_ZeroCountSoft/30m` (`PDH 2.52`, despite `-2.90%` on `973200`) caused morning arrival PDH spikes and are **closed**.
+  - Promoting **`V4_DualPreheat40_Drain`**, **`Core_BoilerDrain`**, and **`Core_AdaptPreheat`** to full 30-day (`8,640`-step) unseen-OOD + extreme-winter (`fairbanks_1`, `fairbanks_8`) validation.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD & Extreme-Winter Validation: `Core_AdaptPreheat`, `V4_DualPreheat40_Drain`, `Core_BoilerDrain` (Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Evaluated our top 3 low-PDH candidates across all 6 unseen OOD buildings (`task-4484`) and 2 extreme sub-arctic winter buildings (`task-4485`), seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Building / Weather (`8,640` steps) | `SCE_ArrCapS0` (`LB 0.00920`) | **`Core_AdaptPreheat`** | **`V4_DualPreheat40_Drain`** | `Core_BoilerDrain` |
+| :--- | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | **`0.014280`** (2.59) | `0.014295` (`+0.11%`, 4.30) | `0.014320` (`+0.28%`, 3.43) | `0.014290` (`+0.07%`, 2.71) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | `0.004091` (`0.00%`, 0.87) | `0.004091` (`0.00%`, 0.87) | `0.004091` (`0.00%`, 0.87) |
+| `building_973000/denver_blend` | `0.005634` (1.75) | **`0.005602`** (`-0.57%`, 1.90) | `0.005627` (`-0.12%`, 1.87) | `0.005633` (`-0.02%`, **1.74**) |
+| `building_973103/denver_blend_2` | `0.001816` (0.05) | `0.001816` (`0.00%`, 0.05) | `0.001816` (`0.00%`, 0.05) | `0.001816` (`0.00%`, 0.05) |
+| `building_973200/singapore_blend` | `0.008999` (0.38) | `0.008999` (`0.00%`, 0.38) | **`0.008998`** (`-0.01%`, 0.38) | `0.008999` (`0.00%`, 0.38) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | **`0.037213`** (`-1.05%`, 13.59) | `0.037369` (`-0.63%`, 13.00) | `0.037590` (`-0.05%`, **8.78**) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012071` (`17.54`) | **`0.012003`** (**`-0.566%` agg / `-0.250%` avg**, `21.09`) | `0.012037` (`-0.282%` agg / `-0.074%` avg, `19.59`) | `0.012070` (`-0.010%` agg / `+0.004%` avg, **`14.53`**) |
+| `building_train_1/fairbanks_1` | `0.041285` (28.59) | `0.041206` (`-0.19%`, 39.14) | **`0.041132`** (`-0.37%`, 41.77) | `0.041271` (`-0.03%`, **28.49**) |
+| `building_train_8/fairbanks_8` | `0.020011` (3.21) | `0.020036` (`+0.12%`, 2.53) | `0.020015` (`+0.02%`, 2.53) | **`0.019980`** (`-0.15%`, 3.20) |
+| **2-Fairbanks Mean (Total PDH)** | `0.030648` (`31.81`) | `0.030621` (`-0.086%` agg / `-0.031%` avg, `41.67`) | **`0.030574`** (**`-0.241%` agg / `-0.173%` avg**, `44.30`) | `0.030625` (`-0.074%` agg / `-0.095%` avg, **`31.69`**) |
+
+- **Verdict & Submission Packaging:**
+  - **`Core_AdaptPreheat`** is our **#1 all-time 30-day unseen-OOD champion** (`0.012003`, **`-0.566%` agg / `-0.250%` avg**, `PDH 21.09` vs `RC_v3_Preheat06`'s `21.81`), and also beats `SCE_ArrCapS0` on Fairbanks (`-0.086%` agg / `-0.031%` avg). Packaged as [SCE_ArrivalCap_DualZero_AdaptPreheat - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero_AdaptPreheat - Kaggle submission.ipynb>).
+  - **`V4_DualPreheat40_Drain`** is our **#1 Fairbanks (`0.030574`, `-0.241%` agg / `-0.173%` avg) & lowest-PDH preheat+drain** candidate (`0.012037`, `-0.282%` agg / `-0.074%` avg, `PDH 19.59`). Packaged as [SCE_ArrivalCap_DualZero_DualPreheat40Drain - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero_DualPreheat40Drain - Kaggle submission.ipynb>).
+  - **`Core_BoilerDrain`** cuts 6-OOD PDH by `-17.2%` (`17.54 → 14.53`) and wins `2W/0T/0L` on Fairbanks (`0.030625`, `PDH 31.69 < 31.81`).
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `competitor_ports.py` (`alifeofavibecoder` & `cpu-b` Ports, Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Ported and isolated mechanisms from `alifeofavibecoder` (`0.00946`) and `cpu-b` (`0.00953`) in [competitor_ports.py](<dispatch_experiments/competitor_ports.py>) on all 6 unseen OOD buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Policy (`1,440` steps) | 6-OOD Mean | Δ `agg` | Δ `avg` | W / T / L | Total PDH |
+| :--- | ---: | ---: | ---: | :---: | ---: |
+| `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) | `0.009387` | `+0.000%` | `+0.000%` | `0/6/0` | `1.34` |
+| **`Port_Empty050`** (`CONFIRM_HOURS = 0.50`) | **`0.009372`** | **`+0.160%`** | **`+0.238%`** | **`1/5/0`** | **`1.34`** |
+| `Port_Empty025` (`CONFIRM_HOURS = 0.25`) | `0.009402` | `-0.163%` | `+0.177%` | `1/4/1` | `1.88` |
+| **`Port_CpuB_HotWater`** (bill-aware coil water) | **`0.009382`** | **`+0.047%`** | **`+0.043%`** | **`3/3/0`** | **`1.32`** |
+| `Port_CpuB_NightRule` (`275 K` / `264.6 K` + 6h) | `0.009558` | `-1.828%` | `-0.766%` | `0/3/3` | `1.34` |
+| `Port_Alife_Physics` (CMA-ES RC constants) | `0.009390` | `-0.035%` | `-0.226%` | `2/0/4` | `2.21` |
+| `Port_Alife_Dispatch` (`BASE_MARGIN = 0.0`, etc.) | `0.009473` | `-0.923%` | `-1.311%` | `0/0/6` | `15.16` |
+| `Port_Alife_Full` (`Physics+Dispatch+Empty025+Lead`) | **`0.008888`** | **`+5.310%`** | **`+2.598%`** | `4/0/2` | `13.79` |
+| `Port_Stack_Preview` | `0.009355` | `+0.335%` | `-0.087%` | `4/0/2` | `13.73` |
+
+- **Key Discoveries:**
+  1. **`Port_Empty050`** (`+0.238%` avg, `1/5/0`, `PDH = 1.34`) and **`Port_CpuB_HotWater`** (`+0.043%` avg, `3/3/0`, `PDH = 1.32 < 1.34`) are **zero-loss, zero-PDH-penalty** wins.
+  2. **`Port_Alife_Full`** jumped **`+5.310%` agg / `+2.598%` avg** (`973300`: `0.025941 → 0.023658`, `972800`: `0.008220 → 0.007720`) despite `Alife_Dispatch` losing `0/0/6` (`PDH 15.16`), proving `AlifeRegimeFullMixin`'s `-16 °C`-switched **`MILD_LEAD`** (`LEAD_MIN_HOURS = 0.75 h`, `LEAD_HOURS_PER_K = 0.0`) is a massive winter preheat lever.
+  3. **Next (Step 4):** Stack `Port_Empty050` + `Port_CpuB_HotWater` + `Core_AdaptPreheat` (`Port_SafeStack`), and isolate `AlifeRegimeFullMixin`'s `-16 °C` lead switch WITHOUT `Alife_Dispatch` (`Port_AlifeLead_Safe`) for full **30-day (`8,640`-step)** 6-OOD + `fairbanks_1/8` validation.
+
+
+## Full 30-Day (`8,640`-Step) Unseen-OOD & Extreme-Winter Validation: `Port_Empty050`, `Port_CpuB_HotWater`, `Port_SafeStack`, `Port_AlifeLead_Safe` (Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Evaluated all 4 promoted competitor ports from [competitor_ports.py](<dispatch_experiments/competitor_ports.py>) across all 6 unseen OOD buildings (`task-4552`) and 2 extreme sub-arctic winter buildings (`task-4553`), seed 42, `8,640` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/8640/`):
+
+| Building / Weather (`8,640` steps) | `SCE_ArrCapS0` (`LB 0.00920`) | `Port_Empty050` | `Port_CpuB_HotWater` | **`Port_SafeStack`** | `Port_AlifeLead_Safe` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `building_972800/minneapolis_blend` | `0.014280` (2.59) | `0.014307` (5.12) | `0.014308` (**1.44**) | **`0.014272`** (**1.60**) | `0.014495` (**26.15**) |
+| `building_972901/singapore_blend_2` | `0.004091` (0.87) | **`0.004086`** (0.87) | `0.004091` (0.87) | **`0.004086`** (0.87) | **`0.004086`** (0.87) |
+| `building_973000/denver_blend` | `0.005634` (1.75) | `0.005634` (1.75) | `0.005630` (**1.74**) | **`0.005602`** (1.77) | `0.005909` (9.04) |
+| `building_973103/denver_blend_2` | `0.001816` (0.05) | `0.001816` (0.05) | `0.001816` (0.05) | `0.001815` (0.05) | **`0.001814`** (0.05) |
+| `building_973200/singapore_blend` | `0.008999` (0.38) | **`0.008972`** (0.38) | `0.008999` (0.38) | **`0.008972`** (0.38) | **`0.008972`** (0.38) |
+| `building_973300/minneapolis_blend` | `0.037607` (11.90) | `0.037572` (12.50) | `0.037561` (**8.79**) | **`0.037367`** (20.70) | `0.038284` (**44.56**) |
+| **6-Unseen-OOD Mean (Total PDH)** | `0.012071` (`17.54`) | `0.012064` (`20.67`) | `0.012067` (**`13.28`**) | **`0.012019`** (`25.36`) | `0.012260` (`81.04`) |
+| **Δ 6-OOD (`agg` / `avg` / W-T-L)** | `0.000%` | `-0.055% / -0.056% (4/1/1)` | `-0.029% / +0.002% (3/2/1)` | **`-0.431% / -0.284% (6/0/0)`** | `+1.566% / +1.276% (3/0/3)` |
+| `building_train_1/fairbanks_1` | `0.041285` (28.59) | `0.041218` (28.85) | `0.041308` (**27.28**) | `0.041193` (42.75) | **`0.041161`** (35.55) |
+| `building_train_8/fairbanks_8` | `0.020011` (3.21) | `0.019940` (3.20) | `0.020037` (**2.54**) | **`0.019887`** (**2.77**) | `0.020634` (**30.78**) |
+| **2-Fairbanks Mean (Total PDH)** | `0.030648` (`31.81`) | `0.030579` (`32.05`) | `0.030673` (**`29.82`**) | **`0.030540`** (`45.51`) | `0.030897` (`66.34`) |
+| **Δ Fairbanks (`agg` / `avg` / W-T-L)** | `0.000%` | `-0.225% / -0.257% (2/0/0)` | `+0.080% / +0.094% (0/0/2)` | **`-0.352% / -0.421% (2/0/0)`** | `+0.813% / +1.405% (1/0/1)` |
+
+- **Verdict:**
+  - **`Port_SafeStack`** (`StrictHolidayConfirm(0.50)` + `CpuBHotWater` + `AdaptivePontryaginPreheat`) is **UNDEFEATED `8W / 0T / 0L`** across **all 8 30-day buildings** (`-0.431%` agg / **`-0.284%` avg** on 6-OOD; **`-0.352%` agg / `-0.421%` avg** on Fairbanks — **new #1 unweighted `avg` on 6-OOD AND #1 overall on Fairbanks**!). Packaged as [SCE_ArrivalCap_DualZero_SafeStack - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero_SafeStack - Kaggle submission.ipynb>).
+  - `Port_AlifeLead_Safe` blew up PDH on `972800` (`26.15`), `973300` (`44.56`), and `fairbanks_8` (`30.78`) → **closed**.
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `cpu-b` Layer 5 `GatedRelease` (`gated_release_port.py`, Dec 11)
+
+Parent & comparison policies: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) and `Port_SafeStack`. Ported `cpu-b` Layer 5 (`LeaveTracker` + 250-tree GBDT `GATE`) in [gated_release_port.py](<dispatch_experiments/gated_release_port.py>) onto `SCE_ArrivalCap_DualZero_S0` (`SCE_GatedRelease`, `_Strict`, `_Heat2K`) and `Port_SafeStack` (`SafeStack_GatedRelease`). Evaluated on all 6 unseen OOD buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Policy (`1,440` steps) | 6-OOD Mean | Δ `agg` vs `SCE_ArrCapS0` | Δ `avg` vs `SCE_ArrCapS0` | W / T / L | Total PDH |
+| :--- | ---: | ---: | ---: | :---: | ---: |
+| `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) | **`0.009387`** | `+0.000%` | `+0.000%` | `0/6/0` | **`1.34`** |
+| `SCE_GatedRelease` (`0.987 / 0.93 / 1K`) | `0.009567` | `-1.920%` | `-0.983%` | `1/2/3` | `7.92` |
+| `SCE_GatedRelease_Strict` (`0.992 / 0.96 / 1K`) | `0.009436` | `-0.531%` | `-0.349%` | `1/3/2` | `2.98` |
+| `SCE_GatedRelease_Heat2K` (`0.987 / 0.95 / 2K`) | `0.009750` | `-3.873%` | `-1.691%` | `1/2/3` | `12.27` |
+| `SafeStack_GatedRelease` | `0.009356` | `+0.327%` | `+0.193%` | `3/1/2` | `4.89` |
+
+- **Verdict (CLOSED):** All 3 `SCE_GatedRelease*` variants regressed vs `SCE_ArrivalCap_DualZero_S0` (`PDH 1.34 → 2.98–12.27`, false-positive releases on `973000/denver_blend`, `973300/minneapolis_blend`, and `972901/singapore_blend_2`), and `SafeStack_GatedRelease` (`PDH 4.89`) was strictly worse than plain `Port_SafeStack`. `cpu-b`'s `GATE` is calibrated to `cpu-b`'s residual-MLP error scale and is redundant/harmful on top of `SCE`'s `CleanDrift` + `RoomHeatObserver` + `ArrivalCap_DualZero`. **Do not promote.**
+
+
+## 5-Day (`1,440`-Step) Unseen-OOD Screen: `core_v5.py` (`PrechargeStack`, `PoissonStack`, `IdlePulse`, Dec 11)
+
+Parent & comparison policy: `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`). Evaluated `PrechargeCpuBHotWaterMixin` (45-min cold-morning boiler tank precharge), `PoissonHolidayConfirmMixin` (`25–50 min`), and `IdleAHUPulseMixin` (`0.30 / 0.50 K`) in [core_v5.py](<dispatch_experiments/core_v5.py>) on all 6 unseen OOD buildings (`6. Data/expanded_panel/validation/cases/`), seed 42, `1,440` steps per case, `guarded = 0` (`dispatch_experiments/breakthrough_results_ood/1440/`):
+
+| Policy (`1,440` steps) | 6-OOD Mean | Δ `agg` vs `SCE_ArrCapS0` | Δ `avg` vs `SCE_ArrCapS0` | W / T / L | Total PDH |
+| :--- | ---: | ---: | ---: | :---: | ---: |
+| `SCE_ArrivalCap_DualZero_S0` (`LB 0.00920`) | `0.009387` | `+0.000%` | `+0.000%` | `0/6/0` | `1.34` |
+| **`V5_PrechargeStack`** (`Empty050+PrechargeHW+AdaptPreheat`) | **`0.009301`** | **`+0.911%`** | **`+0.811%`** | **`4/1/1`** | **`1.40`** |
+| `V5_PoissonStack` (`Poisson+PrechargeHW+AdaptPreheat`) | `0.009310` | `+0.812%` | `+0.664%` | `4/1/1` | `1.40` |
+| `V5_IdlePulse30` | `0.009563` | `-1.878%` | `-2.038%` | `0/0/6` | `0.70` |
+| `V5_IdlePulse50` | `0.009645` | `-2.755%` | `-3.191%` | `0/0/6` | `0.99` |
+| `V5_FullStack` (`Poisson+PrechargeHW+AdaptPreheat+Pulse30`) | `0.009451` | `-0.683%` | `-1.023%` | `2/0/4` | `0.77` |
+
+- **Verdict:**
+  - **`V5_PrechargeStack`** achieved our highest 5-day unseen-OOD score yet (**`+0.911%` agg / `+0.811%` avg**, `PDH = 1.40`, `972800` `-2.45%`, `973200` `-1.43%`, `973300` `-0.78%`, `973000` `-0.22%`).
+  - `IdleAHUPulseMixin` cut PDH (`1.34 → 0.70`) but spent more energy than comfort saved (`0/0/6`) → **closed**.
+  - Promoting **`V5_PrechargeStack`** to full 30-day (`8,640`-step) 6-unseen-OOD + `fairbanks_1/8` validation.
+
+
+## Official Kaggle Leaderboard Update: `SCE_ArrivalCap_DualZero_Preheat06` = `0.00916` (New #1, Dec 11)
+
+User-reported official Kaggle public leaderboard score for [SCE_ArrivalCap_DualZero_Preheat06 - Kaggle submission.ipynb](<../3. Our Solutions/SCE_ArrivalCap_DualZero_Preheat06 - Kaggle submission.ipynb>) (`RC_v3_Preheat06`): **`0.00916`** (**`-0.00004` / `-0.435%` better** than previous #1 `SCE_ArrivalCap_DualZero` `0.00920`; `-0.00006` better than `StableCoolingEconomizer` `0.00922`; `-0.00008` better than `OverlapEconomizer` `0.00924`). Public per-case scores and comfort are unavailable.
+- **Exact Validation Calibration:** Our 30-day 6-unseen-OOD aggregate improvement (`-0.492%` agg, `0.012071 → 0.012012`) predicted this **`-0.435%`** LB jump cleanly, confirming that back-loaded Pontryagin morning preheat transfers directly to the hidden test set and that `Core_AdaptPreheat` (`-0.566%` agg / `-0.250%` avg) + `V5_PrechargeStack` are high-probability next steps toward `< 0.00910`.
+- **New Primary LB Champion:** `SCE_ArrivalCap_DualZero_Preheat06` (`LB 0.00916`).

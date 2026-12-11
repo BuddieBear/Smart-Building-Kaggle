@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "Port_AlifeLead_Safe",
+  "steps": 8640,
+  "reward": -355.62741195628405,
+  "score": 0.04116058008753288,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 331.2093755148817,
+    "natural_gas_energy_cost": 3159.5553096617514,
+    "normalized_productivity_regret": -4.440069213525476
+  },
+  "person_hours": 9672.166666666082,
+  "outside_person_hours": 102.99999999999937,
+  "person_degree_hours": 35.554944356282526,
+  "seed": 42,
+  "source_file": "competitor_ports.py",
+  "source_sha256": "76e7a93e28451a501f05028a866193e7033017873ca4601ac1b6ca53f6b72679",
+  "occupancy_sha256": "397dc3b56100375b986d6c817934df6f001e01417996b43b4b49e9025ba16b05",
+  "elapsed_sec": 766.3,
+  "cached": false
+}

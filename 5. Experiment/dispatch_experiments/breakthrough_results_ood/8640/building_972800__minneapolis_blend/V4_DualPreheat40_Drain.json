@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_972800\\minneapolis_blend",
+  "policy": "V4_DualPreheat40_Drain",
+  "steps": 8640,
+  "reward": -123.723273770167,
+  "score": 0.014319823353028588,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 86.63698609999847,
+    "natural_gas_energy_cost": 821.315783399361,
+    "normalized_productivity_regret": -1.021707593311504
+  },
+  "person_hours": 4874.083333333331,
+  "outside_person_hours": 24.91666666666659,
+  "person_degree_hours": 3.4279454549153665,
+  "seed": 42,
+  "source_file": "breakthrough_v4.py",
+  "source_sha256": "6c0ad17b2cbd9aa0a83b847b46d4383aa889b677cba447e2cff0223295c1cb94",
+  "occupancy_sha256": "3c665683ae72009b093d85c2b760057049561783788652155d63efa0d983e50c",
+  "elapsed_sec": 181.9,
+  "cached": false
+}

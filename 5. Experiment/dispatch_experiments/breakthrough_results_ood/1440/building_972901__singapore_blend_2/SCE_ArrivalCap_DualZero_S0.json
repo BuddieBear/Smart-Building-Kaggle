@@ -15,8 +15,8 @@
   "person_degree_hours": 0.21743520100911454,
   "seed": 42,
   "source_file": "breakthrough_experiments.py",
-  "source_sha256": "cfc0766e40e831d1ca8c5a21bff5fd45230e7fa353f88ba4208537c7841c3b98",
+  "source_sha256": "fe973c0933eb1db6a51df993bc876b0848e5e69102dfaa22f376a74c54f93d46",
   "occupancy_sha256": "3e54d236781a1740def293db2410d0528ed32dea54c641f90ca9bbb7047f6992",
-  "elapsed_sec": 35.5,
+  "elapsed_sec": 37.4,
   "cached": false
 }

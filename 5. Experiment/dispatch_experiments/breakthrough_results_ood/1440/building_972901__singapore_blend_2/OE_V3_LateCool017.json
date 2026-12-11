@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_972901\\singapore_blend_2",
+  "policy": "OE_V3_LateCool017",
+  "steps": 1440,
+  "reward": -6.0373529135249555,
+  "score": 0.004192606189947886,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 166.44736833125353,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.37217306212460244
+  },
+  "person_hours": 1974.5833333333621,
+  "outside_person_hours": 18.166666666666668,
+  "person_degree_hours": 0.5882059733072915,
+  "seed": 42,
+  "source_file": "breakthrough_experiments.py",
+  "source_sha256": "0433ca2d8c81e25f9652928e563f8013232c275fafefd517c0539d4a43415570",
+  "occupancy_sha256": "3e54d236781a1740def293db2410d0528ed32dea54c641f90ca9bbb7047f6992",
+  "elapsed_sec": 71.3,
+  "cached": false
+}

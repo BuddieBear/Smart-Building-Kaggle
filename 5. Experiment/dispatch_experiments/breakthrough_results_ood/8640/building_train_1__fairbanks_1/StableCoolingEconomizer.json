@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "StableCoolingEconomizer",
+  "steps": 8640,
+  "reward": -356.7016134971491,
+  "score": 0.04128490896957744,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 315.0532078000251,
+    "natural_gas_energy_cost": 3179.816447028483,
+    "normalized_productivity_regret": -2.8692666354322682
+  },
+  "person_hours": 9672.166666666082,
+  "outside_person_hours": 87.08333333333329,
+  "person_degree_hours": 28.594126383463536,
+  "seed": 42,
+  "source_file": "StableCoolingEconomizer - Kaggle submission.ipynb",
+  "source_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "397dc3b56100375b986d6c817934df6f001e01417996b43b4b49e9025ba16b05",
+  "elapsed_sec": 328.6,
+  "cached": false
+}
