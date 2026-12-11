@@ -1,0 +1,19 @@
+{
+  "scenario": "building_train_8/fairbanks_8",
+  "policy": "V7_AfternoonCooling_Preheat06",
+  "steps": 8640,
+  "reward": -172.35580949852738,
+  "score": 0.019948589062329557,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 135.96187942731194,
+    "natural_gas_energy_cost": 1007.051036099263,
+    "normalized_productivity_regret": -0.5304727397366378
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 102.0833333333327,
+  "person_degree_hours": 2.4512761433919277,
+  "seed": 42,
+  "source_file": "core_v7.py",
+  "elapsed_sec": 286.4
+}

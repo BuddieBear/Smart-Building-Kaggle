@@ -163,9 +163,58 @@ class V5_FullStack(
     PULSE_K = 0.30
 
 
+class PrechargeCleanHotWaterMixin(PrechargeCpuBHotWaterMixin):
+    """Bill-aware cpu-b hot water with cold-only (min_out < 280 K) 45-min boiler precharge."""
+
+    def _decide(self, obs):
+        action = super(PrechargeCpuBHotWaterMixin, self)._decide(obs)
+        if not getattr(self, "water_slot", None) or not self.applied:
+            return action
+
+        arr = np.asarray(obs, dtype=float).reshape(-1)
+        wcol = self.water_col[0] if isinstance(self.water_col, (list, tuple)) else self.water_col
+        water_now = self._kelvin(arr[wcol], "supply_water_temperature_sensor", 340.0) if wcol is not None else 340.0
+        temps = [
+            self._kelvin(arr[c], "outside_air_temperature_sensor", np.nan)
+            for c in self.outside_col if c is not None
+        ]
+        temps = [t for t in temps if np.isfinite(t)]
+        min_out = min(temps) if temps else 290.0
+
+        conductance, supply, heat = self.applied[-1][:3]
+        full = self.COIL_WK * math.sqrt(20.0)
+        saturated = bool(np.any(heat / (full * np.maximum(water_now - supply, 1.0)) > 0.90))
+        if saturated:
+            target = float(self.HOT_WATER_BOOST)
+        elif np.any(heat > 10.0):
+            need = float(np.max(supply + heat / (self.WATER_HEADROOM * full)))
+            target = float(np.clip(need + self.WATER_MARGIN, 310.0, 350.0))
+        else:
+            target = 310.0
+
+        if not self._pc_now and min_out < 280.0 and (self._pc_engaged or 0.0 < self._pc_h2s <= 0.75):
+            target = max(target, float(self.HOT_WATER_ACTIVE))
+
+        self._phys_water_target = target
+        action["continuous_action"][self.water_slot[0]] = self._encode(
+            "supply_water_temperature_setpoint", target, 310.0, 350.0
+        )
+        return action
+
+
+class V5_PrechargeClean(
+    cp.StrictHolidayConfirmMixin,
+    PrechargeCleanHotWaterMixin,
+    cu.AdaptivePontryaginPreheatMixin,
+    SCE_ArrivalCap_DualZero_S0,
+):
+    CONFIRM_HOURS = 0.50
+
+
 def build_policies() -> dict[str, type]:
     return {
         "V5_PrechargeStack": V5_PrechargeStack,
+        "V5_PrechargeClean": V5_PrechargeClean,
         "V5_PoissonStack": V5_PoissonStack,
         "V5_IdlePulse30": V5_IdlePulse30,
         "V5_IdlePulse50": V5_IdlePulse50,
