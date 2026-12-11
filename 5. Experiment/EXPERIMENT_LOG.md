@@ -863,3 +863,19 @@ A = original RecoveryFloor. B = ClosingComfort, which keeps the comfort band in 
 [First four pairs and energy/comfort audit](dang-pc-local/generated-panel/closing-gated-20261210-014136/) · [Additional Singapore pairs](dang-pc-local/generated-panel/closing-singapore-20261210-022240/) · [Atlanta room 35 trace](dang-pc-local/generated-panel/atlanta-room35-20261210-025945/).
 
 [Initial desktop worker benchmark logs](dang-pc-local/initial-desktop-throughput/) are preserved separately from the later exact-controller concurrency benchmarks. Check each run manifest before interpreting the timing.
+
+## SpatialRCGraph (v1 / v2 / v3) on StableCoolingEconomizer (11/12/2026)
+
+- **Kaggle LB (`SCE_ArrivalCap_DualZero`):** Baseline `0.00920` | v1 `0.00927` | v2 `0.00922` | v3 running on Kaggle
+- **Prompt cache:** `5. Experiment/SPATIAL_RC_PROMPT_CACHE.md`
+- **Kaggle v3 notebook SHA-256:** `4a222be8ff98dc130ec77c0e9b90a32130e9d065942f959f0868548a8f7d3d2e`
+- **Summary (8,640 steps, seed 42, vs Arm A = `StableCoolingEconomizer`):**
+  - `fairbanks_1`: A `0.0412849` | v1 `0.0412479` (`-0.0897%`) | v2 `0.0413050` (`+0.0486%`) | v3 `0.0412796` (`-0.0129%`)
+  - `fairbanks_2`: A `0.0099273` | v1 `0.0098822` (`-0.4539%`) | v2 `0.0099593` (`+0.3230%`) | v3 `0.0099611` (`+0.3405%`)
+  - `fb_961800`: A `0.0460256` | v1 `0.0461100` (`+0.1833%`) | v2 `0.0458779` (`-0.3210%`) | v3 `0.0458496` (`-0.3823%`)
+  - `fb_962000`: A `0.0267413` | v1 `0.0267767` (`+0.1322%`) | v2 `0.0265897` (`-0.5670%`) | v3 `0.0266203` (`-0.4528%`)
+  - `phx_961700`: A `0.0151613` | v1 `0.0151366` (`-0.1629%`) | v2 `0.0151429` (`-0.1214%`) | v3 `0.0151111` (`-0.3310%`)
+  - `phx_962200`: A `0.0022848` | v1 `0.0022765` (`-0.3622%`) | v2 `0.0024196` (`+5.8970%`) | v3 `0.0022733` (`-0.5059%`)
+  - `atl_962200`: A `0.0043549` | v1 `0.0043529` (`-0.0467%`) | v2 `0.0043512` (`-0.0854%`)
+  - `atl_961800`: A `0.0022126` | v1 `0.0022395` (`+1.2136%`) | v2 `0.0022485` (`+1.6236%`) / `0.0022433` (`+1.3894%`) | v3 `0.0022174` (`+0.2155%`)
+  - `denver_7`: A `0.0014375` | v2 `0.0014378` (`+0.0196%`) | v3 `0.0014383` (`+0.0519%`)
