@@ -1,0 +1,56 @@
+{
+  "job_id": "denver_7_A",
+  "label": "building_train_1/denver_7",
+  "arm": "A",
+  "steps": 8640,
+  "seed": 42,
+  "score": 0.0014375374679955425,
+  "total_reward": -12.420323723481488,
+  "wall_seconds": 850.33,
+  "occupancy_sha256": "c86a9f843969d2b224d2233ef99735f3e41c0a3dfb9984da6964b0d3f6ef3459",
+  "mean_abs_innovation_K": 0.00373,
+  "stats": {
+    "departures_seen": 1227,
+    "departures_credited": 1005,
+    "released_zone_steps": 11383,
+    "ahu_on_steps": 12646,
+    "ahu_off_steps": 21914,
+    "shortfall_k": 68.98862803173932,
+    "economizer_steps": 3,
+    "revoked_credits": 0,
+    "additional_departures": 4,
+    "empty_room_steps": 91,
+    "delayed_departures": 24,
+    "hot_immediate_departures": 0,
+    "airflow_refinements": 173
+  },
+  "phase_rewards": {
+    "morning_pre": -2.0814,
+    "occupied_morning": -7.7101,
+    "occupied_afternoon": -2.5432,
+    "night": -0.0856
+  },
+  "phase_elec_usd": {
+    "morning_pre": 2.2985,
+    "occupied_morning": 51.9644,
+    "occupied_afternoon": 58.5248,
+    "night": 0.0
+  },
+  "phase_regret_norm": {
+    "morning_pre": -0.0054,
+    "occupied_morning": -0.0782,
+    "occupied_afternoon": -0.0042,
+    "night": 0.0
+  },
+  "reward_component_sums": {
+    "agent_reward": -12.42032,
+    "productivity_reward": 3050179.15808,
+    "electricity_energy_cost": 112.78762,
+    "natural_gas_energy_cost": 63.21304,
+    "carbon_emitted": 527.69146,
+    "normalized_productivity_regret": -0.08779,
+    "normalized_energy_cost": 26.50257,
+    "normalized_carbon_emission": 35.33568,
+    "total_occupancy": 122010.0
+  }
+}

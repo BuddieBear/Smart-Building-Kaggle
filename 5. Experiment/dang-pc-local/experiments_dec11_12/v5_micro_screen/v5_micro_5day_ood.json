@@ -1,0 +1,272 @@
+[
+  {
+    "case": "972800_minn",
+    "arm": "V5_Base",
+    "score": 0.008018798738521581,
+    "wall_s": 76.7,
+    "guarded": 0,
+    "elec": 8.46,
+    "gas": 77.19
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "V5_Base",
+    "score": 0.0040703655615086775,
+    "wall_s": 100.8,
+    "guarded": 0,
+    "elec": 167.11,
+    "gas": 0.0
+  },
+  {
+    "case": "973000_den",
+    "arm": "V5_Base",
+    "score": 0.008967983016810245,
+    "wall_s": 102.6,
+    "guarded": 0,
+    "elec": 18.64,
+    "gas": 68.65
+  },
+  {
+    "case": "973103_den2",
+    "arm": "V5_Base",
+    "score": 0.0027893041643437754,
+    "wall_s": 101.8,
+    "guarded": 0,
+    "elec": 108.86,
+    "gas": 0.0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "V5_Base",
+    "score": 0.006221534633692095,
+    "wall_s": 71.6,
+    "guarded": 0,
+    "elec": 118.73,
+    "gas": 0.0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "V5_Base",
+    "score": 0.02573853292720085,
+    "wall_s": 69.3,
+    "guarded": 0,
+    "elec": 25.94,
+    "gas": 162.02
+  },
+  {
+    "case": "972800_minn",
+    "arm": "M_EconFix",
+    "score": 0.008018798738521581,
+    "wall_s": 73.5,
+    "guarded": 0,
+    "elec": 8.46,
+    "gas": 77.19
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "M_EconFix",
+    "score": 0.0040703655615086775,
+    "wall_s": 102.1,
+    "guarded": 0,
+    "elec": 167.11,
+    "gas": 0.0
+  },
+  {
+    "case": "973000_den",
+    "arm": "M_EconFix",
+    "score": 0.008967983016810245,
+    "wall_s": 120.9,
+    "guarded": 0,
+    "elec": 18.64,
+    "gas": 68.65
+  },
+  {
+    "case": "973103_den2",
+    "arm": "M_EconFix",
+    "score": 0.0027893041643437754,
+    "wall_s": 120.3,
+    "guarded": 0,
+    "elec": 108.86,
+    "gas": 0.0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "M_EconFix",
+    "score": 0.006221534633692095,
+    "wall_s": 92.7,
+    "guarded": 0,
+    "elec": 118.73,
+    "gas": 0.0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "M_EconFix",
+    "score": 0.02573853292720085,
+    "wall_s": 84.6,
+    "guarded": 0,
+    "elec": 25.94,
+    "gas": 162.02
+  },
+  {
+    "case": "972800_minn",
+    "arm": "M_EnergyTankDrain",
+    "score": 0.008018798738521581,
+    "wall_s": 73.3,
+    "guarded": 0,
+    "elec": 8.46,
+    "gas": 77.19
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "M_EnergyTankDrain",
+    "score": 0.0040703655615086775,
+    "wall_s": 97.4,
+    "guarded": 0,
+    "elec": 167.11,
+    "gas": 0.0
+  },
+  {
+    "case": "973000_den",
+    "arm": "M_EnergyTankDrain",
+    "score": 0.00896323293298388,
+    "wall_s": 101.7,
+    "guarded": 0,
+    "elec": 18.62,
+    "gas": 68.62
+  },
+  {
+    "case": "973103_den2",
+    "arm": "M_EnergyTankDrain",
+    "score": 0.0027893041643437754,
+    "wall_s": 99.9,
+    "guarded": 0,
+    "elec": 108.86,
+    "gas": 0.0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "M_EnergyTankDrain",
+    "score": 0.006221534633692095,
+    "wall_s": 70.1,
+    "guarded": 0,
+    "elec": 118.73,
+    "gas": 0.0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "M_EnergyTankDrain",
+    "score": 0.025738579930048723,
+    "wall_s": 62.9,
+    "guarded": 0,
+    "elec": 25.94,
+    "gas": 162.02
+  },
+  {
+    "case": "972800_minn",
+    "arm": "M_AdaptPrechargeT",
+    "score": 0.008018798738521581,
+    "wall_s": 66.8,
+    "guarded": 0,
+    "elec": 8.46,
+    "gas": 77.19
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "M_AdaptPrechargeT",
+    "score": 0.0040703655615086775,
+    "wall_s": 91.7,
+    "guarded": 0,
+    "elec": 167.11,
+    "gas": 0.0
+  },
+  {
+    "case": "973000_den",
+    "arm": "M_AdaptPrechargeT",
+    "score": 0.008967983016810245,
+    "wall_s": 96.9,
+    "guarded": 0,
+    "elec": 18.64,
+    "gas": 68.65
+  },
+  {
+    "case": "973103_den2",
+    "arm": "M_AdaptPrechargeT",
+    "score": 0.0027893041643437754,
+    "wall_s": 96.3,
+    "guarded": 0,
+    "elec": 108.86,
+    "gas": 0.0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "M_AdaptPrechargeT",
+    "score": 0.006221534633692095,
+    "wall_s": 70.5,
+    "guarded": 0,
+    "elec": 118.73,
+    "gas": 0.0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "M_AdaptPrechargeT",
+    "score": 0.02573853292720085,
+    "wall_s": 62.9,
+    "guarded": 0,
+    "elec": 25.94,
+    "gas": 162.02
+  },
+  {
+    "case": "972800_minn",
+    "arm": "M_ExactReturnAir",
+    "score": 0.008018798712651511,
+    "wall_s": 66.3,
+    "guarded": 0,
+    "elec": 8.46,
+    "gas": 77.19
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "M_ExactReturnAir",
+    "score": 0.0040703655615086775,
+    "wall_s": 92.4,
+    "guarded": 0,
+    "elec": 167.11,
+    "gas": 0.0
+  },
+  {
+    "case": "973000_den",
+    "arm": "M_ExactReturnAir",
+    "score": 0.008967665847631503,
+    "wall_s": 96.5,
+    "guarded": 0,
+    "elec": 18.66,
+    "gas": 68.65
+  },
+  {
+    "case": "973103_den2",
+    "arm": "M_ExactReturnAir",
+    "score": 0.0027893041643437754,
+    "wall_s": 92.8,
+    "guarded": 0,
+    "elec": 108.86,
+    "gas": 0.0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "M_ExactReturnAir",
+    "score": 0.006221534633692095,
+    "wall_s": 66.0,
+    "guarded": 0,
+    "elec": 118.73,
+    "gas": 0.0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "M_ExactReturnAir",
+    "score": 0.025855988708339182,
+    "wall_s": 47.9,
+    "guarded": 0,
+    "elec": 25.98,
+    "gas": 162.81
+  }
+]

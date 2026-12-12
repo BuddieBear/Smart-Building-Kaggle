@@ -1,0 +1,40 @@
+{
+  "case": "fairbanks_1",
+  "ver": "v3",
+  "score": 0.041279578524169365,
+  "score_A": 0.04128490896957744,
+  "score_V1": 0.04124788342849452,
+  "delta_vs_A_pct": -0.0129,
+  "wall": 965.8,
+  "occ_sha": "b202d7e722b2d2e15dfdb6dded4f50ae679fde0134fd03337ae42136d1a25d44",
+  "stats": {
+    "departures_seen": 1172,
+    "departures_credited": 734,
+    "released_zone_steps": 7054,
+    "ahu_on_steps": 14977,
+    "ahu_off_steps": 19583,
+    "shortfall_k": 268285.3842164285,
+    "economizer_steps": 0,
+    "revoked_credits": 7,
+    "additional_departures": 235,
+    "empty_room_steps": 3363,
+    "delayed_departures": 99,
+    "hot_immediate_departures": 0,
+    "airflow_refinements": 0,
+    "az_released_steps": 0,
+    "rc_updates": 6941,
+    "rc_theta_ext": 0.11318132614126275,
+    "rc_theta_int": 0.0
+  },
+  "comps": {
+    "agent_reward": -356.65556,
+    "productivity_reward": 2899990.4783,
+    "electricity_energy_cost": 313.24567,
+    "natural_gas_energy_cost": 3180.96303,
+    "carbon_emitted": 18899.53871,
+    "normalized_productivity_regret": -2.66485,
+    "normalized_energy_cost": 509.45201,
+    "normalized_carbon_emission": 1265.83122,
+    "total_occupancy": 116066.0
+  }
+}

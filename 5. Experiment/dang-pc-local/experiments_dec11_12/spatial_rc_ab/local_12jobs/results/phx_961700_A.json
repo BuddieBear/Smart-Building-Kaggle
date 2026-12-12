@@ -1,0 +1,28 @@
+{
+  "case_id": "phx_961700",
+  "label": "building_961700/phoenix_blend",
+  "arm": "A",
+  "policy": "StableCoolingEconomizer",
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "steps": 8640,
+  "seed": 42,
+  "score": 0.015161326377697319,
+  "total_reward": -130.99385990330484,
+  "wall_seconds": 745.29,
+  "guarded_steps": 0,
+  "occupancy_sha256": "9afeefbb3aac1dec834037ceb59e33d96d1e9fee5a23e63b14f97fe0f2f5edf7",
+  "reward_component_sums": {
+    "agent_reward": -130.99386,
+    "productivity_reward": 1427518.88196,
+    "electricity_energy_cost": 1741.75449,
+    "natural_gas_energy_cost": 0.0,
+    "carbon_emitted": 918.01367,
+    "normalized_productivity_regret": -0.47901,
+    "normalized_energy_cost": 531.19882,
+    "normalized_carbon_emission": 122.33346,
+    "total_occupancy": 57105.0
+  },
+  "rc_updates": 0,
+  "rc_theta_ext": 0.0,
+  "rc_theta_int": 0.0
+}

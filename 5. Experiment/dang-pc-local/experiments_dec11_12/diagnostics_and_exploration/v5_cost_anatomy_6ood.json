@@ -1,0 +1,654 @@
+[
+  {
+    "case": "972800_minn",
+    "wall_s": 68.4,
+    "score": 0.008019,
+    "tot_cost": 11.547,
+    "sim_cr_steps": 60,
+    "sim_cr_pct": 4.93,
+    "phases": {
+      "morn_mid(7-13)": {
+        "steps": 223,
+        "pct": 39.48,
+        "cost": 4.559
+      },
+      "preheat_mid(0.3-1.5h)": {
+        "steps": 32,
+        "pct": 20.8,
+        "cost": 2.402
+      },
+      "aft_leaving(13-17.5)": {
+        "steps": 155,
+        "pct": 12.32,
+        "cost": 1.423
+      },
+      "morn_open_1h(6-7)": {
+        "steps": 30,
+        "pct": 10.23,
+        "cost": 1.181
+      },
+      "preheat_final(<0.3h)": {
+        "steps": 9,
+        "pct": 10.13,
+        "cost": 1.169
+      },
+      "closing_90m(17.5-19)": {
+        "steps": 51,
+        "pct": 2.87,
+        "cost": 0.331
+      },
+      "empty_confirm_wait": {
+        "steps": 6,
+        "pct": 2.75,
+        "cost": 0.318
+      },
+      "night_idle": {
+        "steps": 930,
+        "pct": 0.78,
+        "cost": 0.09
+      },
+      "preheat_early(>1.5h)": {
+        "steps": 1,
+        "pct": 0.64,
+        "cost": 0.074
+      },
+      "empty_holiday_off": {
+        "steps": 3,
+        "pct": 0.0,
+        "cost": 0.0
+      }
+    },
+    "top5_steps": [
+      {
+        "cost": 0.2082,
+        "step": 1436,
+        "day": 0,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 16.38,
+        "maxC": 18.53
+      },
+      {
+        "cost": 0.1757,
+        "step": 1439,
+        "day": 0,
+        "hr": 5.92,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 17.81,
+        "maxC": 20.8
+      },
+      {
+        "cost": 0.1749,
+        "step": 1438,
+        "day": 0,
+        "hr": 5.83,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 17.35,
+        "maxC": 20.91
+      },
+      {
+        "cost": 0.1748,
+        "step": 1435,
+        "day": 0,
+        "hr": 5.58,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 15.74,
+        "maxC": 17.67
+      },
+      {
+        "cost": 0.1743,
+        "step": 1437,
+        "day": 0,
+        "hr": 5.75,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 16.88,
+        "maxC": 19.54
+      }
+    ]
+  },
+  {
+    "case": "972901_sg2",
+    "wall_s": 94.2,
+    "score": 0.00407,
+    "tot_cost": 5.861,
+    "sim_cr_steps": 0,
+    "sim_cr_pct": 0.0,
+    "phases": {
+      "morn_mid(7-13)": {
+        "steps": 297,
+        "pct": 49.08,
+        "cost": 2.877
+      },
+      "aft_leaving(13-17.5)": {
+        "steps": 207,
+        "pct": 30.27,
+        "cost": 1.774
+      },
+      "morn_open_1h(6-7)": {
+        "steps": 44,
+        "pct": 8.24,
+        "cost": 0.483
+      },
+      "closing_90m(17.5-19)": {
+        "steps": 68,
+        "pct": 7.44,
+        "cost": 0.436
+      },
+      "preheat_final(<0.3h)": {
+        "steps": 15,
+        "pct": 2.29,
+        "cost": 0.134
+      },
+      "preheat_mid(0.3-1.5h)": {
+        "steps": 10,
+        "pct": 1.84,
+        "cost": 0.108
+      },
+      "empty_confirm_wait": {
+        "steps": 4,
+        "pct": 0.83,
+        "cost": 0.049
+      },
+      "night_idle": {
+        "steps": 791,
+        "pct": 0.0,
+        "cost": 0.0
+      },
+      "empty_holiday_off": {
+        "steps": 4,
+        "pct": 0.0,
+        "cost": 0.0
+      }
+    },
+    "top5_steps": [
+      {
+        "cost": 0.0191,
+        "step": 1151,
+        "day": 3,
+        "hr": 5.92,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 23.77,
+        "maxC": 24.3
+      },
+      {
+        "cost": 0.0169,
+        "step": 1436,
+        "day": 4,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 25.43,
+        "maxC": 26.53
+      },
+      {
+        "cost": 0.0151,
+        "step": 1152,
+        "day": 3,
+        "hr": 6.0,
+        "ph": "empty_confirm_wait",
+        "cnt": 0.0,
+        "minC": 23.78,
+        "maxC": 24.11
+      },
+      {
+        "cost": 0.015,
+        "step": 1148,
+        "day": 3,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 25.3,
+        "maxC": 26.15
+      },
+      {
+        "cost": 0.0144,
+        "step": 1153,
+        "day": 3,
+        "hr": 6.08,
+        "ph": "morn_open_1h(6-7)",
+        "cnt": 2.0,
+        "minC": 23.75,
+        "maxC": 23.95
+      }
+    ]
+  },
+  {
+    "case": "973000_den",
+    "wall_s": 96.2,
+    "score": 0.008968,
+    "tot_cost": 12.914,
+    "sim_cr_steps": 553,
+    "sim_cr_pct": 50.01,
+    "phases": {
+      "morn_mid(7-13)": {
+        "steps": 373,
+        "pct": 36.86,
+        "cost": 4.76
+      },
+      "preheat_mid(0.3-1.5h)": {
+        "steps": 36,
+        "pct": 21.29,
+        "cost": 2.75
+      },
+      "morn_open_1h(6-7)": {
+        "steps": 52,
+        "pct": 19.6,
+        "cost": 2.531
+      },
+      "preheat_final(<0.3h)": {
+        "steps": 12,
+        "pct": 10.91,
+        "cost": 1.409
+      },
+      "aft_leaving(13-17.5)": {
+        "steps": 257,
+        "pct": 6.54,
+        "cost": 0.845
+      },
+      "empty_confirm_wait": {
+        "steps": 8,
+        "pct": 2.99,
+        "cost": 0.387
+      },
+      "closing_90m(17.5-19)": {
+        "steps": 85,
+        "pct": 1.54,
+        "cost": 0.199
+      },
+      "night_idle": {
+        "steps": 612,
+        "pct": 0.25,
+        "cost": 0.033
+      },
+      "empty_holiday_off": {
+        "steps": 5,
+        "pct": 0.0,
+        "cost": 0.0
+      }
+    },
+    "top5_steps": [
+      {
+        "cost": 0.2295,
+        "step": 1148,
+        "day": 4,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 16.74,
+        "maxC": 21.03
+      },
+      {
+        "cost": 0.1902,
+        "step": 1151,
+        "day": 4,
+        "hr": 5.92,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 18.43,
+        "maxC": 21.14
+      },
+      {
+        "cost": 0.1872,
+        "step": 1147,
+        "day": 4,
+        "hr": 5.58,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 15.58,
+        "maxC": 21.0
+      },
+      {
+        "cost": 0.187,
+        "step": 1150,
+        "day": 4,
+        "hr": 5.83,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 17.88,
+        "maxC": 21.06
+      },
+      {
+        "cost": 0.1849,
+        "step": 1149,
+        "day": 4,
+        "hr": 5.75,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 17.31,
+        "maxC": 21.04
+      }
+    ]
+  },
+  {
+    "case": "973103_den2",
+    "wall_s": 94.8,
+    "score": 0.002789,
+    "tot_cost": 4.017,
+    "sim_cr_steps": 0,
+    "sim_cr_pct": 0.0,
+    "phases": {
+      "morn_mid(7-13)": {
+        "steps": 373,
+        "pct": 50.09,
+        "cost": 2.012
+      },
+      "aft_leaving(13-17.5)": {
+        "steps": 257,
+        "pct": 39.45,
+        "cost": 1.584
+      },
+      "closing_90m(17.5-19)": {
+        "steps": 85,
+        "pct": 5.14,
+        "cost": 0.207
+      },
+      "morn_open_1h(6-7)": {
+        "steps": 52,
+        "pct": 3.63,
+        "cost": 0.146
+      },
+      "preheat_final(<0.3h)": {
+        "steps": 12,
+        "pct": 0.74,
+        "cost": 0.03
+      },
+      "preheat_mid(0.3-1.5h)": {
+        "steps": 12,
+        "pct": 0.5,
+        "cost": 0.02
+      },
+      "empty_confirm_wait": {
+        "steps": 8,
+        "pct": 0.45,
+        "cost": 0.018
+      },
+      "empty_holiday_off": {
+        "steps": 5,
+        "pct": 0.0,
+        "cost": 0.0
+      },
+      "night_idle": {
+        "steps": 636,
+        "pct": 0.0,
+        "cost": 0.0
+      }
+    },
+    "top5_steps": [
+      {
+        "cost": 0.009,
+        "step": 949,
+        "day": 3,
+        "hr": 13.08,
+        "ph": "morn_mid(7-13)",
+        "cnt": 31.0,
+        "minC": 23.52,
+        "maxC": 23.81
+      },
+      {
+        "cost": 0.009,
+        "step": 948,
+        "day": 3,
+        "hr": 13.0,
+        "ph": "morn_mid(7-13)",
+        "cnt": 32.0,
+        "minC": 23.51,
+        "maxC": 23.81
+      },
+      {
+        "cost": 0.0089,
+        "step": 947,
+        "day": 3,
+        "hr": 12.92,
+        "ph": "morn_mid(7-13)",
+        "cnt": 32.0,
+        "minC": 23.5,
+        "maxC": 23.81
+      },
+      {
+        "cost": 0.0089,
+        "step": 946,
+        "day": 3,
+        "hr": 12.83,
+        "ph": "morn_mid(7-13)",
+        "cnt": 32.0,
+        "minC": 23.48,
+        "maxC": 23.81
+      },
+      {
+        "cost": 0.0089,
+        "step": 945,
+        "day": 3,
+        "hr": 12.75,
+        "ph": "morn_mid(7-13)",
+        "cnt": 32.0,
+        "minC": 23.47,
+        "maxC": 23.81
+      }
+    ]
+  },
+  {
+    "case": "973200_sg",
+    "wall_s": 59.0,
+    "score": 0.006222,
+    "tot_cost": 8.959,
+    "sim_cr_steps": 0,
+    "sim_cr_pct": 0.0,
+    "phases": {
+      "morn_mid(7-13)": {
+        "steps": 151,
+        "pct": 45.47,
+        "cost": 4.073
+      },
+      "aft_leaving(13-17.5)": {
+        "steps": 101,
+        "pct": 22.85,
+        "cost": 2.047
+      },
+      "empty_confirm_wait": {
+        "steps": 12,
+        "pct": 7.71,
+        "cost": 0.691
+      },
+      "morn_open_1h(6-7)": {
+        "steps": 19,
+        "pct": 7.44,
+        "cost": 0.667
+      },
+      "closing_90m(17.5-19)": {
+        "steps": 34,
+        "pct": 5.84,
+        "cost": 0.523
+      },
+      "preheat_mid(0.3-1.5h)": {
+        "steps": 6,
+        "pct": 5.4,
+        "cost": 0.484
+      },
+      "preheat_final(<0.3h)": {
+        "steps": 9,
+        "pct": 5.29,
+        "cost": 0.474
+      },
+      "empty_holiday_off": {
+        "steps": 151,
+        "pct": 0.0,
+        "cost": 0.0
+      },
+      "night_idle": {
+        "steps": 957,
+        "pct": 0.0,
+        "cost": 0.0
+      }
+    },
+    "top5_steps": [
+      {
+        "cost": 0.1563,
+        "step": 1148,
+        "day": 1,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 28.59,
+        "maxC": 32.28
+      },
+      {
+        "cost": 0.1026,
+        "step": 860,
+        "day": 0,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 28.02,
+        "maxC": 29.69
+      },
+      {
+        "cost": 0.092,
+        "step": 1152,
+        "day": 1,
+        "hr": 6.0,
+        "ph": "empty_confirm_wait",
+        "cnt": 0.0,
+        "minC": 23.67,
+        "maxC": 24.53
+      },
+      {
+        "cost": 0.0869,
+        "step": 1147,
+        "day": 1,
+        "hr": 5.58,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 28.59,
+        "maxC": 32.28
+      },
+      {
+        "cost": 0.0854,
+        "step": 1153,
+        "day": 1,
+        "hr": 6.08,
+        "ph": "empty_confirm_wait",
+        "cnt": 0.0,
+        "minC": 23.71,
+        "maxC": 23.94
+      }
+    ]
+  },
+  {
+    "case": "973300_minn",
+    "wall_s": 46.8,
+    "score": 0.025739,
+    "tot_cost": 37.063,
+    "sim_cr_steps": 0,
+    "sim_cr_pct": 0.0,
+    "phases": {
+      "morn_mid(7-13)": {
+        "steps": 233,
+        "pct": 39.89,
+        "cost": 14.786
+      },
+      "preheat_mid(0.3-1.5h)": {
+        "steps": 41,
+        "pct": 19.16,
+        "cost": 7.102
+      },
+      "morn_open_1h(6-7)": {
+        "steps": 27,
+        "pct": 9.9,
+        "cost": 3.669
+      },
+      "aft_leaving(13-17.5)": {
+        "steps": 145,
+        "pct": 9.47,
+        "cost": 3.511
+      },
+      "preheat_early(>1.5h)": {
+        "steps": 28,
+        "pct": 9.3,
+        "cost": 3.448
+      },
+      "preheat_final(<0.3h)": {
+        "steps": 9,
+        "pct": 7.0,
+        "cost": 2.595
+      },
+      "empty_confirm_wait": {
+        "steps": 9,
+        "pct": 3.81,
+        "cost": 1.412
+      },
+      "closing_90m(17.5-19)": {
+        "steps": 51,
+        "pct": 1.37,
+        "cost": 0.509
+      },
+      "night_idle": {
+        "steps": 894,
+        "pct": 0.09,
+        "cost": 0.032
+      },
+      "empty_holiday_off": {
+        "steps": 3,
+        "pct": 0.0,
+        "cost": 0.0
+      }
+    },
+    "top5_steps": [
+      {
+        "cost": 0.3478,
+        "step": 1436,
+        "day": 0,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 16.48,
+        "maxC": 19.02
+      },
+      {
+        "cost": 0.335,
+        "step": 284,
+        "day": 3,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 15.93,
+        "maxC": 18.73
+      },
+      {
+        "cost": 0.3304,
+        "step": 572,
+        "day": 4,
+        "hr": 5.67,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 16.55,
+        "maxC": 19.0
+      },
+      {
+        "cost": 0.3076,
+        "step": 1435,
+        "day": 0,
+        "hr": 5.58,
+        "ph": "preheat_mid(0.3-1.5h)",
+        "cnt": 0.0,
+        "minC": 16.26,
+        "maxC": 18.2
+      },
+      {
+        "cost": 0.306,
+        "step": 286,
+        "day": 3,
+        "hr": 5.83,
+        "ph": "preheat_final(<0.3h)",
+        "cnt": 0.0,
+        "minC": 16.86,
+        "maxC": 20.82
+      }
+    ]
+  }
+]

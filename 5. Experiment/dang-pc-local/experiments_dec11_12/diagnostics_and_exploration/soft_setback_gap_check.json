@@ -1,0 +1,90 @@
+[
+  {
+    "case": "b961800_fairbanks",
+    "cap": 2,
+    "wall_s": 83.4,
+    "m": {
+      "A_steps": 141,
+      "A_true_vacant": 68,
+      "A_true_occ": 73,
+      "A_kwh": 76.5,
+      "A_vac_kwh": 35.0,
+      "B_steps": 102,
+      "B_true_vacant": 27,
+      "B_true_occ": 75,
+      "B_kwh": 75.5,
+      "B_vac_kwh": 20.6,
+      "C_lowN_unrel_steps": 1620,
+      "C_lowN_vacant": 1416,
+      "C_lowN_occ": 204,
+      "C_lowN_kwh": 986.1,
+      "tot_aft_kwh": 1598.6
+    }
+  },
+  {
+    "case": "b973300_minneapolis",
+    "cap": 1,
+    "wall_s": 72.1,
+    "m": {
+      "A_steps": 0,
+      "A_true_vacant": 0,
+      "A_true_occ": 0,
+      "A_kwh": 0.0,
+      "A_vac_kwh": 0.0,
+      "B_steps": 32,
+      "B_true_vacant": 19,
+      "B_true_occ": 13,
+      "B_kwh": 7.5,
+      "B_vac_kwh": 5.3,
+      "C_lowN_unrel_steps": 631,
+      "C_lowN_vacant": 463,
+      "C_lowN_occ": 168,
+      "C_lowN_kwh": 149.9,
+      "tot_aft_kwh": 279.4
+    }
+  },
+  {
+    "case": "b973000_denver",
+    "cap": 1,
+    "wall_s": 98.2,
+    "m": {
+      "A_steps": 0,
+      "A_true_vacant": 0,
+      "A_true_occ": 0,
+      "A_kwh": 0.0,
+      "A_vac_kwh": 0.0,
+      "B_steps": 31,
+      "B_true_vacant": 5,
+      "B_true_occ": 26,
+      "B_kwh": 0.4,
+      "B_vac_kwh": 0.1,
+      "C_lowN_unrel_steps": 1718,
+      "C_lowN_vacant": 1377,
+      "C_lowN_occ": 341,
+      "C_lowN_kwh": 107.0,
+      "tot_aft_kwh": 270.2
+    }
+  },
+  {
+    "case": "b973200_singapore",
+    "cap": 2,
+    "wall_s": 77.6,
+    "m": {
+      "A_steps": 136,
+      "A_true_vacant": 68,
+      "A_true_occ": 68,
+      "A_kwh": 33.3,
+      "A_vac_kwh": 18.8,
+      "B_steps": 0,
+      "B_true_vacant": 0,
+      "B_true_occ": 0,
+      "B_kwh": 0.0,
+      "B_vac_kwh": 0.0,
+      "C_lowN_unrel_steps": 701,
+      "C_lowN_vacant": 578,
+      "C_lowN_occ": 123,
+      "C_lowN_kwh": 192.1,
+      "tot_aft_kwh": 381.7
+    }
+  }
+]

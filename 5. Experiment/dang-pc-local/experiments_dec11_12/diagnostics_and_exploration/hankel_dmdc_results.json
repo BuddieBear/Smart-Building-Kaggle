@@ -1,0 +1,102 @@
+[
+  {
+    "case": "b961800_fairbanks",
+    "sim_s": 134.0,
+    "eval_s": 3.8,
+    "metrics": {
+      "H6": {
+        "all_rmse_m1": 0.3782,
+        "all_rmse_dmdc": 0.5994,
+        "morn_rmse_m1": 0.4855,
+        "morn_rmse_dmdc": 0.7033
+      },
+      "H12": {
+        "all_rmse_m1": 0.5941,
+        "all_rmse_dmdc": 0.9526,
+        "morn_rmse_m1": 0.8152,
+        "morn_rmse_dmdc": 1.2698
+      },
+      "H24": {
+        "all_rmse_m1": 1.0411,
+        "all_rmse_dmdc": 1.3872,
+        "morn_rmse_m1": 1.5,
+        "morn_rmse_dmdc": 1.5781
+      }
+    }
+  },
+  {
+    "case": "b973300_minneapolis",
+    "sim_s": 112.7,
+    "eval_s": 3.6,
+    "metrics": {
+      "H6": {
+        "all_rmse_m1": 0.3486,
+        "all_rmse_dmdc": 0.5689,
+        "morn_rmse_m1": 0.7084,
+        "morn_rmse_dmdc": 1.1502
+      },
+      "H12": {
+        "all_rmse_m1": 0.4527,
+        "all_rmse_dmdc": 0.8847,
+        "morn_rmse_m1": 0.8895,
+        "morn_rmse_dmdc": 1.8972
+      },
+      "H24": {
+        "all_rmse_m1": 0.6807,
+        "all_rmse_dmdc": 1.3432,
+        "morn_rmse_m1": 1.1776,
+        "morn_rmse_dmdc": 2.6065
+      }
+    }
+  },
+  {
+    "case": "b972800_minneapolis",
+    "sim_s": 120.0,
+    "eval_s": 3.8,
+    "metrics": {
+      "H6": {
+        "all_rmse_m1": 0.2368,
+        "all_rmse_dmdc": 0.424,
+        "morn_rmse_m1": 0.6171,
+        "morn_rmse_dmdc": 0.9579
+      },
+      "H12": {
+        "all_rmse_m1": 0.3192,
+        "all_rmse_dmdc": 0.7545,
+        "morn_rmse_m1": 0.7912,
+        "morn_rmse_dmdc": 1.7076
+      },
+      "H24": {
+        "all_rmse_m1": 0.4759,
+        "all_rmse_dmdc": 1.2904,
+        "morn_rmse_m1": 1.0384,
+        "morn_rmse_dmdc": 2.2837
+      }
+    }
+  },
+  {
+    "case": "b973000_denver",
+    "sim_s": 158.4,
+    "eval_s": 6.4,
+    "metrics": {
+      "H6": {
+        "all_rmse_m1": 0.2302,
+        "all_rmse_dmdc": 0.3477,
+        "morn_rmse_m1": 0.5597,
+        "morn_rmse_dmdc": 0.7932
+      },
+      "H12": {
+        "all_rmse_m1": 0.3653,
+        "all_rmse_dmdc": 0.6062,
+        "morn_rmse_m1": 0.7897,
+        "morn_rmse_dmdc": 1.3449
+      },
+      "H24": {
+        "all_rmse_m1": 0.6535,
+        "all_rmse_dmdc": 0.9764,
+        "morn_rmse_m1": 1.2202,
+        "morn_rmse_dmdc": 1.82
+      }
+    }
+  }
+]

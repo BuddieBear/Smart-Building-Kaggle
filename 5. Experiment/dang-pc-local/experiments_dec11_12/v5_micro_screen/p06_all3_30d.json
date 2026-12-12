@@ -1,0 +1,34 @@
+[
+  {
+    "case": "973300_minn",
+    "arm": "Combo_ALL3",
+    "score": 0.03702210763041804,
+    "regret_sum": 12.4212,
+    "wall_s": 421.6,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "Combo_ALL3",
+    "score": 0.014297335800819787,
+    "regret_sum": 1.9293,
+    "wall_s": 447.9,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "Combo_ALL3",
+    "score": 0.009024899756575534,
+    "regret_sum": 1.2428,
+    "wall_s": 459.5,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "Combo_ALL3",
+    "score": 0.01981202618665655,
+    "regret_sum": 2.1712,
+    "wall_s": 510.1,
+    "guarded": 0
+  }
+]

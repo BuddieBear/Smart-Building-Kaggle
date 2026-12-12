@@ -1,0 +1,386 @@
+[
+  {
+    "case": "972800_minn",
+    "arm": "C17_Preheat_110_S25",
+    "score": 0.007958182913009497,
+    "regret_sum": 0.0123,
+    "wall_s": 73.6,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C17_Preheat_110_S25",
+    "score": 0.0040703655615086775,
+    "regret_sum": 0.0265,
+    "wall_s": 104.3,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C17_Preheat_110_S25",
+    "score": 0.00896533469186933,
+    "regret_sum": 0.1927,
+    "wall_s": 109.0,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C17_Preheat_110_S25",
+    "score": 0.0027893041643437754,
+    "regret_sum": 0.0013,
+    "wall_s": 107.7,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C17_Preheat_110_S25",
+    "score": 0.006221534633692095,
+    "regret_sum": 0.0101,
+    "wall_s": 80.2,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C17_Preheat_110_S25",
+    "score": 0.02566919380211756,
+    "regret_sum": 0.0737,
+    "wall_s": 68.5,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "C18_Preheat_095_S20",
+    "score": 0.008010457568101021,
+    "regret_sum": 0.0123,
+    "wall_s": 71.8,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C18_Preheat_095_S20",
+    "score": 0.0040703655615086775,
+    "regret_sum": 0.0265,
+    "wall_s": 98.6,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C18_Preheat_095_S20",
+    "score": 0.00896591185344783,
+    "regret_sum": 0.1941,
+    "wall_s": 98.7,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C18_Preheat_095_S20",
+    "score": 0.0027893041643437754,
+    "regret_sum": 0.0013,
+    "wall_s": 98.6,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C18_Preheat_095_S20",
+    "score": 0.006221534633692095,
+    "regret_sum": 0.0101,
+    "wall_s": 72.1,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C18_Preheat_095_S20",
+    "score": 0.025569214153819707,
+    "regret_sum": 0.0736,
+    "wall_s": 63.7,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "C19_Preheat_095_Cap20",
+    "score": 0.008020669611000307,
+    "regret_sum": 0.0124,
+    "wall_s": 70.4,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C19_Preheat_095_Cap20",
+    "score": 0.0040703655615086775,
+    "regret_sum": 0.0265,
+    "wall_s": 94.3,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C19_Preheat_095_Cap20",
+    "score": 0.0089602211262824,
+    "regret_sum": 0.1852,
+    "wall_s": 100.7,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C19_Preheat_095_Cap20",
+    "score": 0.0027893041643437754,
+    "regret_sum": 0.0013,
+    "wall_s": 98.6,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C19_Preheat_095_Cap20",
+    "score": 0.006221534633692095,
+    "regret_sum": 0.0101,
+    "wall_s": 82.4,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C19_Preheat_095_Cap20",
+    "score": 0.025584652325958107,
+    "regret_sum": 0.0741,
+    "wall_s": 80.1,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "C20_Preheat_095_LS13",
+    "score": 0.008020669611000307,
+    "regret_sum": 0.0124,
+    "wall_s": 93.0,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C20_Preheat_095_LS13",
+    "score": 0.0040703655615086775,
+    "regret_sum": 0.0265,
+    "wall_s": 122.3,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C20_Preheat_095_LS13",
+    "score": 0.0089602211262824,
+    "regret_sum": 0.1852,
+    "wall_s": 133.0,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C20_Preheat_095_LS13",
+    "score": 0.0027893041643437754,
+    "regret_sum": 0.0013,
+    "wall_s": 134.4,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C20_Preheat_095_LS13",
+    "score": 0.006221534633692095,
+    "regret_sum": 0.0101,
+    "wall_s": 97.1,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C20_Preheat_095_LS13",
+    "score": 0.025755986051664573,
+    "regret_sum": 0.0735,
+    "wall_s": 96.7,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "C21_LongLead_Max5h",
+    "score": 0.008018798738521581,
+    "regret_sum": 0.0123,
+    "wall_s": 98.0,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C21_LongLead_Max5h",
+    "score": 0.0040703655615086775,
+    "regret_sum": 0.0265,
+    "wall_s": 126.0,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C21_LongLead_Max5h",
+    "score": 0.008967983016810245,
+    "regret_sum": 0.1818,
+    "wall_s": 131.4,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C21_LongLead_Max5h",
+    "score": 0.0027893041643437754,
+    "regret_sum": 0.0013,
+    "wall_s": 121.8,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C21_LongLead_Max5h",
+    "score": 0.006221534633692095,
+    "regret_sum": 0.0101,
+    "wall_s": 88.3,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C21_LongLead_Max5h",
+    "score": 0.02573853292720085,
+    "regret_sum": 0.0732,
+    "wall_s": 69.1,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "C22_Precharge_322K",
+    "score": 0.008018798738521581,
+    "regret_sum": 0.0123,
+    "wall_s": 74.2,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C22_Precharge_322K",
+    "score": 0.0040703655615086775,
+    "regret_sum": 0.0265,
+    "wall_s": 105.4,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C22_Precharge_322K",
+    "score": 0.008967983016810245,
+    "regret_sum": 0.1818,
+    "wall_s": 108.9,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C22_Precharge_322K",
+    "score": 0.0027893041643437754,
+    "regret_sum": 0.0013,
+    "wall_s": 109.8,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C22_Precharge_322K",
+    "score": 0.006221534633692095,
+    "regret_sum": 0.0101,
+    "wall_s": 83.4,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C22_Precharge_322K",
+    "score": 0.02573853292720085,
+    "regret_sum": 0.0732,
+    "wall_s": 69.1,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "C23_BaseMargin_004",
+    "score": 0.00801930901039264,
+    "regret_sum": 0.0218,
+    "wall_s": 72.6,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C23_BaseMargin_004",
+    "score": 0.004072934072852755,
+    "regret_sum": 0.047,
+    "wall_s": 90.3,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C23_BaseMargin_004",
+    "score": 0.008936928238636534,
+    "regret_sum": 0.2197,
+    "wall_s": 94.7,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C23_BaseMargin_004",
+    "score": 0.002776921967728817,
+    "regret_sum": 0.0053,
+    "wall_s": 92.2,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C23_BaseMargin_004",
+    "score": 0.006210983397937121,
+    "regret_sum": 0.0181,
+    "wall_s": 67.9,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C23_BaseMargin_004",
+    "score": 0.025840269275608483,
+    "regret_sum": 0.1023,
+    "wall_s": 62.4,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "C24_CoolPre_035_Hot",
+    "score": 0.008018798738521581,
+    "regret_sum": 0.0123,
+    "wall_s": 67.2,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "C24_CoolPre_035_Hot",
+    "score": 0.004071583727555763,
+    "regret_sum": 0.031,
+    "wall_s": 94.0,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "C24_CoolPre_035_Hot",
+    "score": 0.008967983016810245,
+    "regret_sum": 0.1818,
+    "wall_s": 98.6,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "C24_CoolPre_035_Hot",
+    "score": 0.0027893041643437754,
+    "regret_sum": 0.0013,
+    "wall_s": 94.2,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "C24_CoolPre_035_Hot",
+    "score": 0.006249290509246445,
+    "regret_sum": 0.0101,
+    "wall_s": 67.4,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "C24_CoolPre_035_Hot",
+    "score": 0.02573853292720085,
+    "regret_sum": 0.0732,
+    "wall_s": 50.7,
+    "guarded": 0
+  }
+]

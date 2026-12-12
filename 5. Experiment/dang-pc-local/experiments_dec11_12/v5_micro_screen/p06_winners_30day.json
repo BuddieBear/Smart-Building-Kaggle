@@ -1,0 +1,386 @@
+[
+  {
+    "case": "973300_minn",
+    "arm": "P06_Base",
+    "score": 0.037234754812785736,
+    "regret_sum": 7.4074,
+    "wall_s": 429.6,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "P06_Base",
+    "score": 0.014327922418885497,
+    "regret_sum": 1.4581,
+    "wall_s": 460.7,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "P06_Base",
+    "score": 0.008998586902247094,
+    "regret_sum": 0.0535,
+    "wall_s": 473.9,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "P06_Base",
+    "score": 0.0040910092115598005,
+    "regret_sum": 0.0548,
+    "wall_s": 627.9,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "P06_Base",
+    "score": 0.0018156541419355361,
+    "regret_sum": 0.0045,
+    "wall_s": 631.3,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "P06_Base",
+    "score": 0.0056017463496124895,
+    "regret_sum": 0.7232,
+    "wall_s": 650.1,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.014361088078038408,
+    "regret_sum": 2.3741,
+    "wall_s": 458.8,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "P06_Base",
+    "score": 0.020041756260745926,
+    "regret_sum": 0.4119,
+    "wall_s": 556.7,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.004088652715422561,
+    "regret_sum": 0.0985,
+    "wall_s": 622.7,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.005544614690467774,
+    "regret_sum": 0.5444,
+    "wall_s": 654.3,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.0018156351731401326,
+    "regret_sum": 0.0047,
+    "wall_s": 636.7,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "P06_Base",
+    "score": 0.04118918414995244,
+    "regret_sum": 4.3609,
+    "wall_s": 961.9,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.00894668494029868,
+    "regret_sum": 0.1309,
+    "wall_s": 483.0,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.038638116799977605,
+    "regret_sum": 35.6834,
+    "wall_s": 438.6,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.014285070759827552,
+    "regret_sum": 1.1822,
+    "wall_s": 467.3,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.01990679624788451,
+    "regret_sum": 0.3156,
+    "wall_s": 555.3,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.004090583038026281,
+    "regret_sum": 0.0886,
+    "wall_s": 619.7,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.00554373562204765,
+    "regret_sum": 0.5383,
+    "wall_s": 665.5,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.0018156539870687993,
+    "regret_sum": 0.0046,
+    "wall_s": 646.7,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "D02_GainClamp_080_220",
+    "score": 0.04103300644644521,
+    "regret_sum": 3.8943,
+    "wall_s": 969.6,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.008947251879897804,
+    "regret_sum": 0.1173,
+    "wall_s": 490.8,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.03862771188706002,
+    "regret_sum": 35.6599,
+    "wall_s": 440.8,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.014354435207712447,
+    "regret_sum": 1.9157,
+    "wall_s": 471.7,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.019887132183979434,
+    "regret_sum": 0.312,
+    "wall_s": 561.2,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.0040910092115598005,
+    "regret_sum": 0.0548,
+    "wall_s": 618.1,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.005602319377217563,
+    "regret_sum": 0.7263,
+    "wall_s": 659.4,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.0018156541419355361,
+    "regret_sum": 0.0045,
+    "wall_s": 640.4,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "D03_GainClamp_Low075",
+    "score": 0.04102572556497493,
+    "regret_sum": 3.8532,
+    "wall_s": 963.2,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.008998586902247094,
+    "regret_sum": 0.0535,
+    "wall_s": 487.3,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.03758303038487325,
+    "regret_sum": 13.4856,
+    "wall_s": 433.6,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.014281866913481482,
+    "regret_sum": 1.181,
+    "wall_s": 463.6,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.020072767496264566,
+    "regret_sum": 0.5765,
+    "wall_s": 558.1,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.0040910092115598005,
+    "regret_sum": 0.0548,
+    "wall_s": 617.2,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.0055910162128546504,
+    "regret_sum": 0.787,
+    "wall_s": 654.2,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.0018152520764218665,
+    "regret_sum": 0.0045,
+    "wall_s": 640.1,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "D06_WaterBoost_342K",
+    "score": 0.04135949699471911,
+    "regret_sum": 8.4566,
+    "wall_s": 964.8,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.008998586902247094,
+    "regret_sum": 0.0535,
+    "wall_s": 485.0,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.038031859311688634,
+    "regret_sum": 16.1979,
+    "wall_s": 433.9,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.014291856318850141,
+    "regret_sum": 1.1425,
+    "wall_s": 462.5,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.01997172249363454,
+    "regret_sum": 0.5938,
+    "wall_s": 559.2,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.0040910092115598005,
+    "regret_sum": 0.0548,
+    "wall_s": 616.6,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.005591733584143791,
+    "regret_sum": 0.7666,
+    "wall_s": 662.5,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.0018152890268403872,
+    "regret_sum": 0.0045,
+    "wall_s": 639.4,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "D04_Preheat_105_S20",
+    "score": 0.04123393443836886,
+    "regret_sum": 4.9281,
+    "wall_s": 964.7,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.008998586902247094,
+    "regret_sum": 0.0535,
+    "wall_s": 449.9,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.038810872435767495,
+    "regret_sum": 26.3831,
+    "wall_s": 387.5,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.02003553915222727,
+    "regret_sum": 0.6037,
+    "wall_s": 355.6,
+    "guarded": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "D08_Preheat_095_S20",
+    "score": 0.04124065116434642,
+    "regret_sum": 4.7919,
+    "wall_s": 625.8,
+    "guarded": 0
+  }
+]

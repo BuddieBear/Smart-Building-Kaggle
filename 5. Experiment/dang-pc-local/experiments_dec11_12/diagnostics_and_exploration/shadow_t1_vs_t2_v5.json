@@ -1,0 +1,90 @@
+[
+  {
+    "case": "b961800_fairbanks",
+    "wall_s": 85.5,
+    "stats": {
+      "tier0_events": 30,
+      "tier0_people": 46,
+      "t1_triggers": 2,
+      "t1_credits_correct": 0,
+      "t1_credits_wrong": 3,
+      "t2_extra_triggers": 0,
+      "t2_extra_credits_correct": 0,
+      "t2_extra_credits_wrong": 0,
+      "t1_extra_rel_vacant_steps": 23,
+      "t1_extra_rel_occ_fp_steps": 47,
+      "t2_extra_rel_vacant_steps": 0,
+      "t2_extra_rel_occ_fp_steps": 0,
+      "t1_extra_vacant_kwh": 4.6,
+      "t2_extra_vacant_kwh": 0.0,
+      "base_aft_occ_kwh": 1106.6,
+      "base_aft_unrel_vacant_kwh": 666.1
+    }
+  },
+  {
+    "case": "b973300_minneapolis",
+    "wall_s": 71.9,
+    "stats": {
+      "tier0_events": 16,
+      "tier0_people": 23,
+      "t1_triggers": 2,
+      "t1_credits_correct": 0,
+      "t1_credits_wrong": 2,
+      "t2_extra_triggers": 0,
+      "t2_extra_credits_correct": 0,
+      "t2_extra_credits_wrong": 0,
+      "t1_extra_rel_vacant_steps": 9,
+      "t1_extra_rel_occ_fp_steps": 12,
+      "t2_extra_rel_vacant_steps": 0,
+      "t2_extra_rel_occ_fp_steps": 0,
+      "t1_extra_vacant_kwh": 4.2,
+      "t2_extra_vacant_kwh": 0.0,
+      "base_aft_occ_kwh": 187.9,
+      "base_aft_unrel_vacant_kwh": 138.8
+    }
+  },
+  {
+    "case": "b973000_denver",
+    "wall_s": 98.6,
+    "stats": {
+      "tier0_events": 43,
+      "tier0_people": 66,
+      "t1_triggers": 3,
+      "t1_credits_correct": 0,
+      "t1_credits_wrong": 4,
+      "t2_extra_triggers": 4,
+      "t2_extra_credits_correct": 0,
+      "t2_extra_credits_wrong": 4,
+      "t1_extra_rel_vacant_steps": 897,
+      "t1_extra_rel_occ_fp_steps": 606,
+      "t2_extra_rel_vacant_steps": 0,
+      "t2_extra_rel_occ_fp_steps": 0,
+      "t1_extra_vacant_kwh": 10.5,
+      "t2_extra_vacant_kwh": 0.0,
+      "base_aft_occ_kwh": 128.8,
+      "base_aft_unrel_vacant_kwh": 173.4
+    }
+  },
+  {
+    "case": "b973200_singapore",
+    "wall_s": 78.7,
+    "stats": {
+      "tier0_events": 3,
+      "tier0_people": 9,
+      "t1_triggers": 0,
+      "t1_credits_correct": 0,
+      "t1_credits_wrong": 0,
+      "t2_extra_triggers": 0,
+      "t2_extra_credits_correct": 0,
+      "t2_extra_credits_wrong": 0,
+      "t1_extra_rel_vacant_steps": 0,
+      "t1_extra_rel_occ_fp_steps": 0,
+      "t2_extra_rel_vacant_steps": 0,
+      "t2_extra_rel_occ_fp_steps": 0,
+      "t1_extra_vacant_kwh": 0.0,
+      "t2_extra_vacant_kwh": 0.0,
+      "base_aft_occ_kwh": 259.8,
+      "base_aft_unrel_vacant_kwh": 102.2
+    }
+  }
+]

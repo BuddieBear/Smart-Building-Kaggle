@@ -1,0 +1,59 @@
+{
+  "job_id": "atl_962200_V2",
+  "label": "building_962200/atlanta_blend_2",
+  "arm": "V2",
+  "steps": 8640,
+  "seed": 42,
+  "score": 0.004351176903369842,
+  "total_reward": -37.59416844511543,
+  "wall_seconds": 537.66,
+  "occupancy_sha256": "2d0dc774619c9dac879f10d92182ce9512ea27f5f2350978cc8e59c04d06a57a",
+  "mean_abs_innovation_K": 0.00494,
+  "stats": {
+    "departures_seen": 429,
+    "departures_credited": 408,
+    "released_zone_steps": 18379,
+    "ahu_on_steps": 9974,
+    "ahu_off_steps": 15946,
+    "shortfall_k": 95.33736878239802,
+    "economizer_steps": 53,
+    "revoked_credits": 0,
+    "additional_departures": 0,
+    "empty_room_steps": 0,
+    "delayed_departures": 1,
+    "hot_immediate_departures": 0,
+    "airflow_refinements": 426,
+    "rc_updates": 7695,
+    "rc_theta_ext": 0.6913480108149864,
+    "rc_theta_int": 0.5571534817566918
+  },
+  "phase_rewards": {
+    "morning_pre": -1.4034,
+    "occupied_morning": -22.9241,
+    "occupied_afternoon": -13.2107,
+    "night": -0.056
+  },
+  "phase_elec_usd": {
+    "morning_pre": 25.3871,
+    "occupied_morning": 450.6253,
+    "occupied_afternoon": 277.2196,
+    "night": 0.0
+  },
+  "phase_regret_norm": {
+    "morning_pre": 0.0,
+    "occupied_morning": -0.0101,
+    "occupied_afternoon": -0.0008,
+    "night": 0.0
+  },
+  "reward_component_sums": {
+    "agent_reward": -37.59417,
+    "productivity_reward": 1079371.29599,
+    "electricity_energy_cost": 753.23199,
+    "natural_gas_energy_cost": 0.67402,
+    "carbon_emitted": 402.60223,
+    "normalized_productivity_regret": -0.01091,
+    "normalized_energy_cost": 152.23815,
+    "normalized_carbon_emission": 35.69997,
+    "total_occupancy": 43175.0
+  }
+}
