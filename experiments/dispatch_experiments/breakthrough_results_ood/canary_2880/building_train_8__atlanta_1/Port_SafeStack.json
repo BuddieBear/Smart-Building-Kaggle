@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "Port_SafeStack",
+  "steps": 2880,
+  "reward": -9.334960469874204,
+  "score": 0.003241305718706321,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 20.5770258391276,
+    "natural_gas_energy_cost": 56.09841208330181,
+    "normalized_productivity_regret": -0.33582930095104757
+  },
+  "person_hours": 2730.8333333333785,
+  "outside_person_hours": 8.666666666666666,
+  "person_degree_hours": 2.267539978027343
+}

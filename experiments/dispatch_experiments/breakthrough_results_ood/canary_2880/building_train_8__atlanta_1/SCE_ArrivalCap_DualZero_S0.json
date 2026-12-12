@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "SCE_ArrivalCap_DualZero_S0",
+  "steps": 2880,
+  "reward": -9.275021844012372,
+  "score": 0.003220493695837629,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 19.951173964422196,
+    "natural_gas_energy_cost": 57.091864354748395,
+    "normalized_productivity_regret": -0.020051534231697588
+  },
+  "person_hours": 2730.8333333333785,
+  "outside_person_hours": 3.333333333333335,
+  "person_degree_hours": 0.07262674967447917
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "RC_v3_Preheat06",
+  "steps": 2880,
+  "reward": -11.401222746368148,
+  "score": 0.003958757898044496,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 59.703604583628476,
+    "natural_gas_energy_cost": 194.64090481953463,
+    "normalized_productivity_regret": -0.022175463749306346
+  },
+  "person_hours": 6787.583333332786,
+  "outside_person_hours": 26.750000000000007,
+  "person_degree_hours": 0.3682479858398437
+}

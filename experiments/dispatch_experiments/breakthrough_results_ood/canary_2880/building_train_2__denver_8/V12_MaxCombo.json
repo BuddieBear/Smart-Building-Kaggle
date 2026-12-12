@@ -1,0 +1,19 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "V12_MaxCombo",
+  "steps": 2880,
+  "reward": -11.334222981662606,
+  "score": 0.003935494090855071,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 59.56004686281085,
+    "natural_gas_energy_cost": 193.45799420535332,
+    "normalized_productivity_regret": -0.02090045021790843
+  },
+  "person_hours": 6787.583333332786,
+  "outside_person_hours": 35.083333333333265,
+  "person_degree_hours": 0.42122395833333326,
+  "seed": 42,
+  "source_file": "core_v12.py",
+  "elapsed_sec": 285.2
+}
