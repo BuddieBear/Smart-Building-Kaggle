@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-SCE_NB = ROOT / "submissions" / "milestones" / "stable_cooling.ipynb"
+SCE_NB = ROOT / "submissions" / "selected" / "stablecoolingeconomizer.ipynb"
 OE_NB = ROOT / "submissions" / "rejected" / "overlap_economizer.ipynb"
 
 

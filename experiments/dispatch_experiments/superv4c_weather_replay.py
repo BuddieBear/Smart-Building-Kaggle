@@ -40,7 +40,7 @@ def prepare_case(building, weather):
 
 def load_controller(name):
     filename = f"{name} - Kaggle submission.ipynb"
-    ALIAS = {"V2CD_SuperV4c_C7_OverlapGuard - Kaggle submission.ipynb": "superv4c_overlap_guard.ipynb", "V2CD_SuperV3 - Kaggle submission.ipynb": "v2cd_superv3.ipynb", "StableCoolingEconomizer - Kaggle submission.ipynb": "stable_cooling.ipynb"}
+    ALIAS = {"V2CD_SuperV4c_C7_OverlapGuard - Kaggle submission.ipynb": "superv4c_overlap_guard.ipynb", "V2CD_SuperV3 - Kaggle submission.ipynb": "cd_super.ipynb", "StableCoolingEconomizer - Kaggle submission.ipynb": "stablecoolingeconomizer.ipynb"}
     fn = ALIAS.get(filename, filename)
     path = next((ce.KAGGLE_ROOT / "submissions" / sub / fn for sub in ("selected", "milestones", "rejected") if (ce.KAGGLE_ROOT / "submissions" / sub / fn).exists()), ce.KAGGLE_ROOT / "submissions" / "rejected" / fn)
     if not path.exists():

@@ -36,7 +36,7 @@ def digest(path):
 
 
 def notebook(name):
-    ALIAS = {"V2CD_SuperV3": "v2cd_superv3.ipynb", "V2CD_SuperV4c_C7_OverlapGuard": "superv4c_overlap_guard.ipynb", "StableCoolingEconomizer": "stable_cooling.ipynb", "OverlapEconomizer": "overlap_economizer.ipynb"}
+    ALIAS = {"V2CD_SuperV3": "cd_super.ipynb", "V2CD_SuperV4c_C7_OverlapGuard": "superv4c_overlap_guard.ipynb", "StableCoolingEconomizer": "stablecoolingeconomizer.ipynb", "OverlapEconomizer": "overlap_economizer.ipynb"}
     fn = ALIAS.get(name, f"{name}.ipynb")
     p = next((ce.KAGGLE_ROOT / "submissions" / sub / fn for sub in ("selected", "milestones", "rejected") if (ce.KAGGLE_ROOT / "submissions" / sub / fn).exists()), ce.KAGGLE_ROOT / "submissions" / "milestones" / fn)
     return p if p.exists() else ce.KAGGLE_ROOT.parent / "0. HVAC" / p.name

@@ -24,7 +24,7 @@ import numpy as np
 EXP_DIR = Path(__file__).resolve().parent
 KAGGLE_ROOT = EXP_DIR.parents[1]
 KIT = KAGGLE_ROOT / "2. Simulator kit" / "starter-kit-main"
-SUBMISSION_NB = KAGGLE_ROOT / "submissions" / "milestones" / "fan_reset_base.ipynb"
+SUBMISSION_NB = KAGGLE_ROOT / "submissions" / "rejected" / "fan_reset_base.ipynb"
 RANDOM_DIR = EXP_DIR / "random_scenarios"
 OUTPUT = EXP_DIR / "combined_results"
 

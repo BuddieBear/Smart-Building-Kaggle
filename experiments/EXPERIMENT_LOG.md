@@ -13,15 +13,19 @@ Full chronological 2,800-line archive: [EXPERIMENT_LOG_FULL_ARCHIVE.md](<../1. a
 | `v12_alt60.ipynb` | `v11_pure` | *Batch #2* | — | **Selected (Submit #2)** |
 | `v12_max.ipynb` | `v11_pure` | *Batch #3* | — | **Selected (Submit #3)** |
 | `v11_pure.ipynb` | `v10_pure` | *Batch #4* | — | **Selected (Submit #4)** |
-| `v10_pure.ipynb` | `dualzero_preheat06` | *Batch #5* | — | **Selected (Submit #5)** |
-| `dualzero_preheat06.ipynb` | `dualzero_base` | **`0.00916`** | **`-0.00004`** | **Current LB Champion** |
-| `dualzero_gainclamp.ipynb` | `dualzero_base` | **`0.00919`** | **`-0.00001`** | **LB Winner** |
-| `dualzero_base.ipynb` | `stable_cooling` | **`0.00920`** | **`-0.00002`** | **LB Milestone Base** |
-| `stable_cooling.ipynb` / `guarded_departure.ipynb` | `v2cd_superv3` | `0.00922` | `-0.00001` | Milestone |
-| `v2cd_superv3.ipynb` | `cleandrift_recovery_floor` | `0.00923` | `-0.00002` | Milestone |
-| `cleandrift_recovery_floor.ipynb` | `v2safe_hotcd` | `0.00925` | `-0.00003` | Milestone |
-| `v2safe_hotcd.ipynb` | `triple_v2safe` | `0.00928` | `-0.00021` | Milestone |
-| `heating_economy.ipynb` / `triple_v2safe.ipynb` | `fan_reset_base` | `0.00949` | `-0.00002` | Milestone |
+| `v10_pure.ipynb` | `v4_dualzero_preheat06` | *Batch #5* | — | **Selected (Submit #5)** |
+| `v4_dualzero_preheat06.ipynb` | `v3_dualzero_base` | **`0.00916`** | **`-0.00004`** | **Milestone `[version 4]` — Current LB Champion** |
+| `dualzero_gainclamp.ipynb` | `v3_dualzero_base` | **`0.00919`** | **`-0.00001`** | **Selected — LB Winner** |
+| `v3_dualzero_base.ipynb` | `stablecoolingeconomizer` | **`0.00920`** | **`-0.00002`** | **Milestone `[version 3]`** |
+| `stablecoolingeconomizer.ipynb` | `cd_super` | `0.00922` | `-0.00001` | **Selected — Core Ancestor** |
+| `guarded_departure.ipynb` | `cd_super` | `0.00922` | `-0.00001` | Intermediate (`rejected/`) |
+| `cd_super.ipynb` | `v1_triple_v2safe` | `0.00923` | `-0.00026` vs `v1` | **Selected — Core Ancestor** |
+| `cleandrift_recovery_floor.ipynb` | `v1_triple_v2safe` | `0.00925` | `-0.00024` vs `v1` | Intermediate (`rejected/`) |
+| `v2_v2safe_cleandrift.ipynb` | `v1_triple_v2safe` | **`0.00928`** | **`-0.00021`** | **Milestone `[version 2]`** |
+| `v1_triple_v2safe.ipynb` | `heat_economy` | **`0.00949`** | **`-0.00004`** vs `v0` | **Milestone `[version 1]`** |
+| `heat_economy.ipynb` | `long_setback` | `0.00949` | `-0.00002` | **Selected — Core Ancestor** |
+| `long_setback.ipynb` | `v0_baseline` | `0.00951` | `-0.00002` | **Selected — Core Ancestor** |
+| `v0_baseline.ipynb` | — | **`0.00953`** | — | **Milestone `[version 0]` (Root)** |
 | `dualzero_adapt_preheat.ipynb` | `dualzero_base` | `0.00918` | `+0.00002` vs `0.00916` | **Rejected (`/lead_scale` loss)** |
 | `dualzero_preheat40_drain.ipynb` | `dualzero_base` | `0.00918` | `+0.00002` vs `0.00916` | **Rejected (weak preheat)** |
 | `v7_preheat06.ipynb` | `dualzero_preheat06` | `0.00922` | **`+0.00006`** vs `0.00916` | **Rejected (`V7` boiler trap)** |
@@ -50,9 +54,9 @@ Panels: **6-OOD** (`972800`, `972901`, `973000`, `973103`, `973200`, `973300`, `
 
 | Controller (`notebook`) | 30d 6-OOD Mean (PDH) | Δ `6-OOD` vs `P06` (`agg`/`avg`) | 30d Fairbanks (PDH) | 10d LB-Canary (PDH) | Δ Canary vs `P06` (`W/L`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `dualzero_base.ipynb` (`LB 0.00920`) | `0.012071` (`17.54`) | `+0.494%` / `+0.206%` | `0.030648` (`31.81`) | `0.016872` (`28.80`) | `+0.152%` (`1W/3L`) |
+| `v3_dualzero_base.ipynb` (`LB 0.00920`) | `0.012071` (`17.54`) | `+0.494%` / `+0.206%` | `0.030648` (`31.81`) | `0.016872` (`28.80`) | `+0.152%` (`1W/3L`) |
 | `dualzero_gainclamp.ipynb` (`LB 0.00919`) | `0.011931` (`14.41`) | `-0.673%` / `-0.415%` | `0.030542` (`24.00`) | — | — |
-| `dualzero_preheat06.ipynb` (`LB 0.00916`) | `0.012012` (`21.81`) | `0.000%` / `0.000%` | `0.030615` (`39.49`) | `0.016846` (`38.87`) | `0.000%` (`0W/4T/0L`) |
+| `v4_dualzero_preheat06.ipynb` (`LB 0.00916`) | `0.012012` (`21.81`) | `0.000%` / `0.000%` | `0.030615` (`39.49`) | `0.016846` (`38.87`) | `0.000%` (`0W/4T/0L`) |
 | `v10_pure.ipynb` (`V10_Pure_GC60_AftCool`) | `0.011906` (`18.31`) | `-0.880%` / `-0.544%` | `0.030438` (`36.40`) | `0.016780` (`38.68`) | `-0.394%` (`4W/0L`) |
 | `v11_pure.ipynb` (`V11_Combo55`) | `0.011888` (**`17.05`**) | `-1.031%` / `-0.665%` | `0.030436` (`38.09`) | `0.016755` (`37.53`) | `-0.537%` (`4W/0L`) |
 | **`v12_safe.ipynb`** (`V12_SafeCombo`) | **`0.011882`** (`17.44`) | **`-1.077%`** / `-0.721%` | `0.030411` (`38.22`) | `0.016746` (`37.60`) | `-0.591%` (`4W/0L`) |
@@ -60,7 +64,7 @@ Panels: **6-OOD** (`972800`, `972901`, `973000`, `973103`, `973200`, `973300`, `
 | **`v12_max.ipynb`** (`V12_MaxCombo`) | `0.011886` (`19.28`) | `-1.045%` / `-0.742%` | `0.030377` (`39.08`) | `0.016743` (`40.44`) | `-0.609%` (`4W/0L`) |
 
 ### LB-Canary Calibration (`lb_canary_panel.json`, `2,880` steps)
-Reproduces exact Kaggle LB ordering: `dualzero_safestack` (`LB 0.00923` → `0.016916`, `PDH 56.79`) > `dualzero_base` (`LB 0.00920` → `0.016872`) > `dualzero_adapt_preheat` (`LB 0.00918` → `0.016860`) > `dualzero_preheat06` (`LB 0.00916` → `0.016846`) > all 5 `v10`/`v11`/`v12` pure notebooks (`0.016743–0.016780`, `4W/0L`).
+Reproduces exact Kaggle LB ordering: `dualzero_safestack` (`LB 0.00923` → `0.016916`, `PDH 56.79`) > `v3_dualzero_base` (`LB 0.00920` → `0.016872`) > `dualzero_adapt_preheat` (`LB 0.00918` → `0.016860`) > `v4_dualzero_preheat06` (`LB 0.00916` → `0.016846`) > all 5 `v10`/`v11`/`v12` pure notebooks (`0.016743–0.016780`, `4W/0L`).
 
 ---
 
