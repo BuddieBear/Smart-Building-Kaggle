@@ -1,0 +1,20 @@
+unknown option: -c safe.directory=C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit
+usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]
+           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]
+           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]
+           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]
+           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]
+           <command> [<args>]
+Traceback (most recent call last):
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\X-18-observation-two-cases\run.py", line 62, in <module>
+    args=p.parse_args();worker(args.scenario,args.steps,args.phase)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\X-18-observation-two-cases\run.py", line 49, in worker
+    simulator_commit=subprocess.check_output(['git',f'-c safe.directory={SIM}','rev-parse','HEAD'],cwd=SIM,text=True).strip(),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1205-1369-0_26.1205.1369.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1205-1369-0_26.1205.1369.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-c safe.directory=C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit', 'rev-parse', 'HEAD']' returned non-zero exit status 129.

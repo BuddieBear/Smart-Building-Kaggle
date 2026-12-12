@@ -1,0 +1,122 @@
+[
+  {
+    "case": "973300_minn",
+    "arm": "P06_Base",
+    "score": 0.025725780094166515,
+    "regret_sum": 0.0733,
+    "wall_s": 87.7,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.023262858835177112,
+    "regret_sum": 0.5891,
+    "wall_s": 88.9,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "P06_Base",
+    "score": 0.006311631606109182,
+    "regret_sum": 0.0099,
+    "wall_s": 94.3,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "P06_Base",
+    "score": 0.008966630018744582,
+    "regret_sum": 0.179,
+    "wall_s": 135.8,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.006228960807493422,
+    "regret_sum": 0.171,
+    "wall_s": 99.2,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "P06_Base",
+    "score": 0.03878716560628972,
+    "regret_sum": 0.0221,
+    "wall_s": 194.1,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.03884135894779522,
+    "regret_sum": 0.6488,
+    "wall_s": 195.2,
+    "guarded": 0,
+    "cold_steps": 640,
+    "switches": 1
+  },
+  {
+    "case": "973300_minn",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.025547162805752224,
+    "regret_sum": 0.5667,
+    "wall_s": 83.1,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.008669794731064131,
+    "regret_sum": 0.2893,
+    "wall_s": 132.8,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.0062677206078660674,
+    "regret_sum": 0.2195,
+    "wall_s": 64.3,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.03854719028143639,
+    "regret_sum": 0.1942,
+    "wall_s": 163.8,
+    "guarded": 0,
+    "cold_steps": 640,
+    "switches": 1
+  },
+  {
+    "case": "973000_den",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.008876937474095332,
+    "regret_sum": 0.6404,
+    "wall_s": 84.8,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  }
+]

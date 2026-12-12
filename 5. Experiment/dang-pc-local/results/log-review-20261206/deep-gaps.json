@@ -1,0 +1,226 @@
+[
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "steps": 15,
+    "comfort": 2.7295618876814842,
+    "events": [
+      {
+        "timestamp": "2023-01-09T06:10:00",
+        "gap": 7.080482220481542,
+        "comfort": 0.2551010251045227,
+        "minimum_k": 286.91951777951846,
+        "maximum_k": 294.336841734752
+      },
+      {
+        "timestamp": "2023-01-09T06:35:00",
+        "gap": 6.073185089057404,
+        "comfort": 0.23932328820228577,
+        "minimum_k": 287.9268149109426,
+        "maximum_k": 294.47140039419435
+      },
+      {
+        "timestamp": "2023-01-09T06:40:00",
+        "gap": 5.927057718235233,
+        "comfort": 0.23516444861888885,
+        "minimum_k": 288.07294228176477,
+        "maximum_k": 294.6344304199089
+      }
+    ]
+  },
+  {
+    "scenario": "building_train_1/denver_7",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_1/phoenix_5",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_1/singapore_8",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_2/atlanta_3",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_2/denver_8",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_2/phoenix_6",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_4/atlanta_5",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_4/denver_2",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_4/fairbanks_4",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_2/singapore_1",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_4/phoenix_8",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_4/singapore_3",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_5/atlanta_6",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_5/denver_3",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_7/atlanta_8",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_5/fairbanks_5",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_5/phoenix_1",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_5/singapore_4",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_7/denver_5",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_7/fairbanks_7",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_7/phoenix_3",
+    "steps": 28,
+    "comfort": 0.0,
+    "events": [
+      {
+        "timestamp": "2023-05-03T16:40:00",
+        "gap": 5.004672715172262,
+        "comfort": -0.0,
+        "minimum_k": 295.4098763553626,
+        "maximum_k": 302.00467271517226
+      },
+      {
+        "timestamp": "2023-05-03T16:45:00",
+        "gap": 5.0529249706326596,
+        "comfort": -0.0,
+        "minimum_k": 295.4022222027325,
+        "maximum_k": 302.05292497063266
+      },
+      {
+        "timestamp": "2023-05-03T16:50:00",
+        "gap": 5.099667941571681,
+        "comfort": -0.0,
+        "minimum_k": 295.39464313007346,
+        "maximum_k": 302.0996679415717
+      }
+    ]
+  },
+  {
+    "scenario": "building_train_7/singapore_6",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_8/atlanta_1",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_8/denver_6",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_8/fairbanks_8",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_8/phoenix_4",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_8/singapore_7",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  },
+  {
+    "scenario": "building_train_1/atlanta_2",
+    "steps": 0,
+    "comfort": 0,
+    "events": []
+  }
+]

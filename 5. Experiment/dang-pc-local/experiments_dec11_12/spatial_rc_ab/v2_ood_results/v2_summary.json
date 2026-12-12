@@ -1,0 +1,155 @@
+{
+  "cases": {
+    "atl_961800": {
+      "label": "building_961800/atlanta_blend",
+      "score_A": 0.002212602708089064,
+      "score_V1": 0.002239455527044735,
+      "score_V2": 0.002248525860666725,
+      "delta_v1_pct": 1.2136,
+      "delta_v2_pct": 1.6236,
+      "occ_match": true,
+      "guarded_V2": 0,
+      "rc_theta_ext_v2": 0.691,
+      "rc_theta_int_v2": 0.4306,
+      "wall_V2": 419.86,
+      "comps_A": {
+        "agent_reward": -19.11689,
+        "productivity_reward": 1650271.42261,
+        "electricity_energy_cost": 336.2212,
+        "natural_gas_energy_cost": 16.25019,
+        "carbon_emitted": 294.72045,
+        "normalized_productivity_regret": -0.06403,
+        "normalized_energy_cost": 69.15259,
+        "normalized_carbon_emission": 26.23975,
+        "total_occupancy": 66012.0
+      },
+      "comps_V2": {
+        "agent_reward": -19.42726,
+        "productivity_reward": 1650243.88889,
+        "electricity_energy_cost": 340.03909,
+        "natural_gas_energy_cost": 16.64681,
+        "carbon_emitted": 299.4806,
+        "normalized_productivity_regret": -0.15513,
+        "normalized_energy_cost": 69.98866,
+        "normalized_carbon_emission": 26.68226,
+        "total_occupancy": 66012.0
+      }
+    },
+    "fb_961800": {
+      "label": "building_961800/fairbanks_blend",
+      "score_A": 0.04602561364639836,
+      "score_V1": 0.04610995814113839,
+      "score_V2": 0.045877875712696754,
+      "delta_v1_pct": 0.1833,
+      "delta_v2_pct": -0.321,
+      "occ_match": true,
+      "guarded_V2": 0,
+      "rc_theta_ext_v2": 0.081,
+      "rc_theta_int_v2": 0.6911,
+      "wall_V2": 417.48,
+      "comps_A": {
+        "agent_reward": -397.6613,
+        "productivity_reward": 1575545.30933,
+        "electricity_energy_cost": 312.12787,
+        "natural_gas_energy_cost": 2551.49782,
+        "carbon_emitted": 15316.02436,
+        "normalized_productivity_regret": -19.89521,
+        "normalized_energy_cost": 559.75385,
+        "normalized_carbon_emission": 1368.86704,
+        "total_occupancy": 63209.0
+      },
+      "comps_V2": {
+        "agent_reward": -396.38485,
+        "productivity_reward": 1575668.83276,
+        "electricity_energy_cost": 313.25918,
+        "natural_gas_energy_cost": 2541.20939,
+        "carbon_emitted": 15256.49405,
+        "normalized_productivity_regret": -20.0409,
+        "normalized_energy_cost": 558.1901,
+        "normalized_carbon_emission": 1363.61145,
+        "total_occupancy": 63209.0
+      }
+    },
+    "fb_962000": {
+      "label": "building_962000/fairbanks_blend",
+      "score_A": 0.02674134314876887,
+      "score_V1": 0.026776694431160413,
+      "score_V2": 0.026589710013963163,
+      "delta_v1_pct": 0.1322,
+      "delta_v2_pct": -0.567,
+      "occ_match": true,
+      "guarded_V2": 0,
+      "rc_theta_ext_v2": 0.1635,
+      "rc_theta_int_v2": 0.2917,
+      "wall_V2": 306.76,
+      "comps_A": {
+        "agent_reward": -231.0452,
+        "productivity_reward": 595362.23431,
+        "electricity_energy_cost": 217.96821,
+        "natural_gas_energy_cost": 1690.29635,
+        "carbon_emitted": 10146.78786,
+        "normalized_productivity_regret": -65.23707,
+        "normalized_energy_cost": 279.59035,
+        "normalized_carbon_emission": 679.92445,
+        "total_occupancy": 24297.0
+      },
+      "comps_V2": {
+        "agent_reward": -229.73509,
+        "productivity_reward": 595470.28917,
+        "electricity_energy_cost": 219.21111,
+        "natural_gas_energy_cost": 1681.64272,
+        "carbon_emitted": 10095.38083,
+        "normalized_productivity_regret": -64.45454,
+        "normalized_energy_cost": 278.75745,
+        "normalized_carbon_emission": 676.55441,
+        "total_occupancy": 24297.0
+      }
+    },
+    "phx_961700": {
+      "label": "building_961700/phoenix_blend",
+      "score_A": 0.015161326377697319,
+      "score_V1": 0.01513663180031236,
+      "score_V2": 0.015142913928772301,
+      "delta_v1_pct": -0.1629,
+      "delta_v2_pct": -0.1214,
+      "occ_match": true,
+      "guarded_V2": 0,
+      "rc_theta_ext_v2": 0.2409,
+      "rc_theta_int_v2": 0.0281,
+      "wall_V2": 437.17,
+      "comps_A": {
+        "agent_reward": -130.99386,
+        "productivity_reward": 1427518.88196,
+        "electricity_energy_cost": 1741.75449,
+        "natural_gas_energy_cost": 0.0,
+        "carbon_emitted": 918.01367,
+        "normalized_productivity_regret": -0.47901,
+        "normalized_energy_cost": 531.19882,
+        "normalized_carbon_emission": 122.33346,
+        "total_occupancy": 57105.0
+      },
+      "comps_V2": {
+        "agent_reward": -130.83478,
+        "productivity_reward": 1427520.51645,
+        "electricity_energy_cost": 1739.70897,
+        "natural_gas_energy_cost": 0.0,
+        "carbon_emitted": 917.032,
+        "normalized_productivity_regret": -0.47125,
+        "normalized_energy_cost": 530.56031,
+        "normalized_carbon_emission": 122.1998,
+        "total_occupancy": 57105.0
+      }
+    }
+  },
+  "mean_A": 0.0225352214702384,
+  "mean_V2": 0.022464756379024738,
+  "mean_delta_v2_pct": -0.3127,
+  "avg_case_delta_v2_pct": 0.1535,
+  "return_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "total_wall_seconds": 446.25
+}

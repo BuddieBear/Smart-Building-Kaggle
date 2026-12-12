@@ -1,0 +1,19 @@
+Found 1 scenario config directories.
+
+================================================================================
+Scenario: smart_buildings\training_scenarios\building_train_7\denver_5
+Config: smart_buildings\training_scenarios\building_train_7\denver_5\config.gin
+================================================================================
+Running pid_water...
+Saving charts...
+Saving data...
+Total reward: -24.20
+
+============================================================
+FINAL RESULTS SUMMARY
+============================================================
+
+building_train_7\denver_5:
+  pid_water   : reward=  -24.20
+
+All results saved to: C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\BENCH-8J-f97dd41d0f\limit-3\H

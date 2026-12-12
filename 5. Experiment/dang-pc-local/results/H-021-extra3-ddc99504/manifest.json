@@ -1,0 +1,24 @@
+{
+  "steps": 8640,
+  "seed": 42,
+  "simulator_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "policy_b_sha256": "05c6628f17e3604893cd22dc1974050620727461621c30b038982836e5e780a7",
+  "fixed_scenarios": [
+    "building_train_5/denver_3",
+    "building_train_5/fairbanks_5",
+    "building_train_8/atlanta_1"
+  ],
+  "selection": "Additional three cases authorized while laptop finishes; separate from fixed twenty",
+  "baseline": {
+    "building_train_5/denver_3": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-full30-6ef9f365\\building_train_5-denver_3-ec830929",
+    "building_train_5/fairbanks_5": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-full30-6ef9f365\\building_train_5-fairbanks_5-509fa88b",
+    "building_train_8/atlanta_1": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-full30-6ef9f365\\building_train_8-atlanta_1-df37642f"
+  },
+  "machines": {
+    "building_train_5/denver_3": "PC",
+    "building_train_5/fairbanks_5": "PC",
+    "building_train_8/atlanta_1": "PC"
+  },
+  "pc_limit": 4,
+  "laptop_limit": 3
+}

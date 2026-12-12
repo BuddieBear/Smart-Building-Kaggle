@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_5/singapore_4",
+  "arm": "B",
+  "steps": 8640,
+  "seed": 42,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+  "config_sha256": "a5d001d1ec630859f02212adfd01ddadae632e5e0d27473c075cfc7216a095d2",
+  "policy_sha256": "eb9ac36afb89c335e3e5e8357a672f160c173b8b93383018459ac5ad2a0c81be",
+  "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_5\\singapore_4\\config.gin",
+  "output": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\closing-gated-20261210-014136\\singapore4-B"
+}

@@ -1,0 +1,17 @@
+{
+  "phase": "smoke",
+  "steps": 600,
+  "cases": [
+    [
+      "building_train_2/fairbanks_2",
+      1,
+      "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\X-18-observation-two-cases\\smoke\\building_train_2-fairbanks_2.log"
+    ],
+    [
+      "building_train_8/phoenix_4",
+      1,
+      "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\X-18-observation-two-cases\\smoke\\building_train_8-phoenix_4.log"
+    ]
+  ],
+  "wall_seconds": 107.50222809999832
+}

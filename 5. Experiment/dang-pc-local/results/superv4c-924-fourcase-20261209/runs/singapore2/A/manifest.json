@@ -1,0 +1,13 @@
+{
+  "case": "building_train_7/singapore_2",
+  "arm": "A",
+  "policy": "V2CD_SuperV3",
+  "notebook_sha256": "5558b56c3e379e841bae399b515b0929d81c3896e0dcb8cb8d650b71eba6979d",
+  "code_sha256": "1280cd1a8ff73f223605add25968b3d0bd234bd1db925d7a26855614c74e44bc",
+  "original_config_sha256": "71e3de93feaa4690413b361e69f2c575f808fea140f86b74b22086f02bc4f28c",
+  "resolved_config_sha256": "843f665d315f8ee4289db510a9529c9a23003ab7d2a25c4cb3e4620b0de37d28",
+  "seed": 42,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "steps": 8640,
+  "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-fourcase-20261209\\runs\\singapore2\\A"
+}

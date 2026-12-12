@@ -1,0 +1,27 @@
+{
+  "num_steps": 1440,
+  "total_reward": -22.087320731545333,
+  "mean_reward": -0.015338417174684258,
+  "seconds_per_step": 0.07572356098228031,
+  "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "variant_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "arm": "A",
+  "controller_diagnostics": {
+    "occupancy_departures_seen": 196,
+    "occupancy_departures_credited": 69,
+    "occupancy_released_zone_steps": 387,
+    "occupancy_ahu_on_steps": 2100,
+    "occupancy_ahu_off_steps": 2220,
+    "occupancy_shortfall_k": 10.35455128505231,
+    "occupancy_signature": 1.062047906117956,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 0.84934656
+  },
+  "scenario": "smart_buildings\\training_scenarios\\building_train_8\\fairbanks_8",
+  "seed": 42,
+  "boost_steps": 177,
+  "boost_340_steps": 0,
+  "recirc_60_ahu_steps": 0,
+  "config_sha256": "ac9922969ca960f9e6d2aceef16f7b1b80a1ebddad7f5dd5e234bd8d0307557b"
+}

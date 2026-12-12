@@ -1,0 +1,114 @@
+{
+  "generator": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\staff-reference\\smart_buildings\\run_floor_generator.py",
+  "building_seeds": [
+    981101,
+    981102
+  ],
+  "weather_draw_seed": 20261209,
+  "weather": [
+    "atlanta_2",
+    "denver_7",
+    "fairbanks_5",
+    "minneapolis_4",
+    "phoenix_2",
+    "singapore_6"
+  ],
+  "cases": [
+    {
+      "building": "building_981101",
+      "seed": 981101,
+      "weather": "atlanta_2",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981101\\atlanta_2\\config.gin",
+      "floor_plan_sha256": "36fc2da4a6b13c265922748bb750908f2de73ecfabae24ec654c0da49930ee14",
+      "zone_map_sha256": "2238f52a1a0caed72dfa2a4d5f44ee56ab0151a58b9bfb62664a92116f40474d"
+    },
+    {
+      "building": "building_981101",
+      "seed": 981101,
+      "weather": "denver_7",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981101\\denver_7\\config.gin",
+      "floor_plan_sha256": "36fc2da4a6b13c265922748bb750908f2de73ecfabae24ec654c0da49930ee14",
+      "zone_map_sha256": "2238f52a1a0caed72dfa2a4d5f44ee56ab0151a58b9bfb62664a92116f40474d"
+    },
+    {
+      "building": "building_981101",
+      "seed": 981101,
+      "weather": "fairbanks_5",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981101\\fairbanks_5\\config.gin",
+      "floor_plan_sha256": "36fc2da4a6b13c265922748bb750908f2de73ecfabae24ec654c0da49930ee14",
+      "zone_map_sha256": "2238f52a1a0caed72dfa2a4d5f44ee56ab0151a58b9bfb62664a92116f40474d"
+    },
+    {
+      "building": "building_981101",
+      "seed": 981101,
+      "weather": "minneapolis_4",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981101\\minneapolis_4\\config.gin",
+      "floor_plan_sha256": "36fc2da4a6b13c265922748bb750908f2de73ecfabae24ec654c0da49930ee14",
+      "zone_map_sha256": "2238f52a1a0caed72dfa2a4d5f44ee56ab0151a58b9bfb62664a92116f40474d"
+    },
+    {
+      "building": "building_981101",
+      "seed": 981101,
+      "weather": "phoenix_2",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981101\\phoenix_2\\config.gin",
+      "floor_plan_sha256": "36fc2da4a6b13c265922748bb750908f2de73ecfabae24ec654c0da49930ee14",
+      "zone_map_sha256": "2238f52a1a0caed72dfa2a4d5f44ee56ab0151a58b9bfb62664a92116f40474d"
+    },
+    {
+      "building": "building_981101",
+      "seed": 981101,
+      "weather": "singapore_6",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981101\\singapore_6\\config.gin",
+      "floor_plan_sha256": "36fc2da4a6b13c265922748bb750908f2de73ecfabae24ec654c0da49930ee14",
+      "zone_map_sha256": "2238f52a1a0caed72dfa2a4d5f44ee56ab0151a58b9bfb62664a92116f40474d"
+    },
+    {
+      "building": "building_981102",
+      "seed": 981102,
+      "weather": "atlanta_2",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981102\\atlanta_2\\config.gin",
+      "floor_plan_sha256": "cfae84efa48c600068420d39394578c938da0c9a77913c5ea62f2d6118eb9a4c",
+      "zone_map_sha256": "7037a4f5fcd4b0985ea8d91cbce0e9b4d5434c94854b4279d6bc6b6873843da4"
+    },
+    {
+      "building": "building_981102",
+      "seed": 981102,
+      "weather": "denver_7",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981102\\denver_7\\config.gin",
+      "floor_plan_sha256": "cfae84efa48c600068420d39394578c938da0c9a77913c5ea62f2d6118eb9a4c",
+      "zone_map_sha256": "7037a4f5fcd4b0985ea8d91cbce0e9b4d5434c94854b4279d6bc6b6873843da4"
+    },
+    {
+      "building": "building_981102",
+      "seed": 981102,
+      "weather": "fairbanks_5",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981102\\fairbanks_5\\config.gin",
+      "floor_plan_sha256": "cfae84efa48c600068420d39394578c938da0c9a77913c5ea62f2d6118eb9a4c",
+      "zone_map_sha256": "7037a4f5fcd4b0985ea8d91cbce0e9b4d5434c94854b4279d6bc6b6873843da4"
+    },
+    {
+      "building": "building_981102",
+      "seed": 981102,
+      "weather": "minneapolis_4",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981102\\minneapolis_4\\config.gin",
+      "floor_plan_sha256": "cfae84efa48c600068420d39394578c938da0c9a77913c5ea62f2d6118eb9a4c",
+      "zone_map_sha256": "7037a4f5fcd4b0985ea8d91cbce0e9b4d5434c94854b4279d6bc6b6873843da4"
+    },
+    {
+      "building": "building_981102",
+      "seed": 981102,
+      "weather": "phoenix_2",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981102\\phoenix_2\\config.gin",
+      "floor_plan_sha256": "cfae84efa48c600068420d39394578c938da0c9a77913c5ea62f2d6118eb9a4c",
+      "zone_map_sha256": "7037a4f5fcd4b0985ea8d91cbce0e9b4d5434c94854b4279d6bc6b6873843da4"
+    },
+    {
+      "building": "building_981102",
+      "seed": 981102,
+      "weather": "singapore_6",
+      "config": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\scenarios\\building_981102\\singapore_6\\config.gin",
+      "floor_plan_sha256": "cfae84efa48c600068420d39394578c938da0c9a77913c5ea62f2d6118eb9a4c",
+      "zone_map_sha256": "7037a4f5fcd4b0985ea8d91cbce0e9b4d5434c94854b4279d6bc6b6873843da4"
+    }
+  ]
+}

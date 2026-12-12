@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fb_961800",
+    "label": "building_961800/fairbanks_blend",
+    "config": "C:\\Users\\dat\\.gemini\\antigravity\\scratch\\spatial_rc_ab\\local_12jobs\\scenarios\\fb_961800\\config.gin"
+  },
+  {
+    "id": "fb_962000",
+    "label": "building_962000/fairbanks_blend",
+    "config": "C:\\Users\\dat\\.gemini\\antigravity\\scratch\\spatial_rc_ab\\local_12jobs\\scenarios\\fb_962000\\config.gin"
+  },
+  {
+    "id": "phx_961700",
+    "label": "building_961700/phoenix_blend",
+    "config": "C:\\Users\\dat\\.gemini\\antigravity\\scratch\\spatial_rc_ab\\local_12jobs\\scenarios\\phx_961700\\config.gin"
+  },
+  {
+    "id": "phx_962200",
+    "label": "building_962200/phoenix_blend_2",
+    "config": "C:\\Users\\dat\\.gemini\\antigravity\\scratch\\spatial_rc_ab\\local_12jobs\\scenarios\\phx_962200\\config.gin"
+  },
+  {
+    "id": "atl_961800",
+    "label": "building_961800/atlanta_blend",
+    "config": "C:\\Users\\dat\\.gemini\\antigravity\\scratch\\spatial_rc_ab\\local_12jobs\\scenarios\\atl_961800\\config.gin"
+  },
+  {
+    "id": "atl_962200",
+    "label": "building_962200/atlanta_blend_2",
+    "config": "C:\\Users\\dat\\.gemini\\antigravity\\scratch\\spatial_rc_ab\\local_12jobs\\scenarios\\atl_962200\\config.gin"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "scenario": "building_train_1/fairbanks_1",
+    "steps": 8640,
+    "baseline": {
+      "score": 0.041669563387277876,
+      "comfort": 4.082457607179464,
+      "energy": 511.79715509731614,
+      "carbon": 1276.080610805133,
+      "electricity": 302.10767704527825,
+      "gas": 3206.8319001651835
+    },
+    "observation_guard": {
+      "score": 0.041639535407048074,
+      "comfort": 3.149010332359694,
+      "energy": 511.98568329925183,
+      "carbon": 1277.395214169257,
+      "electricity": 301.4737405432388,
+      "gas": 3210.382996011467
+    },
+    "oracle_diagnostic": {
+      "score": 0.04160873276741431,
+      "comfort": 3.134857822780859,
+      "energy": 511.8523851141217,
+      "carbon": 1276.2402987251699,
+      "electricity": 302.1527366777882,
+      "gas": 3207.246241783374
+    },
+    "delta_score": -3.002798022980202e-05,
+    "delta_score_pct": -0.07206214269806785,
+    "score_6480_a": 0.047278556282781437,
+    "score_6480_b": 0.04726671358065137,
+    "delta_6480_pct": -0.025048781225962317,
+    "first_rejected_step": 668,
+    "rejected_events": 73,
+    "policy_sha256": "2231a3f431e46eaf879265823844aecc72c299de050fdcc66ca9b6953216c56f",
+    "a_log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_1-fairbanks_1\\V2Safe\\reward_components.csv",
+    "b_log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\X-18-observation-next-two\\full\\building_train_1-fairbanks_1\\ObservationGuard\\reward_components.csv"
+  },
+  {
+    "scenario": "building_train_2/phoenix_6",
+    "steps": 8640,
+    "baseline": {
+      "score": 0.007012822352254411,
+      "comfort": 0.5709225457702303,
+      "energy": 244.73721801282792,
+      "carbon": 56.50393946693524,
+      "electricity": 3638.10181799531,
+      "gas": 0.12444461135103779
+    },
+    "observation_guard": {
+      "score": 0.007014580667231827,
+      "comfort": 0.5551587322398177,
+      "energy": 244.83697643669277,
+      "carbon": 56.527431914501484,
+      "electricity": 3639.9074627161026,
+      "gas": 0.12444461135103779
+    },
+    "oracle_diagnostic": {
+      "score": 0.006991409195306973,
+      "comfort": 0.0027286978338452172,
+      "energy": 245.36576315034856,
+      "carbon": 56.65492759972452,
+      "electricity": 3648.9836952388287,
+      "gas": 0.12444461135103779
+    },
+    "delta_score": 1.7583149774166862e-06,
+    "delta_score_pct": 0.025072857818100026,
+    "score_6480_a": 0.007302691378446733,
+    "score_6480_b": 0.007304775361388485,
+    "delta_6480_pct": 0.028537190383015134,
+    "first_rejected_step": 379,
+    "rejected_events": 41,
+    "policy_sha256": "2231a3f431e46eaf879265823844aecc72c299de050fdcc66ca9b6953216c56f",
+    "a_log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid\\building_train_2-phoenix_6\\V2Safe\\reward_components.csv",
+    "b_log": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\X-18-observation-next-two\\full\\building_train_2-phoenix_6\\ObservationGuard\\reward_components.csv"
+  }
+]

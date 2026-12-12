@@ -1,0 +1,14 @@
+[
+  {
+    "scenario": "building_train_8/minneapolis_2",
+    "steps": 1390,
+    "zone_steps": 2217,
+    "reward_window_share_pct": 26.967347007284108
+  },
+  {
+    "scenario": "building_train_8/minneapolis_3",
+    "steps": 2000,
+    "zone_steps": 15374,
+    "reward_window_share_pct": 26.03959478649988
+  }
+]

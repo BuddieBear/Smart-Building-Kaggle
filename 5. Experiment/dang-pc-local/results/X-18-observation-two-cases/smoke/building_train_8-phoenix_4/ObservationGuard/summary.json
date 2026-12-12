@@ -1,0 +1,14 @@
+{
+  "policy": "ObservationGuard",
+  "total_reward": -4.423562249168754,
+  "total_steps": 600,
+  "avg_reward": -0.00737260374861459,
+  "avg_occupancy": 8.491666666666667,
+  "avg_zone_temp": 298.71644110326287,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": 0.0,
+  "total_normalized_energy_cost": 18.00786244496703,
+  "total_normalized_carbon_emission": 4.109948801808059
+}

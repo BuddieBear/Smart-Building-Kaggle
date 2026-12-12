@@ -1,0 +1,23 @@
+{
+  "num_steps": 8640,
+  "total_reward": -52.35196471828931,
+  "mean_reward": -0.006059255175727929,
+  "seconds_per_step": 0.10213119754636729,
+  "seconds": 919.1716127,
+  "scenario": "building_train_4/atlanta_5",
+  "seed": 42,
+  "policy_sha256": "8b0c51e43bedaf03bf89f3f9282b8468f0841ab4ad46ca74e25e585dea8ec39e",
+  "config_sha256": "358382cd58783af4f7d625c269431d6e30eda04ec0eef16793fa766dcfdbd28f",
+  "diagnostics": {
+    "occupancy_departures_seen": 886,
+    "occupancy_departures_credited": 838,
+    "occupancy_released_zone_steps": 38902,
+    "occupancy_ahu_on_steps": 20160,
+    "occupancy_ahu_off_steps": 31680,
+    "occupancy_shortfall_k": 196.5613389474995,
+    "occupancy_signature": 1.0215619305399115,
+    "occupancy_capacity": 1,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 0.5204029246664724
+  }
+}

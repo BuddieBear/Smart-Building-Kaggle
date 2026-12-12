@@ -1,0 +1,20 @@
+{
+  "num_steps": 8640,
+  "total_reward": -40.84079687331905,
+  "mean_reward": -0.004726944082560075,
+  "seconds_per_step": 0.05787373361764131,
+  "manifest": {
+    "case": "building_train_7/singapore_7",
+    "arm": "B",
+    "policy": "V2CD_SuperV4c_C7",
+    "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+    "code_sha256": "2d8a28cef2a98c0fc09efd8ddf3b58be8aad0db5a9518f38f646717e60b0c40f",
+    "original_config_sha256": "8a1e55748f7f269d751a0f71c63392f15b3c3df7e4a0f9dd464bec8a16e9d54e",
+    "resolved_config_sha256": "730bb4503c7c55dc498825507cd1188cc1c73baf0eefc382275b9937cb3b6bda",
+    "seed": 42,
+    "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "steps": 8640,
+    "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-retry-20261210-113213\\runs\\singapore7\\B"
+  },
+  "wall_seconds": 535.6892257999998
+}

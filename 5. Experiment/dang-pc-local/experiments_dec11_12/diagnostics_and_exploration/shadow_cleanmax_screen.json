@@ -1,0 +1,102 @@
+[
+  {
+    "case": "b961800_fairbanks",
+    "wall_s": 79.2,
+    "diag": {
+      "dep_steps_total": 86,
+      "dep_people_total": 125,
+      "dep_people_credited": 45,
+      "dep_steps_multi": 25,
+      "dep_people_multi_total": 64,
+      "dep_people_multi_credited": 22,
+      "miss_no_samples": 0,
+      "miss_day_off": 0,
+      "miss_few_clean": 0,
+      "miss_high_mad_gt_025": 7,
+      "miss_mad_018_to_025": 4,
+      "miss_dist_plausible": 25,
+      "miss_weak_peak": 1,
+      "miss_other_ambig": 43,
+      "topk_shadow_triggers": 1,
+      "topk_shadow_credits": 3,
+      "aft_unrel_vacant_kwh_hvac": 1876.8,
+      "aft_occ_kwh_hvac": 0.0,
+      "aft_rel_vacant_kwh_hvac": 70.7
+    }
+  },
+  {
+    "case": "b973300_minneapolis",
+    "wall_s": 67.6,
+    "diag": {
+      "dep_steps_total": 67,
+      "dep_people_total": 82,
+      "dep_people_credited": 46,
+      "dep_steps_multi": 14,
+      "dep_people_multi_total": 29,
+      "dep_people_multi_credited": 8,
+      "miss_no_samples": 0,
+      "miss_day_off": 0,
+      "miss_few_clean": 0,
+      "miss_high_mad_gt_025": 1,
+      "miss_mad_018_to_025": 0,
+      "miss_dist_plausible": 16,
+      "miss_weak_peak": 2,
+      "miss_other_ambig": 17,
+      "topk_shadow_triggers": 2,
+      "topk_shadow_credits": 4,
+      "aft_unrel_vacant_kwh_hvac": 331.6,
+      "aft_occ_kwh_hvac": 0.0,
+      "aft_rel_vacant_kwh_hvac": 45.1
+    }
+  },
+  {
+    "case": "b973000_denver",
+    "wall_s": 93.8,
+    "diag": {
+      "dep_steps_total": 178,
+      "dep_people_total": 231,
+      "dep_people_credited": 108,
+      "dep_steps_multi": 39,
+      "dep_people_multi_total": 92,
+      "dep_people_multi_credited": 38,
+      "miss_no_samples": 0,
+      "miss_day_off": 0,
+      "miss_few_clean": 0,
+      "miss_high_mad_gt_025": 25,
+      "miss_mad_018_to_025": 5,
+      "miss_dist_plausible": 68,
+      "miss_weak_peak": 1,
+      "miss_other_ambig": 24,
+      "topk_shadow_triggers": 1,
+      "topk_shadow_credits": 3,
+      "aft_unrel_vacant_kwh_hvac": 249.8,
+      "aft_occ_kwh_hvac": 0.0,
+      "aft_rel_vacant_kwh_hvac": 79.3
+    }
+  },
+  {
+    "case": "b973200_singapore",
+    "wall_s": 73.0,
+    "diag": {
+      "dep_steps_total": 74,
+      "dep_people_total": 105,
+      "dep_people_credited": 71,
+      "dep_steps_multi": 20,
+      "dep_people_multi_total": 51,
+      "dep_people_multi_credited": 25,
+      "miss_no_samples": 0,
+      "miss_day_off": 0,
+      "miss_few_clean": 0,
+      "miss_high_mad_gt_025": 6,
+      "miss_mad_018_to_025": 10,
+      "miss_dist_plausible": 15,
+      "miss_weak_peak": 0,
+      "miss_other_ambig": 3,
+      "topk_shadow_triggers": 0,
+      "topk_shadow_credits": 0,
+      "aft_unrel_vacant_kwh_hvac": 393.9,
+      "aft_occ_kwh_hvac": 0.0,
+      "aft_rel_vacant_kwh_hvac": 42.2
+    }
+  }
+]

@@ -1,0 +1,19 @@
+Found 1 scenario config directories.
+
+================================================================================
+Scenario: smart_buildings\training_scenarios\building_train_8\singapore_7
+Config: smart_buildings\training_scenarios\building_train_8\singapore_7\config.gin
+================================================================================
+Running pid_water...
+Saving charts...
+Saving data...
+Total reward: -134.82
+
+============================================================
+FINAL RESULTS SUMMARY
+============================================================
+
+building_train_8\singapore_7:
+  pid_water   : reward= -134.82
+
+All results saved to: C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\results\BENCH-8J-CHECK-00e5e25a39\limit-4\D

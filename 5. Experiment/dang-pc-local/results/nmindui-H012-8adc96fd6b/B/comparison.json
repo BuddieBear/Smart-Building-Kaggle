@@ -1,0 +1,176 @@
+[
+  {
+    "arm": "H-012",
+    "scenario": "building_train_1-fairbanks_1",
+    "a": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -6.38352336648677,
+        "mean_reward": -0.010639205610811284,
+        "seconds_per_step": 0.24343758980433147,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "variant_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "arm": "A",
+        "controller_diagnostics": {
+          "occupancy_departures_seen": 0,
+          "occupancy_departures_credited": 0,
+          "occupancy_released_zone_steps": 0,
+          "occupancy_ahu_on_steps": 264,
+          "occupancy_ahu_off_steps": 2136,
+          "occupancy_shortfall_k": 2.420574597323082,
+          "occupancy_signature": 0.0,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.9216
+        },
+        "scenario": "smart_buildings\\training_scenarios\\building_train_1\\fairbanks_1",
+        "seed": 42,
+        "boost_steps": 70,
+        "recirc_60_ahu_steps": 0,
+        "config_sha256": "81f3fbcd5657e7afe2eb098a340334c667a77c1aa188b158a64ec9fb9d36d9d3"
+      },
+      "score": 0.010639205610811284,
+      "starts": {
+        "2023-01-02": "04:55",
+        "2023-01-03": "04:35"
+      },
+      "electricity": 4.875832471996546,
+      "gas": 56.40287734940648,
+      "predawn_electricity": 2.146952159702778,
+      "comfort": -0.0,
+      "first_hour_comfort": -0.0,
+      "energy": 9.282263703935314,
+      "carbon": 22.63535315010813,
+      "ahu_steps": 264
+    },
+    "b": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -6.331984270407702,
+        "mean_reward": -0.01055330711734617,
+        "seconds_per_step": 0.2437473738193512,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "variant_sha256": "e73f92515539279587834ad5fe58d1dc6cf252b1c883248b496fac4ae03632d2",
+        "arm": "H-012",
+        "controller_diagnostics": {
+          "occupancy_departures_seen": 0,
+          "occupancy_departures_credited": 0,
+          "occupancy_released_zone_steps": 0,
+          "occupancy_ahu_on_steps": 264,
+          "occupancy_ahu_off_steps": 2136,
+          "occupancy_shortfall_k": 2.420178296285144,
+          "occupancy_signature": 0.0,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.9216
+        },
+        "scenario": "smart_buildings\\training_scenarios\\building_train_1\\fairbanks_1",
+        "seed": 42,
+        "boost_steps": 70,
+        "recirc_60_ahu_steps": 0,
+        "config_sha256": "81f3fbcd5657e7afe2eb098a340334c667a77c1aa188b158a64ec9fb9d36d9d3"
+      },
+      "score": 0.01055330711734617,
+      "starts": {
+        "2023-01-02": "04:55",
+        "2023-01-03": "04:35"
+      },
+      "electricity": 5.239270255900919,
+      "gas": 55.81899615423754,
+      "predawn_electricity": 2.236503970809281,
+      "comfort": -0.0,
+      "first_hour_comfort": -0.0,
+      "energy": 9.244524568726774,
+      "carbon": 22.415396687050816,
+      "ahu_steps": 264
+    },
+    "score_change_pct": -0.8073769471832137
+  },
+  {
+    "arm": "H-012",
+    "scenario": "building_train_2-fairbanks_2",
+    "a": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -12.050928285098053,
+        "mean_reward": -0.020084880475163422,
+        "seconds_per_step": 0.38997742732365925,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "variant_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "arm": "A",
+        "controller_diagnostics": {
+          "occupancy_departures_seen": 140,
+          "occupancy_departures_credited": 0,
+          "occupancy_released_zone_steps": 0,
+          "occupancy_ahu_on_steps": 2250,
+          "occupancy_ahu_off_steps": 3150,
+          "occupancy_shortfall_k": 13114.192961815052,
+          "occupancy_signature": 0.0,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 1.6900000000000002
+        },
+        "scenario": "smart_buildings\\training_scenarios\\building_train_2\\fairbanks_2",
+        "seed": 42,
+        "boost_steps": 140,
+        "recirc_60_ahu_steps": 0,
+        "config_sha256": "d5a9d39fc178a35d6247ae805b44613bc223aa53d8f21f3f80d3e17235e5680a"
+      },
+      "score": 0.020084880475163422,
+      "starts": {
+        "2023-02-13": "03:10",
+        "2023-02-14": "03:00"
+      },
+      "electricity": 30.14027259685099,
+      "gas": 219.7278205155162,
+      "predawn_electricity": 11.94593328051269,
+      "comfort": 0.37549781175971475,
+      "first_hour_comfort": 0.3719945857246785,
+      "energy": 16.841248728851497,
+      "carbon": 42.28689926415973,
+      "ahu_steps": 2250
+    },
+    "b": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -12.260458726887009,
+        "mean_reward": -0.020434097878145017,
+        "seconds_per_step": 0.3891863489151001,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "variant_sha256": "e73f92515539279587834ad5fe58d1dc6cf252b1c883248b496fac4ae03632d2",
+        "arm": "H-012",
+        "controller_diagnostics": {
+          "occupancy_departures_seen": 140,
+          "occupancy_departures_credited": 0,
+          "occupancy_released_zone_steps": 0,
+          "occupancy_ahu_on_steps": 2250,
+          "occupancy_ahu_off_steps": 3150,
+          "occupancy_shortfall_k": 13256.387952771953,
+          "occupancy_signature": 2.2476785798748375,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 1.6900000000000002
+        },
+        "scenario": "smart_buildings\\training_scenarios\\building_train_2\\fairbanks_2",
+        "seed": 42,
+        "boost_steps": 155,
+        "recirc_60_ahu_steps": 0,
+        "config_sha256": "d5a9d39fc178a35d6247ae805b44613bc223aa53d8f21f3f80d3e17235e5680a"
+      },
+      "score": 0.020434097878145017,
+      "starts": {
+        "2023-02-13": "03:10",
+        "2023-02-14": "03:00"
+      },
+      "electricity": 29.542635275050998,
+      "gas": 218.01234294835012,
+      "predawn_electricity": 11.059779601171613,
+      "comfort": 0.8942893697969794,
+      "first_hour_comfort": 0.7746559651568532,
+      "energy": 16.674548267670616,
+      "carbon": 41.94487731276604,
+      "ahu_steps": 2250
+    },
+    "score_change_pct": 1.738707897283387
+  }
+]

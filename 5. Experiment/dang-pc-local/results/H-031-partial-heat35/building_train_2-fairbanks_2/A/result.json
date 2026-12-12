@@ -1,0 +1,11 @@
+{
+  "case": "building_train_2/fairbanks_2",
+  "arm": "A",
+  "steps": 8640,
+  "seed": 42,
+  "score": 0.00994215744899773,
+  "config": "d5a9d39fc178a35d6247ae805b44613bc223aa53d8f21f3f80d3e17235e5680a",
+  "policy": "1280cd1a8ff73f223605add25968b3d0bd234bd1db925d7a26855614c74e44bc",
+  "partial_zone_steps": 0,
+  "seconds": 1168.6426594999994
+}

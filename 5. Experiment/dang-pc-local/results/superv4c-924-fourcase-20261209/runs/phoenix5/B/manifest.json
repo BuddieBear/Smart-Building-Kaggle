@@ -1,0 +1,13 @@
+{
+  "case": "building_train_4/phoenix_5",
+  "arm": "B",
+  "policy": "V2CD_SuperV4c_C7",
+  "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+  "code_sha256": "2d8a28cef2a98c0fc09efd8ddf3b58be8aad0db5a9518f38f646717e60b0c40f",
+  "original_config_sha256": "af5a9f8a6dd434b6704a70a141ce0655c9602256d7f8696f48995f6b20004e7d",
+  "resolved_config_sha256": "3f31b7c6acc39b7dfb4c8162d367a76ca3bbd372f8add534b5cd18dd656902c9",
+  "seed": 42,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "steps": 8640,
+  "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-fourcase-20261209\\runs\\phoenix5\\B"
+}

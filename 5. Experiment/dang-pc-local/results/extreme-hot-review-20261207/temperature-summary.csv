@@ -1,0 +1,4 @@
+scenario,median_zone_temp_c,occupied_after7_steps,zero_comfort_steps,zero_comfort_loss_share_pct
+building_train_1/phoenix_5,23.784310107232727,3024,3011,83.61799906805983
+building_train_2/phoenix_6,23.778417176674395,2880,2869,79.31484801251877
+building_train_8/phoenix_4,23.77971772211083,2880,2869,79.16121002973166

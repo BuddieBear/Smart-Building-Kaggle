@@ -1,0 +1,22 @@
+{
+  "status": "phoenix_started",
+  "mean_delta_pct": -0.35159808274736193,
+  "pairs": [
+    {
+      "case": "atlanta8",
+      "original": 0.0056455074514393765,
+      "closing": 0.005596797825939472,
+      "delta_pct": -0.8628033160683501,
+      "seconds_original": 532.6420997999958,
+      "seconds_closing": 529.4352404000019
+    },
+    {
+      "case": "singapore4",
+      "original": 0.005186313122015628,
+      "closing": 0.005196938274052632,
+      "delta_pct": 0.20486908111854163,
+      "seconds_original": 981.8869515999977,
+      "seconds_closing": 984.4110825000025
+    }
+  ]
+}

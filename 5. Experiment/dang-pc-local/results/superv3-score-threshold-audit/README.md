@@ -1,0 +1,10 @@
+# SuperV3 · Sàng lọc mức giảm 0,3%
+Nguồn là ML-Competition và bản checkout Smart-Building-Kaggle/Dung-PC 9ed9228, đối chiếu cây Git Dang-PC cfeb378. Chạy từ gốc ML-Competition bằng `python results/superv3-score-threshold-audit/audit.py D:/chatbot/Smart-Building-Kaggle`. Đường dẫn log trong pairs.csv tính từ thư mục 5. Experiment/dispatch_experiments của kho nhóm.
+
+Sàng lọc bản ghi JSON có tên policy, scenario, reward hữu hạn, đúng 8640 bước. Đối chiếu score với âm tổng reward chia 8640, bỏ bản xung đột cùng nhãn/cùng ca, tách arm được đánh dấu. Các bảng tổng hợp, nhãn không đồng nhất, điểm thiếu reward gốc không dùng để khẳng định đã vét cạn mọi thử nghiệm. direct-screen.csv là sàng lọc ghép ca theo tên; cặp dùng trong báo cáo được kiểm thêm person_hours. run_case trong combined_experiments.py cố định seed 42, nạp config.gin theo scenario. Bản ghi lịch sử không lưu hash simulator/config ở từng arm. Với hotcd_selective.py, arm control kế thừa HotCD_Final; veto chỉ thay đổi mục tiêu với các arm khác. Dùng lại control như HotCD_Final. Không cộng hai bản ghi trùng.
+
+HotCD_Final so với TripleCombinedV2Safe giảm 1,360455% trên 35/35 ca thắng, gồm 30 ca training, 4 ca tòa sinh và Minneapolis 1 bổ sung. Cả sáu vùng giảm; nếu mỗi vùng có trọng số bằng nhau, giảm 0,95847%. Bỏ random/building_rand_1457/fairbanks_8 (giảm nhiều điểm tuyệt đối nhất), còn giảm 1,27291%. Chi phí điện gộp giảm 2,392%, gas giảm 0,946%; tổng độ lớn normalized_productivity_regret tăng. Đây là kết quả cả gói.
+
+Trên đúng 15 ca có SuperV3, HotCD_Final thắng 15/15 so với TripleCombinedV2Safe, nhưng chỉ thắng 6/15 khi so với SuperV3 và score trung bình tăng 0,590542%. Không có cặp trực tiếp HotCD_Final/SuperV3 cùng số Minneapolis 1, 2 hoặc 3. Ngưỡng cần đạt là giảm từ 0,3% trên sáu vùng, gồm Minneapolis, và không có trung bình vùng tăng. H-029 chưa có B đủ kỳ. Không có đề xuất chạy mới.
+
+Bảng minh họa lấy một ca ở từng vùng rồi lấy thêm ca thứ hai ở bốn vùng đầu tiên có đủ ca theo thứ tự chữ cái. Trong mỗi vùng ưu tiên có cả ba score, tòa training trước, sau đó thứ tự tên ca. Toàn bộ thống kê tính trên tất cả cặp đủ điều kiện, không chỉ các dòng minh họa.

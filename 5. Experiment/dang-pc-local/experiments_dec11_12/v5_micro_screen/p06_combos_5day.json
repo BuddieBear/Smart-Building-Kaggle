@@ -1,0 +1,194 @@
+[
+  {
+    "case": "973300_minn",
+    "arm": "Combo_MM040_GR0025",
+    "score": 0.02576316958628821,
+    "regret_sum": 0.0736,
+    "wall_s": 83.3,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "Combo_MM040_GR0025",
+    "score": 0.00805045651659384,
+    "regret_sum": 0.0137,
+    "wall_s": 88.4,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "Combo_MM040_GR0025",
+    "score": 0.006181175184853297,
+    "regret_sum": 0.0099,
+    "wall_s": 90.8,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "Combo_MM040_GR0025",
+    "score": 0.004071987440693192,
+    "regret_sum": 0.0308,
+    "wall_s": 126.3,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "Combo_MM040_GR0025",
+    "score": 0.002793548292316296,
+    "regret_sum": 0.0014,
+    "wall_s": 127.7,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "Combo_MM040_GR0025",
+    "score": 0.008929685619293398,
+    "regret_sum": 0.1598,
+    "wall_s": 129.9,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "Combo_MM040_RegimeObs",
+    "score": 0.0080805331995028,
+    "regret_sum": 0.1857,
+    "wall_s": 99.0,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "Combo_MM040_RegimeObs",
+    "score": 0.004113414715134746,
+    "regret_sum": 0.1657,
+    "wall_s": 138.1,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "Combo_MM040_RegimeObs",
+    "score": 0.025547162805752224,
+    "regret_sum": 0.5667,
+    "wall_s": 99.4,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "Combo_MM040_RegimeObs",
+    "score": 0.0062677206078660674,
+    "regret_sum": 0.2195,
+    "wall_s": 104.7,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "Combo_MM040_RegimeObs",
+    "score": 0.008876937474095332,
+    "regret_sum": 0.6404,
+    "wall_s": 145.1,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "Combo_MM040_RegimeObs",
+    "score": 0.002789920673361242,
+    "regret_sum": 0.0492,
+    "wall_s": 143.0,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "Combo_GR0025_RegimeObs",
+    "score": 0.008053760321899972,
+    "regret_sum": 0.1958,
+    "wall_s": 97.0,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "Combo_GR0025_RegimeObs",
+    "score": 0.006448299406878909,
+    "regret_sum": 0.4258,
+    "wall_s": 100.8,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "Combo_GR0025_RegimeObs",
+    "score": 0.004110954288302714,
+    "regret_sum": 0.1591,
+    "wall_s": 131.9,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "Combo_GR0025_RegimeObs",
+    "score": 0.025559581960886944,
+    "regret_sum": 0.5356,
+    "wall_s": 93.2,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "Combo_GR0025_RegimeObs",
+    "score": 0.008969966402653679,
+    "regret_sum": 0.6222,
+    "wall_s": 141.2,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "Combo_GR0025_RegimeObs",
+    "score": 0.0027881218417153126,
+    "regret_sum": 0.0449,
+    "wall_s": 139.6,
+    "guarded": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "Combo_ALL3",
+    "score": 0.008053760321899972,
+    "regret_sum": 0.1958,
+    "wall_s": 98.9,
+    "guarded": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "Combo_ALL3",
+    "score": 0.025559581960886944,
+    "regret_sum": 0.5356,
+    "wall_s": 84.0,
+    "guarded": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "Combo_ALL3",
+    "score": 0.004110954288302714,
+    "regret_sum": 0.1591,
+    "wall_s": 124.7,
+    "guarded": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "Combo_ALL3",
+    "score": 0.006448299406878909,
+    "regret_sum": 0.4258,
+    "wall_s": 91.4,
+    "guarded": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "Combo_ALL3",
+    "score": 0.008969966402653679,
+    "regret_sum": 0.6222,
+    "wall_s": 119.5,
+    "guarded": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "Combo_ALL3",
+    "score": 0.0027881218417153126,
+    "regret_sum": 0.0449,
+    "wall_s": 117.2,
+    "guarded": 0
+  }
+]

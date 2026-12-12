@@ -1,0 +1,162 @@
+[
+  {
+    "case": "973300_minn",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.03788179646838372,
+    "regret_sum": 36.3682,
+    "wall_s": 535.2,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.014443668953886454,
+    "regret_sum": 5.5555,
+    "wall_s": 573.0,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973200_sg",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.00896790136994999,
+    "regret_sum": 0.8904,
+    "wall_s": 589.4,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.004194977764309042,
+    "regret_sum": 2.0146,
+    "wall_s": 758.8,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.0018061132810060002,
+    "regret_sum": 0.1767,
+    "wall_s": 777.8,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.005520202157420802,
+    "regret_sum": 1.2482,
+    "wall_s": 805.3,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "972800_minn",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.014265023473365933,
+    "regret_sum": 1.6675,
+    "wall_s": 539.0,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.020313348382545948,
+    "regret_sum": 7.4119,
+    "wall_s": 651.3,
+    "guarded": 0,
+    "cold_steps": 291,
+    "switches": 1
+  },
+  {
+    "case": "972901_sg2",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.004113849177291913,
+    "regret_sum": 0.581,
+    "wall_s": 722.5,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973000_den",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.0055203497867278494,
+    "regret_sum": 1.6408,
+    "wall_s": 751.9,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973103_den2",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.0018189981640451454,
+    "regret_sum": 0.1653,
+    "wall_s": 727.8,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "P06_RegimeHBD_Full",
+    "score": 0.041009234609351485,
+    "regret_sum": 6.6163,
+    "wall_s": 1080.2,
+    "guarded": 0,
+    "cold_steps": 6099,
+    "switches": 2
+  },
+  {
+    "case": "973200_sg",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.009002005235999975,
+    "regret_sum": 1.2388,
+    "wall_s": 510.3,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "973300_minn",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.03708814471422691,
+    "regret_sum": 12.6254,
+    "wall_s": 436.0,
+    "guarded": 0,
+    "cold_steps": 0,
+    "switches": 0
+  },
+  {
+    "case": "fairbanks_8",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.01980599944882434,
+    "regret_sum": 2.3061,
+    "wall_s": 359.2,
+    "guarded": 0,
+    "cold_steps": 291,
+    "switches": 1
+  },
+  {
+    "case": "fairbanks_1",
+    "arm": "P06_RegimeHBD_ObsOnly",
+    "score": 0.04103936236229536,
+    "regret_sum": 5.9336,
+    "wall_s": 613.5,
+    "guarded": 0,
+    "cold_steps": 6099,
+    "switches": 2
+  }
+]

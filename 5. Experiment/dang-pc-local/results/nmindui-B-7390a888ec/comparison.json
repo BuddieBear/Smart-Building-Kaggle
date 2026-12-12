@@ -1,0 +1,210 @@
+[
+  {
+    "arm": "H-009",
+    "scenario": "building_train_8-singapore_7",
+    "a": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -3.0946503365412354,
+        "mean_reward": -0.005157750560902059,
+        "seconds_per_step": 0.08847388545672098,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "scenario": "smart_buildings\\training_scenarios\\building_train_8\\singapore_7",
+        "seed": 42,
+        "config_sha256": "d1faa8d5d6292a9c01568f149001f7aaa6070502bf4ebce0000108845b057d27"
+      },
+      "score": 0.005157750560902059,
+      "starts": {
+        "2023-10-16": "05:25",
+        "2023-10-17": "05:30"
+      },
+      "electricity": 62.591091468930244,
+      "gas": 0.0,
+      "predawn_electricity": 4.279514908790588,
+      "comfort": 1.0329026736144442e-05,
+      "first_hour_comfort": -0.0,
+      "energy": 12.564118292182684,
+      "carbon": 2.909102418459952,
+      "ahu_steps": 579
+    },
+    "b": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -3.1181029211729765,
+        "mean_reward": -0.005196838201954961,
+        "seconds_per_step": 0.1207861340045929,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "variant_sha256": "405415f0811bce41f42e8394b2021d916786350fa9784093deb339809ff50b58",
+        "arm": "H-009",
+        "controller_diagnostics": {
+          "occupancy_departures_seen": 53,
+          "occupancy_departures_credited": 15,
+          "occupancy_released_zone_steps": 28,
+          "occupancy_ahu_on_steps": 558,
+          "occupancy_ahu_off_steps": 1242,
+          "occupancy_shortfall_k": 4.4849457481177524e-11,
+          "occupancy_cooling_cap_steps": 9,
+          "occupancy_signature": 0.8793129345729266,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 1.248
+        },
+        "scenario": "smart_buildings\\training_scenarios\\building_train_8\\singapore_7",
+        "seed": 42,
+        "config_sha256": "d1faa8d5d6292a9c01568f149001f7aaa6070502bf4ebce0000108845b057d27"
+      },
+      "score": 0.005196838201954961,
+      "starts": {
+        "2023-10-16": "05:45",
+        "2023-10-17": "05:45"
+      },
+      "electricity": 62.602050483226776,
+      "gas": 0.0,
+      "predawn_electricity": 2.871335595846176,
+      "comfort": 0.049377238058241346,
+      "first_hour_comfort": 0.04936972603900358,
+      "energy": 12.537874639034271,
+      "carbon": 2.904508214443922,
+      "ahu_steps": 558
+    },
+    "score_change_pct": 0.7578427958343514
+  },
+  {
+    "arm": "H-010",
+    "scenario": "building_train_8-fairbanks_8",
+    "a": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -6.898718121621641,
+        "mean_reward": -0.011497863536036068,
+        "seconds_per_step": 0.08788673599561056,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "scenario": "smart_buildings\\training_scenarios\\building_train_8\\fairbanks_8",
+        "seed": 42,
+        "config_sha256": "ac9922969ca960f9e6d2aceef16f7b1b80a1ebddad7f5dd5e234bd8d0307557b"
+      },
+      "score": 0.011497863536036068,
+      "starts": {
+        "2023-10-23": "04:35",
+        "2023-10-24": "04:50"
+      },
+      "electricity": 4.487855650484562,
+      "gas": 38.26726215169765,
+      "predawn_electricity": 1.4065694520249963,
+      "comfort": 8.273654293589061e-05,
+      "first_hour_comfort": -0.0,
+      "energy": 8.928471388135222,
+      "carbon": 25.564870919537498,
+      "ahu_steps": 630
+    },
+    "b": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -6.898390950271278,
+        "mean_reward": -0.011497318250452129,
+        "seconds_per_step": 0.12148408810297648,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "variant_sha256": "beeffdcc8618ac512e08ef99c47cedb16e21a193687d5ce2d8457e2c5540c813",
+        "arm": "H-010",
+        "controller_diagnostics": {
+          "occupancy_departures_seen": 53,
+          "occupancy_departures_credited": 13,
+          "occupancy_released_zone_steps": 0,
+          "occupancy_ahu_on_steps": 630,
+          "occupancy_ahu_off_steps": 1170,
+          "occupancy_shortfall_k": 0.11096557293609521,
+          "occupancy_signature": 0.936277210823407,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.9216
+        },
+        "scenario": "smart_buildings\\training_scenarios\\building_train_8\\fairbanks_8",
+        "seed": 42,
+        "config_sha256": "ac9922969ca960f9e6d2aceef16f7b1b80a1ebddad7f5dd5e234bd8d0307557b"
+      },
+      "score": 0.011497318250452129,
+      "starts": {
+        "2023-10-23": "04:35",
+        "2023-10-24": "04:50"
+      },
+      "electricity": 4.482212199829519,
+      "gas": 38.26717376546003,
+      "predawn_electricity": 1.4008569791913033,
+      "comfort": 8.307562711706851e-05,
+      "first_hour_comfort": -0.0,
+      "energy": 8.927177793419105,
+      "carbon": 25.564527814014582,
+      "ahu_steps": 630
+    },
+    "score_change_pct": -0.004742494831588839
+  },
+  {
+    "arm": "H-010",
+    "scenario": "building_train_8-singapore_7",
+    "a": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -3.0946503365412354,
+        "mean_reward": -0.005157750560902059,
+        "seconds_per_step": 0.08847388545672098,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "scenario": "smart_buildings\\training_scenarios\\building_train_8\\singapore_7",
+        "seed": 42,
+        "config_sha256": "d1faa8d5d6292a9c01568f149001f7aaa6070502bf4ebce0000108845b057d27"
+      },
+      "score": 0.005157750560902059,
+      "starts": {
+        "2023-10-16": "05:25",
+        "2023-10-17": "05:30"
+      },
+      "electricity": 62.591091468930244,
+      "gas": 0.0,
+      "predawn_electricity": 4.279514908790588,
+      "comfort": 1.0329026736144442e-05,
+      "first_hour_comfort": -0.0,
+      "energy": 12.564118292182684,
+      "carbon": 2.909102418459952,
+      "ahu_steps": 579
+    },
+    "b": {
+      "audit": {
+        "num_steps": 600,
+        "total_reward": -3.0946503365412354,
+        "mean_reward": -0.005157750560902059,
+        "seconds_per_step": 0.12190118869145711,
+        "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "variant_sha256": "beeffdcc8618ac512e08ef99c47cedb16e21a193687d5ce2d8457e2c5540c813",
+        "arm": "H-010",
+        "controller_diagnostics": {
+          "occupancy_departures_seen": 53,
+          "occupancy_departures_credited": 10,
+          "occupancy_released_zone_steps": 30,
+          "occupancy_ahu_on_steps": 579,
+          "occupancy_ahu_off_steps": 1221,
+          "occupancy_shortfall_k": 4.7350567911053076e-11,
+          "occupancy_signature": 0.8877904061905314,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.9216
+        },
+        "scenario": "smart_buildings\\training_scenarios\\building_train_8\\singapore_7",
+        "seed": 42,
+        "config_sha256": "d1faa8d5d6292a9c01568f149001f7aaa6070502bf4ebce0000108845b057d27"
+      },
+      "score": 0.005157750560902059,
+      "starts": {
+        "2023-10-16": "05:25",
+        "2023-10-17": "05:30"
+      },
+      "electricity": 62.591091468930244,
+      "gas": 0.0,
+      "predawn_electricity": 4.279514908790588,
+      "comfort": 1.0329026736144442e-05,
+      "first_hour_comfort": -0.0,
+      "energy": 12.564118292182684,
+      "carbon": 2.909102418459952,
+      "ahu_steps": 579
+    },
+    "score_change_pct": 0.0
+  }
+]

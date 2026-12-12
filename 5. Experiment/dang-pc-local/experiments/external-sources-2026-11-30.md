@@ -1,0 +1,184 @@
+# Danh mục rà soát ngày 30/11/2026
+
+Ảnh chụp danh mục công khai theo ID. Đưa vào danh mục chỉ ghi nhận phạm vi tìm kiếm. Các kết luận được chọn và giới hạn của chúng có trong [External Insights](../insights.md#external-insights).
+
+## Discussion · 65 chủ đề
+
+Đã lấy bài mở đầu và phần bình luận API trả kèm cho từng ID. Bình luận lồng nhau có thể được tải riêng.
+
+- [Paper track: pen-name OpenReview profile and shared author information](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/749159)
+- [Why does not it award medals?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/749243)
+- [Energy-accounting issue in the boiler / hot-water tank model (reported to the hosts)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/749531)
+- [BUG: evaluate.py scores differ from the Kaggle gateway because of a bug in SimulationTracker (phantom occupants)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/749896)
+- [Zone temperature observations are delayed by one timestep](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/749945)
+- [Paper Submission Template](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/750693)
+- [Possible timezone inconsistency between simulator, occupancy, and weather replay](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/750976)
+- [Any HVAC, BAS, or Mechanical Engineers here?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/751683)
+- [Clarification request: boiler gas billing vs. delivered reheat, and the fixed-commit re-run](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/751998)
+- [Outdoor dewpoint and humidity not available data to use?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/752030)
+- [(Bug report) Boiler gas is not billed while the hot-water setpoint is below the return water temperature (free reheat via a setpoint sawtooth)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/752142)
+- [Code and results: tuning the public K07 controller's constants on generated buildings, tested on held-out weather](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/752324)
+- [Round One poster award: is in-person attendance at the Paris workshop required?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/752569)
+- [Pressure dependent Vs pressure independent VAV system](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/752619)
+- [Clarification request: occupancy RNG seed in the held-out scenarios](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/752678)
+- [Meaning of negative values in occupancy_sample.csv](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/752921)
+- [Need action from hosts](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/753443)
+- [Updated Template Link](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/753446)
+- [Runtime limit: how many scenarios run in one submission?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/753551)
+- [The simulator allows frozen pipes.](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/753664)
+- [Question for Organizers: Paper Track Awards & Full Code Disclosure](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/753666)
+- [Return-air energy imbalance: physical validity and competition fairness](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/753804)
+- [Clarification request: held-out scenario configuration and final re-run conditions](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/753881)
+- [NeurIPS Poster Paper Awards](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/754154)
+- [How Long Does It Usually Take to Run a Notebook and Submit a Submission?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/754170)
+- [OpenReview profile needs a vouch – independent researcher](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/754232)
+- [Title: Paper track (Nov 13 deadline): which simulator should reported scores use?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/755141)
+- [Are the current leaderboard top scores real or exploiting the accounting bug and/or fixe seed?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/755748)
+- [Clarification on Controller Source Code Privacy and Licensing](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/755983)
+- [Floor generator crashes on seed 503](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/756187)
+- [What have you discovered about the Smart Buildings simulator that others might be overlooking?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/756417)
+- [What are your thoughts on this challenge so far?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/756418)
+- [Starter kit: a fix for the seed-503 crash, independent checks of PR #2 and #3, and two questions](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/756702)
+- [Round 1 Paper Submission and Starter Kit Updates](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/756890)
+- [Clarification: Merger & Entry Deadline (Dec 4, 2026 vs Jan 3, 2027)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/757080)
+- [Looking for an OpenReview vouch to submit a Round One paper ](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/757331)
+- [Clarification: run-time state estimation from observed sensors](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/757491)
+- [Information for Round 1 and Important Updates (Please Read!!)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/757604)
+- [Vouch request: independent researcher, OpenReview profile pending, R1 paper ready (Nov 12 deadline)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/757680)
+- [How to Submit if OpenReview will not let you make an account](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/757818)
+- [Multiple Round 1 Submissions and Other Questions](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/757845)
+- [Could I include personal acknowledgments (family, mentors, inspirations) in my Poster Paper?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/758704)
+- [Is the empty holiday calendar in the building metadata intended (or bug)? ](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/758733)
+- [Re-select or Learn? A Supervisory Layer for Rule-Based HVAC Control (paper, code and data)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759041)
+- [second free energy anomalies in the simulation script...](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759091)
+- [Stop Heating an Empty Building: reward anatomy and a supervisory layer (paper, code and results)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759104)
+- [Clarification on distinct approaches for multiple paper-track submissions](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759137)
+- [Clarification: November 13 AoE deadline for Kaggle submissions, scoring, and OpenReview papers](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759139)
+- [Zonal: a training-free controller tested in eight pre-registered blind rounds (paper and code)](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759140)
+- [Is a completed Kaggle LB score required for Round 1 paper awards?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759183)
+- [Round1 private evaluation query ](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759407)
+- [Inquiry Regarding Paper Submission Fees and Attendance Requirements](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759557)
+- [Timeline update for Round 1 paper results?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759761)
+- [Are the Round 2 simulator fixes live on Kaggle?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/760185)
+- [Does the current submission run time include episodes in the private leaderboard?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/760266)
+- [⚡ (0.010 LB) Physics-Informed Foundation Controller & Dual-Max Sequencing Guide](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/760468)
+- [Round 2 rules: per-zone state estimation, state between scenarios, hidden building sizes](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/760659)
+- [If I want to win final paper award, do I need to join first round game？](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/760678)
+- [Notes on Temporal Leakage Prevention & Vectorized Telemetry Buffers](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/760891)
+- [Feature Engineering](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/761049)
+- [Announcing the Round 1 Winners!](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/761614)
+- [Updates for Round 2](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/761628)
+- [Pulled the reward apart with the shipped code](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/762743)
+- [0.00970 - This is my current score. ](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/762845)
+- [Rules clarification: may a policy keep state between scenarios of one evaluation run?](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/763184)
+
+## Code · 106 mục
+
+Đã duyệt sáu trang danh mục công khai gắn trực tiếp với cuộc thi. Một tác phẩm có thể có nhiều bản fork. ID phiên bản bên dưới thuộc lần lập danh mục.
+
+- [CPU_A_ALPHA075_CONTROL_20261022](https://www.kaggle.com/code/danielwuu/cpu-a-alpha075-control-20261022) · phiên bản Kaggle 361168981
+- [CPU_B_CONDITIONAL_HOTWATER_20261022](https://www.kaggle.com/code/danielwuu/cpu-b-conditional-hotwater-20261022) · phiên bản Kaggle 361170476
+- [Cross-Building Adaptive Thermodynamic HVAC Control](https://www.kaggle.com/code/avikdas567/cross-building-adaptive-thermodynamic-hvac-control) · phiên bản Kaggle 358914475
+- [My Controller Development](https://www.kaggle.com/code/thejavadev27/my-controller-development) · phiên bản Kaggle 374273499
+- [Neurips 2026 Smart Buildings Smartpolicy](https://www.kaggle.com/code/royalacecat/neurips-2026-smart-buildings-smartpolicy) · phiên bản Kaggle 358284155
+- [NeurIPS Smart Buildings | 0.01002 Bounded RLS](https://www.kaggle.com/code/santiagozazo/neurips-smart-buildings-0-01002-bounded-rls) · phiên bản Kaggle 371606170
+- [NeurIPS Smart Buildings V28 Grandmaster](https://www.kaggle.com/code/santiagozazo/neurips-smart-buildings-v28-grandmaster) · phiên bản Kaggle 371641207
+- [notebook07c75420cb](https://www.kaggle.com/code/rushikeshpundkar/notebook07c75420cb) · phiên bản Kaggle 359305572
+- [notebookabe0cd8fed](https://www.kaggle.com/code/ticipi/notebookabe0cd8fed) · phiên bản Kaggle 375353664
+- [notebookb4dc82d8af](https://www.kaggle.com/code/mallakossama/notebookb4dc82d8af) · phiên bản Kaggle 360559393
+- [notebookb4dc82d8af](https://www.kaggle.com/code/mazenabdou/notebookb4dc82d8af) · phiên bản Kaggle 359471020
+- [notebookfdb2d7564a](https://www.kaggle.com/code/abubakartaheer/notebookfdb2d7564a) · phiên bản Kaggle 370635203
+- [SB Metric Audit Paper](https://www.kaggle.com/code/masumhuq/sb-metric-audit-paper) · phiên bản Kaggle 368143186
+- [SB missed opportunities](https://www.kaggle.com/code/plarmuseau/sb-missed-opportunities) · phiên bản Kaggle 369255393
+- [SB v3bugsaw](https://www.kaggle.com/code/plarmuseau/sb-v3bugsaw) · phiên bản Kaggle 367263334
+- [sb-alex-rl](https://www.kaggle.com/code/ndaedzomukhuba/sb-alex-rl) · phiên bản Kaggle 364804967
+- [sb-apex-physics-mpc](https://www.kaggle.com/code/ndaedzomukhuba/sb-apex-physics-mpc) · phiên bản Kaggle 367036226
+- [sb-apex-v2-water](https://www.kaggle.com/code/ndaedzomukhuba/sb-apex-v2-water) · phiên bản Kaggle 367186827
+- [sb-apex-v3-perahu](https://www.kaggle.com/code/ndaedzomukhuba/sb-apex-v3-perahu) · phiên bản Kaggle 367214934
+- [sb-p01-baseline-timing](https://www.kaggle.com/code/ianchute/sb-p01-baseline-timing) · phiên bản Kaggle 367090468
+- [sb-p02-billing-fix](https://www.kaggle.com/code/ianchute/sb-p02-billing-fix) · phiên bản Kaggle 367230726
+- [sb-p03-fairbanks-sweep](https://www.kaggle.com/code/ianchute/sb-p03-fairbanks-sweep) · phiên bản Kaggle 367834898
+- [sb-p04-heldout-breakdown](https://www.kaggle.com/code/ianchute/sb-p04-heldout-breakdown) · phiên bản Kaggle 368111049
+- [sb-s3-10m](https://www.kaggle.com/code/ndaedzomukhuba/sb-s3-10m) · phiên bản Kaggle 366181120
+- [sb-s3-8m](https://www.kaggle.com/code/ndaedzomukhuba/sb-s3-8m) · phiên bản Kaggle 365896732
+- [sb-water335](https://www.kaggle.com/code/ndaedzomukhuba/sb-water335) · phiên bản Kaggle 370201702
+- [SB26 heldout HVAC](https://www.kaggle.com/code/karmanyaiyer/sb26-heldout-hvac) · phiên bản Kaggle 369401360
+- [sb26 rls cold standby v1](https://www.kaggle.com/code/masumhuq/sb26-rls-cold-standby-v1) · phiên bản Kaggle 376244818
+- [sbx-ctrl-y](https://www.kaggle.com/code/apihpih/sbx-ctrl-y) · phiên bản Kaggle 371183316
+- [Smart Buildings Adaptive ZT Controller](https://www.kaggle.com/code/beraterolelk/smart-buildings-adaptive-zt-controller) · phiên bản Kaggle 363495845
+- [Smart Buildings Apex Boundary Rider V7B](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-boundary-rider-v7b) · phiên bản Kaggle 372592219
+- [Smart Buildings Apex Grandmaster V6](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-grandmaster-v6) · phiên bản Kaggle 371861449
+- [Smart Buildings Apex Load First V7A](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-load-first-v7a) · phiên bản Kaggle 372592177
+- [Smart Buildings Apex Neural-MPC Controller V2](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-neural-mpc-controller-v2) · phiên bản Kaggle 369427913
+- [Smart Buildings Apex Physics MPC 0.01006](https://www.kaggle.com/code/royalacecat/smart-buildings-apex-physics-mpc-0-01006) · phiên bản Kaggle 367156091
+- [Smart Buildings Apex Pinnacle Controller V5](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-pinnacle-controller-v5) · phiên bản Kaggle 370604418
+- [Smart Buildings Apex SOTA Controller V3](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-sota-controller-v3) · phiên bản Kaggle 369863388
+- [Smart Buildings Apex SOTA V3 CPU](https://www.kaggle.com/code/sanjay0614/smart-buildings-apex-sota-v3-cpu) · phiên bản Kaggle 369916327
+- [Smart Buildings Apex Sovereign V8](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-sovereign-v8) · phiên bản Kaggle 373591074
+- [Smart Buildings Apex Unified Thermodynamic V1](https://www.kaggle.com/code/mohitnehete2005/smart-buildings-apex-unified-thermodynamic-v1) · phiên bản Kaggle 369402829
+- [Smart Buildings Baseline Hot Loop](https://www.kaggle.com/code/kriptmwan/smart-buildings-baseline-hot-loop) · phiên bản Kaggle 374858226
+- [Smart Buildings Baseline Zero Policy](https://www.kaggle.com/code/billedenfield/smart-buildings-baseline-zero-policy) · phiên bản Kaggle 368836010
+- [Smart Buildings Causal Adaptive HVAC](https://www.kaggle.com/code/arsen123/smart-buildings-causal-adaptive-hvac) · phiên bản Kaggle 371834276
+- [Smart Buildings Cold Standby 282](https://www.kaggle.com/code/kriptmwan/smart-buildings-cold-standby-282) · phiên bản Kaggle 375795811
+- [Smart Buildings Competition](https://www.kaggle.com/code/chaitanyajamble/smart-buildings-competition) · phiên bản Kaggle 359379343
+- [Smart Buildings Competition | Beginner Friendly](https://www.kaggle.com/code/rishabhbafnaiiitd/smart-buildings-competition-beginner-friendly) · phiên bản Kaggle 375893346
+- [Smart Buildings Competition 2](https://www.kaggle.com/code/chaitanyajamble/smart-buildings-competition-2) · phiên bản Kaggle 359891296
+- [Smart Buildings Facilities V17](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v17) · phiên bản Kaggle 360885289
+- [Smart Buildings Facilities V2](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v2) · phiên bản Kaggle 360536649
+- [Smart Buildings Facilities V42](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v42) · phiên bản Kaggle 365466747
+- [Smart Buildings Facilities V43](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v43) · phiên bản Kaggle 365466770
+- [Smart Buildings Facilities V44](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v44) · phiên bản Kaggle 365466807
+- [Smart Buildings Facilities V45](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v45) · phiên bản Kaggle 365466825
+- [Smart Buildings Facilities V46](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v46) · phiên bản Kaggle 365466859
+- [Smart Buildings Facilities V49](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v49) · phiên bản Kaggle 366137781
+- [Smart Buildings Facilities V5](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v5) · phiên bản Kaggle 360674719
+- [Smart Buildings Facilities V56](https://www.kaggle.com/code/jazivxt/smart-buildings-facilities-v56) · phiên bản Kaggle 367831154
+- [Smart Buildings First Analysis Baseline](https://www.kaggle.com/code/shkhan922/smart-buildings-first-analysis-baseline) · phiên bản Kaggle 358427171
+- [Smart Buildings First Analysis Baseline](https://www.kaggle.com/code/malyshevdanil/smart-buildings-first-analysis-baseline) · phiên bản Kaggle 358729525
+- [Smart Buildings Flow-Consistent Policy Module](https://www.kaggle.com/code/arsen123/smart-buildings-flow-consistent-policy-module) · phiên bản Kaggle 372246560
+- [Smart Buildings Fork Smartpolicy](https://www.kaggle.com/code/pascalledesma/smart-buildings-fork-smartpolicy) · phiên bản Kaggle 375889177
+- [Smart Buildings Fork Zero](https://www.kaggle.com/code/pascalledesma/smart-buildings-fork-zero) · phiên bản Kaggle 375888199
+- [Smart Buildings PID Water v2](https://www.kaggle.com/code/billedenfield/smart-buildings-pid-water-v2) · phiên bản Kaggle 369813270
+- [Smart Buildings Probe DS K07](https://www.kaggle.com/code/malyshevdanil/smart-buildings-probe-ds-k07) · phiên bản Kaggle 360691533
+- [Smart Buildings Probe Zone PI K10](https://www.kaggle.com/code/malyshevdanil/smart-buildings-probe-zone-pi-k10) · phiên bản Kaggle 359017582
+- [Smart Buildings Probe ZT Best](https://www.kaggle.com/code/malyshevdanil/smart-buildings-probe-zt-best) · phiên bản Kaggle 361070688
+- [Smart Buildings Results Computelab](https://www.kaggle.com/code/laelazorana/smart-buildings-results-computelab) · phiên bản Kaggle 366066249
+- [Smart Buildings Size-Aware Supervision](https://www.kaggle.com/code/kriptmwan/smart-buildings-size-aware-supervision) · phiên bản Kaggle 376133286
+- [Smart Buildings V41 Zone Shift 060](https://www.kaggle.com/code/sanjay0614/smart-buildings-v41-zone-shift-060) · phiên bản Kaggle 369916778
+- [Smart Buildings V42 Zone Shift 120](https://www.kaggle.com/code/sanjay0614/smart-buildings-v42-zone-shift-120) · phiên bản Kaggle 369916791
+- [Smart Buildings V43 Demand Quantile 035](https://www.kaggle.com/code/sanjay0614/smart-buildings-v43-demand-quantile-035) · phiên bản Kaggle 369916801
+- [Smart Buildings V44 Weekend Drop 4K](https://www.kaggle.com/code/sanjay0614/smart-buildings-v44-weekend-drop-4k) · phiên bản Kaggle 369916818
+- [Smart Buildings V7 Bounded Adaptive MPC](https://www.kaggle.com/code/fireaideveloper/smart-buildings-v7-bounded-adaptive-mpc) · phiên bản Kaggle 371725554
+- [Smart Buildings zone PI hold](https://www.kaggle.com/code/mdmahfujulkarim/smart-buildings-zone-pi-hold) · phiên bản Kaggle 358908508
+- [Smart Buildings zone PI hold 576](https://www.kaggle.com/code/mdmahfujulkarim/smart-buildings-zone-pi-hold-576) · phiên bản Kaggle 358943818
+- [Smart Buildings zone PI no night ceiling](https://www.kaggle.com/code/mdmahfujulkarim/smart-buildings-zone-pi-no-night-ceiling) · phiên bản Kaggle 358943897
+- [Smart Buildings: 72 Hour Hold Fine Supply Search](https://www.kaggle.com/code/penguin069/smart-buildings-72-hour-hold-fine-supply-search) · phiên bản Kaggle 366050391
+- [Smart Buildings: 72 Hour Hold Lean Margin](https://www.kaggle.com/code/penguin069/smart-buildings-72-hour-hold-lean-margin) · phiên bản Kaggle 366050407
+- [Smart Buildings: 72 Hour Water Hold](https://www.kaggle.com/code/penguin069/smart-buildings-72-hour-water-hold) · phiên bản Kaggle 365935327
+- [Smart Buildings: Best Demand Water 325K](https://www.kaggle.com/code/penguin069/smart-buildings-best-demand-water-325k) · phiên bản Kaggle 367205850
+- [Smart Buildings: Best Signed Water 320K](https://www.kaggle.com/code/penguin069/smart-buildings-best-signed-water-320k) · phiên bản Kaggle 367219559
+- [Smart Buildings: Best Signed Water Minimum](https://www.kaggle.com/code/penguin069/smart-buildings-best-signed-water-minimum) · phiên bản Kaggle 367219651
+- [Smart Buildings: Best Water Pump Safety001](https://www.kaggle.com/code/penguin069/smart-buildings-best-water-pump-safety001) · phiên bản Kaggle 367967577
+- [Smart Buildings: Best Water Recirc Grid10](https://www.kaggle.com/code/penguin069/smart-buildings-best-water-recirc-grid10) · phiên bản Kaggle 367959835
+- [Smart Buildings: Causal Thermal Reserve](https://www.kaggle.com/code/penguin069/smart-buildings-causal-thermal-reserve) · phiên bản Kaggle 365699600
+- [Smart Buildings: Deep Fine Search Lean Margin](https://www.kaggle.com/code/penguin069/smart-buildings-deep-fine-search-lean-margin) · phiên bản Kaggle 366491402
+- [Smart Buildings: Demand Based Water Standby](https://www.kaggle.com/code/penguin069/smart-buildings-demand-based-water-standby) · phiên bản Kaggle 365935343
+- [Smart Buildings: Direct Comfort Recovery](https://www.kaggle.com/code/penguin069/smart-buildings-direct-comfort-recovery) · phiên bản Kaggle 366178477
+- [Smart Buildings: Empty Day Consistent Model](https://www.kaggle.com/code/penguin069/smart-buildings-empty-day-consistent-model) · phiên bản Kaggle 366502025
+- [Smart Buildings: Fifteen Minute Stable Margin](https://www.kaggle.com/code/penguin069/smart-buildings-fifteen-minute-stable-margin) · phiên bản Kaggle 367194670
+- [Smart Buildings: Hold72 Fine Margin](https://www.kaggle.com/code/penguin069/smart-buildings-hold72-fine-margin) · phiên bản Kaggle 366051084
+- [Smart Buildings: Hot Loop Full Nov14](https://www.kaggle.com/code/priyanshurajpgiit/smart-buildings-hot-loop-full-nov14) · phiên bản Kaggle 372691903
+- [Smart Buildings: Hot Loop Full Nov14](https://www.kaggle.com/code/penguin069/smart-buildings-hot-loop-full-nov14) · phiên bản Kaggle 369458499
+- [Smart Buildings: Hot Storage340 Nov14](https://www.kaggle.com/code/penguin069/smart-buildings-hot-storage340-nov14) · phiên bản Kaggle 369451896
+- [Smart Buildings: Hot Storage348 Nov14](https://www.kaggle.com/code/penguin069/smart-buildings-hot-storage348-nov14) · phiên bản Kaggle 369449618
+- [Smart Buildings: Neighbor Thirty Minute Vacancy](https://www.kaggle.com/code/penguin069/smart-buildings-neighbor-thirty-minute-vacancy) · phiên bản Kaggle 366914907
+- [Smart Buildings: Reserve PID](https://www.kaggle.com/code/jeffboyz/smart-buildings-reserve-pid) · phiên bản Kaggle 372155216
+- [Smart Buildings: Reward Anatomy and a CPU Harness](https://www.kaggle.com/code/vaibhavmahore/smart-buildings-reward-anatomy-and-a-cpu-harness) · phiên bản Kaggle 375429314
+- [Smart Buildings: Rollout-Oracle Headroom Audit](https://www.kaggle.com/code/efekarameseis/smart-buildings-rollout-oracle-headroom-audit) · phiên bản Kaggle 371055507
+- [Smart Buildings: Stable Forecast Margin Four](https://www.kaggle.com/code/penguin069/smart-buildings-stable-forecast-margin-four) · phiên bản Kaggle 366905720
+- [Smart Buildings: Targeted Early Startup](https://www.kaggle.com/code/penguin069/smart-buildings-targeted-early-startup) · phiên bản Kaggle 366495519
+- [Smart Buildings: Where Does the Cost Go?](https://www.kaggle.com/code/dataexplorerlab/smart-buildings-where-does-the-cost-go) · phiên bản Kaggle 369715982
+- [SmartBuildingbynmindui](https://www.kaggle.com/code/nmindui/smartbuildingbynmindui) · phiên bản Kaggle 375312439
+- [The Shape of a Result](https://www.kaggle.com/code/prvsiyan/the-shape-of-a-result) · phiên bản Kaggle 366322897
+- [TransferPolicy Notebook](https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook) · phiên bản Kaggle 358058240
+- [Yes, RL Can Run a Building: Residual PPO](https://www.kaggle.com/code/alexchilton/yes-rl-can-run-a-building-residual-ppo) · phiên bản Kaggle 375641704

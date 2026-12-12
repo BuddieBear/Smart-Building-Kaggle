@@ -1,0 +1,26 @@
+{
+  "python": "3.12.14",
+  "torch": "2.5.1+cpu",
+  "numpy": "2.0.2",
+  "device": "cpu",
+  "hash_seed": 42,
+  "kit_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "source_sha256": {
+    "src/gnn_v1/controller.py": "84cc4036fca6731683a9db2ad11c8170ba12d612839866f64f708ecd4f7cb0ec",
+    "src/gnn_v1/gnn_net.py": "c24e2338f6fbd978d30d865c5073382bcdd8feea009b86fe5dba4fe5e81d8827",
+    "src/gnn_v1/rollout.py": "331acb332da05d930ea79c618aaa1c43b330b3637a7fbde336a79dc8f35b5e87",
+    "src/gnn_v1/skynet/base.py": "3c1c50457f78da0b0b17fbea801856d39d247c67fb7556dae60db3bc7183ec39",
+    "src/gnn_v1/skynet/features.py": "ae3cdbe4d4b6bd2cf3f6f5d7c49b7ff161f1a13a5159ba3a4df5b5b007291076",
+    "src/gnn_v1/skynet/nets.py": "c36e6d9fd8474af94d8cff8e747b15e2a013d700973e1ddad2b6507f0e1dbec3",
+    "src/gnn_v1/skynet/policy.py": "567ae90e6a27290cd660bbbeeac5a29e3259494994303b0eb07caf7371383d44",
+    "src/gnn_v1/skynet/zt_controller.py": "88a75055f7e1f88241436c9c62a79c9b60d00d88502f9f768112e4bac3e3ea7d",
+    "src/gnn_v1/skynet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/gnn_v1/gnn_weights_v1.pt": "e5483721a48a99d50e1684d28c9dff48da00fe5894908a214b0ceaf70c7e4c51",
+    "src/gnn_v1/skynet/skynet.pt": "8b1b4d0a4ff045760be670fbae2d559e02e63494439029bc3feb33af9bbb3e66",
+    "experiments/h008/compare.py": "b84a8122a47907c68263094639edcb917ebc815546f33fd804f803b6468bf019",
+    "experiments/h008/job.py": "47f452a46d3fcdccfbd5364b54aa14c1415b67b63fce42aeb0d6107f980f1905",
+    "experiments/h008/run.py": "5fb82f6e5a7c55b5d2c9610d7e7fb5725568639e98229e73e75aef9aa8a921ef",
+    "experiments/h008/thermal_net.py": "9e8ba81bd7466569e52de45afac712d6781736b43ec7beefb5059c0b38c88953",
+    "experiments/h008/walls.py": "5ec3d07d94d07166ab31b35b9b528d0537341db332efac6a4ea6cce74b4de2ff"
+  }
+}

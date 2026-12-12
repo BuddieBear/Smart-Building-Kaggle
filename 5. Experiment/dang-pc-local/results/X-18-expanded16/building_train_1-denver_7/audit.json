@@ -1,0 +1,23 @@
+{
+  "num_steps": 8640,
+  "total_reward": -12.546611400256552,
+  "mean_reward": -0.0014521540972519157,
+  "seconds_per_step": 0.11048830769680164,
+  "seconds": 985.2088574999998,
+  "scenario": "building_train_1/denver_7",
+  "seed": 42,
+  "policy_sha256": "8b0c51e43bedaf03bf89f3f9282b8468f0841ab4ad46ca74e25e585dea8ec39e",
+  "config_sha256": "02a9604105e97cf9bdb35eaebb624f869a56910b6f917600a3a0f6a6a2fe56d6",
+  "diagnostics": {
+    "occupancy_departures_seen": 1227,
+    "occupancy_departures_credited": 1087,
+    "occupancy_released_zone_steps": 12912,
+    "occupancy_ahu_on_steps": 12717,
+    "occupancy_ahu_off_steps": 21843,
+    "occupancy_shortfall_k": 46.19662920648784,
+    "occupancy_signature": 1.067202303308679,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 0.5420863798609088
+  }
+}

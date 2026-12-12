@@ -1,0 +1,23 @@
+{
+  "num_steps": 8640,
+  "total_reward": -89.5916284587438,
+  "mean_reward": -0.010369401441984236,
+  "seconds_per_step": 0.14114360431278195,
+  "seconds": 1251.0967238000003,
+  "scenario": "building_train_2/fairbanks_2",
+  "seed": 42,
+  "policy_sha256": "8b0c51e43bedaf03bf89f3f9282b8468f0841ab4ad46ca74e25e585dea8ec39e",
+  "config_sha256": "d5a9d39fc178a35d6247ae805b44613bc223aa53d8f21f3f80d3e17235e5680a",
+  "diagnostics": {
+    "occupancy_departures_seen": 2671,
+    "occupancy_departures_credited": 1167,
+    "occupancy_released_zone_steps": 8220,
+    "occupancy_ahu_on_steps": 35433,
+    "occupancy_ahu_off_steps": 42327,
+    "occupancy_shortfall_k": 236985.41875408517,
+    "occupancy_signature": 0.9286851408382615,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 1.3461233368534984
+  }
+}

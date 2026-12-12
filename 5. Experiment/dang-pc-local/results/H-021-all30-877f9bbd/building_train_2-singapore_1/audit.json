@@ -1,0 +1,27 @@
+{
+  "num_steps": 1440,
+  "total_reward": -6.863030082313344,
+  "mean_reward": -0.0047659931127176,
+  "seconds_per_step": 0.2705857313341565,
+  "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "variant_sha256": "05c6628f17e3604893cd22dc1974050620727461621c30b038982836e5e780a7",
+  "arm": "H-021",
+  "controller_diagnostics": {
+    "occupancy_departures_seen": 537,
+    "occupancy_departures_credited": 9,
+    "occupancy_released_zone_steps": 0,
+    "occupancy_ahu_on_steps": 5886,
+    "occupancy_ahu_off_steps": 7074,
+    "occupancy_shortfall_k": 3.878994903061539e-10,
+    "occupancy_signature": 0.9552512868829088,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 0.84934656
+  },
+  "scenario": "smart_buildings\\training_scenarios\\building_train_2\\singapore_1",
+  "seed": 42,
+  "config_sha256": "a89f131416ddeffd8c001fc83a01737cef516df5a8c79294aad58f9c1f8f3200",
+  "boost_steps": 0,
+  "boost_340_steps": 0,
+  "recirc_60_ahu_steps": 0
+}

@@ -1,0 +1,53 @@
+--- src/gnn_v1/gnn_net.py
++++ experiments/h008/thermal_net.py
+@@ -44,6 +44,10 @@
+         self.register_buffer("pc", torch.tensor(PLANT_COLS))
+         self.graph = None; self.hold = 1
+ 
++    def set_walls(self, adjacency):
++        adjacency = torch.as_tensor(adjacency, dtype=torch.float32)
++        self.wall_mean = adjacency / adjacency.sum(-1, keepdim=True).clamp_min(1)
++
+     def set_graph(self, zone_ahu, K):
+         """The building's zone -> AHU index (BuildingIndex.zone_ahu) and the number of AHUs; once per episode."""
+         self.graph = (torch.as_tensor(np.asarray(zone_ahu), dtype=torch.long)[None], int(K))
+@@ -59,7 +63,10 @@
+             parent = torch.gather(ha, 1, zone_ahu.unsqueeze(-1).expand(-1, -1, ha.shape[-1]))      # [B,V,d]
+             zmean = torch.einsum("bvk,bvd->bkd", member, hz) / cnt.unsqueeze(-1)                     # [B,K,d]
+             amean = (ha * amask.unsqueeze(-1)).sum(1) / acnt                                         # [B,d]
+-            hz_n = self.upd_z[r](torch.cat([hz, parent], -1))
++            neighbor_mean = torch.matmul(self.wall_mean, hz)
++            has_neighbors = self.wall_mean.sum(-1, keepdim=True) > 0
++            context = torch.where(has_neighbors, (parent + neighbor_mean) / 2, parent)
++            hz_n = self.upd_z[r](torch.cat([hz, context], -1))
+             ha_n = self.upd_a[r](torch.cat([ha, zmean, hp.unsqueeze(1).expand(-1, K, -1)], -1))
+             hp_n = self.upd_p[r](torch.cat([hp, amean], -1))
+             hz, ha, hp = hz_n, ha_n, hp_n
+@@ -79,27 +86,4 @@
+     return net
+ 
+ 
+-class Recorder:
+-    """Wraps the teacher's network: returns exactly its output and keeps, for every call, the inputs it was given and the means it
+-    returned (the imitation data).  Nothing it does reaches the controller."""
+ 
+-    def __init__(self, net):
+-        self.net, self.hold = net, getattr(net, "hold", 1)
+-        self.z, self.a, self.p, self.mz, self.ma, self.mp = [], [], [], [], [], []
+-        self.zone_ahu, self.K = None, None
+-
+-    def set_graph(self, zone_ahu, K):
+-        self.zone_ahu, self.K = np.asarray(zone_ahu), int(K)
+-
+-    def __call__(self, zone, zmask, ahu, amask, plant):
+-        out = self.net(zone, zmask, ahu, amask, plant)
+-        (mz, ma, mp), _ = out
+-        self.z.append(zone[0].numpy().astype(np.float32)); self.a.append(ahu[0].numpy().astype(np.float32)); self.p.append(plant[0].numpy().astype(np.float32))
+-        self.mz.append(mz[0].numpy().astype(np.float32)); self.ma.append(ma[0].numpy().astype(np.float32)); self.mp.append(mp[0].numpy().astype(np.float32))
+-        return out
+-
+-    def save(self, path):
+-        if not self.z:
+-            np.savez_compressed(path, n=0); return
+-        np.savez_compressed(path, n=len(self.z), z=np.stack(self.z), a=np.stack(self.a), p=np.stack(self.p), mz=np.stack(self.mz),
+-                            ma=np.stack(self.ma), mp=np.stack(self.mp), zone_ahu=self.zone_ahu, K=self.K)

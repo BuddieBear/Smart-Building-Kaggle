@@ -1,0 +1,58 @@
+[
+  {
+    "case": "b973300_minneapolis",
+    "arm": "A",
+    "steps": 8640,
+    "wall_s": 442.1,
+    "score": 0.037234754812785736,
+    "regret": 0.0,
+    "elec": 210.0540261378046,
+    "gas": 1384.813213982503,
+    "carbon": 0.0,
+    "guarded": 0,
+    "m2_boost": 0,
+    "m2_deep": 0
+  },
+  {
+    "case": "b973300_minneapolis",
+    "arm": "B",
+    "steps": 8640,
+    "wall_s": 443.7,
+    "score": 0.037273095306400814,
+    "regret": 0.0,
+    "elec": 197.85432489961386,
+    "gas": 1392.5983352821786,
+    "carbon": 0.0,
+    "guarded": 0,
+    "m2_boost": 1036,
+    "m2_deep": 0
+  },
+  {
+    "case": "b973000_denver",
+    "arm": "A",
+    "steps": 8640,
+    "wall_s": 625.8,
+    "score": 0.0056017463496124895,
+    "regret": 0.0,
+    "elec": 100.08982203225605,
+    "gas": 247.52514486323344,
+    "carbon": 0.0,
+    "guarded": 0,
+    "m2_boost": 0,
+    "m2_deep": 0
+  },
+  {
+    "case": "b973000_denver",
+    "arm": "B",
+    "steps": 8640,
+    "wall_s": 626.8,
+    "score": 0.005615052314085797,
+    "regret": 0.0,
+    "elec": 99.44203633698635,
+    "gas": 248.59990919243137,
+    "carbon": 0.0,
+    "guarded": 0,
+    "m2_boost": 246,
+    "m2_deep": 0
+  }
+]

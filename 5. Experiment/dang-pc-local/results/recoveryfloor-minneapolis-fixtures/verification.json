@@ -1,0 +1,22 @@
+{
+  "source_commit": "0f72bf9",
+  "simulator": "1fb75606",
+  "checks": {
+    "building_train_8/minneapolis_2/config.gin": "b8ea61689a6f61fa3566f8e270d7fb4ee46779e2c77b9b35b0f420d7e846971f",
+    "building_train_8/minneapolis_2/config.yaml": "9fc0ffe1ee8b2c701986b036672eac5ed2ecdc7a7675efd4020d989bf0072fbf",
+    "building_train_8/minneapolis_2/floor_plan.npy": "dc67ea5deaf95f66e1c3515f7b667df99924b2933cdfb155d0231c6357969112",
+    "building_train_8/minneapolis_2/zone_map.npy": "72a544a1216d39998df79930446868636262f0eeb8385de1483dd772b4a7a265",
+    "building_train_8/minneapolis_3/config.gin": "82d23f4ba40f5dc46d3c33a1f9bbb9df1ae7c0aa576e8cd81cbb89fc6e4da8cc",
+    "building_train_8/minneapolis_3/config.yaml": "d2400763c2b9bef1324497e18107c128a97f6e01b45e0a51265fa8913ee23dbd",
+    "building_train_8/minneapolis_3/floor_plan.npy": "dc67ea5deaf95f66e1c3515f7b667df99924b2933cdfb155d0231c6357969112",
+    "building_train_8/minneapolis_3/zone_map.npy": "72a544a1216d39998df79930446868636262f0eeb8385de1483dd772b4a7a265",
+    "building_train_8/minneapolis_4/config.gin": "c6fbd8eebbca558495121eed390a6ca493977eb55333c214cc2fe2f07bccc044",
+    "building_train_8/minneapolis_4/config.yaml": "6a2b86aa6cd873c7532f22b898d9dacfa2a27ddf435334ea2a028abf4207a841",
+    "building_train_8/minneapolis_4/floor_plan.npy": "dc67ea5deaf95f66e1c3515f7b667df99924b2933cdfb155d0231c6357969112",
+    "building_train_8/minneapolis_4/zone_map.npy": "72a544a1216d39998df79930446868636262f0eeb8385de1483dd772b4a7a265",
+    "building_train_8/minneapolis_5/config.gin": "683c17075a0ed8bae6d4c5a09216c9c454a3bafb7956e68787e8d6a1c76cb84b",
+    "building_train_8/minneapolis_5/config.yaml": "ca6dba02746de0fa067061d82654f516c26163af5be8f1dfdf2ae88bb06e9da4",
+    "building_train_8/minneapolis_5/floor_plan.npy": "dc67ea5deaf95f66e1c3515f7b667df99924b2933cdfb155d0231c6357969112",
+    "building_train_8/minneapolis_5/zone_map.npy": "72a544a1216d39998df79930446868636262f0eeb8385de1483dd772b4a7a265"
+  }
+}

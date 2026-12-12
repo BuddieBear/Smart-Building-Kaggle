@@ -1,0 +1,34 @@
+{
+  "status": "20 completed; 3 laptop cancelled by user",
+  "sources": {
+    "building_train_1/atlanta_2": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_1-atlanta_2",
+    "building_train_1/denver_7": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_1-denver_7",
+    "building_train_1/fairbanks_1": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_1-fairbanks_1",
+    "building_train_1/phoenix_5": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_1-phoenix_5",
+    "building_train_2/atlanta_3": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_2-atlanta_3",
+    "building_train_2/denver_8": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_2-denver_8",
+    "building_train_2/fairbanks_2": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_2-fairbanks_2",
+    "building_train_2/singapore_1": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_2-singapore_1",
+    "building_train_4/denver_2": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_4-denver_2",
+    "building_train_4/phoenix_8": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_4-phoenix_8",
+    "building_train_4/singapore_3": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_4-singapore_3",
+    "building_train_7/atlanta_8": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_7-atlanta_8",
+    "building_train_7/fairbanks_7": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_7-fairbanks_7",
+    "building_train_7/singapore_6": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_7-singapore_6",
+    "building_train_8/denver_6": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_8-denver_6",
+    "building_train_8/fairbanks_8": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_8-fairbanks_8",
+    "building_train_8/phoenix_4": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\building_train_8-phoenix_4",
+    "building_train_5/denver_3": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-extra3-ddc99504\\building_train_5-denver_3",
+    "building_train_5/fairbanks_5": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-extra3-ddc99504\\building_train_5-fairbanks_5",
+    "building_train_8/atlanta_1": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-extra3-ddc99504\\building_train_8-atlanta_1"
+  },
+  "original_manifest": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-full20-4991666e\\manifest.json",
+  "extra_manifest": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-021-extra3-ddc99504\\manifest.json",
+  "cancelled": [
+    "building_train_5/atlanta_6",
+    "building_train_5/phoenix_1",
+    "building_train_5/singapore_4"
+  ],
+  "selection_caveat": "User revised list after partial results; original fixed list retained",
+  "prefix_matches": 20
+}

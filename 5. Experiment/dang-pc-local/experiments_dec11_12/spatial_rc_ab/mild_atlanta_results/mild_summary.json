@@ -1,0 +1,196 @@
+{
+  "denver_7": {
+    "score_A": 0.0014375374679955425,
+    "score_V2": 0.0014378197432118663,
+    "delta_pct": 0.0196,
+    "occ_match": true,
+    "mae_A": 0.00373,
+    "mae_V2": 0.00297,
+    "stats_A": {
+      "departures_seen": 1227,
+      "departures_credited": 1005,
+      "released_zone_steps": 11383,
+      "ahu_on_steps": 12646,
+      "ahu_off_steps": 21914,
+      "shortfall_k": 68.98862803173932,
+      "economizer_steps": 3,
+      "revoked_credits": 0,
+      "additional_departures": 4,
+      "empty_room_steps": 91,
+      "delayed_departures": 24,
+      "hot_immediate_departures": 0,
+      "airflow_refinements": 173
+    },
+    "stats_V2": {
+      "departures_seen": 1227,
+      "departures_credited": 990,
+      "released_zone_steps": 11410,
+      "ahu_on_steps": 12624,
+      "ahu_off_steps": 21936,
+      "shortfall_k": 70.26031024200785,
+      "economizer_steps": 3,
+      "revoked_credits": 0,
+      "additional_departures": 10,
+      "empty_room_steps": 135,
+      "delayed_departures": 37,
+      "hot_immediate_departures": 0,
+      "airflow_refinements": 179,
+      "rc_updates": 6926,
+      "rc_theta_ext": 0.08078213873749183,
+      "rc_theta_int": 0.22566910695581635
+    },
+    "comps_A": {
+      "agent_reward": -12.42032,
+      "productivity_reward": 3050179.15808,
+      "electricity_energy_cost": 112.78762,
+      "natural_gas_energy_cost": 63.21304,
+      "carbon_emitted": 527.69146,
+      "normalized_productivity_regret": -0.08779,
+      "normalized_energy_cost": 26.50257,
+      "normalized_carbon_emission": 35.33568,
+      "total_occupancy": 122010.0
+    },
+    "comps_V2": {
+      "agent_reward": -12.42276,
+      "productivity_reward": 3050161.83951,
+      "electricity_energy_cost": 112.81253,
+      "natural_gas_energy_cost": 62.76468,
+      "carbon_emitted": 524.36322,
+      "normalized_productivity_regret": -0.18043,
+      "normalized_energy_cost": 26.44987,
+      "normalized_carbon_emission": 35.12266,
+      "total_occupancy": 122010.0
+    }
+  },
+  "atl_962200": {
+    "score_A": 0.0043548940597405465,
+    "score_V2": 0.004351176903369842,
+    "delta_pct": -0.0854,
+    "occ_match": true,
+    "stats_V2": {
+      "departures_seen": 429,
+      "departures_credited": 408,
+      "released_zone_steps": 18379,
+      "ahu_on_steps": 9974,
+      "ahu_off_steps": 15946,
+      "shortfall_k": 95.33736878239802,
+      "economizer_steps": 53,
+      "revoked_credits": 0,
+      "additional_departures": 0,
+      "empty_room_steps": 0,
+      "delayed_departures": 1,
+      "hot_immediate_departures": 0,
+      "airflow_refinements": 426,
+      "rc_updates": 7695,
+      "rc_theta_ext": 0.6913480108149864,
+      "rc_theta_int": 0.5571534817566918
+    },
+    "comps_A": {
+      "agent_reward": -37.62628,
+      "productivity_reward": 1079367.71146,
+      "electricity_energy_cost": 754.0205,
+      "natural_gas_energy_cost": 0.67402,
+      "carbon_emitted": 402.8561,
+      "normalized_productivity_regret": -0.01874,
+      "normalized_energy_cost": 152.35266,
+      "normalized_carbon_emission": 35.72255,
+      "total_occupancy": 43175.0
+    },
+    "comps_V2": {
+      "agent_reward": -37.59417,
+      "productivity_reward": 1079371.29599,
+      "electricity_energy_cost": 753.23199,
+      "natural_gas_energy_cost": 0.67402,
+      "carbon_emitted": 402.60223,
+      "normalized_productivity_regret": -0.01091,
+      "normalized_energy_cost": 152.23815,
+      "normalized_carbon_emission": 35.69997,
+      "total_occupancy": 43175.0
+    }
+  },
+  "atl_961800_diag": {
+    "score_A": 0.002212602708089064,
+    "score_V2_aligned": 0.002243343978702228,
+    "delta_pct": 1.3894,
+    "occ_match": true,
+    "mae_A": 0.00994,
+    "mae_V2": 0.00931,
+    "stats_A": {
+      "departures_seen": 654,
+      "departures_credited": 623,
+      "released_zone_steps": 8129,
+      "ahu_on_steps": 10278,
+      "ahu_off_steps": 15642,
+      "shortfall_k": 100.67112700102649,
+      "economizer_steps": 710,
+      "revoked_credits": 0,
+      "additional_departures": 0,
+      "empty_room_steps": 0,
+      "delayed_departures": 2,
+      "hot_immediate_departures": 0,
+      "airflow_refinements": 528
+    },
+    "stats_V2": {
+      "departures_seen": 654,
+      "departures_credited": 492,
+      "released_zone_steps": 6314,
+      "ahu_on_steps": 10290,
+      "ahu_off_steps": 15630,
+      "shortfall_k": 153.42634766831105,
+      "economizer_steps": 711,
+      "revoked_credits": 0,
+      "additional_departures": 0,
+      "empty_room_steps": 0,
+      "delayed_departures": 32,
+      "hot_immediate_departures": 1,
+      "airflow_refinements": 540,
+      "rc_updates": 7391,
+      "rc_theta_ext": 0.6909955781857161,
+      "rc_theta_int": 0.386433334189875
+    },
+    "phase_rewards_A": {
+      "morning_pre": -1.6153,
+      "occupied_morning": -8.2307,
+      "occupied_afternoon": -9.2035,
+      "night": -0.0673
+    },
+    "phase_rewards_V2": {
+      "morning_pre": -1.8704,
+      "occupied_morning": -8.0815,
+      "occupied_afternoon": -9.3613,
+      "night": -0.0693
+    },
+    "phase_elec_A": {
+      "morning_pre": 2.808,
+      "occupied_morning": 138.4556,
+      "occupied_afternoon": 194.9576,
+      "night": 0.0
+    },
+    "phase_elec_V2": {
+      "morning_pre": 3.008,
+      "occupied_morning": 138.4796,
+      "occupied_afternoon": 198.2897,
+      "night": 0.0
+    },
+    "phase_regret_A": {
+      "morning_pre": 0.0,
+      "occupied_morning": -0.064,
+      "occupied_afternoon": 0.0,
+      "night": 0.0
+    },
+    "phase_regret_V2": {
+      "morning_pre": 0.0,
+      "occupied_morning": -0.1371,
+      "occupied_afternoon": 0.0,
+      "night": 0.0
+    }
+  },
+  "return_codes": {
+    "denver_7_A": 0,
+    "denver_7_V2": 0,
+    "atl_962200_V2": 0,
+    "atl_961800_A_diag": 0,
+    "atl_961800_V2_aligned": 0
+  },
+  "total_wall_seconds": 934.36
+}

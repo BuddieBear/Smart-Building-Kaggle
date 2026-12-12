@@ -1,0 +1,28 @@
+{
+  "case_id": "atl_962200",
+  "label": "building_962200/atlanta_blend_2",
+  "arm": "B",
+  "policy": "SpatialRCGraphEconomizer",
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "steps": 8640,
+  "seed": 42,
+  "score": 0.004352860114946006,
+  "total_reward": -37.60871139313349,
+  "wall_seconds": 536.59,
+  "guarded_steps": 0,
+  "occupancy_sha256": "2d0dc774619c9dac879f10d92182ce9512ea27f5f2350978cc8e59c04d06a57a",
+  "reward_component_sums": {
+    "agent_reward": -37.60871,
+    "productivity_reward": 1079369.2171,
+    "electricity_energy_cost": 753.72344,
+    "natural_gas_energy_cost": 0.67402,
+    "carbon_emitted": 402.73767,
+    "normalized_productivity_regret": -0.01248,
+    "normalized_energy_cost": 152.29454,
+    "normalized_carbon_emission": 35.71157,
+    "total_occupancy": 43175.0
+  },
+  "rc_updates": 7725,
+  "rc_theta_ext": 0.3603118389837706,
+  "rc_theta_int": 0.0
+}

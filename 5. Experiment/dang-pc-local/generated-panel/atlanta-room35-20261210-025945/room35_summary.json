@@ -1,0 +1,94 @@
+{
+  "2023-12-04/A": {
+    "steps": 48,
+    "occupied_steps": 0,
+    "released_steps": 0,
+    "closed_valve_steps": 0,
+    "occupied_closed_steps": 0,
+    "bands_c": [
+      [
+        20.9,
+        23.74
+      ],
+      [
+        20.91,
+        23.72
+      ],
+      [
+        20.91,
+        23.73
+      ],
+      [
+        20.91,
+        23.74
+      ],
+      [
+        20.92,
+        23.72
+      ]
+    ],
+    "first_released": null,
+    "last_occupied_before_19": "2023-12-04T13:00:00"
+  },
+  "2023-12-11/A": {
+    "steps": 48,
+    "occupied_steps": 0,
+    "released_steps": 0,
+    "closed_valve_steps": 0,
+    "occupied_closed_steps": 0,
+    "bands_c": [
+      [
+        20.9,
+        23.74
+      ],
+      [
+        20.9,
+        23.75
+      ],
+      [
+        20.9,
+        23.76
+      ],
+      [
+        20.91,
+        23.73
+      ],
+      [
+        20.91,
+        23.74
+      ]
+    ],
+    "first_released": null,
+    "last_occupied_before_19": "2023-12-11T13:40:00"
+  },
+  "2023-12-04/B": {
+    "steps": 48,
+    "occupied_steps": 0,
+    "released_steps": 48,
+    "closed_valve_steps": 48,
+    "occupied_closed_steps": 0,
+    "bands_c": [
+      [
+        12.85,
+        30.85
+      ]
+    ],
+    "first_released": "2023-12-04T13:20:00",
+    "last_occupied_before_19": "2023-12-04T13:00:00"
+  },
+  "2023-12-11/B": {
+    "steps": 48,
+    "occupied_steps": 0,
+    "released_steps": 48,
+    "closed_valve_steps": 48,
+    "occupied_closed_steps": 0,
+    "bands_c": [
+      [
+        12.85,
+        30.85
+      ]
+    ],
+    "first_released": "2023-12-11T14:00:00",
+    "last_occupied_before_19": "2023-12-11T13:40:00"
+  }
+}

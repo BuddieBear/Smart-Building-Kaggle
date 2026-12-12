@@ -1,0 +1,421 @@
+[
+  {
+    "step": 396,
+    "room": [
+      "room_24"
+    ],
+    "timestamp_end": "2023-07-03T15:00:00",
+    "before_30m": {
+      "steps": 6,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 6,
+      "cooler_ahu_air_steps": 6,
+      "mean_cooling_air_kw": 0.6626742819497915,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.033,
+          296.955
+        ],
+        [
+          294.033,
+          296.956
+        ]
+      ]
+    },
+    "after_60m": {
+      "steps": 12,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 12,
+      "cooler_ahu_air_steps": 12,
+      "mean_cooling_air_kw": 0.6621571888861819,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.034,
+          296.954
+        ],
+        [
+          294.034,
+          296.955
+        ],
+        [
+          294.035,
+          296.952
+        ],
+        [
+          294.035,
+          296.953
+        ],
+        [
+          294.035,
+          296.954
+        ]
+      ]
+    },
+    "until_close": {
+      "steps": 48,
+      "mean_flow_m3s": 0.07493472155449683,
+      "flow_steps": 48,
+      "cooler_ahu_air_steps": 48,
+      "mean_cooling_air_kw": 0.619527215865,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.033,
+          296.955
+        ],
+        [
+          294.033,
+          296.956
+        ],
+        [
+          294.034,
+          296.954
+        ],
+        [
+          294.034,
+          296.955
+        ],
+        [
+          294.035,
+          296.952
+        ],
+        [
+          294.035,
+          296.953
+        ],
+        [
+          294.035,
+          296.954
+        ]
+      ]
+    }
+  },
+  {
+    "step": 956,
+    "room": [
+      "room_16"
+    ],
+    "timestamp_end": "2023-07-05T13:40:00",
+    "before_30m": {
+      "steps": 6,
+      "mean_flow_m3s": 0.14106698747735869,
+      "flow_steps": 6,
+      "cooler_ahu_air_steps": 6,
+      "mean_cooling_air_kw": 2.03441937035241,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.043,
+          296.946
+        ],
+        [
+          294.044,
+          296.945
+        ],
+        [
+          294.044,
+          296.946
+        ]
+      ]
+    },
+    "after_60m": {
+      "steps": 12,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 12,
+      "cooler_ahu_air_steps": 12,
+      "mean_cooling_air_kw": 0.7962068030497629,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    },
+    "until_close": {
+      "steps": 64,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 64,
+      "cooler_ahu_air_steps": 64,
+      "mean_cooling_air_kw": 0.477292847515975,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    }
+  },
+  {
+    "step": 959,
+    "room": [
+      "room_2"
+    ],
+    "timestamp_end": "2023-07-05T13:55:00",
+    "before_30m": {
+      "steps": 6,
+      "mean_flow_m3s": 0.21085268641029095,
+      "flow_steps": 6,
+      "cooler_ahu_air_steps": 6,
+      "mean_cooling_air_kw": 1.39280722555842,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.041,
+          296.948
+        ],
+        [
+          294.042,
+          296.947
+        ],
+        [
+          294.043,
+          296.947
+        ]
+      ]
+    },
+    "after_60m": {
+      "steps": 12,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 12,
+      "cooler_ahu_air_steps": 12,
+      "mean_cooling_air_kw": 0.4332612586458402,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    },
+    "until_close": {
+      "steps": 61,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 61,
+      "cooler_ahu_air_steps": 61,
+      "mean_cooling_air_kw": 0.3772521344517101,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    }
+  },
+  {
+    "step": 962,
+    "room": [
+      "room_23"
+    ],
+    "timestamp_end": "2023-07-05T14:10:00",
+    "before_30m": {
+      "steps": 6,
+      "mean_flow_m3s": 0.16841394737955573,
+      "flow_steps": 6,
+      "cooler_ahu_air_steps": 6,
+      "mean_cooling_air_kw": 1.0575505934768783,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.034,
+          296.954
+        ],
+        [
+          294.035,
+          296.954
+        ]
+      ]
+    },
+    "after_60m": {
+      "steps": 12,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 12,
+      "cooler_ahu_air_steps": 12,
+      "mean_cooling_air_kw": 0.2908748532648056,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    },
+    "until_close": {
+      "steps": 58,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 58,
+      "cooler_ahu_air_steps": 58,
+      "mean_cooling_air_kw": 0.2866420272389628,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    }
+  },
+  {
+    "step": 964,
+    "room": [
+      "room_34"
+    ],
+    "timestamp_end": "2023-07-05T14:20:00",
+    "before_30m": {
+      "steps": 6,
+      "mean_flow_m3s": 0.20250123880105367,
+      "flow_steps": 6,
+      "cooler_ahu_air_steps": 6,
+      "mean_cooling_air_kw": 1.4979186258522128,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.045,
+          296.944
+        ],
+        [
+          294.046,
+          296.944
+        ]
+      ]
+    },
+    "after_60m": {
+      "steps": 12,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 12,
+      "cooler_ahu_air_steps": 12,
+      "mean_cooling_air_kw": 0.44036806307731297,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    },
+    "until_close": {
+      "steps": 56,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 56,
+      "cooler_ahu_air_steps": 56,
+      "mean_cooling_air_kw": 0.335741006122734,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    }
+  },
+  {
+    "step": 965,
+    "room": [
+      "room_11"
+    ],
+    "timestamp_end": "2023-07-05T14:25:00",
+    "before_30m": {
+      "steps": 6,
+      "mean_flow_m3s": 0.0689190540045773,
+      "flow_steps": 6,
+      "cooler_ahu_air_steps": 6,
+      "mean_cooling_air_kw": 0.868657431726926,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.033,
+          296.955
+        ],
+        [
+          294.033,
+          296.956
+        ]
+      ]
+    },
+    "after_60m": {
+      "steps": 12,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 12,
+      "cooler_ahu_air_steps": 12,
+      "mean_cooling_air_kw": 0.4955306422973718,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    },
+    "until_close": {
+      "steps": 55,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 55,
+      "cooler_ahu_air_steps": 55,
+      "mean_cooling_air_kw": 0.3662774615794313,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    }
+  },
+  {
+    "step": 966,
+    "room": [
+      "room_15"
+    ],
+    "timestamp_end": "2023-07-05T14:30:00",
+    "before_30m": {
+      "steps": 6,
+      "mean_flow_m3s": 0.13005333544727996,
+      "flow_steps": 6,
+      "cooler_ahu_air_steps": 6,
+      "mean_cooling_air_kw": 1.5957478989889204,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          294.043,
+          296.946
+        ],
+        [
+          294.043,
+          296.947
+        ]
+      ]
+    },
+    "after_60m": {
+      "steps": 12,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 12,
+      "cooler_ahu_air_steps": 12,
+      "mean_cooling_air_kw": 0.5032404279557982,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    },
+    "until_close": {
+      "steps": 54,
+      "mean_flow_m3s": 0.0632455532033676,
+      "flow_steps": 54,
+      "cooler_ahu_air_steps": 54,
+      "mean_cooling_air_kw": 0.39610262863465917,
+      "open_reheat_steps": 0,
+      "target_bands_k": [
+        [
+          293.0,
+          301.5
+        ]
+      ]
+    }
+  }
+]

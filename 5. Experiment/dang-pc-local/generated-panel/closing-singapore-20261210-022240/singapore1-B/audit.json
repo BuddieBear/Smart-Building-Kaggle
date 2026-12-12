@@ -1,0 +1,19 @@
+{
+  "num_steps": 8640,
+  "total_reward": -39.58776089733874,
+  "mean_reward": -0.004581916770525317,
+  "seconds_per_step": 0.1377286578770037,
+  "manifest": {
+    "scenario": "building_train_2/singapore_1",
+    "arm": "B",
+    "steps": 8640,
+    "seed": 42,
+    "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+    "config_sha256": "a89f131416ddeffd8c001fc83a01737cef516df5a8c79294aad58f9c1f8f3200",
+    "policy_sha256": "eb9ac36afb89c335e3e5e8357a672f160c173b8b93383018459ac5ad2a0c81be",
+    "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_2\\singapore_1\\config.gin",
+    "output": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\closing-singapore-20261210-022240\\singapore1-B"
+  },
+  "wall_seconds": 1241.9631108999965
+}

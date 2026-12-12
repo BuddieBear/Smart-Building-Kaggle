@@ -1,0 +1,40 @@
+{
+  "case": "phx_961700",
+  "score_v3": 0.015111147749956689,
+  "score_A": 0.015161326377697319,
+  "score_V2": 0.015142913928772301,
+  "delta_v3_vs_A_pct": -0.331,
+  "delta_v2_vs_A_pct": -0.1214,
+  "wall": 394.4,
+  "occ_sha": "9afeefbb3aac1dec834037ceb59e33d96d1e9fee5a23e63b14f97fe0f2f5edf7",
+  "stats": {
+    "departures_seen": 570,
+    "departures_credited": 546,
+    "released_zone_steps": 7457,
+    "ahu_on_steps": 6033,
+    "ahu_off_steps": 11247,
+    "shortfall_k": 1642.10393836316,
+    "economizer_steps": 0,
+    "revoked_credits": 0,
+    "additional_departures": 0,
+    "empty_room_steps": 0,
+    "delayed_departures": 1,
+    "hot_immediate_departures": 19,
+    "airflow_refinements": 0,
+    "az_released_steps": 545,
+    "rc_updates": 7531,
+    "rc_theta_ext": 0.24282903593467603,
+    "rc_theta_int": 0.027899869872687864
+  },
+  "comps": {
+    "agent_reward": -130.56032,
+    "productivity_reward": 1427522.11792,
+    "electricity_energy_cost": 1735.55835,
+    "natural_gas_energy_cost": 0.0,
+    "carbon_emitted": 915.11704,
+    "normalized_productivity_regret": -0.46672,
+    "normalized_energy_cost": 529.45476,
+    "normalized_carbon_emission": 121.94667,
+    "total_occupancy": 57105.0
+  }
+}

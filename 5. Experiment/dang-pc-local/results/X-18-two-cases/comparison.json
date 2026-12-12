@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "building_train_2/fairbanks_2",
+    "baseline": {
+      "score": 0.010369401441984236,
+      "comfort": 2.9391125113913006,
+      "gas": 1595.2739665654371,
+      "electricity": 223.14076768234372,
+      "carbon": 10557.057387394365
+    },
+    "diagnostic": {
+      "score": 0.010216554881581201,
+      "comfort": 0.6655142169373072,
+      "gas": 1596.112289317185,
+      "electricity": 223.11467566527426,
+      "carbon": 10562.661346798763
+    },
+    "score_reduction_pct": 1.4740152674982854,
+    "blocked_steps": 251,
+    "blocked_room_steps": 254,
+    "first_block": "2023-02-23T16:55:00"
+  },
+  {
+    "scenario": "building_train_2/phoenix_6",
+    "baseline": {
+      "score": 0.007012822352254411,
+      "comfort": 0.5709225457702303,
+      "gas": 0.12444461135103779,
+      "electricity": 3638.10181799531,
+      "carbon": 1907.4245382490053
+    },
+    "diagnostic": {
+      "score": 0.006991409195306973,
+      "comfort": 0.0027286978338452172,
+      "gas": 0.12444461135103779,
+      "electricity": 3648.9836952388287,
+      "carbon": 1912.620457572485
+    },
+    "score_reduction_pct": 0.30534292574163624,
+    "blocked_steps": 57,
+    "blocked_room_steps": 57,
+    "first_block": "2023-08-30T13:35:00"
+  }
+]

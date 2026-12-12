@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "case": "building_train_7/singapore_2",
+      "score_A": 0.005307228901034214,
+      "score_B": 0.005300503964436553,
+      "delta_pct": -0.12671276711563317,
+      "first_action_difference_step": 408,
+      "first_reward_timestamp": "2023-03-20T16:00:00",
+      "components_A": {
+        "normalized_productivity_regret": -0.057566605466263354,
+        "normalized_energy_cost": 185.04494162068477,
+        "normalized_carbon_emission": 44.05464689478504,
+        "natural_gas_energy_cost": 0.40220172803537935,
+        "electricity_energy_cost": 1249.5931308045983
+      },
+      "components_B": {
+        "normalized_productivity_regret": -0.05519680409810235,
+        "normalized_energy_cost": 184.81540918514838,
+        "normalized_carbon_emission": 44.00077202821376,
+        "natural_gas_energy_cost": 0.40220172803537935,
+        "electricity_energy_cost": 1247.9127529412508
+      },
+      "wall_seconds_A": 878.178367200002,
+      "wall_seconds_B": 880.3213269999978
+    },
+    {
+      "case": "building_train_4/phoenix_5",
+      "score_A": 0.011049103205139679,
+      "score_B": 0.011041438007076201,
+      "delta_pct": -0.06937393851034201,
+      "first_action_difference_step": 1549,
+      "first_reward_timestamp": "2023-07-21T15:05:00",
+      "components_A": {
+        "normalized_productivity_regret": -0.07828070742863247,
+        "normalized_energy_cost": 387.8545692637563,
+        "normalized_carbon_emission": 89.23184714885429,
+        "natural_gas_energy_cost": 0.0,
+        "electricity_energy_cost": 3809.7797807455063
+      },
+      "components_B": {
+        "normalized_productivity_regret": -0.07808184875744928,
+        "normalized_energy_cost": 387.5843784660101,
+        "normalized_carbon_emission": 89.17149798991159,
+        "natural_gas_energy_cost": 0.0,
+        "electricity_energy_cost": 3806.812629342079
+      },
+      "wall_seconds_A": 1477.0506908999996,
+      "wall_seconds_B": 1475.8688810000021
+    }
+  ],
+  "mean_score_A": 0.008178166053086947,
+  "mean_score_B": 0.008170970985756377,
+  "mean_delta_pct": -0.08797898311020402
+}

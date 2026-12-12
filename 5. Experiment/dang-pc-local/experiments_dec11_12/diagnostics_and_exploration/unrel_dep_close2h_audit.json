@@ -1,0 +1,150 @@
+[
+  {
+    "case": "b961800_fairbanks",
+    "wall_s": 89.9,
+    "nz": 19,
+    "cap": 2,
+    "dep_events": {
+      "total_leaves": 91,
+      "single_leave": 54,
+      "multi_leave_same_step": 37,
+      "leave_while_disturbed": 27,
+      "leave_before_leaving_flag": 6
+    },
+    "aft": {
+      "total_aft_zone_steps": 3439,
+      "true_vacant_steps": 1261,
+      "released_vacant_steps": 175,
+      "unrel_vacant_steps": 1086,
+      "unrel_never_arrived": 0,
+      "unrel_never_blocked_exp_miss": 0,
+      "unrel_never_blocked_max_sig": 0,
+      "unrel_never_blocked_m_today": 0,
+      "unrel_departed": 1086,
+      "unrel_dep_1_short": 194,
+      "unrel_dep_2plus_short": 892,
+      "unrel_dep_has_unverified_leave": 0,
+      "unrel_dep_had_credit_eq_true_peak": 0,
+      "false_pos_rel_occ_steps": 182
+    },
+    "close2h": {
+      "steps": 69,
+      "occ_zone_steps": 449,
+      "vacant_rel_zone_steps": 99,
+      "vacant_unrel_zone_steps": 763,
+      "bldg_count_le_3_steps": 0,
+      "bldg_count_0_steps": 0
+    }
+  },
+  {
+    "case": "b973300_minneapolis",
+    "wall_s": 75.0,
+    "nz": 17,
+    "cap": 1,
+    "dep_events": {
+      "total_leaves": 42,
+      "single_leave": 34,
+      "multi_leave_same_step": 8,
+      "leave_while_disturbed": 4,
+      "leave_before_leaving_flag": 10
+    },
+    "aft": {
+      "total_aft_zone_steps": 2227,
+      "true_vacant_steps": 1130,
+      "released_vacant_steps": 628,
+      "unrel_vacant_steps": 502,
+      "unrel_never_arrived": 77,
+      "unrel_never_blocked_exp_miss": 58,
+      "unrel_never_blocked_max_sig": 0,
+      "unrel_never_blocked_m_today": 19,
+      "unrel_departed": 425,
+      "unrel_dep_1_short": 425,
+      "unrel_dep_2plus_short": 0,
+      "unrel_dep_has_unverified_leave": 6,
+      "unrel_dep_had_credit_eq_true_peak": 6,
+      "false_pos_rel_occ_steps": 327
+    },
+    "close2h": {
+      "steps": 69,
+      "occ_zone_steps": 171,
+      "vacant_rel_zone_steps": 26,
+      "vacant_unrel_zone_steps": 976,
+      "bldg_count_le_3_steps": 44,
+      "bldg_count_0_steps": 11
+    }
+  },
+  {
+    "case": "b973000_denver",
+    "wall_s": 103.5,
+    "nz": 29,
+    "cap": 1,
+    "dep_events": {
+      "total_leaves": 112,
+      "single_leave": 72,
+      "multi_leave_same_step": 40,
+      "leave_while_disturbed": 16,
+      "leave_before_leaving_flag": 7
+    },
+    "aft": {
+      "total_aft_zone_steps": 8845,
+      "true_vacant_steps": 5206,
+      "released_vacant_steps": 2382,
+      "unrel_vacant_steps": 2824,
+      "unrel_never_arrived": 408,
+      "unrel_never_blocked_exp_miss": 234,
+      "unrel_never_blocked_max_sig": 0,
+      "unrel_never_blocked_m_today": 174,
+      "unrel_departed": 2416,
+      "unrel_dep_1_short": 2416,
+      "unrel_dep_2plus_short": 0,
+      "unrel_dep_has_unverified_leave": 0,
+      "unrel_dep_had_credit_eq_true_peak": 693,
+      "false_pos_rel_occ_steps": 1123
+    },
+    "close2h": {
+      "steps": 115,
+      "occ_zone_steps": 648,
+      "vacant_rel_zone_steps": 1072,
+      "vacant_unrel_zone_steps": 1615,
+      "bldg_count_le_3_steps": 31,
+      "bldg_count_0_steps": 0
+    }
+  },
+  {
+    "case": "b973200_singapore",
+    "wall_s": 81.8,
+    "nz": 17,
+    "cap": 2,
+    "dep_events": {
+      "total_leaves": 54,
+      "single_leave": 38,
+      "multi_leave_same_step": 16,
+      "leave_while_disturbed": 2,
+      "leave_before_leaving_flag": 4
+    },
+    "aft": {
+      "total_aft_zone_steps": 2006,
+      "true_vacant_steps": 815,
+      "released_vacant_steps": 415,
+      "unrel_vacant_steps": 400,
+      "unrel_never_arrived": 0,
+      "unrel_never_blocked_exp_miss": 0,
+      "unrel_never_blocked_max_sig": 0,
+      "unrel_never_blocked_m_today": 0,
+      "unrel_departed": 400,
+      "unrel_dep_1_short": 271,
+      "unrel_dep_2plus_short": 129,
+      "unrel_dep_has_unverified_leave": 0,
+      "unrel_dep_had_credit_eq_true_peak": 68,
+      "false_pos_rel_occ_steps": 398
+    },
+    "close2h": {
+      "steps": 69,
+      "occ_zone_steps": 239,
+      "vacant_rel_zone_steps": 191,
+      "vacant_unrel_zone_steps": 743,
+      "bldg_count_le_3_steps": 23,
+      "bldg_count_0_steps": 23
+    }
+  }
+]

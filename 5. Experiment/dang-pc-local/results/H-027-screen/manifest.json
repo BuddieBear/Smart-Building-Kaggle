@@ -1,0 +1,19 @@
+{
+  "scenarios": [
+    "building_train_2/fairbanks_2",
+    "building_train_1/fairbanks_1",
+    "building_train_8/fairbanks_8",
+    "building_train_2/denver_8",
+    "building_train_8/phoenix_4",
+    "building_train_1/phoenix_5",
+    "building_train_2/phoenix_6"
+  ],
+  "steps": 1440,
+  "seed": 42,
+  "simulator_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "baseline": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid",
+  "baseline_sha256": "8b0c51e43bedaf03bf89f3f9282b8468f0841ab4ad46ca74e25e585dea8ec39e",
+  "policy_sha256": "b2b58c2c77079965088f80612cf2af0e40f96500221df047a67244d771a9ebbd",
+  "outside_threshold_K": 273.15,
+  "restore_before_hours": 1
+}

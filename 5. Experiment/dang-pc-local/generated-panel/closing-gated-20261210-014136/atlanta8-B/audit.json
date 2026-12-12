@@ -1,0 +1,19 @@
+{
+  "num_steps": 8640,
+  "total_reward": -48.35633321611704,
+  "mean_reward": -0.005596797825939472,
+  "seconds_per_step": 0.058619270225365956,
+  "manifest": {
+    "scenario": "building_train_7/atlanta_8",
+    "arm": "B",
+    "steps": 8640,
+    "seed": 42,
+    "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+    "config_sha256": "d3f603bd3de7702111dcdc41c1f975ad15c0d9f86db29fcd41f639e3ade8f7a3",
+    "policy_sha256": "eb9ac36afb89c335e3e5e8357a672f160c173b8b93383018459ac5ad2a0c81be",
+    "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_7\\atlanta_8\\config.gin",
+    "output": "C:\\Users\\dat\\Documents\\Codex\\generated-smart-buildings-3x6\\closing-gated-20261210-014136\\atlanta8-B"
+  },
+  "wall_seconds": 529.4352404000019
+}

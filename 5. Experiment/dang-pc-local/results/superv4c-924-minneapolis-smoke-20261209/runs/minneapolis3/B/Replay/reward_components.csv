@@ -1,0 +1,2 @@
+timestamp,agent_reward,productivity_reward,electricity_energy_cost,natural_gas_energy_cost,carbon_emitted,normalized_productivity_regret,normalized_energy_cost,normalized_carbon_emission,total_occupancy
+2023-04-02T06:05:00,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,28 @@
+{
+  "case_id": "fb_961800",
+  "label": "building_961800/fairbanks_blend",
+  "arm": "A",
+  "policy": "StableCoolingEconomizer",
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "steps": 8640,
+  "seed": 42,
+  "score": 0.04602561364639836,
+  "total_reward": -397.66130190488184,
+  "wall_seconds": 604.08,
+  "guarded_steps": 0,
+  "occupancy_sha256": "ac8c1ff5b483fb324f1a1f5655c9d1f538abcf64e4cf610b9eef1acd354aa866",
+  "reward_component_sums": {
+    "agent_reward": -397.6613,
+    "productivity_reward": 1575545.30933,
+    "electricity_energy_cost": 312.12787,
+    "natural_gas_energy_cost": 2551.49782,
+    "carbon_emitted": 15316.02436,
+    "normalized_productivity_regret": -19.89521,
+    "normalized_energy_cost": 559.75385,
+    "normalized_carbon_emission": 1368.86704,
+    "total_occupancy": 63209.0
+  },
+  "rc_updates": 0,
+  "rc_theta_ext": 0.0,
+  "rc_theta_int": 0.0
+}

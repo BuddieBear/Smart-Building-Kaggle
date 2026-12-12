@@ -1,0 +1,16 @@
+{
+  "workers": 1,
+  "round": 1,
+  "wall_seconds": 0.03157000000010157,
+  "steps_per_second": 253.40513145309666,
+  "jobs": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "job_seconds": 0.031033000000206812,
+      "num_steps": 8,
+      "total_reward": -8,
+      "mean_reward": -1,
+      "seconds_per_step": 0.00375
+    }
+  ]
+}

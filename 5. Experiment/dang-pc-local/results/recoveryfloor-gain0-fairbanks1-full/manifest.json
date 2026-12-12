@@ -1,0 +1,17 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "seed": 42,
+  "steps": 8640,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+  "config_sha256": "81f3fbcd5657e7afe2eb098a340334c667a77c1aa188b158a64ec9fb9d36d9d3",
+  "policy_sha256": {
+    "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+    "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+  },
+  "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_1\\fairbanks_1\\config.gin",
+  "outputs": {
+    "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks1-full\\A",
+    "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks1-full\\B"
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "case": "b961800_fairbanks",
+    "arm": "A",
+    "steps": 1440,
+    "wall_s": 86.3,
+    "score": 0.05185228183170491,
+    "regret": 0.0,
+    "elec": 55.980575509835035,
+    "gas": 471.7169079944724,
+    "carbon": 0.0
+  },
+  {
+    "case": "b961800_fairbanks",
+    "arm": "B",
+    "steps": 1440,
+    "wall_s": 86.4,
+    "score": 0.0521935359860941,
+    "regret": 0.0,
+    "elec": 57.31078462302685,
+    "gas": 475.4406842846656,
+    "carbon": 0.0,
+    "final_aci_cold_mean": 0.12316321870358542,
+    "final_aci_warm_mean": 0.12085824960040038
+  },
+  {
+    "case": "b973300_minneapolis",
+    "arm": "A",
+    "steps": 1440,
+    "wall_s": 70.8,
+    "score": 0.025725780094166515,
+    "regret": 0.0,
+    "elec": 25.23309428221546,
+    "gas": 162.28936550300568,
+    "carbon": 0.0
+  },
+  {
+    "case": "b973300_minneapolis",
+    "arm": "B",
+    "steps": 1440,
+    "wall_s": 71.0,
+    "score": 0.025657093806461893,
+    "regret": 0.0,
+    "elec": 25.266920189140365,
+    "gas": 161.54695305181667,
+    "carbon": 0.0,
+    "final_aci_cold_mean": 0.07354178879527405,
+    "final_aci_warm_mean": 0.10756105550055307
+  },
+  {
+    "case": "b973000_denver",
+    "arm": "A",
+    "steps": 1440,
+    "wall_s": 107.0,
+    "score": 0.008966630018744582,
+    "regret": 0.0,
+    "elec": 17.865545090287924,
+    "gas": 68.86123852868332,
+    "carbon": 0.0
+  },
+  {
+    "case": "b973000_denver",
+    "arm": "B",
+    "steps": 1440,
+    "wall_s": 107.1,
+    "score": 0.008983629625918688,
+    "regret": 0.0,
+    "elec": 17.683616526424885,
+    "gas": 69.0237549316953,
+    "carbon": 0.0,
+    "final_aci_cold_mean": 0.054095389944432866,
+    "final_aci_warm_mean": 0.07195597118859991
+  },
+  {
+    "case": "b973200_singapore",
+    "arm": "A",
+    "steps": 1440,
+    "wall_s": 80.4,
+    "score": 0.006311631606109182,
+    "regret": 0.0,
+    "elec": 120.1431401828304,
+    "gas": 0.0,
+    "carbon": 0.0
+  },
+  {
+    "case": "b973200_singapore",
+    "arm": "B",
+    "steps": 1440,
+    "wall_s": 79.6,
+    "score": 0.006332049296502697,
+    "regret": 0.0,
+    "elec": 120.40453887078911,
+    "gas": 0.0,
+    "carbon": 0.0,
+    "final_aci_cold_mean": 0.06628311794389648,
+    "final_aci_warm_mean": 0.026925526898275483
+  }
+]

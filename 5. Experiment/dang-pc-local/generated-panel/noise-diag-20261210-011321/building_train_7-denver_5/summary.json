@@ -1,0 +1,20 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "policy": "ObservedSuperV3",
+  "steps": 1440,
+  "reward": -2.505915790126892,
+  "score": 0.0017402192986992304,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 68.2518737250939,
+    "natural_gas_energy_cost": 0.06764224916696548,
+    "normalized_productivity_regret": -0.003994565100867931
+  },
+  "person_hours": 731.1666666667197,
+  "outside_person_hours": 3.750000000000002,
+  "person_degree_hours": 0.04044596354166668,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "notebook_sha256": "5558b56c3e379e841bae399b515b0929d81c3896e0dcb8cb8d650b71eba6979d",
+  "seed": 42,
+  "occupancy_sha256": "883c3eef62783744225d230e54300baaf3e907350ff4da83ed51c30405590209"
+}

@@ -1,0 +1,1 @@
+{'parameters': 75146, 'zero_edge_exact': True, 'paired_initial_parameters_equal': True, 'wall_mean_normalized': True, 'zone_output_max_delta': 0.01884675770998001}

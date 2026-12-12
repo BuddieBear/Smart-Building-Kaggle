@@ -1,0 +1,59 @@
+{
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_8/fairbanks_8",
+    "building_train_1/phoenix_5",
+    "building_train_8/phoenix_4",
+    "building_train_1/singapore_8",
+    "building_train_4/atlanta_5",
+    "building_train_2/singapore_1",
+    "building_train_5/atlanta_6",
+    "building_train_7/denver_5",
+    "building_train_8/denver_6",
+    "building_train_2/denver_8",
+    "building_train_4/denver_2",
+    "building_train_7/atlanta_8",
+    "building_train_1/denver_7",
+    "building_train_2/atlanta_3",
+    "building_train_5/denver_3"
+  ],
+  "steps": 8640,
+  "seed": 42,
+  "native_threads": 1,
+  "max_jobs": 4,
+  "simulator_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "policy_sha256": "8b0c51e43bedaf03bf89f3f9282b8468f0841ab4ad46ca74e25e585dea8ec39e",
+  "notebook_sha256": "0ceba902199bb3c72e294315df8a00d4c64a05bff1b2adfb1bf0925eb62d3b31",
+  "selection": "All four unrun extremes, all six available warm/hot, three cool, and three mild; fixed before launch",
+  "baseline": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\v2safe-full20-20261207-valid",
+  "scenario_groups": {
+    "extreme_cold": [
+      "building_train_1/fairbanks_1",
+      "building_train_8/fairbanks_8"
+    ],
+    "extreme_hot": [
+      "building_train_1/phoenix_5",
+      "building_train_8/phoenix_4"
+    ],
+    "hot": [
+      "building_train_1/singapore_8",
+      "building_train_4/atlanta_5",
+      "building_train_2/singapore_1",
+      "building_train_5/atlanta_6",
+      "building_train_7/denver_5",
+      "building_train_8/denver_6"
+    ],
+    "cool": [
+      "building_train_2/denver_8",
+      "building_train_4/denver_2",
+      "building_train_7/atlanta_8"
+    ],
+    "mild": [
+      "building_train_1/denver_7",
+      "building_train_2/atlanta_3",
+      "building_train_5/denver_3"
+    ]
+  },
+  "earlier_two": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\X-18-two-cases",
+  "runner_sha256": "a4c2c4b2f0c6d8c9e2177ed52aa54b9d479c9bb18fecb92e3835bf7522e892d9"
+}

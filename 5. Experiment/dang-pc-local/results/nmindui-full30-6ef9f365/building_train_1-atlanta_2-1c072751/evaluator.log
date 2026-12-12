@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\experiments\trace_nmindui_ab.py", line 137, in <module>
+    result = ev.run_policy(env, tracker, policy, steps)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\work\starter-kit\smart_buildings\evaluate.py", line 549, in run_policy
+    obs, _, terminated, truncated, _ = tracker.step(action)
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dat\Documents\Codex\2026-11-29\https-docs-google-com-document-d\outputs\ML-Competition\experiments\trace_nmindui_ab.py", line 115, in trace_step
+    assert len(rows) == len(tracker.rewards) + 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,15 @@
+--- nmindui
++++ H-021
+@@ -400,6 +400,12 @@
+                 low = np.where(gone, self.comfort[0] - self.OCC_RELEASE_COLD, low)
+                 high = np.where(gone, self.comfort[1] + self.OCC_RELEASE_WARM, high)
+                 self.stats["released_zone_steps"] += int(gone.sum())
++            if elapsed >= 1.0:
++                original_low = low.copy()
++                low = np.where(low > self.comfort[0], low - 0.5 * margin, low)
++                margin_rows.append(dict(step=self.k, hour=hour, margin=margin.tolist(),
++                                        low_before=original_low.tolist(), low_after=low.tolist(),
++                                        changed_zones=int(np.count_nonzero(low != original_low))))
+             return low, high, now, True
+         wait = self._hours_to_start(hour, day)
+         gap = float(np.max(np.maximum(comfort_low - estimate, estimate - comfort_high)))

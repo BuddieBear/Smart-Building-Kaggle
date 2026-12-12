@@ -1,0 +1,93 @@
+{
+  "a": {
+    "score": 0.009957106030359835,
+    "comfort": 0.849748090970678,
+    "energy": 120.91381184912461,
+    "carbon": 306.68392420574673,
+    "gas": 1550.7580410629744,
+    "electricity": 240.88701108610258
+  },
+  "b": {
+    "score": 0.00999136441266265,
+    "comfort": 0.847760799813237,
+    "energy": 121.26215700183457,
+    "carbon": 307.82150347714196,
+    "gas": 1556.6190735073178,
+    "electricity": 241.1135200408753
+  },
+  "delta_pct": 0.34405963136636686,
+  "first_action_difference_step": 680,
+  "first_action_reward_timestamp": "2023-02-14T14:40:00",
+  "audits": [
+    {
+      "num_steps": 8640,
+      "total_reward": -86.02939610230897,
+      "mean_reward": -0.009957106030359835,
+      "seconds_per_step": 0.13908963940209812,
+      "manifest": {
+        "scenario": "building_train_2/fairbanks_2",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "d5a9d39fc178a35d6247ae805b44613bc223aa53d8f21f3f80d3e17235e5680a",
+        "policy_sha256": {
+          "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+          "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_2\\fairbanks_2\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks2\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks2\\B"
+        }
+      },
+      "arm": "A",
+      "gain_sensor_calls": 8638,
+      "departure_stats": {
+        "departures_seen": 2671,
+        "departures_credited": 1817,
+        "released_zone_steps": 19458,
+        "ahu_on_steps": 32800,
+        "ahu_off_steps": 44960,
+        "shortfall_k": 248811.510801443,
+        "restored_ahu_steps": 726
+      },
+      "wall_seconds": 1235.5266288000003
+    },
+    {
+      "num_steps": 8640,
+      "total_reward": -86.32538852540529,
+      "mean_reward": -0.00999136441266265,
+      "seconds_per_step": 0.1390106840542069,
+      "manifest": {
+        "scenario": "building_train_2/fairbanks_2",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "d5a9d39fc178a35d6247ae805b44613bc223aa53d8f21f3f80d3e17235e5680a",
+        "policy_sha256": {
+          "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+          "B": "123287d26c67c3147ff8ff634f09470398dc77ec028a4685a37a05be277bc37b"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\work\\starter-kit\\smart_buildings\\training_scenarios\\building_train_2\\fairbanks_2\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks2\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-gain0-fairbanks2\\B"
+        }
+      },
+      "arm": "B",
+      "gain_sensor_calls": 8638,
+      "departure_stats": {
+        "departures_seen": 2671,
+        "departures_credited": 1407,
+        "released_zone_steps": 12583,
+        "ahu_on_steps": 32817,
+        "ahu_off_steps": 44943,
+        "shortfall_k": 248401.759433446,
+        "restored_ahu_steps": 726
+      },
+      "wall_seconds": 1234.5436265999997
+    }
+  ]
+}

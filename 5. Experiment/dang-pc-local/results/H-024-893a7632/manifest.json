@@ -1,0 +1,25 @@
+{
+  "commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "seed": 42,
+  "steps": 1440,
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/fairbanks_2",
+    "building_train_7/fairbanks_7",
+    "building_train_8/fairbanks_8",
+    "building_train_2/denver_8",
+    "building_train_7/atlanta_8",
+    "building_train_1/phoenix_5"
+  ],
+  "baseline": {
+    "building_train_1/fairbanks_1": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_1-fairbanks_1",
+    "building_train_2/fairbanks_2": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_2-fairbanks_2",
+    "building_train_7/fairbanks_7": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\H-020-eval1440-261c291a\\A\\building_train_7-fairbanks_7",
+    "building_train_8/fairbanks_8": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_8-fairbanks_8",
+    "building_train_2/denver_8": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_2-denver_8",
+    "building_train_7/atlanta_8": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_7-atlanta_8",
+    "building_train_1/phoenix_5": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\nmindui-scan30-268e2b67\\building_train_1-phoenix_5"
+  },
+  "laptop": "SSH timeout",
+  "pc_limit": 4
+}

@@ -1,0 +1,93 @@
+{
+  "a": {
+    "score": 0.015225077774674968,
+    "comfort": 0.1873335072223199,
+    "energy": 181.04320961696794,
+    "carbon": 476.11815020637005,
+    "gas": 794.4190171995433,
+    "electricity": 104.69651978998445
+  },
+  "b": {
+    "score": 0.015214420344796475,
+    "comfort": 0.18730143537914046,
+    "energy": 180.8832116700214,
+    "carbon": 475.8178422957135,
+    "gas": 793.9464408151689,
+    "electricity": 104.36657164385542
+  },
+  "delta_pct": -0.06999918185127685,
+  "first_action_difference_step": 589,
+  "first_action_reward_timestamp": "2023-02-21T07:05:00",
+  "audits": [
+    {
+      "num_steps": 8640,
+      "total_reward": -131.54467197319173,
+      "mean_reward": -0.015225077774674968,
+      "seconds_per_step": 0.05293756237736455,
+      "manifest": {
+        "scenario": "building_train_8/minneapolis_2",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "2ec6c901008cffa0985802c9a099cc2f201400795cb55192cb8a41b5a3fcd7cd",
+        "policy_sha256": {
+          "A": "eb9ac36afb89c335e3e5e8357a672f160c173b8b93383018459ac5ad2a0c81be",
+          "B": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_2\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-minneapolis2\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-closing-minneapolis2\\B"
+        }
+      },
+      "arm": "B",
+      "gain_sensor_calls": 0,
+      "departure_stats": {
+        "departures_seen": 940,
+        "departures_credited": 421,
+        "released_zone_steps": 4329,
+        "ahu_on_steps": 10166,
+        "ahu_off_steps": 15754,
+        "shortfall_k": 170673.09440234056,
+        "restored_ahu_steps": 24
+      },
+      "wall_seconds": 475.48905359999844
+    },
+    {
+      "num_steps": 8640,
+      "total_reward": -131.45259177904154,
+      "mean_reward": -0.015214420344796475,
+      "seconds_per_step": 0.037583137689917175,
+      "manifest": {
+        "source_revision": "9ed9228cc84ad6c6646e97c2eb3232f0667fe0eb",
+        "scenario": "building_train_8/minneapolis_2",
+        "seed": 42,
+        "steps": 8640,
+        "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+        "notebook_sha256": "8c499c93da3dd3bb9a79f1cdde231a008ccff72f1ad25ed31bd5007196da439a",
+        "config_sha256": "2ec6c901008cffa0985802c9a099cc2f201400795cb55192cb8a41b5a3fcd7cd",
+        "policy_sha256": {
+          "A": "5ff9b451b3d86f8af70c95c3c0143092c098452a28db89d38ab90a77671d049f",
+          "B": "1280cd1a8ff73f223605add25968b3d0bd234bd1db925d7a26855614c74e44bc"
+        },
+        "config": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\recoveryfloor-minneapolis-fixtures\\building_train_8\\minneapolis_2\\config.gin",
+        "outputs": {
+          "A": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv3-minneapolis2\\A",
+          "B": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv3-minneapolis2\\B"
+        }
+      },
+      "arm": "B",
+      "gain_sensor_calls": 0,
+      "departure_stats": {
+        "departures_seen": 940,
+        "departures_credited": 414,
+        "released_zone_steps": 3985,
+        "ahu_on_steps": 10112,
+        "ahu_off_steps": 15808,
+        "shortfall_k": 170631.25342878303
+      },
+      "wall_seconds": 339.04825899999923
+    }
+  ]
+}

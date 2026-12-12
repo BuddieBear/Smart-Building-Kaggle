@@ -1,0 +1,3 @@
+building_train_5/denver_3
+building_train_5/fairbanks_5
+building_train_8/atlanta_1

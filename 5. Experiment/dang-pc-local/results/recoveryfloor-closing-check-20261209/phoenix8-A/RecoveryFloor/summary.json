@@ -1,0 +1,14 @@
+{
+  "policy": "RecoveryFloor",
+  "total_reward": -9.394667393918553,
+  "total_steps": 8640,
+  "avg_reward": -0.0010873457631850178,
+  "avg_occupancy": 9.904745370370371,
+  "avg_zone_temp": 295.8995243680157,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": -0.030498758848807483,
+  "total_normalized_energy_cost": 26.928211385644772,
+  "total_normalized_carbon_emission": 19.953629341325723
+}

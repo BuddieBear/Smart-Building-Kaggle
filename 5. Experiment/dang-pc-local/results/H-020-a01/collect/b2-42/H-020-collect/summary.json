@@ -1,0 +1,14 @@
+{
+  "policy": "H-020-collect",
+  "total_reward": -25.74849444378924,
+  "total_steps": 1440,
+  "avg_reward": -0.017880898919298085,
+  "avg_occupancy": 38.34583333333333,
+  "avg_zone_temp": 292.62655004246653,
+  "productivity_weight": 0.6,
+  "energy_weight": 0.2,
+  "carbon_weight": 0.2,
+  "total_normalized_productivity_regret": -0.7090238941548819,
+  "total_normalized_energy_cost": 35.773078271649865,
+  "total_normalized_carbon_emission": 90.84232211168273
+}

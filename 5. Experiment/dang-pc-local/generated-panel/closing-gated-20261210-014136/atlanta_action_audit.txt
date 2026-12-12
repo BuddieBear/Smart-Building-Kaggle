@@ -1,0 +1,18 @@
+meta ['n_discrete_action', 'n_continuous_action', 'temp_indices', 'pressure_indices', 'water_indices', 'recirculation_indices', 'zone_action_indices', 'zone_temp_indices', 'observation_field_names', 'floor_plan', 'zone_map', 'ahu_zone_assignments', 'num_floors', 'morning_start_hour', 'evening_start_hour', 'comfort_temp_window', 'eco_temp_window', 'time_zone', 'holidays', 'observation_normalization_metadata', 'action_normalization_metadata'] water [12] pressure [1, 4, 7, 10, 13]
+valves [15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85]
+2023-12-04 A 5 water_K 337.73710307713674 pump 6.01354553985099 valve_sum 11.109280064766912 gas 20.761948361992836
+2023-12-04 A 15 water_K 310.81071868538857 pump 3.176462637881438 valve_sum 8.357866467128284 gas 4.540828503668308
+2023-12-04 B 5 water_K 337.7310211963292 pump 5.842300334091608 valve_sum 11.088417207440878 gas 20.706302881240845
+2023-12-04 B 15 water_K 310.13750337064266 pump 1.5929333865642548 valve_sum 3.191868727755112 gas 1.1634890465065837
+heating divergence 2023-12-04 ('2023-12-04T15:00:00', 2.43691935390234, '13.0') largest valve decreases [(-0.9794202670454979, 'VAV_35'), (-0.9547677009056011, 'VAV_22'), (-0.7276483873526255, 'VAV_5'), (-0.5056416192092001, 'VAV_7'), (-0.5051388542985175, 'VAV_1'), (-0.44423757823339355, 'VAV_19')]
+VAV_35 serves ['room_35']
+2023-12-04 A VAV_35 target valve % 97.94202670454979 logged zone degC 20.87507687562567
+2023-12-04 B VAV_35 target valve % 0.0 logged zone degC 17.206089721443462
+2023-12-11 A 5 water_K 345.3843353750805 pump 11.441333303810097 valve_sum 13.801525075138366 gas 42.69574223010568
+2023-12-11 A 15 water_K 319.7714460330705 pump 3.5993545999129615 valve_sum 9.860870017928997 gas 8.312625378370285
+2023-12-11 B 5 water_K 345.36433393446106 pump 11.429168724571355 valve_sum 13.81500549205945 gas 42.71854991762666
+2023-12-11 B 15 water_K 320.0462137100597 pump 3.621956923355659 valve_sum 7.370074287777395 gas 6.468259893357754
+heating divergence 2023-12-11 ('2023-12-11T15:00:00', 1.6777755720540881, '18.0') largest valve decreases [(-0.9712018097440401, 'VAV_35'), (-0.5851943977177143, 'VAV_5'), (-0.4545544108599036, 'VAV_19'), (-0.41144501860253513, 'VAV_20'), (-0.18739158908526102, 'VAV_26'), (-0.18512841997047266, 'VAV_17')]
+VAV_35 serves ['room_35']
+2023-12-11 A VAV_35 target valve % 97.12018097440402 logged zone degC 20.859871752662826
+2023-12-11 B VAV_35 target valve % 0.0 logged zone degC 15.586037064009965

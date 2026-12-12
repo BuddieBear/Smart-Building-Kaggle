@@ -1,0 +1,13 @@
+{
+  "case": "building_train_8/minneapolis_3",
+  "arm": "B",
+  "policy": "V2CD_SuperV4c_C7",
+  "notebook_sha256": "fd0cf8580527ec115d71314401ad24ed7f1024627b09d145b0bffe3f1e07d064",
+  "code_sha256": "2d8a28cef2a98c0fc09efd8ddf3b58be8aad0db5a9518f38f646717e60b0c40f",
+  "original_config_sha256": "2dbc37f0f23cbcf0fd64f4e770501615a7fdbb7b4de8355a27a8272e0efa56df",
+  "resolved_config_sha256": "01daccbcb4bd0078054f580451f50493d8c03a942acec2f27052792ccdeac953",
+  "seed": 42,
+  "simulator": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "steps": 1,
+  "output": "C:\\Users\\dat\\Documents\\Codex\\2026-11-29\\https-docs-google-com-document-d\\outputs\\ML-Competition\\results\\superv4c-924-minneapolis-smoke-20261209\\runs\\minneapolis3\\B"
+}

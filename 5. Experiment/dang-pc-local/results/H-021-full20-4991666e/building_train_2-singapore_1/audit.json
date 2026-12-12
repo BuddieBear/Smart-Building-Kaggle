@@ -1,0 +1,26 @@
+{
+  "num_steps": 8640,
+  "total_reward": -39.873019595848746,
+  "mean_reward": -0.004614932823593605,
+  "seconds_per_step": 0.17129247257554972,
+  "seed": 42,
+  "simulator_commit": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+  "scenario": "building_train_2/singapore_1",
+  "policy_sha256": "05c6628f17e3604893cd22dc1974050620727461621c30b038982836e5e780a7",
+  "config_sha256": "a89f131416ddeffd8c001fc83a01737cef516df5a8c79294aad58f9c1f8f3200",
+  "config_canonical_sha256": "a259a6b3da0e352ec335d3bed7b65328ffb6341d0209629445e99f0138230253",
+  "seconds": 1509.1417433000024,
+  "machine": "DESKTOP-7FEFTFO",
+  "diagnostics": {
+    "occupancy_departures_seen": 2671,
+    "occupancy_departures_credited": 921,
+    "occupancy_released_zone_steps": 6340,
+    "occupancy_ahu_on_steps": 29439,
+    "occupancy_ahu_off_steps": 48321,
+    "occupancy_shortfall_k": 310.08948562403623,
+    "occupancy_signature": 1.0362213164187677,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 0.5
+  }
+}

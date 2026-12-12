@@ -1,0 +1,16 @@
+{
+  "pair_count": 48,
+  "full_count": 33,
+  "short_count": 15,
+  "invalid": [],
+  "full_by_mechanism": {
+    "H-021": 20,
+    "H-025": 3,
+    "X-18": 10
+  },
+  "stable_median_steps": 576,
+  "stable_range_steps": [
+    288,
+    8640
+  ]
+}

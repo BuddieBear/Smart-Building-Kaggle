@@ -1,0 +1,78 @@
+{
+  "atl_961800": {
+    "case": "atl_961800",
+    "score_v3": 0.002217371472420816,
+    "score_A": 0.002212602708089064,
+    "delta_pct": 0.2155,
+    "wall": 384.0,
+    "occ_sha": "c1e69133bb5fa95bc4decb0c49e66b964cda522df942d7140f17001318fe5a6a",
+    "stats": {
+      "departures_seen": 654,
+      "departures_credited": 600,
+      "released_zone_steps": 7664,
+      "ahu_on_steps": 10294,
+      "ahu_off_steps": 15626,
+      "shortfall_k": 144.34792395282335,
+      "economizer_steps": 716,
+      "revoked_credits": 0,
+      "additional_departures": 0,
+      "empty_room_steps": 0,
+      "delayed_departures": 11,
+      "hot_immediate_departures": 1,
+      "airflow_refinements": 542,
+      "az_released_steps": 422,
+      "rc_updates": 7388,
+      "rc_theta_ext": 0.6909919571045576,
+      "rc_theta_int": 0.3665460352336239
+    },
+    "comps": {
+      "agent_reward": -19.15809,
+      "productivity_reward": 1650248.30994,
+      "electricity_energy_cost": 335.36336,
+      "natural_gas_energy_cost": 16.3754,
+      "carbon_emitted": 295.23961,
+      "normalized_productivity_regret": -0.14187,
+      "normalized_energy_cost": 69.06126,
+      "normalized_carbon_emission": 26.30357,
+      "total_occupancy": 66012.0
+    }
+  },
+  "denver_7": {
+    "case": "denver_7",
+    "score_v3": 0.0014382830609268058,
+    "score_A": 0.0014375374679955425,
+    "delta_pct": 0.0519,
+    "wall": 657.3,
+    "occ_sha": "c86a9f843969d2b224d2233ef99735f3e41c0a3dfb9984da6964b0d3f6ef3459",
+    "stats": {
+      "departures_seen": 1227,
+      "departures_credited": 980,
+      "released_zone_steps": 11151,
+      "ahu_on_steps": 12629,
+      "ahu_off_steps": 21931,
+      "shortfall_k": 70.04037545328669,
+      "economizer_steps": 2,
+      "revoked_credits": 0,
+      "additional_departures": 10,
+      "empty_room_steps": 135,
+      "delayed_departures": 35,
+      "hot_immediate_departures": 0,
+      "airflow_refinements": 179,
+      "az_released_steps": 0,
+      "rc_updates": 6925,
+      "rc_theta_ext": 0.08055151949733252,
+      "rc_theta_int": 0.21634742039338195
+    },
+    "comps": {
+      "agent_reward": -12.42677,
+      "productivity_reward": 3050161.92178,
+      "electricity_energy_cost": 112.83038,
+      "natural_gas_energy_cost": 62.79118,
+      "carbon_emitted": 524.56363,
+      "normalized_productivity_regret": -0.18054,
+      "normalized_energy_cost": 26.45611,
+      "normalized_carbon_emission": 35.1361,
+      "total_occupancy": 122010.0
+    }
+  }
+}
