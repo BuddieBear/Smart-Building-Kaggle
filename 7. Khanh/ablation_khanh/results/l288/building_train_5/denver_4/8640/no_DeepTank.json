@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_5/denver_4",
+  "policy": "SuperV3_no_DeepTank",
+  "steps": 8640,
+  "reward": -16.455126625504818,
+  "score": 0.0019045285446186132,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 695.0280402656645,
+    "natural_gas_energy_cost": 52.503325640016556,
+    "normalized_productivity_regret": -0.08270320134114684
+  },
+  "person_hours": 20106.916666667512,
+  "outside_person_hours": 80.66666666666676,
+  "person_degree_hours": 1.964307149251302,
+  "policy_label": "no_DeepTank",
+  "seconds": 1354.3
+}

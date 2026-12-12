@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:iql_actor_raw",
+ "scen": "building_ood_1/minneapolis_3",
+ "steps": 8640,
+ "total_reward": -56.158343006738505,
+ "mean_reward": -0.006499808218372512,
+ "mean_loss": 0.006499808218372512,
+ "score": 0.006499808218372512,
+ "failures": 0,
+ "sec": 422.52804350852966
+}

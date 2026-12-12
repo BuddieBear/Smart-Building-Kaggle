@@ -1,0 +1,11 @@
+{
+  "scenario": "building_train_7/singapore_6",
+  "seed": 73,
+  "steps": 576,
+  "cost": 0.0007530615403084084,
+  "fallback": 0,
+  "decision_counts": {},
+  "comfort": -0.0,
+  "energy": 0.0006168708321638406,
+  "carbon": 0.00013619070507249692
+}

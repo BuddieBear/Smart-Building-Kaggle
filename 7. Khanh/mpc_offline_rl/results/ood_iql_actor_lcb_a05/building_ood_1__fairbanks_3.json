@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:iql_actor_lcb_a05",
+ "scen": "building_ood_1/fairbanks_3",
+ "steps": 8640,
+ "total_reward": -76.07885553690903,
+ "mean_reward": -0.008805423094549656,
+ "mean_loss": 0.008805423094549656,
+ "score": 0.008805423094549656,
+ "failures": 0,
+ "sec": 428.94972825050354
+}

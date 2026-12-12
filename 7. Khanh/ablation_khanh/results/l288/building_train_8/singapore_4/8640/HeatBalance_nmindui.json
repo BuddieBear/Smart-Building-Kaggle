@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_8/singapore_4",
+  "policy": "HeatBalanceDispatchPolicy",
+  "steps": 8640,
+  "reward": -49.93073926364741,
+  "score": 0.005779020748107339,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 997.8939800560474,
+    "natural_gas_energy_cost": 0.34161208849036484,
+    "normalized_productivity_regret": -0.052719250055019984
+  },
+  "person_hours": 7467.166666666079,
+  "outside_person_hours": 2.25,
+  "person_degree_hours": 0.1215057373046875,
+  "policy_label": "HeatBalance_nmindui",
+  "seconds": 383.8
+}

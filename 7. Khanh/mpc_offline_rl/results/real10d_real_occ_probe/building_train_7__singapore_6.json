@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:real_occ_probe",
+ "scen": "building_train_7/singapore_6",
+ "steps": 2880,
+ "total_reward": -15.27411202271469,
+ "mean_reward": -0.005303511118998156,
+ "mean_loss": 0.005303511118998156,
+ "score": 0.001767837039666052,
+ "failures": 0,
+ "sec": 428.09888648986816
+}

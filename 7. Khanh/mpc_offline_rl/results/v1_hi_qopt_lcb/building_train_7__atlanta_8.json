@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_hi_qopt_lcb",
+ "scen": "building_train_7/atlanta_8",
+ "steps": 8640,
+ "total_reward": -52.2837000598538,
+ "mean_reward": -0.0060513541735941895,
+ "mean_loss": 0.0060513541735941895,
+ "score": 0.0060513541735941895,
+ "failures": 0,
+ "sec": 1273.7216906547546
+}

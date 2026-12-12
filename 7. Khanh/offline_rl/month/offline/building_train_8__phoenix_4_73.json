@@ -1,0 +1,13 @@
+{
+  "scenario": "building_train_8/phoenix_4",
+  "seed": 73,
+  "steps": 8640,
+  "cost": 0.009361784812995263,
+  "notebook_sha256": "9c12f6fc257fe7287e94ff9b63abda33efba191a148ddc7de1bf911bccf71156",
+  "fallback": 0,
+  "decision_counts": {},
+  "selected_expert": "heat_balance",
+  "comfort": 1.7225992510248035e-05,
+  "energy": 0.0075980700025936425,
+  "carbon": 0.00174648882334071
+}

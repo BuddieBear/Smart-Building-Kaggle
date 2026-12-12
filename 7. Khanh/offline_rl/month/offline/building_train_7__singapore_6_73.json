@@ -1,0 +1,13 @@
+{
+  "scenario": "building_train_7/singapore_6",
+  "seed": 73,
+  "steps": 8640,
+  "cost": 0.005367203362748817,
+  "notebook_sha256": "9c12f6fc257fe7287e94ff9b63abda33efba191a148ddc7de1bf911bccf71156",
+  "fallback": 0,
+  "decision_counts": {},
+  "selected_expert": "heat_balance",
+  "comfort": 5.56719367848599e-06,
+  "energy": 0.004345961523462148,
+  "carbon": 0.0010156746486138404
+}

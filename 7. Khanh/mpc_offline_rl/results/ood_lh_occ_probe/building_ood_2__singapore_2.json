@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:lh_occ_probe",
+ "scen": "building_ood_2/singapore_2",
+ "steps": 8640,
+ "total_reward": -17.169893768718794,
+ "mean_reward": -0.001987256223231342,
+ "mean_loss": 0.001987256223231342,
+ "score": 0.001987256223231342,
+ "failures": 0,
+ "sec": 348.28205394744873
+}

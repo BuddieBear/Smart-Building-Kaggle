@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_2/minneapolis_2",
+  "policy": "SuperV3_no_PerAHULead",
+  "steps": 8640,
+  "reward": -74.53591531301208,
+  "score": 0.008626842050117139,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 208.8519074767828,
+    "natural_gas_energy_cost": 1333.6194995432743,
+    "normalized_productivity_regret": -0.27362548407116805
+  },
+  "person_hours": 22222.24999999489,
+  "outside_person_hours": 129.33333333333118,
+  "person_degree_hours": 3.3138936360677094,
+  "policy_label": "no_PerAHULead",
+  "seconds": 1733.9
+}

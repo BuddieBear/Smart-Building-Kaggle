@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_4/phoenix_1",
+  "policy": "HeatBalanceDispatchPolicy",
+  "steps": 8640,
+  "reward": -13.977402609794808,
+  "score": 0.001617754931689214,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 314.45613208506256,
+    "natural_gas_energy_cost": 86.69231422664598,
+    "normalized_productivity_regret": -0.016017984365419125
+  },
+  "person_hours": 7131.416666658603,
+  "outside_person_hours": 1.8333333333333326,
+  "person_degree_hours": 0.07453664143880208,
+  "policy_label": "HeatBalance_nmindui",
+  "seconds": 1260.0
+}

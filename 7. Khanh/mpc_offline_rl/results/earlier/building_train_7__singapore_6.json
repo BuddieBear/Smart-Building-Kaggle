@@ -1,0 +1,11 @@
+{
+ "policy": "earlier",
+ "scen": "building_train_7/singapore_6",
+ "steps": 8640,
+ "total_reward": -47.83567938663862,
+ "mean_reward": -0.005536536966046136,
+ "mean_loss": 0.005536536966046136,
+ "score": 0.005536536966046136,
+ "failures": 0,
+ "sec": 1424.4114203453064
+}

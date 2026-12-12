@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_occ_qopt_lcb",
+ "scen": "building_ood_1/fairbanks_3",
+ "steps": 8640,
+ "total_reward": -75.52469942582684,
+ "mean_reward": -0.008741284655766995,
+ "mean_loss": 0.008741284655766995,
+ "score": 0.008741284655766995,
+ "failures": 0,
+ "sec": 413.1269347667694
+}

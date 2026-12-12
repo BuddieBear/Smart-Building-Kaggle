@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:lh_occ_probe",
+ "scen": "building_ood_2/fairbanks_6",
+ "steps": 8640,
+ "total_reward": -3.845945506658609,
+ "mean_reward": -0.0004451325817891908,
+ "mean_loss": 0.0004451325817891908,
+ "score": 0.0004451325817891908,
+ "failures": 0,
+ "sec": 349.383220911026
+}

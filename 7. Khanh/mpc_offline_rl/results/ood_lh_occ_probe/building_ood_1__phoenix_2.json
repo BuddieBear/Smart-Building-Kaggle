@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:lh_occ_probe",
+ "scen": "building_ood_1/phoenix_2",
+ "steps": 8640,
+ "total_reward": -9.252911327206675,
+ "mean_reward": -0.001070938811019291,
+ "mean_loss": 0.001070938811019291,
+ "score": 0.001070938811019291,
+ "failures": 0,
+ "sec": 409.2795331478119
+}

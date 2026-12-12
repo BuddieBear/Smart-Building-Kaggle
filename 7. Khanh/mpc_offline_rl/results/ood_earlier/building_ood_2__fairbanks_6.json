@@ -1,0 +1,11 @@
+{
+ "policy": "earlier",
+ "scen": "building_ood_2/fairbanks_6",
+ "steps": 8640,
+ "total_reward": -2.9977649319444026,
+ "mean_reward": -0.0003469635337898614,
+ "mean_loss": 0.0003469635337898614,
+ "score": 0.0003469635337898614,
+ "failures": 0,
+ "sec": 312.857483625412
+}

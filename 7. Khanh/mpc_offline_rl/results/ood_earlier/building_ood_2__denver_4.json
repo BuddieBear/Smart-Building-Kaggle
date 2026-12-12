@@ -1,0 +1,11 @@
+{
+ "policy": "earlier",
+ "scen": "building_ood_2/denver_4",
+ "steps": 8640,
+ "total_reward": -5.932105913047053,
+ "mean_reward": -0.0006865863325285941,
+ "mean_loss": 0.0006865863325285941,
+ "score": 0.0006865863325285941,
+ "failures": 0,
+ "sec": 312.02036714553833
+}

@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:real_occ_qopt_strict",
+ "scen": "building_train_7/atlanta_8",
+ "steps": 2880,
+ "total_reward": -16.162411254552353,
+ "mean_reward": -0.0056119483522751226,
+ "mean_loss": 0.0056119483522751226,
+ "score": 0.0018706494507583743,
+ "failures": 0,
+ "sec": 420.04567646980286
+}

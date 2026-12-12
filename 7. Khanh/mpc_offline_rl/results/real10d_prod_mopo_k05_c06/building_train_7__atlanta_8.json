@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:prod_mopo_k05_c06",
+ "scen": "building_train_7/atlanta_8",
+ "steps": 2880,
+ "total_reward": -16.129765206318552,
+ "mean_reward": -0.005600612918860609,
+ "mean_loss": 0.005600612918860609,
+ "score": 0.0018668709729535362,
+ "failures": 0,
+ "sec": 372.83052587509155
+}

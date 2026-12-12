@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:iql_actor_lcb_a05",
+ "scen": "building_ood_2/singapore_2",
+ "steps": 8640,
+ "total_reward": -14.489165093852534,
+ "mean_reward": -0.0016769867006773767,
+ "mean_loss": 0.0016769867006773767,
+ "score": 0.0016769867006773767,
+ "failures": 0,
+ "sec": 360.16614866256714
+}

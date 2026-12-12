@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_8/singapore_4",
+  "policy": "SuperV3_no_PerAHULead",
+  "steps": 8640,
+  "reward": -49.19911029331706,
+  "score": 0.0056943414691339195,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 981.491444721818,
+    "natural_gas_energy_cost": 0.34161208849036484,
+    "normalized_productivity_regret": -0.021121326141837926
+  },
+  "person_hours": 7467.166666666079,
+  "outside_person_hours": 0.75,
+  "person_degree_hours": 0.036196390787760414,
+  "policy_label": "no_PerAHULead",
+  "seconds": 533.7
+}

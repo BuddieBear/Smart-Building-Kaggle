@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_1/denver_2",
+  "policy": "SuperV3_no_LearnedDeparture",
+  "steps": 8640,
+  "reward": -58.9138681577424,
+  "score": 0.006818734740479444,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 80.6509924060665,
+    "natural_gas_energy_cost": 460.20001179445535,
+    "normalized_productivity_regret": -0.21008087818145782
+  },
+  "person_hours": 10673.583333333252,
+  "outside_person_hours": 27.833333333333353,
+  "person_degree_hours": 1.1811955769856768,
+  "policy_label": "no_LearnedDeparture",
+  "seconds": 1540.0
+}

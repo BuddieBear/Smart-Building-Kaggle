@@ -1,0 +1,11 @@
+{
+ "policy": "earlier",
+ "scen": "building_train_8/phoenix_4",
+ "steps": 8640,
+ "total_reward": -81.66850132039735,
+ "mean_reward": -0.009452372838008953,
+ "mean_loss": 0.009452372838008953,
+ "score": 0.009452372838008953,
+ "failures": 0,
+ "sec": 1346.6175725460052
+}

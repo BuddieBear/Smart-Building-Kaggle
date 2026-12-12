@@ -1,0 +1,19 @@
+{
+  "scenario": "fp/validation/cases/building_973300/denver_blend",
+  "policy": "SubmissionPolicy",
+  "steps": 8640,
+  "reward": -53.37311651319396,
+  "score": 0.006177444040878931,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 44.101011847145855,
+    "natural_gas_energy_cost": 191.56555464441044,
+    "normalized_productivity_regret": -0.27815444107454823
+  },
+  "person_hours": 2492.833333333397,
+  "outside_person_hours": 3.916666666666669,
+  "person_degree_hours": 0.2737935384114583,
+  "policy_label": "Preheat06",
+  "notebook": "SCE_ArrivalCap_DualZero_Preheat06.ipynb",
+  "seconds": 390.9
+}

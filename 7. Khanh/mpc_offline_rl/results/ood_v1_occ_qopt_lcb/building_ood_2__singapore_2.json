@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_occ_qopt_lcb",
+ "scen": "building_ood_2/singapore_2",
+ "steps": 8640,
+ "total_reward": -14.45277776113744,
+ "mean_reward": -0.0016727752038353519,
+ "mean_loss": 0.0016727752038353519,
+ "score": 0.0016727752038353519,
+ "failures": 0,
+ "sec": 345.98426604270935
+}

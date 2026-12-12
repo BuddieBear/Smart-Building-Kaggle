@@ -1,0 +1,11 @@
+{
+ "policy": "earlier",
+ "scen": "building_train_7/fairbanks_7",
+ "steps": 8640,
+ "total_reward": -62.47875147151353,
+ "mean_reward": -0.007231336975869622,
+ "mean_loss": 0.007231336975869622,
+ "score": 0.007231336975869622,
+ "failures": 0,
+ "sec": 1431.973150730133
+}

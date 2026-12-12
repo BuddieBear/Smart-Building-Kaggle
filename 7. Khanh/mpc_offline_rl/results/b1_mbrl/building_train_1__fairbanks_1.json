@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:prod_mopo_k07",
+ "scen": "building_train_1/fairbanks_1",
+ "steps": 2880,
+ "total_reward": -138.49214951312752,
+ "mean_reward": -0.04808755191428039,
+ "mean_loss": 0.04808755191428039,
+ "score": 0.016029183971426796,
+ "failures": 0,
+ "sec": 831.0330951213837
+}

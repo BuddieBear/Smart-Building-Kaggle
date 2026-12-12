@@ -1,0 +1,11 @@
+{
+  "scenario": "building_train_8/phoenix_4",
+  "seed": 73,
+  "steps": 8640,
+  "cost": 0.009450848758649131,
+  "fallback": 0,
+  "decision_counts": {},
+  "comfort": 5.757943476179466e-06,
+  "energy": 0.007679319920162142,
+  "carbon": 0.0017657708971257258
+}

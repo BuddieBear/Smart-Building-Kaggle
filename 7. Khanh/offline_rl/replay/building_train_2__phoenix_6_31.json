@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_2/phoenix_6",
+  "seed": 31,
+  "steps": 864,
+  "cost": 0.009645813638430641,
+  "fallback": 0,
+  "decision_counts": {
+    "0": 112,
+    "1": 16,
+    "2": 16
+  }
+}

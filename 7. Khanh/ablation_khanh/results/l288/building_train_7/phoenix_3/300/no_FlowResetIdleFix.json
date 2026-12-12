@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_7/phoenix_3",
+  "policy": "SuperV3_no_FlowResetIdleFix",
+  "steps": 300,
+  "reward": -0.14206725219264627,
+  "score": 0.00047355750730882087,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3.7331582829356194,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 9.33333333333333,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "policy_label": "no_FlowResetIdleFix",
+  "seconds": 47.4
+}

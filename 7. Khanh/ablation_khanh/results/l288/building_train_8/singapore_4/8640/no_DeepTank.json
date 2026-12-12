@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_8/singapore_4",
+  "policy": "SuperV3_no_DeepTank",
+  "steps": 8640,
+  "reward": -49.18546273821994,
+  "score": 0.005692761890997679,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 981.8537961393595,
+    "natural_gas_energy_cost": 0.34161208849036484,
+    "normalized_productivity_regret": -0.014853422083319856
+  },
+  "person_hours": 7467.166666666079,
+  "outside_person_hours": 25.333333333333368,
+  "person_degree_hours": 0.27928670247395837,
+  "policy_label": "no_DeepTank",
+  "seconds": 549.9
+}

@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:iql_actor_lcb_a05",
+ "scen": "building_ood_1/phoenix_2",
+ "steps": 8640,
+ "total_reward": -9.260548952417594,
+ "mean_reward": -0.001071822795418703,
+ "mean_loss": 0.001071822795418703,
+ "score": 0.001071822795418703,
+ "failures": 0,
+ "sec": 424.08838534355164
+}

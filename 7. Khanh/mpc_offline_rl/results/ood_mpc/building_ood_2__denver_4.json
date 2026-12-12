@@ -1,0 +1,11 @@
+{
+ "policy": "mpc",
+ "scen": "building_ood_2/denver_4",
+ "steps": 8640,
+ "total_reward": -5.961659062604667,
+ "mean_reward": -0.0006900068359496143,
+ "mean_loss": 0.0006900068359496143,
+ "score": 0.0006900068359496143,
+ "failures": 0,
+ "sec": 338.2000346183777
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "seed": 73,
+  "steps": 8640,
+  "cost": 0.004156806701465669,
+  "notebook_sha256": "9c12f6fc257fe7287e94ff9b63abda33efba191a148ddc7de1bf911bccf71156",
+  "fallback": 0,
+  "decision_counts": {},
+  "selected_expert": "heat_balance",
+  "comfort": 4.049679345019344e-05,
+  "energy": 0.00331068302035318,
+  "carbon": 0.0008056268874005818
+}

@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:real_occ_probe",
+ "scen": "building_train_7/fairbanks_7",
+ "steps": 2880,
+ "total_reward": -16.863319930525904,
+ "mean_reward": -0.005855319420321494,
+ "mean_loss": 0.005855319420321494,
+ "score": 0.0019517731401071648,
+ "failures": 0,
+ "sec": 431.6027672290802
+}

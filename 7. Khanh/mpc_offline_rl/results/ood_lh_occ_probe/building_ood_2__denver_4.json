@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:lh_occ_probe",
+ "scen": "building_ood_2/denver_4",
+ "steps": 8640,
+ "total_reward": -6.138721442805036,
+ "mean_reward": -0.0007105001669913235,
+ "mean_loss": 0.0007105001669913235,
+ "score": 0.0007105001669913235,
+ "failures": 0,
+ "sec": 347.5941548347473
+}

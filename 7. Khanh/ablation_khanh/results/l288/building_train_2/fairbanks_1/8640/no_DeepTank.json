@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_2/fairbanks_1",
+  "policy": "SuperV3_no_DeepTank",
+  "steps": 8640,
+  "reward": -179.7403206278832,
+  "score": 0.020803277850449442,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 385.66664545610547,
+    "natural_gas_energy_cost": 3565.497117969091,
+    "normalized_productivity_regret": -3.0918342207087655
+  },
+  "person_hours": 21123.249999996457,
+  "outside_person_hours": 466.5833333333177,
+  "person_degree_hours": 56.23001098632803,
+  "policy_label": "no_DeepTank",
+  "seconds": 2840.8
+}

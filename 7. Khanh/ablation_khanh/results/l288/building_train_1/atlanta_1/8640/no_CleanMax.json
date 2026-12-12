@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_1/atlanta_1",
+  "policy": "SuperV3_no_CleanMax",
+  "steps": 8640,
+  "reward": -27.940635385868518,
+  "score": 0.003233869836327375,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 75.38062861841172,
+    "natural_gas_energy_cost": 222.80123635155906,
+    "normalized_productivity_regret": -0.06995423513649257
+  },
+  "person_hours": 10167.500000000126,
+  "outside_person_hours": 21.41666666666669,
+  "person_degree_hours": 0.8816172281901044,
+  "policy_label": "no_CleanMax",
+  "seconds": 1114.9
+}

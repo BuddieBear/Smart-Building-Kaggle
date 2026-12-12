@@ -1,0 +1,11 @@
+{
+ "policy": "mpc",
+ "scen": "building_train_1/phoenix_5",
+ "steps": 2880,
+ "total_reward": -37.34549335949123,
+ "mean_reward": -0.012967185194267788,
+ "mean_loss": 0.012967185194267788,
+ "score": 0.0043223950647559295,
+ "failures": 0,
+ "sec": 799.8589835166931
+}

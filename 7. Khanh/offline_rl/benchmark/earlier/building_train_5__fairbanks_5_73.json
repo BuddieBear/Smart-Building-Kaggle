@@ -1,0 +1,11 @@
+{
+  "scenario": "building_train_5/fairbanks_5",
+  "seed": 73,
+  "steps": 576,
+  "cost": 4.277475755998239e-05,
+  "fallback": 0,
+  "decision_counts": {},
+  "comfort": -0.0,
+  "energy": 2.345713190455475e-05,
+  "carbon": 1.9317625944697487e-05
+}

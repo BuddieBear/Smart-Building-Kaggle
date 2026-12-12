@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_7/minneapolis_4",
+  "policy": "HeatBalanceDispatchPolicy",
+  "steps": 8640,
+  "reward": -27.263927954729297,
+  "score": 0.0031555472169825577,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 460.93351653125137,
+    "natural_gas_energy_cost": 74.82354956833296,
+    "normalized_productivity_regret": -0.023356997224254883
+  },
+  "person_hours": 4652.08333333429,
+  "outside_person_hours": 3.916666666666669,
+  "person_degree_hours": 0.12660980224609372,
+  "policy_label": "HeatBalance_nmindui",
+  "seconds": 570.3
+}

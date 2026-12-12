@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:real_occ_qopt_strict",
+ "scen": "building_train_7/denver_5",
+ "steps": 2880,
+ "total_reward": -7.601333579412312,
+ "mean_reward": -0.0026393519372959417,
+ "mean_loss": 0.0026393519372959417,
+ "score": 0.0008797839790986473,
+ "failures": 0,
+ "sec": 419.8630311489105
+}

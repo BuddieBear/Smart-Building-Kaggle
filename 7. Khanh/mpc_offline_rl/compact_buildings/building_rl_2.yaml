@@ -1,0 +1,25 @@
+name: building_rl_2
+seed: 602
+floor_plan:
+  width: 170
+  height: 126
+  num_floors: 1
+  min_room_size: 30
+  max_room_size: 40
+  building_shape: trapezoid
+  shape_ratio: 0.3554771623508012
+  composite_coverage: 0.7823616705198755
+  composite_style: architectural
+ahu:
+  num_ahus: 2
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 1
+materials:
+  exterior_cv_conductivity: 0.3313
+  exterior_cv_density: 878.8497
+  interior_mass_cv_density: 12.4199
+  interior_wall_cv_conductivity: 0.5083
+  interior_wall_cv_density: 211.0624
+  exterior_cv_heat_capacity: 986.1795

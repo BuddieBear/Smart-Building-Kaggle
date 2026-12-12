@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_occ_qopt_k075",
+ "scen": "building_ood_1/phoenix_2",
+ "steps": 8640,
+ "total_reward": -9.26000416689567,
+ "mean_reward": -0.0010717597415388505,
+ "mean_loss": 0.0010717597415388505,
+ "score": 0.0010717597415388505,
+ "failures": 0,
+ "sec": 410.1523907184601
+}

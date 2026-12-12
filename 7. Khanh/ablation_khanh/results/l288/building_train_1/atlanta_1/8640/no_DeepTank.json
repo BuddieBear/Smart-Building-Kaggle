@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_1/atlanta_1",
+  "policy": "SuperV3_no_DeepTank",
+  "steps": 8640,
+  "reward": -27.462812202386885,
+  "score": 0.0031785662271281117,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 72.72590386169031,
+    "natural_gas_energy_cost": 219.10625639432692,
+    "normalized_productivity_regret": -0.08814667843716961
+  },
+  "person_hours": 10167.500000000126,
+  "outside_person_hours": 24.083333333333318,
+  "person_degree_hours": 0.9123077392578126,
+  "policy_label": "no_DeepTank",
+  "seconds": 1467.7
+}

@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_band_qopt_lcb",
+ "scen": "building_ood_1/phoenix_2",
+ "steps": 8640,
+ "total_reward": -9.28794350550379,
+ "mean_reward": -0.001074993461285161,
+ "mean_loss": 0.001074993461285161,
+ "score": 0.001074993461285161,
+ "failures": 0,
+ "sec": 403.0100591182709
+}

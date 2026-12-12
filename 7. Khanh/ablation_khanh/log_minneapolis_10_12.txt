@@ -1,0 +1,43 @@
+32 jobs, 32 to run, 3 workers
+[1/32   10.9 min] l288/building_train_7/minneapolis_4  no_DeepTank            score=0.00292213 pdh=   0.78 guard=0 (655s)
+[2/32   10.9 min] l288/building_train_7/minneapolis_4  Full_SuperV3           score=0.00303608 pdh=   5.35 guard=0 (655s)
+[3/32   11.0 min] l288/building_train_7/minneapolis_4  no_LearnedDeparture    score=0.00293689 pdh=   0.73 guard=0 (659s)
+[4/32   24.0 min] l288/building_train_7/minneapolis_4  no_PerAHULead          score=0.00293690 pdh=   0.29 guard=0 (785s)
+[5/32   30.7 min] l288/building_train_1/minneapolis_4  Full_SuperV3           score=0.00336323 pdh=   0.15 guard=0 (1189s)
+[6/32   30.9 min] l288/building_train_1/minneapolis_4  no_LearnedDeparture    score=0.00337248 pdh=   0.15 guard=0 (1192s)
+[7/32   42.1 min] l288/building_train_1/minneapolis_4  no_DeepTank            score=0.00336323 pdh=   0.15 guard=0 (1085s)
+[8/32   49.2 min] l288/building_train_1/minneapolis_4  no_PerAHULead          score=0.00337531 pdh=   0.05 guard=0 (1107s)
+fixed gin paths: 0
+32 jobs, 24 to run, 3 workers
+[1/24   29.3 min] l288/building_train_5/minneapolis_4  no_LearnedDeparture    score=0.00256238 pdh=   1.38 guard=0 (1755s)
+[2/24   29.4 min] l288/building_train_5/minneapolis_4  Full_SuperV3           score=0.00254384 pdh=   1.36 guard=0 (1763s)
+[3/24   29.5 min] l288/building_train_5/minneapolis_4  no_DeepTank            score=0.00254385 pdh=   1.33 guard=0 (1772s)
+[4/24   41.6 min] l288/building_train_8/minneapolis_4  Full_SuperV3           score=0.00274255 pdh=   0.25 guard=0 (735s)
+[5/24   41.8 min] l288/building_train_8/minneapolis_4  no_LearnedDeparture    score=0.00276288 pdh=   0.24 guard=0 (735s)
+[6/24   55.3 min] l288/building_train_8/minneapolis_4  no_DeepTank            score=0.00274255 pdh=   0.25 guard=0 (818s)
+[7/24   55.5 min] l288/building_train_8/minneapolis_4  no_PerAHULead          score=0.00275502 pdh=   0.03 guard=0 (825s)
+[8/24   61.4 min] l288/building_train_5/minneapolis_4  no_PerAHULead          score=0.00256599 pdh=   2.74 guard=0 (1926s)
+[9/24   69.6 min] l288/building_train_7/minneapolis_2  Full_SuperV3           score=0.02203660 pdh=   4.68 guard=0 (858s)
+[10/24   69.9 min] l288/building_train_7/minneapolis_2  no_LearnedDeparture    score=0.02202319 pdh=   4.14 guard=0 (859s)
+[11/24   75.7 min] l288/building_train_7/minneapolis_2  no_DeepTank            score=0.02223589 pdh=   2.97 guard=0 (864s)
+[12/24   84.1 min] l288/building_train_7/minneapolis_2  no_PerAHULead          score=0.02212739 pdh=   3.37 guard=0 (873s)
+[13/24   84.8 min] l288/building_train_7/minneapolis_6  Full_SuperV3           score=0.00215984 pdh=   0.42 guard=0 (898s)
+[14/24   90.3 min] l288/building_train_7/minneapolis_6  no_LearnedDeparture    score=0.00219728 pdh=   0.42 guard=0 (875s)
+[15/24   99.0 min] l288/building_train_7/minneapolis_6  no_DeepTank            score=0.00215984 pdh=   0.42 guard=0 (896s)
+[16/24   99.8 min] l288/building_train_7/minneapolis_6  no_PerAHULead          score=0.00216701 pdh=   0.09 guard=0 (900s)
+[17/24  131.4 min] l288/building_train_2/minneapolis_4  Full_SuperV3           score=0.00267133 pdh=   0.95 guard=0 (2461s)
+[18/24  139.4 min] l288/building_train_2/minneapolis_4  no_LearnedDeparture    score=0.00268344 pdh=   0.93 guard=0 (2424s)
+[19/24  140.5 min] l288/building_train_2/minneapolis_4  no_DeepTank            score=0.00267133 pdh=   0.95 guard=0 (2441s)
+[20/24  165.7 min] l288/building_train_4/minneapolis_4  Full_SuperV3           score=0.00315347 pdh=   0.14 guard=0 (1576s)
+[21/24  166.6 min] l288/building_train_4/minneapolis_4  no_LearnedDeparture    score=0.00316069 pdh=   0.14 guard=0 (1565s)
+[22/24  168.7 min] l288/building_train_2/minneapolis_4  no_PerAHULead          score=0.00267975 pdh=   0.06 guard=0 (2241s)
+[23/24  187.0 min] l288/building_train_4/minneapolis_4  no_DeepTank            score=0.00315350 pdh=   0.14 guard=0 (1279s)
+[24/24  187.8 min] l288/building_train_4/minneapolis_4  no_PerAHULead          score=0.00317112 pdh=   0.06 guard=0 (1275s)
+
+8/8 cases complete for all 4 policies (8640 steps)
+policy                    mean score  vs Full Full wins      PDH      elec       gas guard
+Full_SuperV3              0.00521337   +0.00%    0/8       13.31    5287.1    1818.1     0
+no_LearnedDeparture       0.00521240   -0.02%    6/8        8.14    5325.0    1818.6     0
+no_DeepTank               0.00522404   +0.20%    3/8        7.00    5284.4    1837.4     0
+no_PerAHULead             0.00522231   +0.17%    7/8        6.69    5295.3    1828.5     0
+(vs Full > 0 means removing/replacing makes the score WORSE, i.e. the piece helps)

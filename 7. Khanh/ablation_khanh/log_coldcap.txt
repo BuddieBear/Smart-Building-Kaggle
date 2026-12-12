@@ -1,0 +1,26 @@
+fixed gin paths: 0
+7 jobs, 7 to run, 4 workers
+[1/7    9.1 min] fp/validation/cases/building_973300/minneapolis_blend Full_AdaptiveCap       score=0.03815674 pdh=   4.36 guard=0 (548s)
+[2/7   10.1 min] fp/validation/cases/building_973200/minneapolis_blend Full_AdaptiveCap       score=0.05931880 pdh= 315.89 guard=0 (606s)
+[3/7   13.8 min] fp/validation/cases/building_973000/minneapolis_blend Full_AdaptiveCap       score=0.03244404 pdh=   4.90 guard=0 (825s)
+[4/7   22.9 min] l288/building_train_7/fairbanks_3    Full_AdaptiveCap       score=0.01616098 pdh=   0.55 guard=0 (823s)
+[5/7   33.8 min] l288/building_train_1/denver_2       Full_AdaptiveCap       score=0.00681805 pdh=   1.64 guard=0 (1204s)
+[6/7   36.4 min] l288/building_train_2/fairbanks_1    Full_AdaptiveCap       score=0.02110146 pdh=  40.23 guard=0 (2184s)
+[7/7   41.1 min] l288/building_train_2/minneapolis_2  Full_AdaptiveCap       score=0.00842772 pdh=   3.95 guard=0 (1858s)
+
+7/7 cases complete for all 1 policies (8640 steps)
+policy                    mean score  vs Full Full wins      PDH      elec       gas guard
+Traceback (most recent call last):
+  File "G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\ablation_superv3.py", line 275, in <module>
+    main()
+    ~~~~^^
+  File "G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\ablation_superv3.py", line 271, in main
+    summary(cases, args.steps, names)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\ablation_superv3.py", line 207, in summary
+    fs = sum(rows[(c, full)]["score"] for c in done) / len(done)
+         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\ablation_superv3.py", line 207, in <genexpr>
+    fs = sum(rows[(c, full)]["score"] for c in done) / len(done)
+             ~~~~^^^^^^^^^^^
+KeyError: ('fp/validation/cases/building_973200/minneapolis_blend', 'Full_SuperV3')

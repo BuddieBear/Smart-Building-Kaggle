@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_7/minneapolis_4",
+  "policy": "SuperV3_no_CleanMax",
+  "steps": 8640,
+  "reward": -27.025629719362314,
+  "score": 0.0031279664027039716,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 464.2024235930294,
+    "natural_gas_energy_cost": 72.1241593924151,
+    "normalized_productivity_regret": -0.11736606323501064
+  },
+  "person_hours": 4652.08333333429,
+  "outside_person_hours": 36.41666666666661,
+  "person_degree_hours": 0.8192342122395826,
+  "policy_label": "no_CleanMax",
+  "seconds": 586.3
+}

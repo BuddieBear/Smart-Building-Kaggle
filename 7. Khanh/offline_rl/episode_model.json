@@ -1,0 +1,25 @@
+{
+  "model": {
+    "feature": "outdoor_K",
+    "threshold": 276.0,
+    "left": "earlier",
+    "right": "heat_balance"
+  },
+  "train_scenarios": 20,
+  "test_scenarios": 10,
+  "test_means": {
+    "earlier": 0.007033558889883708,
+    "heat_balance": 0.006986554313659882,
+    "selected_cost": 0.006972498454706743
+  },
+  "training_buildings": [
+    "building_train_1",
+    "building_train_2",
+    "building_train_4",
+    "building_train_5"
+  ],
+  "leave_one_training_building_out": {
+    "earlier": 0.006499432687524441,
+    "selector": 0.006488388108671391
+  }
+}

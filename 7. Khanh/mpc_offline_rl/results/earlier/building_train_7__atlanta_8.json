@@ -1,0 +1,11 @@
+{
+ "policy": "earlier",
+ "scen": "building_train_7/atlanta_8",
+ "steps": 8640,
+ "total_reward": -51.962104101363366,
+ "mean_reward": -0.006014132419139278,
+ "mean_loss": 0.006014132419139278,
+ "score": 0.006014132419139278,
+ "failures": 0,
+ "sec": 1427.6743967533112
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_4/phoenix_1",
+  "policy": "SuperV3_no_CleanMax",
+  "steps": 8640,
+  "reward": -13.89976164426298,
+  "score": 0.0016087687088267339,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 324.14770380500704,
+    "natural_gas_energy_cost": 82.94476272760949,
+    "normalized_productivity_regret": -0.03308729158192136
+  },
+  "person_hours": 7131.416666658603,
+  "outside_person_hours": 12.333333333333352,
+  "person_degree_hours": 0.4173711140950521,
+  "policy_label": "no_CleanMax",
+  "seconds": 1280.4
+}

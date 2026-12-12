@@ -1,0 +1,25 @@
+name: building_rl_3
+seed: 603
+floor_plan:
+  width: 155
+  height: 150
+  num_floors: 1
+  min_room_size: 29
+  max_room_size: 37
+  building_shape: h_shape
+  shape_ratio: 0.36935813843429427
+  composite_coverage: 0.768526727256828
+  composite_style: architectural
+ahu:
+  num_ahus: 2
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 1
+materials:
+  exterior_cv_conductivity: 0.2321
+  exterior_cv_density: 1279.2988
+  interior_mass_cv_density: 21.1953
+  interior_wall_cv_conductivity: 0.4516
+  interior_wall_cv_density: 405.7984
+  exterior_cv_heat_capacity: 936.0781

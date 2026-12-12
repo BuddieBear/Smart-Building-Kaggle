@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:prod_mopo_k05_c06",
+ "scen": "building_train_7/denver_5",
+ "steps": 2880,
+ "total_reward": -7.510086559086631,
+ "mean_reward": -0.0026076689441273024,
+ "mean_loss": 0.0026076689441273024,
+ "score": 0.0008692229813757674,
+ "failures": 0,
+ "sec": 370.3599991798401
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_5/atlanta_3",
+  "policy": "SuperV3_no_LearnedDeparture",
+  "steps": 8640,
+  "reward": -18.511001347379533,
+  "score": 0.002142477007798557,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 973.8158754180185,
+    "natural_gas_energy_cost": 9.690904034418054,
+    "normalized_productivity_regret": -0.04352756374497346
+  },
+  "person_hours": 22247.83333333343,
+  "outside_person_hours": 92.08333333333344,
+  "person_degree_hours": 1.4484151204427076,
+  "policy_label": "no_LearnedDeparture",
+  "seconds": 1464.5
+}

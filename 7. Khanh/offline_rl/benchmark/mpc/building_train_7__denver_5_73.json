@@ -1,0 +1,11 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "seed": 73,
+  "steps": 576,
+  "cost": 0.002334579441998762,
+  "fallback": 0,
+  "decision_counts": {},
+  "comfort": 6.559298354176235e-05,
+  "energy": 0.0018302588259151284,
+  "carbon": 0.0004387276365984387
+}

@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_occ_qopt_k075",
+ "scen": "building_ood_2/denver_4",
+ "steps": 8640,
+ "total_reward": -5.639808261266808,
+ "mean_reward": -0.0006527555857947694,
+ "mean_loss": 0.0006527555857947694,
+ "score": 0.0006527555857947694,
+ "failures": 0,
+ "sec": 343.84614777565
+}

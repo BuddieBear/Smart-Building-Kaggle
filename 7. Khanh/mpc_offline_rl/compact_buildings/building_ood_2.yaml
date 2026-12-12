@@ -1,0 +1,25 @@
+name: building_ood_2
+seed: 702
+floor_plan:
+  width: 151
+  height: 123
+  num_floors: 1
+  min_room_size: 32
+  max_room_size: 42
+  building_shape: trapezoid
+  shape_ratio: 0.3993931032978076
+  composite_coverage: 0.8003512938595811
+  composite_style: architectural
+ahu:
+  num_ahus: 2
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 2
+materials:
+  exterior_cv_conductivity: 0.1671
+  exterior_cv_density: 1656.1748
+  interior_mass_cv_density: 18.0313
+  interior_wall_cv_conductivity: 0.5869
+  interior_wall_cv_density: 198.2417
+  exterior_cv_heat_capacity: 969.0583

@@ -1,0 +1,11 @@
+{
+ "policy": "earlier",
+ "scen": "building_ood_2/singapore_2",
+ "steps": 8640,
+ "total_reward": -14.723317103097543,
+ "mean_reward": -0.0017040876276733267,
+ "mean_loss": 0.0017040876276733267,
+ "score": 0.0017040876276733267,
+ "failures": 0,
+ "sec": 312.07450222969055
+}

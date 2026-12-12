@@ -1,0 +1,11 @@
+{
+ "policy": "mpc_fb",
+ "scen": "building_train_7/atlanta_8",
+ "steps": 2880,
+ "total_reward": -16.045273039790118,
+ "mean_reward": -0.005571275361038235,
+ "mean_loss": 0.005571275361038235,
+ "score": 0.001857091787012745,
+ "failures": 0,
+ "sec": 407.7505838871002
+}

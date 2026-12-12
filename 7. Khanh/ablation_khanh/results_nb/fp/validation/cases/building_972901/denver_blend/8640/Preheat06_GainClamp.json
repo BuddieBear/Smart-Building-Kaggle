@@ -1,0 +1,19 @@
+{
+  "scenario": "fp/validation/cases/building_972901/denver_blend",
+  "policy": "SubmissionPolicy",
+  "steps": 8640,
+  "reward": -37.538663289689794,
+  "score": 0.004344752695565948,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 89.60064062080346,
+    "natural_gas_energy_cost": 262.51502628716116,
+    "normalized_productivity_regret": -0.4822726298197608
+  },
+  "person_hours": 10764.166666666568,
+  "outside_person_hours": 125.16666666666693,
+  "person_degree_hours": 4.483220418294272,
+  "policy_label": "Preheat06_GainClamp",
+  "notebook": "SCE_ArrivalCap_DualZero_Preheat06_GainClamp - Kaggle submission.ipynb",
+  "seconds": 592.2
+}

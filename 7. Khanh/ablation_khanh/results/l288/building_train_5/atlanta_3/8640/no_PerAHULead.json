@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_5/atlanta_3",
+  "policy": "SuperV3_no_PerAHULead",
+  "steps": 8640,
+  "reward": -18.51294347512794,
+  "score": 0.002142701791102771,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 974.2055613712873,
+    "natural_gas_energy_cost": 9.712577597078052,
+    "normalized_productivity_regret": -0.02402917399325588
+  },
+  "person_hours": 22247.83333333343,
+  "outside_person_hours": 16.666666666666664,
+  "person_degree_hours": 0.5812759399414059,
+  "policy_label": "no_PerAHULead",
+  "seconds": 1469.5
+}

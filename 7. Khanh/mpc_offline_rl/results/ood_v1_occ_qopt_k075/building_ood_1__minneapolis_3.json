@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_occ_qopt_k075",
+ "scen": "building_ood_1/minneapolis_3",
+ "steps": 8640,
+ "total_reward": -38.822036521781,
+ "mean_reward": -0.004493291264095024,
+ "mean_loss": 0.004493291264095024,
+ "score": 0.004493291264095024,
+ "failures": 0,
+ "sec": 409.3368139266968
+}

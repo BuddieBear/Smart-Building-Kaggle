@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:iql_actor_raw",
+ "scen": "building_ood_2/denver_4",
+ "steps": 8640,
+ "total_reward": -9.665835290892574,
+ "mean_reward": -0.0011187309364458996,
+ "mean_loss": 0.0011187309364458996,
+ "score": 0.0011187309364458996,
+ "failures": 0,
+ "sec": 350.7900767326355
+}

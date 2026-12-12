@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_hi_qopt_lcb",
+ "scen": "building_train_7/denver_5",
+ "steps": 8640,
+ "total_reward": -36.764820904820226,
+ "mean_reward": -0.0042551876047245635,
+ "mean_loss": 0.0042551876047245635,
+ "score": 0.0042551876047245635,
+ "failures": 0,
+ "sec": 1271.1136326789856
+}

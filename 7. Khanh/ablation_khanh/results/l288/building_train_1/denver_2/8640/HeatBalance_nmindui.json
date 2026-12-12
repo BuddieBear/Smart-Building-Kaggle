@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_1/denver_2",
+  "policy": "HeatBalanceDispatchPolicy",
+  "steps": 8640,
+  "reward": -60.52700640306284,
+  "score": 0.007005440555910051,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 80.32869306858629,
+    "natural_gas_energy_cost": 473.62424452457344,
+    "normalized_productivity_regret": -0.27999440240068907
+  },
+  "person_hours": 10673.583333333252,
+  "outside_person_hours": 13.24999999999999,
+  "person_degree_hours": 0.961881001790365,
+  "policy_label": "HeatBalance_nmindui",
+  "seconds": 1550.4
+}

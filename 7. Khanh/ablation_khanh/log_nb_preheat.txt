@@ -1,0 +1,13 @@
+Preheat06: 12 cases, 12 to run, 2 workers -> G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\results_nb
+[1/12    7.0 min] fp/validation/cases/building_972800/denver_blend Preheat06                      score=0.00136571 pdh=   0.16 guard=0
+[2/12    7.0 min] fp/validation/cases/building_972800/minneapolis_blend Preheat06                      score=0.01432792 pdh=   6.02 guard=0
+[3/12   16.6 min] fp/validation/cases/building_972901/minneapolis_blend Preheat06                      score=0.02402985 pdh=  12.28 guard=0
+[4/12   16.9 min] fp/validation/cases/building_972901/denver_blend Preheat06                      score=0.00438600 pdh=   6.58 guard=0
+[5/12   26.5 min] fp/validation/cases/building_973000/minneapolis_blend Preheat06                      score=0.03140199 pdh=   8.34 guard=0
+[6/12   26.9 min] fp/validation/cases/building_973000/denver_blend Preheat06                      score=0.00560175 pdh=   1.91 guard=0
+[7/12   36.1 min] fp/validation/cases/building_973103/minneapolis_blend Preheat06                      score=0.01098407 pdh=   0.92 guard=0
+[8/12   36.7 min] fp/validation/cases/building_973103/denver_blend Preheat06                      score=0.00130893 pdh=   0.32 guard=0
+[9/12   43.5 min] fp/validation/cases/building_973200/minneapolis_blend Preheat06                      score=0.05845769 pdh= 424.68 guard=0
+[10/12   44.3 min] fp/validation/cases/building_973200/denver_blend Preheat06                      score=0.01034292 pdh=  11.56 guard=0
+[11/12   50.2 min] fp/validation/cases/building_973300/minneapolis_blend Preheat06                      score=0.03723475 pdh=  12.58 guard=0
+[12/12   50.8 min] fp/validation/cases/building_973300/denver_blend Preheat06                      score=0.00617744 pdh=   0.27 guard=0

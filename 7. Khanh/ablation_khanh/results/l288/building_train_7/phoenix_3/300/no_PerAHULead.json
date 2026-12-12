@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_7/phoenix_3",
+  "policy": "SuperV3_no_PerAHULead",
+  "steps": 300,
+  "reward": -0.1421820423565805,
+  "score": 0.00047394014118860167,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3.736208848655224,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 9.33333333333333,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "policy_label": "no_PerAHULead",
+  "seconds": 39.3
+}

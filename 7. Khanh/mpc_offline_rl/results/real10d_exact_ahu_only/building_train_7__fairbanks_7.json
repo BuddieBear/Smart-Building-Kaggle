@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:exact_ahu_only",
+ "scen": "building_train_7/fairbanks_7",
+ "steps": 2880,
+ "total_reward": -16.789435027014406,
+ "mean_reward": -0.005829664939935557,
+ "mean_loss": 0.005829664939935557,
+ "score": 0.001943221646645186,
+ "failures": 0,
+ "sec": 325.439492225647
+}

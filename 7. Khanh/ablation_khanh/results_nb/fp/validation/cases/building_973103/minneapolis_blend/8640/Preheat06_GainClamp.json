@@ -1,0 +1,19 @@
+{
+  "scenario": "fp/validation/cases/building_973103/minneapolis_blend",
+  "policy": "SubmissionPolicy",
+  "steps": 8640,
+  "reward": -94.59082634578954,
+  "score": 0.010948012308540455,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 86.62584479292855,
+    "natural_gas_energy_cost": 840.2970299615408,
+    "normalized_productivity_regret": -0.17505589159247847
+  },
+  "person_hours": 4699.083333334119,
+  "outside_person_hours": 42.83333333333346,
+  "person_degree_hours": 1.0089060465494784,
+  "policy_label": "Preheat06_GainClamp",
+  "notebook": "SCE_ArrivalCap_DualZero_Preheat06_GainClamp - Kaggle submission.ipynb",
+  "seconds": 576.9
+}

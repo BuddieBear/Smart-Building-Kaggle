@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:exact_ahu_only",
+ "scen": "building_train_7/singapore_6",
+ "steps": 2880,
+ "total_reward": -14.947374929208308,
+ "mean_reward": -0.005190060739308441,
+ "mean_loss": 0.005190060739308441,
+ "score": 0.0017300202464361467,
+ "failures": 0,
+ "sec": 323.9456343650818
+}

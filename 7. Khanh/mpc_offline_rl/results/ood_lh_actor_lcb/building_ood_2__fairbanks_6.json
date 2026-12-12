@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:lh_actor_lcb",
+ "scen": "building_ood_2/fairbanks_6",
+ "steps": 8640,
+ "total_reward": -3.010314699673472,
+ "mean_reward": -0.00034841605320294817,
+ "mean_loss": 0.00034841605320294817,
+ "score": 0.00034841605320294817,
+ "failures": 0,
+ "sec": 359.8886811733246
+}

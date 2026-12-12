@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:prod_mopo_k07",
+ "scen": "building_train_7/singapore_6",
+ "steps": 2880,
+ "total_reward": -14.95098310848698,
+ "mean_reward": -0.005191313579335757,
+ "mean_loss": 0.005191313579335757,
+ "score": 0.0017304378597785856,
+ "failures": 0,
+ "sec": 337.64848017692566
+}

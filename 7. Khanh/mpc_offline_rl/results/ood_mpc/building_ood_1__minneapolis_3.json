@@ -1,0 +1,11 @@
+{
+ "policy": "mpc",
+ "scen": "building_ood_1/minneapolis_3",
+ "steps": 8640,
+ "total_reward": -38.74888884909342,
+ "mean_reward": -0.004484825098274701,
+ "mean_loss": 0.004484825098274701,
+ "score": 0.004484825098274701,
+ "failures": 0,
+ "sec": 428.6812000274658
+}

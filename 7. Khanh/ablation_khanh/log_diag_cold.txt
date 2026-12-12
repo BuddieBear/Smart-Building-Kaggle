@@ -1,0 +1,2 @@
+('fp/validation/cases/building_973200/minneapolis_blend', 'Full_SuperV3', 0.059213146683503984, 429.6140645345046)
+('l288/building_train_2/fairbanks_1', 'Full_SuperV3', 0.020813901031968913, 63.30938466389976)

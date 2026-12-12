@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_1/atlanta_1",
+  "policy": "HeatBalanceDispatchPolicy",
+  "steps": 8640,
+  "reward": -28.30806488270173,
+  "score": 0.003276396398460848,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 72.90632411884144,
+    "natural_gas_energy_cost": 226.98436721367761,
+    "normalized_productivity_regret": -0.07281813085864997
+  },
+  "person_hours": 10167.500000000126,
+  "outside_person_hours": 6.833333333333333,
+  "person_degree_hours": 0.3374837239583332,
+  "policy_label": "HeatBalance_nmindui",
+  "seconds": 1109.5
+}

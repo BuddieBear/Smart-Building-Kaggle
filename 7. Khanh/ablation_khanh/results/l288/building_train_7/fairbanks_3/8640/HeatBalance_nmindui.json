@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_7/fairbanks_3",
+  "policy": "HeatBalanceDispatchPolicy",
+  "steps": 8640,
+  "reward": -144.52590753972618,
+  "score": 0.016727535594875716,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 161.73133155796677,
+    "natural_gas_energy_cost": 1087.7693055541022,
+    "normalized_productivity_regret": -0.5528765889011993
+  },
+  "person_hours": 4874.083333333482,
+  "outside_person_hours": 5.8333333333333295,
+  "person_degree_hours": 1.0899047851562496,
+  "policy_label": "HeatBalance_nmindui",
+  "seconds": 569.9
+}

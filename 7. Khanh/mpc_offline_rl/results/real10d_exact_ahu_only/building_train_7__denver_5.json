@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:exact_ahu_only",
+ "scen": "building_train_7/denver_5",
+ "steps": 2880,
+ "total_reward": -7.585104950805544,
+ "mean_reward": -0.0026337169968074807,
+ "mean_loss": 0.0026337169968074807,
+ "score": 0.0008779056656024935,
+ "failures": 0,
+ "sec": 324.3988666534424
+}

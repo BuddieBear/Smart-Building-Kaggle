@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:exact_ahu_only",
+ "scen": "building_train_8/phoenix_4",
+ "steps": 2880,
+ "total_reward": -27.591810528349015,
+ "mean_reward": -0.009580489766787853,
+ "mean_loss": 0.009580489766787853,
+ "score": 0.0031934965889292843,
+ "failures": 0,
+ "sec": 307.3907811641693
+}

@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:exact_ahu_only",
+ "scen": "building_train_7/atlanta_8",
+ "steps": 2880,
+ "total_reward": -16.083502546367527,
+ "mean_reward": -0.005584549495266503,
+ "mean_loss": 0.005584549495266503,
+ "score": 0.0018615164984221674,
+ "failures": 0,
+ "sec": 324.9697599411011
+}

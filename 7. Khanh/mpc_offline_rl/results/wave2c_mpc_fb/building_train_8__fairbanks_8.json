@@ -1,0 +1,11 @@
+{
+ "policy": "mpc_fb",
+ "scen": "building_train_8/fairbanks_8",
+ "steps": 2880,
+ "total_reward": -56.51677074539475,
+ "mean_reward": -0.019623878731039844,
+ "mean_loss": 0.019623878731039844,
+ "score": 0.006541292910346615,
+ "failures": 0,
+ "sec": 387.5250577926636
+}

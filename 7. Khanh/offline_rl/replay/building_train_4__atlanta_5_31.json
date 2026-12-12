@@ -1,0 +1,12 @@
+{
+  "scenario": "building_train_4/atlanta_5",
+  "seed": 31,
+  "steps": 864,
+  "cost": 0.007213897265955893,
+  "fallback": 0,
+  "decision_counts": {
+    "0": 112,
+    "1": 16,
+    "2": 16
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "policy": "mbrl_factories:prod_mopo_k05_c06",
+ "scen": "building_train_8/phoenix_4",
+ "steps": 2880,
+ "total_reward": -27.56342870950175,
+ "mean_reward": -0.009570634968576996,
+ "mean_loss": 0.009570634968576996,
+ "score": 0.0031902116561923323,
+ "failures": 0,
+ "sec": 348.44604992866516
+}

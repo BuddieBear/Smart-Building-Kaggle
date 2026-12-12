@@ -1,0 +1,80 @@
+84 jobs, 84 to run, 4 workers
+[1/84   24.4 min] l288/building_train_1/atlanta_1      no_LearnedDeparture    score=0.00318169 pdh=   0.86 guard=0 (1465s)
+[2/84   24.4 min] l288/building_train_1/atlanta_1      no_FlowResetIdleFix    score=0.00317864 pdh=   0.91 guard=0 (1467s)
+[3/84   24.5 min] l288/building_train_1/atlanta_1      no_DeepTank            score=0.00317857 pdh=   0.91 guard=0 (1468s)
+[4/84   24.6 min] l288/building_train_1/atlanta_1      Full_SuperV3           score=0.00317858 pdh=   0.91 guard=0 (1475s)
+[5/84   43.0 min] l288/building_train_1/atlanta_1      HeatBalance_nmindui    score=0.00327640 pdh=   0.34 guard=0 (1110s)
+[6/84   43.0 min] l288/building_train_1/atlanta_1      no_CleanMax            score=0.00323387 pdh=   0.88 guard=0 (1115s)
+[7/84   43.3 min] l288/building_train_1/atlanta_1      no_PerAHULead          score=0.00318448 pdh=   0.76 guard=0 (1130s)
+[8/84   43.4 min] l288/building_train_1/denver_2       Full_SuperV3           score=0.00681805 pdh=   1.64 guard=0 (1131s)
+[9/84   68.6 min] l288/building_train_1/denver_2       no_FlowResetIdleFix    score=0.00681812 pdh=   1.64 guard=0 (1541s)
+[10/84   68.7 min] l288/building_train_1/denver_2       no_LearnedDeparture    score=0.00681873 pdh=   1.18 guard=0 (1540s)
+[11/84   69.1 min] l288/building_train_1/denver_2       no_DeepTank            score=0.00681875 pdh=   1.63 guard=0 (1551s)
+[12/84   69.2 min] l288/building_train_1/denver_2       no_PerAHULead          score=0.00684989 pdh=   1.47 guard=0 (1547s)
+[13/84   94.5 min] l288/building_train_1/denver_2       HeatBalance_nmindui    score=0.00700544 pdh=   0.96 guard=0 (1550s)
+[14/84   94.9 min] l288/building_train_1/denver_2       no_CleanMax            score=0.00691221 pdh=   1.13 guard=0 (1575s)
+[15/84  117.0 min] l288/building_train_2/fairbanks_1    Full_SuperV3           score=0.02081390 pdh=  63.31 guard=0 (2871s)
+[16/84  117.1 min] l288/building_train_2/fairbanks_1    no_FlowResetIdleFix    score=0.02081842 pdh=  66.99 guard=0 (2874s)
+[17/84  141.8 min] l288/building_train_2/fairbanks_1    no_LearnedDeparture    score=0.02080656 pdh=  63.06 guard=0 (2833s)
+[18/84  142.2 min] l288/building_train_2/fairbanks_1    no_DeepTank            score=0.02080328 pdh=  56.23 guard=0 (2841s)
+[19/84  164.9 min] l288/building_train_2/fairbanks_1    no_PerAHULead          score=0.02081031 pdh=  54.90 guard=0 (2874s)
+[20/84  165.1 min] l288/building_train_2/fairbanks_1    no_CleanMax            score=0.02090062 pdh=  53.29 guard=0 (2876s)
+[21/84  189.5 min] l288/building_train_2/fairbanks_1    HeatBalance_nmindui    score=0.02099630 pdh=  68.38 guard=0 (2863s)
+[22/84  190.7 min] l288/building_train_2/minneapolis_2  Full_SuperV3           score=0.00842772 pdh=   3.95 guard=0 (2910s)
+[23/84  213.4 min] l288/building_train_2/minneapolis_2  no_FlowResetIdleFix    score=0.00843644 pdh=   3.94 guard=0 (2910s)
+[24/84  213.7 min] l288/building_train_2/minneapolis_2  no_LearnedDeparture    score=0.00843564 pdh=   3.68 guard=0 (2919s)
+Process SpawnProcess-2:
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 256, in _process_worker
+    _sendback_result(result_queue, call_item.work_id, exception=exc,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     exit_pid=exit_pid)
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 205, in _sendback_result
+    def _sendback_result(result_queue, work_id, result=None, exception=None,
+    
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\ablation_superv3.py", line 166, in main
+    for i, f in enumerate(as_completed(futs), 1):
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 243, in as_completed
+    waiter.event.wait(wait_timeout)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 659, in wait
+    signaled = self._cond.wait(timeout)
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 359, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\ablation_superv3.py", line 179, in <module>
+    main()
+    ~~~~^^
+  File "G:\Ôn thi\Học máy\Bài tập lớn\ablation_khanh\ablation_superv3.py", line 164, in main
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 647, in __exit__
+    self.shutdown(wait=True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 854, in shutdown
+    self._executor_manager_thread.join()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1092, in join
+    self._handle.join(timeout)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyboardInterrupt
+^C

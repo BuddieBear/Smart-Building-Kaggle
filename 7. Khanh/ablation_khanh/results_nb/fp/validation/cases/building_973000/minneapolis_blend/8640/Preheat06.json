@@ -1,0 +1,19 @@
+{
+  "scenario": "fp/validation/cases/building_973000/minneapolis_blend",
+  "policy": "SubmissionPolicy",
+  "steps": 8640,
+  "reward": -271.3132130182021,
+  "score": 0.03140199224747709,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 240.60229735611938,
+    "natural_gas_energy_cost": 1772.8059604790178,
+    "normalized_productivity_regret": -2.982133258391457
+  },
+  "person_hours": 4132.0000000028485,
+  "outside_person_hours": 57.000000000000526,
+  "person_degree_hours": 8.340962727864586,
+  "policy_label": "Preheat06",
+  "notebook": "SCE_ArrivalCap_DualZero_Preheat06.ipynb",
+  "seconds": 593.0
+}

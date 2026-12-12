@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:real_occ_qopt_strict",
+ "scen": "building_train_8/phoenix_4",
+ "steps": 2880,
+ "total_reward": -27.643294196212082,
+ "mean_reward": -0.009598366040351417,
+ "mean_loss": 0.009598366040351417,
+ "score": 0.003199455346783806,
+ "failures": 0,
+ "sec": 397.4998552799225
+}

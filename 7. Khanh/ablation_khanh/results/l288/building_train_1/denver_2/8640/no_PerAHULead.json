@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_1/denver_2",
+  "policy": "SuperV3_no_PerAHULead",
+  "steps": 8640,
+  "reward": -59.18302715441678,
+  "score": 0.006849887402131572,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 79.25511941453442,
+    "natural_gas_energy_cost": 462.6400421349972,
+    "normalized_productivity_regret": -0.17535084925614797
+  },
+  "person_hours": 10673.583333333252,
+  "outside_person_hours": 26.25000000000001,
+  "person_degree_hours": 1.4734624226888027,
+  "policy_label": "no_PerAHULead",
+  "seconds": 1547.1
+}

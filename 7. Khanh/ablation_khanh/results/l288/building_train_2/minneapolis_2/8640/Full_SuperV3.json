@@ -1,0 +1,18 @@
+{
+  "scenario": "l288/building_train_2/minneapolis_2",
+  "policy": "V2CD_SuperV3",
+  "steps": 8640,
+  "reward": -72.81550923041686,
+  "score": 0.008427720975742693,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 225.87088853958994,
+    "natural_gas_energy_cost": 1300.0816044256499,
+    "normalized_productivity_regret": -0.37120434312445383
+  },
+  "person_hours": 22222.24999999489,
+  "outside_person_hours": 133.49999999999866,
+  "person_degree_hours": 3.9493153889973933,
+  "policy_label": "Full_SuperV3",
+  "seconds": 2909.9
+}

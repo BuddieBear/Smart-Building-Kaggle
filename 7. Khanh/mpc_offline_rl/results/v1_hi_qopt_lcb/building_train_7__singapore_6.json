@@ -1,0 +1,11 @@
+{
+ "policy": "rl_policies:v1_hi_qopt_lcb",
+ "scen": "building_train_7/singapore_6",
+ "steps": 8640,
+ "total_reward": -48.42388640287197,
+ "mean_reward": -0.005604616481813885,
+ "mean_loss": 0.005604616481813885,
+ "score": 0.005604616481813885,
+ "failures": 0,
+ "sec": 1264.656513929367
+}
