@@ -1,0 +1,19 @@
+{
+  "scenario": "c:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_972901\\singapore_blend_2",
+  "policy": "V8_GC_Lo70",
+  "steps": 8640,
+  "reward": -35.293641970934004,
+  "score": 0.004084912265154399,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 999.4474963992834,
+    "natural_gas_energy_cost": 0.5778504544405223,
+    "normalized_productivity_regret": -0.07826385751513953
+  },
+  "person_hours": 9717.166666665993,
+  "outside_person_hours": 73.33333333333336,
+  "person_degree_hours": 0.9441858927408852,
+  "seed": 42,
+  "source_file": "core_v8.py",
+  "elapsed_sec": 333.1
+}

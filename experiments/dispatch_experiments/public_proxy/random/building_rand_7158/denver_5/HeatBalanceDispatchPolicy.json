@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_7158/denver_5",
+  "policy": "HeatBalanceDispatchPolicy",
+  "steps": 8640,
+  "reward": -45.28648164740298,
+  "score": 0.005241490931412382,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 3958.2397912330925,
+    "natural_gas_energy_cost": 1.5833602588390931,
+    "normalized_productivity_regret": -0.000850107333782546
+  },
+  "person_hours": 16470.833333379753,
+  "outside_person_hours": 2.166666666666666,
+  "person_degree_hours": 0.015538533528645834
+}

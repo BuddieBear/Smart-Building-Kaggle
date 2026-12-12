@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_972901\\singapore_blend_2",
+  "policy": "Port_Alife_Physics",
+  "steps": 1440,
+  "reward": -5.908471576869488,
+  "score": 0.004103105261714922,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 167.02264603227377,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.10375643084535113
+  },
+  "person_hours": 1974.5833333333621,
+  "outside_person_hours": 22.74999999999997,
+  "person_degree_hours": 1.4981842041015623,
+  "seed": 42,
+  "source_file": "competitor_ports.py",
+  "source_sha256": "d10cbb23361bad9b0bc825b1a7d1cfb67c1ca87d0b99aa38a555eb9d39e2c746",
+  "occupancy_sha256": "3e54d236781a1740def293db2410d0528ed32dea54c641f90ca9bbb7047f6992",
+  "elapsed_sec": 75.3,
+  "cached": false
+}

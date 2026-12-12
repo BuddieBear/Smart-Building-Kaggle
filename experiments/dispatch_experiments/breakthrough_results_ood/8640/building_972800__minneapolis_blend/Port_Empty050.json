@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_972800\\minneapolis_blend",
+  "policy": "Port_Empty050",
+  "steps": 8640,
+  "reward": -123.6104821460649,
+  "score": 0.01430676876690566,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 87.19604199565947,
+    "natural_gas_energy_cost": 818.6913420702331,
+    "normalized_productivity_regret": -1.406939644246961
+  },
+  "person_hours": 4874.083333333331,
+  "outside_person_hours": 27.833333333333247,
+  "person_degree_hours": 5.117052714029945,
+  "seed": 42,
+  "source_file": "competitor_ports.py",
+  "source_sha256": "76e7a93e28451a501f05028a866193e7033017873ca4601ac1b6ca53f6b72679",
+  "occupancy_sha256": "3c665683ae72009b093d85c2b760057049561783788652155d63efa0d983e50c",
+  "elapsed_sec": 328.4,
+  "cached": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "Port_SafeStack",
+  "steps": 2880,
+  "reward": -11.282287262803948,
+  "score": 0.00391746085514026,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 61.62195021798834,
+    "natural_gas_energy_cost": 191.15191459425841,
+    "normalized_productivity_regret": -0.09040867618421089
+  },
+  "person_hours": 6787.583333332786,
+  "outside_person_hours": 28.666666666666675,
+  "person_degree_hours": 0.5934753417968751
+}

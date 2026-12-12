@@ -1,0 +1,149 @@
+{
+  "steps": 8640,
+  "rollout_seed": 42,
+  "notebooks": {
+    "V2CD_SuperV3": "5558b56c3e379e841bae399b515b0929d81c3896e0dcb8cb8d650b71eba6979d",
+    "GuardedDepartureEconomizer": "7cf81e4e3de80810b319b046e03817a516793eccc5279203ab42e25992d2636e",
+    "StableCoolingEconomizer": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+    "V2CD_SuperV4c_C7_OverlapGuard": "4e4205d42c527ff42f3b44fdfaa2599add9c72e3a9fb13d342762c6c4e86ea7a"
+  },
+  "selection": "Lowest equal-case mean training score (then lower discomfort, then policy name). Validation compares the locked winner with SuperV3, or runner-up if SuperV3 wins.",
+  "splits": {
+    "training": {
+      "weather": [
+        {
+          "name": "fairbanks_blend",
+          "station": "fairbanks",
+          "first": "2023-01-03 00:00:00",
+          "second": "2023-02-14 00:00:00",
+          "first_weight": 0.783419609652662,
+          "seed": 961700,
+          "start": "2023-01-04 06:00:00",
+          "csv_sha256": "344bfa2476e18e75c7fb71cf1b4eaa954923781ca4ce52d2378e7c2ab080c1b0",
+          "csv": "training/weather/fairbanks_blend.csv",
+          "preset": "training/weather/fairbanks_blend.yaml"
+        },
+        {
+          "name": "atlanta_blend",
+          "station": "atlanta",
+          "first": "2023-04-02 00:00:00",
+          "second": "2023-05-12 00:00:00",
+          "first_weight": 0.6378360596406499,
+          "seed": 961701,
+          "start": "2023-04-03 06:00:00",
+          "csv_sha256": "4de33d903304c2aa949ab7dea28b4c760365d084575552e5a1cbb43971c4b2b8",
+          "csv": "training/weather/atlanta_blend.csv",
+          "preset": "training/weather/atlanta_blend.yaml"
+        },
+        {
+          "name": "phoenix_blend",
+          "station": "phoenix",
+          "first": "2023-06-15 00:00:00",
+          "second": "2023-08-03 00:00:00",
+          "first_weight": 0.6758416101700963,
+          "seed": 961702,
+          "start": "2023-06-16 06:00:00",
+          "csv_sha256": "48646a131e2eb2442227a005a61e1dc71839e64bb1f7e77c9b678ddf837b20cb",
+          "csv": "training/weather/phoenix_blend.csv",
+          "preset": "training/weather/phoenix_blend.yaml"
+        }
+      ],
+      "buildings": [
+        {
+          "name": "building_961700",
+          "seed": 961700,
+          "config": "training/buildings/building_961700.yaml",
+          "zone_map_sha256": "17650ee7c0eeceae04aab9b45e7a609abbd32090b10157a1c2a41631510514e0"
+        },
+        {
+          "name": "building_961800",
+          "seed": 961800,
+          "config": "training/buildings/building_961800.yaml",
+          "zone_map_sha256": "d3c63a1123cbe33a816c3ab1379fc8799ff21929c398d3576b58d11c16dc4a18"
+        },
+        {
+          "name": "building_961900",
+          "seed": 961900,
+          "config": "training/buildings/building_961900.yaml",
+          "zone_map_sha256": "872909172e24a8d13de61e319f7941e3fb4c7f70edf8a0f105db6f1ee29cd42c"
+        }
+      ],
+      "cases": [
+        "training/cases/building_961700/fairbanks_blend",
+        "training/cases/building_961700/atlanta_blend",
+        "training/cases/building_961800/atlanta_blend",
+        "training/cases/building_961800/phoenix_blend",
+        "training/cases/building_961900/phoenix_blend",
+        "training/cases/building_961900/fairbanks_blend"
+      ]
+    },
+    "validation": {
+      "weather": [
+        {
+          "name": "minneapolis_blend",
+          "station": "minneapolis",
+          "first": "2023-01-03 00:00:00",
+          "second": "2023-02-14 00:00:00",
+          "first_weight": 0.7189163670718747,
+          "seed": 972800,
+          "start": "2023-01-04 06:00:00",
+          "csv_sha256": "3cc43da38d3b1f8b26e777fa739ca08d1e136db420145a6adec0dcbaa810ac32",
+          "csv": "validation/weather/minneapolis_blend.csv",
+          "preset": "validation/weather/minneapolis_blend.yaml"
+        },
+        {
+          "name": "denver_blend",
+          "station": "denver",
+          "first": "2023-04-02 00:00:00",
+          "second": "2023-05-12 00:00:00",
+          "first_weight": 0.7558304419168136,
+          "seed": 972801,
+          "start": "2023-04-03 06:00:00",
+          "csv_sha256": "38b1bc67691c442791de1f86d92a97effd3f3b48ea32b9cb09cc00df11dcdc28",
+          "csv": "validation/weather/denver_blend.csv",
+          "preset": "validation/weather/denver_blend.yaml"
+        },
+        {
+          "name": "singapore_blend",
+          "station": "singapore",
+          "first": "2023-06-15 00:00:00",
+          "second": "2023-08-03 00:00:00",
+          "first_weight": 0.7748484704083154,
+          "seed": 972802,
+          "start": "2023-06-16 06:00:00",
+          "csv_sha256": "92955d0ea30fcc94b29f4f1a919236a0f3f54543557e95b2fbf7c02b0b72c737",
+          "csv": "validation/weather/singapore_blend.csv",
+          "preset": "validation/weather/singapore_blend.yaml"
+        }
+      ],
+      "buildings": [
+        {
+          "name": "building_972800",
+          "seed": 972800,
+          "config": "validation/buildings/building_972800.yaml",
+          "zone_map_sha256": "ef77ec523377d5435e021ff653a2a9aa431597fa7eaaf8bb1b8e37582abc1a75"
+        },
+        {
+          "name": "building_972901",
+          "seed": 972901,
+          "config": "validation/buildings/building_972901.yaml",
+          "zone_map_sha256": "4a10193a6b15dfd2b58173af701de20cc007772e1d3a5f27ab0545a248983266"
+        },
+        {
+          "name": "building_973000",
+          "seed": 973000,
+          "config": "validation/buildings/building_973000.yaml",
+          "zone_map_sha256": "4d6c052f7030324ee6471cd7212f289b5b21ec2734c1ebd32996b519a5227087"
+        }
+      ],
+      "cases": [
+        "validation/cases/building_972800/minneapolis_blend",
+        "validation/cases/building_972800/denver_blend",
+        "validation/cases/building_972901/denver_blend",
+        "validation/cases/building_972901/singapore_blend",
+        "validation/cases/building_973000/singapore_blend",
+        "validation/cases/building_973000/minneapolis_blend"
+      ]
+    }
+  }
+}

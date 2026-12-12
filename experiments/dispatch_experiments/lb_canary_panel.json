@@ -1,0 +1,21 @@
+{
+  "description": "LB-Canary Regression Guard Panel catching SafeStack (0.00923) and AdaptPreheat (0.00918) test-set traps",
+  "cases": [
+    {
+      "scenario": "building_train_2/fairbanks_2",
+      "trap": "SafeStack_CpuBHotWater_StrictHoliday"
+    },
+    {
+      "scenario": "building_train_8/atlanta_1",
+      "trap": "SafeStack_CpuBHotWater_StrictHoliday"
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "trap": "SafeStack_CpuBHotWater_StrictHoliday"
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "trap": "AdaptPreheat_DivLeadScale"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "building": "building_961900",
+    "weather": "fairbanks_blend",
+    "days": 30,
+    "parent": 0.023522170509342553,
+    "cold": null,
+    "candidate": 0.023083645612455763,
+    "change_pct": -1.8643045577474093,
+    "parent_pdh": 35.24408213297528,
+    "candidate_pdh": 8.02521006266275,
+    "parent_outside": 84.33333333333323,
+    "candidate_outside": 73.41666666666683,
+    "protected": 731,
+    "occupied_protected": 45
+  },
+  {
+    "building": "building_973103",
+    "weather": "seattle_november",
+    "days": 30,
+    "parent": 0.002068746864773419,
+    "cold": null,
+    "candidate": 0.002068746864773419,
+    "change_pct": 0.0,
+    "parent_pdh": 0.10796356201171871,
+    "candidate_pdh": 0.10796356201171871,
+    "parent_outside": 4.583333333333334,
+    "candidate_outside": 4.583333333333334,
+    "protected": 0,
+    "occupied_protected": 0
+  },
+  {
+    "building": "building_973103",
+    "weather": "seattle_march",
+    "days": 30,
+    "parent": 0.0022821976716116935,
+    "cold": null,
+    "candidate": 0.0022821976716116935,
+    "change_pct": 0.0,
+    "parent_pdh": 0.20479329427083334,
+    "candidate_pdh": 0.20479329427083334,
+    "parent_outside": 7.666666666666656,
+    "candidate_outside": 7.666666666666656,
+    "protected": 0,
+    "occupied_protected": 0
+  },
+  {
+    "building": "building_973103",
+    "weather": "miami_november",
+    "days": 30,
+    "parent": 0.0029191709189887063,
+    "cold": null,
+    "candidate": 0.0029191709189887063,
+    "change_pct": 0.0,
+    "parent_pdh": 0.05225626627604166,
+    "candidate_pdh": 0.05225626627604166,
+    "parent_outside": 5.58333333333333,
+    "candidate_outside": 5.58333333333333,
+    "protected": 0,
+    "occupied_protected": 0
+  }
+]

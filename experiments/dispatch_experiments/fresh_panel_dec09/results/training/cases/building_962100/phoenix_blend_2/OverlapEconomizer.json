@@ -1,0 +1,22 @@
+{
+  "scenario": "training/cases/building_962100/phoenix_blend_2",
+  "policy": "OverlapEconomizer",
+  "steps": 8640,
+  "reward": -4.1908163923490065,
+  "score": 0.0004850481935589128,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 72.06753460445907,
+    "natural_gas_energy_cost": 15.057205449076719,
+    "normalized_productivity_regret": -0.010868755355659232
+  },
+  "person_hours": 3499.0833333352275,
+  "outside_person_hours": 1.8333333333333326,
+  "person_degree_hours": 0.06232706705729167,
+  "notebook_sha256": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+  "occupancy_sha256": "1ba7f07eeefd72bbdaff2a219d5685e39d87b25700af8b960d3205c2f4587cd9",
+  "controller_counts": {
+    "economizer_steps": 785,
+    "airflow_refinements": 128
+  }
+}

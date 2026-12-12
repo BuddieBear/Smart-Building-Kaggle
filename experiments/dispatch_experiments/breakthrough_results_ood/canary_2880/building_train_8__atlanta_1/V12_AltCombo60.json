@@ -1,0 +1,19 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "V12_AltCombo60",
+  "steps": 2880,
+  "reward": -9.27229201501541,
+  "score": 0.0032195458385470173,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 20.00311240227893,
+    "natural_gas_energy_cost": 55.868870441496256,
+    "normalized_productivity_regret": -0.31729434464705264
+  },
+  "person_hours": 2730.8333333333785,
+  "outside_person_hours": 9.166666666666668,
+  "person_degree_hours": 2.2367019653320304,
+  "seed": 42,
+  "source_file": "core_v12.py",
+  "elapsed_sec": 93.2
+}

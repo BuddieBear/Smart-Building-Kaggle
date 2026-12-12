@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_2/denver_8",
+  "policy": "V10_Pure_GC60_AftCool",
+  "steps": 2880,
+  "reward": -11.381875606472022,
+  "score": 0.003952040141136119,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 59.65153777226806,
+    "natural_gas_energy_cost": 194.39254212807282,
+    "normalized_productivity_regret": -0.012337179024257239
+  },
+  "person_hours": 6787.583333332786,
+  "outside_person_hours": 28.000000000000004,
+  "person_degree_hours": 0.31397501627604185
+}

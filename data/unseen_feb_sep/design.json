@@ -1,0 +1,16 @@
+{
+  "cases": [
+    "cases/building_811241/boston_2023-02-20",
+    "cases/building_811241/miami_2023-09-18",
+    "cases/building_811541/boston_2023-02-20",
+    "cases/building_811541/miami_2023-09-18"
+  ],
+  "notebooks": {
+    "StableCoolingEconomizer": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+    "GuardedDepartureEconomizer": "7cf81e4e3de80810b319b046e03817a516793eccc5279203ab42e25992d2636e",
+    "OverlapEconomizer": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+    "GuardedLikelyOccupant": "1c8af78c8886f6afafbeb4ff28bb637fd73ae9f36d032b1f9c1d8f1885c68a89"
+  },
+  "steps": 864,
+  "seed": 42
+}

@@ -1,0 +1,58 @@
+{
+  "steps": 576,
+  "score": 0.012603058110370411,
+  "pdh": 7.544036865234378,
+  "outside": 11.66666666666668,
+  "counts": [
+    [
+      0,
+      18,
+      2,
+      33.0,
+      1,
+      1,
+      2,
+      54
+    ],
+    [
+      0,
+      18,
+      2,
+      32.0,
+      1,
+      1,
+      3,
+      64
+    ],
+    [
+      1,
+      18,
+      2,
+      32.0,
+      1,
+      1,
+      2,
+      89
+    ],
+    [
+      0,
+      18,
+      2,
+      32.0,
+      1,
+      1,
+      2,
+      126
+    ]
+  ],
+  "columns": [
+    "occupied",
+    "zones",
+    "estimated_capacity",
+    "daily_peak",
+    "fused_exits",
+    "primary_exits",
+    "supplemental_total",
+    "room_intervals"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\slowest_room_december\\cases\\building_842622\\boston_2023-12-01",
+  "policy": "SlowestRoomStart",
+  "steps": 8640,
+  "reward": -67.17736442020032,
+  "score": 0.007775157919004667,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 52.92952249245718,
+    "natural_gas_energy_cost": 446.4126297888579,
+    "normalized_productivity_regret": -0.26830421881231814
+  },
+  "person_hours": 3074.0833333344544,
+  "outside_person_hours": 10.750000000000007,
+  "person_degree_hours": 0.5140991210937499,
+  "metrics": {
+    "gas_kwh": 14569.112132490724,
+    "carbon_kg": 2668.655066407169,
+    "opening_cold_pdh": 0.29650624593098956,
+    "opening_cold_person_hours": 2.5833333333333335,
+    "opening_max_cold_K": 0.544647216796875,
+    "opening_temp_Kh": 25904.025146484404,
+    "opening_person_hours": 87.99999999999936
+  },
+  "mornings": 20,
+  "occupancy_sha256": "dbacc3c1a5c8f58293b94cfa9ec709928f8255b441800cca9f5392467a0466fd",
+  "delayed_ahu_steps": 0,
+  "parent_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b"
+}

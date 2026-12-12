@@ -1,0 +1,29 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\slowest_room_december\\cases\\building_842921\\albuquerque_2023-12-01",
+  "policy": "StableCoolingEconomizer",
+  "steps": 8640,
+  "reward": -49.34936070159529,
+  "score": 0.00571173156268464,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 38.47640191344544,
+    "natural_gas_energy_cost": 329.01828008329903,
+    "normalized_productivity_regret": -0.10011445152861143
+  },
+  "person_hours": 5388.833333333315,
+  "outside_person_hours": 22.583333333333297,
+  "person_degree_hours": 0.37218475341796897,
+  "metrics": {
+    "gas_kwh": 10737.83292014627,
+    "carbon_kg": 1966.548718203674,
+    "opening_cold_pdh": 0.1503372192382812,
+    "opening_cold_person_hours": 2.0833333333333326,
+    "opening_max_cold_K": 0.320709228515625,
+    "opening_temp_Kh": 39328.26462809245,
+    "opening_person_hours": 133.58333333333232
+  },
+  "mornings": 20,
+  "occupancy_sha256": "704d9eeaa4c832922e133c981ffe47b95ce88e8ee5f42032e0792601d2dcbbb6",
+  "delayed_ahu_steps": 0,
+  "parent_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b"
+}

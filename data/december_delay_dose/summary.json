@@ -1,0 +1,82 @@
+[
+  {
+    "site": "boston",
+    "minutes": 0,
+    "gas_kwh": 5518.600697569529,
+    "carbon_kg": 1009.5047107563587,
+    "colder_mornings": 0,
+    "worst_change_K": 0.0,
+    "morning_triple_wins": 0,
+    "pass_case": false
+  },
+  {
+    "site": "boston",
+    "minutes": 5,
+    "gas_kwh": 5458.289742556254,
+    "carbon_kg": 999.0496064930921,
+    "colder_mornings": 13,
+    "worst_change_K": -0.972900390625,
+    "morning_triple_wins": 4,
+    "pass_case": false
+  },
+  {
+    "site": "boston",
+    "minutes": 15,
+    "gas_kwh": 5506.118017349243,
+    "carbon_kg": 1008.123822264024,
+    "colder_mornings": 18,
+    "worst_change_K": -2.631927490234375,
+    "morning_triple_wins": 0,
+    "pass_case": false
+  },
+  {
+    "site": "boston",
+    "minutes": 30,
+    "gas_kwh": 5248.473549282074,
+    "carbon_kg": 961.6169322074857,
+    "colder_mornings": 17,
+    "worst_change_K": -5.306610107421875,
+    "morning_triple_wins": 0,
+    "pass_case": false
+  },
+  {
+    "site": "albuquerque",
+    "minutes": 0,
+    "gas_kwh": 3597.8703809394838,
+    "carbon_kg": 657.8334062155336,
+    "colder_mornings": 0,
+    "worst_change_K": 0.0,
+    "morning_triple_wins": 0,
+    "pass_case": false
+  },
+  {
+    "site": "albuquerque",
+    "minutes": 5,
+    "gas_kwh": 3531.3421235109963,
+    "carbon_kg": 646.2125175028341,
+    "colder_mornings": 9,
+    "worst_change_K": -1.18780517578125,
+    "morning_triple_wins": 9,
+    "pass_case": false
+  },
+  {
+    "site": "albuquerque",
+    "minutes": 15,
+    "gas_kwh": 3611.7941207326253,
+    "carbon_kg": 661.0947065585642,
+    "colder_mornings": 17,
+    "worst_change_K": -1.501983642578125,
+    "morning_triple_wins": 1,
+    "pass_case": false
+  },
+  {
+    "site": "albuquerque",
+    "minutes": 30,
+    "gas_kwh": 3398.0704384613036,
+    "carbon_kg": 622.6921195582254,
+    "colder_mornings": 18,
+    "worst_change_K": -5.995574951171875,
+    "morning_triple_wins": 1,
+    "pass_case": false
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "V4_DualPreheat40_Drain",
+  "steps": 8640,
+  "reward": -355.3844937622198,
+  "score": 0.04113246455581247,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 316.89842867688276,
+    "natural_gas_energy_cost": 3162.956620860321,
+    "normalized_productivity_regret": -4.450076812590339
+  },
+  "person_hours": 9672.166666666082,
+  "outside_person_hours": 100.16666666666619,
+  "person_degree_hours": 41.767168680826785,
+  "seed": 42,
+  "source_file": "breakthrough_v4.py",
+  "source_sha256": "6c0ad17b2cbd9aa0a83b847b46d4383aa889b677cba447e2cff0223295c1cb94",
+  "occupancy_sha256": "397dc3b56100375b986d6c817934df6f001e01417996b43b4b49e9025ba16b05",
+  "elapsed_sec": 396.8,
+  "cached": false
+}

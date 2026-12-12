@@ -1,0 +1,19 @@
+{
+  "scenario": "building_train_8/fairbanks_8",
+  "policy": "V7_Preheat06_GainClamp",
+  "steps": 8640,
+  "reward": -171.2611556018528,
+  "score": 0.019821893009473703,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 136.7164225531742,
+    "natural_gas_energy_cost": 1000.331144466647,
+    "normalized_productivity_regret": -0.36765529617161974
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 100.91666666666536,
+  "person_degree_hours": 2.010637919108074,
+  "seed": 42,
+  "source_file": "core_v7.py",
+  "elapsed_sec": 383.1
+}

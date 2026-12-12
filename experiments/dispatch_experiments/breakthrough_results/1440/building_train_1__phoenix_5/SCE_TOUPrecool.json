@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_1/phoenix_5",
+  "policy": "SCE_TOUPrecool",
+  "steps": 1440,
+  "reward": -19.018225294537842,
+  "score": 0.013207100898984612,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 507.76249665021896,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.02850841203917298
+  },
+  "person_hours": 2079.916666666696,
+  "outside_person_hours": 9.333333333333334,
+  "person_degree_hours": 0.540173848470052,
+  "seed": 42,
+  "source_file": "breakthrough_experiments.py",
+  "source_sha256": "97e17a74cc88a13f31a02d3ed22a96debf6f86e4ce4dfa3bec35b53c7c5bd64e",
+  "occupancy_sha256": "96a2a0912519d23e4094e461986379953b86bdc9f3ad11e6cf5217b7697b6264",
+  "elapsed_sec": 142.4,
+  "cached": false
+}

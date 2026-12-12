@@ -1,0 +1,19 @@
+{
+  "scenario": "building_train_2/fairbanks_2",
+  "policy": "V11_ElecW22",
+  "steps": 2880,
+  "reward": -36.89834011176208,
+  "score": 0.01281192364991739,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 92.74098360398784,
+    "natural_gas_energy_cost": 674.360833217972,
+    "normalized_productivity_regret": -1.1194653172730682
+  },
+  "person_hours": 6787.583333332786,
+  "outside_person_hours": 79.91666666666639,
+  "person_degree_hours": 11.289423624674491,
+  "seed": 42,
+  "source_file": "core_v11.py",
+  "elapsed_sec": 260.7
+}

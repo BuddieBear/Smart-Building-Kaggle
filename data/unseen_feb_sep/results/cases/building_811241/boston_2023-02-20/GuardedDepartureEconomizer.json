@@ -1,0 +1,21 @@
+{
+  "scenario": "cases/building_811241/boston_2023-02-20",
+  "policy": "GuardedDepartureEconomizer",
+  "steps": 864,
+  "reward": -1.8787246325737215,
+  "score": 0.002174449806219585,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 2.5140512473881245,
+    "natural_gas_energy_cost": 11.396487339865416,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 251.58333333334446,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "notebook_sha256": "7cf81e4e3de80810b319b046e03817a516793eccc5279203ab42e25992d2636e",
+  "occupancy_sha256": "4a0f01f6b26014fa59d4ead0bbc6eac017ad5692b07a78d8ea27404ee102effe",
+  "controller_counts": {
+    "economizer_steps": 0
+  }
+}

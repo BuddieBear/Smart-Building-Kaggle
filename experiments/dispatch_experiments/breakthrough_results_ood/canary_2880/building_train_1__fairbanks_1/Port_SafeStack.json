@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/fairbanks_1",
+  "policy": "Port_SafeStack",
+  "steps": 2880,
+  "reward": -137.14288873699843,
+  "score": 0.04761905858923557,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 126.94418094633147,
+    "natural_gas_energy_cost": 1214.1360224075615,
+    "normalized_productivity_regret": -3.061904821343063
+  },
+  "person_hours": 3125.4166666666615,
+  "outside_person_hours": 49.25000000000002,
+  "person_degree_hours": 33.51165517171226
+}

@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_8/fairbanks_8",
+  "policy": "Port_SafeStack",
+  "steps": 8640,
+  "reward": -171.82018941709975,
+  "score": 0.01988659599734951,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 130.71726977452636,
+    "natural_gas_energy_cost": 1004.5141875557747,
+    "normalized_productivity_regret": -0.7046233335524903
+  },
+  "person_hours": 7888.999999999281,
+  "outside_person_hours": 108.83333333333272,
+  "person_degree_hours": 2.7678273518880183,
+  "seed": 42,
+  "source_file": "competitor_ports.py",
+  "source_sha256": "76e7a93e28451a501f05028a866193e7033017873ca4601ac1b6ca53f6b72679",
+  "occupancy_sha256": "89aa390bbb2499b761f526dae520bb0f6bdbae49bf62c5b74b8e6b586f1a8699",
+  "elapsed_sec": 391.3,
+  "cached": false
+}

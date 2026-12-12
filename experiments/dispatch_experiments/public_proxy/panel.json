@@ -1,0 +1,173 @@
+{
+  "steps": 8640,
+  "seed": 42,
+  "public_targets": {
+    "CleanDriftRecoveryFloor": 0.00925,
+    "V2Safe_HotCD_Final": 0.00928,
+    "V2Safe_CleanDrift": 0.00928,
+    "HE_CleanDrift": 0.00933,
+    "TripleCombinedV2": 0.00949,
+    "HeatBalanceDispatchPolicy": 0.00951
+  },
+  "fitted": [
+    "CleanDriftRecoveryFloor",
+    "V2Safe_HotCD_Final",
+    "V2Safe_CleanDrift"
+  ],
+  "held_out": [
+    "HE_CleanDrift",
+    "TripleCombinedV2",
+    "HeatBalanceDispatchPolicy"
+  ],
+  "eligible_pool": 34,
+  "bounded_exact_panels": 57,
+  "cases": [
+    {
+      "case": "building_train_7/atlanta_8",
+      "weight": 0.2520904897177405,
+      "calibration": {
+        "CleanDriftRecoveryFloor": {
+          "score": 0.0056455074514393765,
+          "pdh": 1.4004694620768217,
+          "outside": 47.41666666666692,
+          "electricity": 81.45480592525564,
+          "gas": 397.32667530270555,
+          "peak": 0.498016357421875
+        },
+        "V2Safe_HotCD_Final": {
+          "score": 0.005700895032386173,
+          "pdh": 1.4754587809244784,
+          "outside": 51.3333333333337,
+          "electricity": 80.20107977977023,
+          "gas": 401.7357028352726,
+          "peak": null
+        },
+        "V2Safe_CleanDrift": {
+          "score": 0.005700616250533998,
+          "pdh": 5.679423014322918,
+          "outside": 51.25000000000036,
+          "electricity": 79.73482515616342,
+          "gas": 397.899970541368,
+          "peak": 1.730926513671875
+        }
+      }
+    },
+    {
+      "case": "random/building_rand_7158/denver_5",
+      "weight": 0.1762929795058712,
+      "calibration": {
+        "CleanDriftRecoveryFloor": {
+          "score": 0.005075619484028909,
+          "pdh": 0.009188334147135413,
+          "outside": 1.4999999999999996,
+          "electricity": 3814.097466344014,
+          "gas": 0.6953839406839961,
+          "peak": 0.0299072265625
+        },
+        "V2Safe_HotCD_Final": {
+          "score": 0.005078918680080581,
+          "pdh": 0.3484217325846354,
+          "outside": 33.49999999999986
+        },
+        "V2Safe_CleanDrift": {
+          "score": 0.005067276639668008,
+          "pdh": 0.016329447428385418,
+          "outside": 1.4166666666666663,
+          "electricity": 3809.163830280304,
+          "gas": 0.6942648128413111,
+          "peak": null
+        }
+      }
+    },
+    {
+      "case": "building_train_8/fairbanks_8",
+      "weight": 0.2548564673284295,
+      "calibration": {
+        "CleanDriftRecoveryFloor": {
+          "score": 0.02011643090881147,
+          "pdh": 2.6361923217773424,
+          "outside": 137.74999999999955,
+          "electricity": 126.63965525501408,
+          "gas": 1019.0581868757727,
+          "peak": 1.66485595703125
+        },
+        "V2Safe_HotCD_Final": {
+          "score": 0.02018785098541937,
+          "pdh": 2.9136708577473964,
+          "outside": 149.7499999999993,
+          "electricity": 126.11510502547026,
+          "gas": 1023.5620595218497,
+          "peak": null
+        },
+        "V2Safe_CleanDrift": {
+          "score": 0.02016018693651589,
+          "pdh": 3.5252278645833415,
+          "outside": 155.83333333333323,
+          "electricity": 126.36353908851743,
+          "gas": 1021.614450531255,
+          "peak": 1.380584716796875
+        }
+      }
+    },
+    {
+      "case": "building_train_2/phoenix_6",
+      "weight": 0.14800613837325227,
+      "calibration": {
+        "CleanDriftRecoveryFloor": {
+          "score": 0.006977663880729279,
+          "pdh": 0.748291015625,
+          "outside": 5.083333333333333,
+          "electricity": 3635.6413276195526,
+          "gas": 0.12444461135103779,
+          "peak": 2.098907470703125
+        },
+        "V2Safe_HotCD_Final": {
+          "score": 0.006962229553229515,
+          "pdh": 1.8735427856445324,
+          "outside": 122.08333333333421,
+          "electricity": 3629.2162194550037,
+          "gas": 0.12444461135103779,
+          "peak": null
+        },
+        "V2Safe_CleanDrift": {
+          "score": 0.00701282235225441,
+          "pdh": 15.773348490397138,
+          "outside": 8.333333333333325,
+          "electricity": 3638.10181799531,
+          "gas": 0.12444461135103779,
+          "peak": 4.36334228515625
+        }
+      }
+    },
+    {
+      "case": "building_train_2/singapore_1",
+      "weight": 0.16875392507470655,
+      "calibration": {
+        "CleanDriftRecoveryFloor": {
+          "score": 0.004577585838744948,
+          "pdh": 0.007016499837239582,
+          "outside": 1.25,
+          "electricity": 2474.1307770758867,
+          "gas": 0.5205285553711292,
+          "peak": 0.025146484375
+        },
+        "V2Safe_HotCD_Final": {
+          "score": 0.004574849305559938,
+          "pdh": 1.2549362182617205,
+          "outside": 111.00000000000063,
+          "electricity": 2472.589764893055,
+          "gas": 0.5205285553711292,
+          "peak": 0.04742431640625
+        },
+        "V2Safe_CleanDrift": {
+          "score": 0.004584834289358839,
+          "pdh": 0.008191426595052082,
+          "outside": 1.4166666666666667,
+          "electricity": 2479.1134306937456,
+          "gas": 0.5205285553711292,
+          "peak": 0.025146484375
+        }
+      }
+    }
+  ]
+}

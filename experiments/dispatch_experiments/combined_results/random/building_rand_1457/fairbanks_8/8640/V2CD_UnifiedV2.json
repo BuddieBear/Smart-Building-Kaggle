@@ -1,0 +1,16 @@
+{
+  "scenario": "random/building_rand_1457/fairbanks_8",
+  "policy": "V2CD_UnifiedV2",
+  "steps": 8640,
+  "reward": -230.08268398969085,
+  "score": 0.02662994027658459,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 429.88904140656814,
+    "natural_gas_energy_cost": 2167.293137542263,
+    "normalized_productivity_regret": -4.849287667218277
+  },
+  "person_hours": 6426.416666661168,
+  "outside_person_hours": 70.08333333333371,
+  "person_degree_hours": 37.895024617513
+}

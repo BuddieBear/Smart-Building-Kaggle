@@ -1,0 +1,1223 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\slowest_room_december\\cases\\building_842921\\albuquerque_2023-12-01",
+  "policy": "MeasuredParent",
+  "steps": 8640,
+  "reward": -49.34936070159529,
+  "score": 0.00571173156268464,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 38.47640191344544,
+    "natural_gas_energy_cost": 329.01828008329903,
+    "normalized_productivity_regret": -0.10011445152861143
+  },
+  "person_hours": 5388.833333333315,
+  "outside_person_hours": 22.583333333333297,
+  "person_degree_hours": 0.37218475341796897,
+  "occupancy_sha256": "704d9eeaa4c832922e133c981ffe47b95ce88e8ee5f42032e0792601d2dcbbb6",
+  "daily": {
+    "0": {
+      "gas": 0.0,
+      "carbon": 0.0,
+      "first": 0,
+      "min_K": 294.2292785644531,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "3": {
+      "gas": 490.874875,
+      "carbon": 89.64543986320496,
+      "first": 864,
+      "min_K": 294.122802734375,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "4": {
+      "gas": 131.9600956281026,
+      "carbon": 24.07588526373729,
+      "first": 1152,
+      "min_K": 294.09210205078125,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "5": {
+      "gas": 104.67520279947917,
+      "carbon": 19.09280914068222,
+      "first": 1439,
+      "min_K": 294.0280456542969,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "6": {
+      "gas": 97.66938871256511,
+      "carbon": 17.820260614156723,
+      "first": 1727,
+      "min_K": 294.00091552734375,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "7": {
+      "gas": 49.39114347330729,
+      "carbon": 9.046473599039018,
+      "first": 2015,
+      "min_K": 293.9814758300781,
+      "max_deficit": 0.018524169921875,
+      "pdh": 0.0015665690104166667
+    },
+    "10": {
+      "gas": 576.3793238245646,
+      "carbon": 105.65389741118997,
+      "first": 2879,
+      "min_K": 294.1466979980469,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "11": {
+      "gas": 143.28250130208332,
+      "carbon": 26.1649324381724,
+      "first": 3167,
+      "min_K": 294.03369140625,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "12": {
+      "gas": 85.44486555989582,
+      "carbon": 15.63750769617036,
+      "first": 3456,
+      "min_K": 294.0001525878906,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "13": {
+      "gas": 117.27382298533124,
+      "carbon": 21.40657986467704,
+      "first": 3743,
+      "min_K": 294.0202941894531,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "14": {
+      "gas": 112.93642317708331,
+      "carbon": 20.63702697493136,
+      "first": 4031,
+      "min_K": 293.9276428222656,
+      "max_deficit": 0.072357177734375,
+      "pdh": 0.0139007568359375
+    },
+    "17": {
+      "gas": 411.39127005259195,
+      "carbon": 75.32509658136405,
+      "first": 4895,
+      "min_K": 293.9673156738281,
+      "max_deficit": 0.032684326171875,
+      "pdh": 0.0031992594401041665
+    },
+    "18": {
+      "gas": 124.944189453125,
+      "carbon": 22.811748027801514,
+      "first": 5183,
+      "min_K": 294.046875,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "19": {
+      "gas": 89.12205639648437,
+      "carbon": 16.296830776147544,
+      "first": 5471,
+      "min_K": 294.0272216796875,
+      "max_deficit": 0.0,
+      "pdh": 0.0
+    },
+    "20": {
+      "gas": 108.58507446289066,
+      "carbon": 19.851053044199944,
+      "first": 5760,
+      "min_K": 293.8982849121094,
+      "max_deficit": 0.101715087890625,
+      "pdh": 0.02069854736328125
+    },
+    "21": {
+      "gas": 98.52734472656252,
+      "carbon": 17.998761252034456,
+      "first": 6047,
+      "min_K": 293.9930725097656,
+      "max_deficit": 0.006927490234375,
+      "pdh": 0.0005772908528645834
+    },
+    "25": {
+      "gas": 346.1264518229167,
+      "carbon": 63.339410004904494,
+      "first": 7199,
+      "min_K": 293.6792907714844,
+      "max_deficit": 0.320709228515625,
+      "pdh": 0.08855183919270833
+    },
+    "26": {
+      "gas": 180.59938313802084,
+      "carbon": 32.993802070617676,
+      "first": 7487,
+      "min_K": 293.946044921875,
+      "max_deficit": 0.053955078125,
+      "pdh": 0.008199055989583334
+    },
+    "27": {
+      "gas": 165.46804850260418,
+      "carbon": 30.21834045648575,
+      "first": 7775,
+      "min_K": 293.9678039550781,
+      "max_deficit": 0.032196044921875,
+      "pdh": 0.0048370361328125
+    },
+    "28": {
+      "gas": 163.218919921875,
+      "carbon": 29.817551136016846,
+      "first": 8063,
+      "min_K": 293.9229736328125,
+      "max_deficit": 0.0770263671875,
+      "pdh": 0.008806864420572918
+    }
+  },
+  "held_ahu_steps": 0,
+  "gate_days": {
+    "3": {
+      "ramped_below_floor": 35,
+      "no_cold_active_target": 6,
+      "insufficient_history": 3,
+      "already_started": 4
+    },
+    "4": {
+      "ramped_below_floor": 12,
+      "insufficient_history": 3,
+      "already_started": 9
+    },
+    "5": {
+      "ramped_below_floor": 9,
+      "insufficient_history": 3,
+      "already_started": 9
+    },
+    "6": {
+      "no_cold_active_target": 2,
+      "ramped_below_floor": 7,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "7": {
+      "insufficient_history": 2,
+      "ramped_below_floor": 4,
+      "already_started": 11,
+      "insufficient_slack": 1
+    },
+    "10": {
+      "ramped_below_floor": 24,
+      "no_cold_active_target": 3,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "11": {
+      "no_cold_active_target": 1,
+      "ramped_below_floor": 5,
+      "insufficient_history": 2,
+      "already_started": 12,
+      "insufficient_slack": 1
+    },
+    "12": {
+      "ramped_below_floor": 6,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "13": {
+      "ramped_below_floor": 6,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "14": {
+      "ramped_below_floor": 6,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "17": {
+      "ramped_below_floor": 9,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "18": {
+      "ramped_below_floor": 6,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "19": {
+      "ramped_below_floor": 5,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 10
+    },
+    "20": {
+      "ramped_below_floor": 4,
+      "insufficient_history": 2,
+      "already_started": 11,
+      "insufficient_slack": 1
+    },
+    "21": {
+      "ramped_below_floor": 6,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "24": {
+      "no_cold_active_target": 2,
+      "ramped_below_floor": 7,
+      "insufficient_history": 2,
+      "insufficient_slack": 1,
+      "already_started": 9
+    },
+    "25": {
+      "no_cold_active_target": 3,
+      "ramped_below_floor": 9,
+      "insufficient_slack": 3,
+      "already_started": 9
+    },
+    "26": {
+      "insufficient_slack": 3,
+      "ramped_below_floor": 4,
+      "already_started": 11
+    },
+    "27": {
+      "ramped_below_floor": 6,
+      "insufficient_slack": 3,
+      "already_started": 9
+    },
+    "28": {
+      "ramped_below_floor": 6,
+      "insufficient_slack": 3,
+      "already_started": 9
+    }
+  },
+  "first_eligible": [
+    {
+      "day": 3,
+      "step": 860,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 3,
+      "step": 860,
+      "ahu": 1,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 3,
+      "step": 860,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 4,
+      "step": 1148,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 4,
+      "step": 1148,
+      "ahu": 1,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 4,
+      "step": 1148,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 5,
+      "step": 1436,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 5,
+      "step": 1436,
+      "ahu": 1,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        2.8972451900414455,
+        2.6676868896892643,
+        4.470311615967674,
+        3.065766521633037,
+        null
+      ]
+    },
+    {
+      "day": 5,
+      "step": 1436,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        2.910269807354993,
+        5.239969115922051
+      ]
+    },
+    {
+      "day": 6,
+      "step": 1724,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.4730315161865377,
+        1.3162501770619883,
+        1.737979665552416,
+        2.7448556008606744,
+        2.6114598919252927,
+        null
+      ]
+    },
+    {
+      "day": 6,
+      "step": 1724,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 20.787359931878417,
+      "rates_Kph": [
+        2.448187007821673,
+        2.1924704342679604,
+        3.767907077792046,
+        2.364871845343515,
+        1.9587206644638115
+      ]
+    },
+    {
+      "day": 6,
+      "step": 1724,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        1.426348730406005,
+        2.4392806198990797,
+        4.29087323937037
+      ]
+    },
+    {
+      "day": 7,
+      "step": 2010,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 29.9999976389325,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null
+      ]
+    },
+    {
+      "day": 7,
+      "step": 2012,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 15.777729801257012,
+      "rates_Kph": [
+        2.4201875443539933,
+        2.1224508975513316,
+        3.384442990916014,
+        2.191125225222322,
+        1.9897289714369322
+      ]
+    },
+    {
+      "day": 7,
+      "step": 2012,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        1.305026866803928,
+        2.2664602824522575,
+        4.3572502501270804
+      ]
+    },
+    {
+      "day": 10,
+      "step": 2876,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.02554897466743,
+        1.2642280213125616,
+        1.638713616525635,
+        2.58175853246469,
+        null,
+        2.912657427283918,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 10,
+      "step": 2876,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 60.01288058993084,
+      "rates_Kph": [
+        2.4349945636115535,
+        1.9692063655792253,
+        3.2783959808571694,
+        2.094517939168952,
+        2.022257006023011
+      ]
+    },
+    {
+      "day": 10,
+      "step": 2876,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        1.305026866803928,
+        1.9702404472479884,
+        3.8372870605531944
+      ]
+    },
+    {
+      "day": 11,
+      "step": 3161,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 35.00000029093286,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null
+      ]
+    },
+    {
+      "day": 11,
+      "step": 3162,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 29.9999976389325,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null
+      ]
+    },
+    {
+      "day": 11,
+      "step": 3164,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 27.76190779302145,
+      "rates_Kph": [
+        2.4415907857166133,
+        2.020287876236594,
+        3.3137449842101177,
+        2.126720367853409,
+        2.05478504060909
+      ]
+    },
+    {
+      "day": 12,
+      "step": 3452,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.1343642057876764,
+        1.2649566725880277,
+        1.737979665552416,
+        2.703140591091312,
+        3.155918578293793,
+        null
+      ]
+    },
+    {
+      "day": 12,
+      "step": 3452,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 18.6065819940088,
+      "rates_Kph": [
+        2.422318746051161,
+        2.071369386893963,
+        3.3252125199606724,
+        2.1589227965378655,
+        2.0563047682220486
+      ]
+    },
+    {
+      "day": 12,
+      "step": 3452,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        1.3131248395003468,
+        2.167720337384168,
+        4.183929186935785
+      ]
+    },
+    {
+      "day": 13,
+      "step": 3740,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.187692791439389,
+        1.3162501770619883,
+        1.7497890321080831,
+        2.707036761279369,
+        3.2485809616243557,
+        null
+      ]
+    },
+    {
+      "day": 13,
+      "step": 3740,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 24.92947070337007,
+      "rates_Kph": [
+        2.4286566548313573,
+        1.9705602958106425,
+        3.348620789512424,
+        2.191125225222322,
+        2.057824495835007
+      ]
+    },
+    {
+      "day": 13,
+      "step": 3740,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        1.3212228121967655,
+        2.2664602824522575,
+        4.3572502501270804
+      ]
+    },
+    {
+      "day": 14,
+      "step": 4028,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.2410213770911014,
+        1.367543681535949,
+        1.7615983986637502,
+        2.7109329314674255,
+        3.3412433449549184,
+        null
+      ]
+    },
+    {
+      "day": 14,
+      "step": 4028,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 29.792795046766443,
+      "rates_Kph": [
+        2.4349945636115535,
+        1.9710116058877816,
+        3.3720290590641753,
+        2.223327653906779,
+        2.0593442234479653
+      ]
+    },
+    {
+      "day": 14,
+      "step": 4028,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        1.426348730406005,
+        2.365200227520347,
+        4.530571313318376
+      ]
+    },
+    {
+      "day": 17,
+      "step": 4892,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.294349962742814,
+        1.4188371860099096,
+        1.7734077652194173,
+        2.714829101655482,
+        null,
+        3.433905728285481,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 17,
+      "step": 4892,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 85.47458853335239,
+      "rates_Kph": [
+        2.4415907857166133,
+        1.9951725403904845,
+        3.383969792865372,
+        2.2668832978551876,
+        2.0608639510609237
+      ]
+    },
+    {
+      "day": 17,
+      "step": 4892,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        1.5314746486152444,
+        2.4022404237097135,
+        4.5555554957372095
+      ]
+    },
+    {
+      "day": 18,
+      "step": 5180,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.3476785483945264,
+        1.4701306904838702,
+        1.8299983371673534,
+        2.718725271843539,
+        3.6492742631418764,
+        null
+      ]
+    },
+    {
+      "day": 18,
+      "step": 5180,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 20.781142903378182,
+      "rates_Kph": [
+        2.448187007821673,
+        2.0193334748931875,
+        3.395910526666569,
+        2.3104389418035964,
+        2.09902242905072
+      ]
+    },
+    {
+      "day": 18,
+      "step": 5180,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        1.6366005668244838,
+        2.4392806198990797,
+        4.580539678156043
+      ]
+    },
+    {
+      "day": 19,
+      "step": 5467,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 25.000000538935634,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null
+      ]
+    },
+    {
+      "day": 19,
+      "step": 5468,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.444072140246746,
+        1.5637164573489883,
+        1.8865889091152894,
+        2.7448556008606744,
+        3.864642797998272,
+        null
+      ]
+    },
+    {
+      "day": 19,
+      "step": 5468,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 20.889548772700255,
+      "rates_Kph": [
+        2.4547832299267327,
+        2.0434944093958904,
+        3.4078512604677655,
+        2.3539945857520053,
+        2.1371809070405163
+      ]
+    },
+    {
+      "day": 20,
+      "step": 5754,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 29.9999976389325,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null
+      ]
+    },
+    {
+      "day": 20,
+      "step": 5756,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.5404657320989656,
+        1.6573022242141064,
+        1.9431794810632255,
+        2.77098592987781,
+        4.080011332854667,
+        null
+      ]
+    },
+    {
+      "day": 20,
+      "step": 5756,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 23.060790984965273,
+      "rates_Kph": [
+        2.4547832299267327,
+        1.9705602958106425,
+        3.4078512604677655,
+        2.3539945857520053,
+        2.1753393850303127
+      ]
+    },
+    {
+      "day": 21,
+      "step": 6044,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.6368593239511853,
+        1.7508879910792245,
+        2.66930586594259,
+        2.7971162588949454,
+        4.827053466162852,
+        null
+      ]
+    },
+    {
+      "day": 21,
+      "step": 6044,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 22.499433774013934,
+      "rates_Kph": [
+        2.6095603221231016,
+        1.9705602958106425,
+        3.4078512604677655,
+        2.3539945857520053,
+        2.443209769286156
+      ]
+    },
+    {
+      "day": 21,
+      "step": 6044,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        1.7476207913637154,
+        2.5803168282046727,
+        4.605523860574877
+      ]
+    },
+    {
+      "day": 24,
+      "step": 6908,
+      "ahu": 0,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        3.6368593239511853,
+        2.014869904506952,
+        2.9562193988249987,
+        2.850675137918401,
+        null,
+        5.013395938650774,
+        null,
+        null
+      ]
+    },
+    {
+      "day": 24,
+      "step": 6908,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 63.40345382602803,
+      "rates_Kph": [
+        2.796818540160288,
+        1.9705602958106425,
+        3.5942582504455203,
+        2.3908460405759655,
+        3.3936672915050394
+      ]
+    },
+    {
+      "day": 24,
+      "step": 6908,
+      "ahu": 2,
+      "reason": "insufficient_history",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": null,
+      "rates_Kph": [
+        null,
+        null,
+        null,
+        null,
+        1.7505679445287115,
+        2.6882067519456996,
+        4.772153514335955
+      ]
+    },
+    {
+      "day": 25,
+      "step": 7196,
+      "ahu": 0,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 37.158594702002915,
+      "rates_Kph": [
+        3.800599235276607,
+        2.2974544751308486,
+        3.0226954539258486,
+        2.9971578002181474,
+        4.385983166545884,
+        5.106990581142725,
+        6.9702514625453915,
+        5.224619491869589
+      ]
+    },
+    {
+      "day": 25,
+      "step": 7196,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 45.46704544553634,
+      "rates_Kph": [
+        2.985709086000469,
+        2.0434944093958904,
+        4.029580252423827,
+        2.4139415408821208,
+        3.821331862445277
+      ]
+    },
+    {
+      "day": 25,
+      "step": 7196,
+      "ahu": 2,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 51.224590237164186,
+      "rates_Kph": [
+        3.495802141524976,
+        5.578272061724164,
+        7.629443437672137,
+        5.9351354979934285,
+        1.9364895435078893,
+        2.703426476878292,
+        4.920850725454116
+      ]
+    },
+    {
+      "day": 26,
+      "step": 7482,
+      "ahu": 0,
+      "reason": "insufficient_slack",
+      "wait_minutes": 29.9999976389325,
+      "needed_minutes": 0.19958151941082303,
+      "rates_Kph": [
+        4.385983166545884
+      ]
+    },
+    {
+      "day": 26,
+      "step": 7484,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 25.72738632294761,
+      "rates_Kph": [
+        2.985709086000469,
+        2.2834608577352355,
+        4.180980442807382,
+        2.480576968078651,
+        3.9224163427949748
+      ]
+    },
+    {
+      "day": 26,
+      "step": 7484,
+      "ahu": 2,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 26.156050166500016,
+      "rates_Kph": [
+        5.578272061724164,
+        7.629443437672137,
+        5.9351354979934285,
+        2.026281633121073,
+        2.722096466196291,
+        5.143175464840851
+      ]
+    },
+    {
+      "day": 27,
+      "step": 7772,
+      "ahu": 0,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 21.126699525707085,
+      "rates_Kph": [
+        3.9815578651930537,
+        2.5605352063996634,
+        3.177544138594328,
+        3.2483233611796294,
+        5.131782420305456,
+        5.9094660817523845
+      ]
+    },
+    {
+      "day": 27,
+      "step": 7772,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 26.599809996214503,
+      "rates_Kph": [
+        2.985709086000469,
+        2.2834608577352355,
+        4.180980442807382,
+        2.480576968078651,
+        3.9224163427949748
+      ]
+    },
+    {
+      "day": 27,
+      "step": 7772,
+      "ahu": 2,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 24.308297656374112,
+      "rates_Kph": [
+        4.604582415331379,
+        7.629443437672137,
+        5.9351354979934285,
+        2.1300887711012138,
+        2.722096466196291,
+        5.143175464840851
+      ]
+    },
+    {
+      "day": 28,
+      "step": 8060,
+      "ahu": 0,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 23.307650789167273,
+      "rates_Kph": [
+        3.9815578651930537,
+        2.5605352063996634,
+        3.177544138594328,
+        3.2483233611796294,
+        5.131782420305456,
+        5.9094660817523845
+      ]
+    },
+    {
+      "day": 28,
+      "step": 8060,
+      "ahu": 1,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 23.579971224818223,
+      "rates_Kph": [
+        4.209586528866794,
+        2.2834608577352355,
+        4.212683183976793,
+        2.4848245807520186,
+        3.9424331276755424
+      ]
+    },
+    {
+      "day": 28,
+      "step": 8060,
+      "ahu": 2,
+      "reason": "insufficient_slack",
+      "wait_minutes": 19.99999994190672,
+      "needed_minutes": 23.62619520439904,
+      "rates_Kph": [
+        3.5448988486694475,
+        7.629443437672137,
+        5.9351354979934285,
+        2.260750494798799,
+        2.722096466196291,
+        5.143175464840851
+      ]
+    }
+  ]
+}

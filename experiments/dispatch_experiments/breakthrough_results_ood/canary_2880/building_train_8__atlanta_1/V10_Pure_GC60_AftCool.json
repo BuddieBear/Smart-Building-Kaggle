@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_8/atlanta_1",
+  "policy": "V10_Pure_GC60_AftCool",
+  "steps": 2880,
+  "reward": -9.391166461693501,
+  "score": 0.003260821688088021,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 19.85279994737357,
+    "natural_gas_energy_cost": 56.76735606706643,
+    "normalized_productivity_regret": -0.3075127000927864
+  },
+  "person_hours": 2730.8333333333785,
+  "outside_person_hours": 8.249999999999996,
+  "person_degree_hours": 2.2176310221354156
+}

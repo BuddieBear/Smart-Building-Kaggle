@@ -1,0 +1,18 @@
+{
+  "scenario": "training/cases/building_961900/fairbanks_blend",
+  "policy": "ComfortAwareEconomizer",
+  "steps": 8640,
+  "reward": -197.54965787841866,
+  "score": 0.022864543735928087,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 179.151544904802,
+    "natural_gas_energy_cost": 1741.7373740205076,
+    "normalized_productivity_regret": -1.2935155806243586
+  },
+  "person_hours": 5831.333333332887,
+  "outside_person_hours": 68.0833333333336,
+  "person_degree_hours": 6.763089497884114,
+  "notebook_sha256": "265f9f328d8d13fee615a866cbcaef0996c461d9009e84149b9cb9c1e2561a63",
+  "occupancy_sha256": "32aa4f2ec364d6186fd399b7ad6e8a3d90184c3d50fc07bf3fd0dd325626791d"
+}

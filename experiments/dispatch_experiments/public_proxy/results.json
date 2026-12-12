@@ -1,0 +1,50 @@
+{
+  "CleanDriftRecoveryFloor": {
+    "score": 0.00925,
+    "pdh": 1.13845125914956,
+    "outside": 48.28751550760686,
+    "unweighted_score": 0.008478561512750797,
+    "public": 0.00925,
+    "error": 0.0
+  },
+  "V2Safe_HotCD_Final": {
+    "score": 0.00928,
+    "pdh": 1.665012539097219,
+    "outside": 93.81198434441677,
+    "unweighted_score": 0.008500948711335115,
+    "public": 0.00928,
+    "error": 0.0
+  },
+  "V2Safe_CleanDrift": {
+    "score": 0.00928,
+    "pdh": 4.668969150700283,
+    "outside": 54.356971357980775,
+    "unweighted_score": 0.00850514729366623,
+    "public": 0.00928,
+    "error": 0.0
+  },
+  "HE_CleanDrift": {
+    "score": 0.009341193481857881,
+    "pdh": 8.130456824809134,
+    "outside": 51.426647196198715,
+    "unweighted_score": 0.008553035475060209,
+    "public": 0.00933,
+    "error": 1.119348185788134e-05
+  },
+  "TripleCombinedV2": {
+    "score": 0.00933282787002106,
+    "pdh": 2.272788255772577,
+    "outside": 62.66495335893321,
+    "unweighted_score": 0.008558328662853871,
+    "public": 0.00949,
+    "error": -0.00015717212997893963
+  },
+  "HeatBalanceDispatchPolicy": {
+    "score": 0.009450027465634947,
+    "pdh": 0.6561658328831269,
+    "outside": 9.68388871216324,
+    "unweighted_score": 0.008654387282821708,
+    "public": 0.00951,
+    "error": -5.997253436505236e-05
+  }
+}

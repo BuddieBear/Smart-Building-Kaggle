@@ -1,0 +1,22 @@
+{
+  "scenario": "validation/cases/building_972901/singapore_blend_2",
+  "policy": "OverlapEconomizer",
+  "steps": 8640,
+  "reward": -35.301956071028144,
+  "score": 0.004085874545257887,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 999.8341891914606,
+    "natural_gas_energy_cost": 0.5778504544405223,
+    "normalized_productivity_regret": -0.0547351388122479
+  },
+  "person_hours": 9717.166666665993,
+  "outside_person_hours": 70.83333333333329,
+  "person_degree_hours": 0.8692220052083328,
+  "notebook_sha256": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+  "occupancy_sha256": "eaefb519337a506d72f81c4ce0ac5643399896475226bd4814cc797d8e0c2b22",
+  "controller_counts": {
+    "economizer_steps": 0,
+    "airflow_refinements": 0
+  }
+}

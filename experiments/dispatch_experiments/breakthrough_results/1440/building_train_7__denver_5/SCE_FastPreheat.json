@@ -1,0 +1,22 @@
+{
+  "scenario": "building_train_7/denver_5",
+  "policy": "SCE_FastPreheat",
+  "steps": 1440,
+  "reward": -2.472428341017803,
+  "score": 0.0017169641257068077,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 67.20219445321709,
+    "natural_gas_energy_cost": 0.08751294249668717,
+    "normalized_productivity_regret": -0.0032831839704385857
+  },
+  "person_hours": 731.1666666667197,
+  "outside_person_hours": 3.0833333333333344,
+  "person_degree_hours": 0.03212992350260416,
+  "seed": 42,
+  "source_file": "breakthrough_experiments.py",
+  "source_sha256": "97e17a74cc88a13f31a02d3ed22a96debf6f86e4ce4dfa3bec35b53c7c5bd64e",
+  "occupancy_sha256": "883c3eef62783744225d230e54300baaf3e907350ff4da83ed51c30405590209",
+  "elapsed_sec": 84.6,
+  "cached": false
+}

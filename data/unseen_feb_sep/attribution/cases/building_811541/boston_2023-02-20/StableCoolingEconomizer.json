@@ -1,0 +1,44 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\unseen_feb_sep\\cases\\building_811541\\boston_2023-02-20",
+  "policy": "StableCoolingEconomizer",
+  "steps": 864,
+  "reward": -3.4801171012222767,
+  "score": 0.004027913311599857,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 4.418687177007087,
+    "natural_gas_energy_cost": 28.689474618120585,
+    "normalized_productivity_regret": -0.005277417011711805
+  },
+  "person_hours": 284.75000000000506,
+  "outside_person_hours": 1.8333333333333326,
+  "person_degree_hours": 0.027687072753906247,
+  "phase": {
+    "empty_before_occupancy": {
+      "steps": 433.0,
+      "comfort": 0.0,
+      "energy": 0.00047280457210259496,
+      "carbon": 0.0011483124638852823,
+      "gas_cost": 11.371084491256624,
+      "electric_cost": 1.4754890813492239
+    },
+    "occupied": {
+      "steps": 309.0,
+      "comfort": 3.664872961207104e-06,
+      "energy": 0.0006764615755469952,
+      "carbon": 0.001715684224223345,
+      "gas_cost": 17.237931454670615,
+      "electric_cost": 2.9431980956578627
+    },
+    "empty_after_occupancy": {
+      "steps": 122.0,
+      "comfort": 0.0,
+      "energy": 2.99741831083837e-06,
+      "carbon": 7.98813838581984e-06,
+      "gas_cost": 0.08045867219334468,
+      "electric_cost": 0.0
+    }
+  },
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "93e1d95432bf573c46e0eef918b7207724093562135a253df83541cd5f2f8927"
+}

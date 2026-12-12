@@ -1,0 +1,4 @@
+convection_coefficient: 8.8
+name: fairbanks_blend
+start_timestamp: '2023-01-04 06:00:00'
+weather_csv: ../../../../5. Experiment/dispatch_experiments/fresh_panel_dec09/training/weather/fairbanks_blend.csv

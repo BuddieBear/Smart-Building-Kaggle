@@ -1,0 +1,16 @@
+{
+  "scenario": "building_train_1/singapore_8",
+  "policy": "V2CD_Super",
+  "steps": 8640,
+  "reward": -51.950173511972025,
+  "score": 0.006012751563885651,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1467.3251562565565,
+    "natural_gas_energy_cost": 0.6691400277777575,
+    "normalized_productivity_regret": -0.01346064842408623
+  },
+  "person_hours": 10167.500000000126,
+  "outside_person_hours": 24.750000000000018,
+  "person_degree_hours": 0.19193776448567712
+}

@@ -1,0 +1,4 @@
+convection_coefficient: 12.0
+name: miami_2023-09-18
+start_timestamp: 2023-09-18 06:00
+weather_csv: ../../../../6. Data/observed_weather_2023/csv/miami.csv

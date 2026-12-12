@@ -1,0 +1,25 @@
+name: building_961800
+seed: 961800
+floor_plan:
+  width: 291
+  height: 223
+  num_floors: 2
+  min_room_size: 33
+  max_room_size: 46
+  building_shape: composite
+  shape_ratio: 0.34924121014530435
+  composite_coverage: 0.6577399208865814
+  composite_style: architectural
+ahu:
+  num_ahus: 3
+simulation:
+  start_timestamp: 2023-07-10 06:00
+  num_days_in_episode: 30
+  occupants_per_zone: 2
+materials:
+  exterior_cv_conductivity: 0.4735
+  exterior_cv_density: 418.7296
+  interior_mass_cv_density: 11.5809
+  interior_wall_cv_conductivity: 0.4697
+  interior_wall_cv_density: 110.9707
+  exterior_cv_heat_capacity: 989.4643

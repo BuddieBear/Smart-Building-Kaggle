@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_973200\\singapore_blend",
+  "policy": "OverlapEconomizer",
+  "steps": 8640,
+  "reward": -77.68646664413518,
+  "score": 0.008991489194923053,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 1035.672113836743,
+    "natural_gas_energy_cost": 0.3540458519164531,
+    "normalized_productivity_regret": -0.04486564957838368
+  },
+  "person_hours": 4271.250000000085,
+  "outside_person_hours": 18.666666666666668,
+  "person_degree_hours": 0.3534927368164062,
+  "seed": 42,
+  "source_file": "OverlapEconomizer - Kaggle submission.ipynb",
+  "source_sha256": "bf8077b69bac3eac9948862db955dfa96fd3132657a28ae0b8fbd18fd0ad8693",
+  "occupancy_sha256": "863e94c5ebc564e5dfd116b78a6f379c3b968c0fafe34f82ced06bf443051077",
+  "elapsed_sec": 443.9,
+  "cached": false
+}

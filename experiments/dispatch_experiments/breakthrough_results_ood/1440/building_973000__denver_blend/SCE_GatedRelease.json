@@ -1,0 +1,22 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\expanded_panel\\validation\\cases\\building_973000\\denver_blend",
+  "policy": "SCE_GatedRelease",
+  "steps": 1440,
+  "reward": -13.131555609197676,
+  "score": 0.009119135839720608,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 17.54982943367213,
+    "natural_gas_energy_cost": 69.17869475609041,
+    "normalized_productivity_regret": -0.4661862704829218
+  },
+  "person_hours": 960.3333333334906,
+  "outside_person_hours": 18.750000000000004,
+  "person_degree_hours": 1.7114842732747402,
+  "seed": 42,
+  "source_file": "gated_release_port.py",
+  "source_sha256": "c0e19620d4ded90153e818fc9059848bb023484abf2be8d483b4cdd346623b2c",
+  "occupancy_sha256": "ef1365dcc9bb4a3512865d889463eb36d945aa507bf084fe1e255d822895c6d4",
+  "elapsed_sec": 78.9,
+  "cached": false
+}

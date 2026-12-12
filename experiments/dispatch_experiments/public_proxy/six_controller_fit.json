@@ -1,0 +1,79 @@
+{
+  "steps": 8640,
+  "seed": 42,
+  "fitted": [
+    "CleanDriftRecoveryFloor",
+    "V2Safe_HotCD_Final",
+    "V2Safe_CleanDrift",
+    "HE_CleanDrift",
+    "TripleCombinedV2",
+    "HeatBalanceDispatchPolicy"
+  ],
+  "held_out": [],
+  "public_targets": {
+    "CleanDriftRecoveryFloor": 0.00925,
+    "V2Safe_HotCD_Final": 0.00928,
+    "V2Safe_CleanDrift": 0.00928,
+    "HE_CleanDrift": 0.00933,
+    "TripleCombinedV2": 0.00949,
+    "HeatBalanceDispatchPolicy": 0.00951
+  },
+  "selection": "public tie rounds to 0.00928 and all strict pairs ordered",
+  "max_absolute_error": 0.0001320710801871266,
+  "scores": {
+    "CleanDriftRecoveryFloor": 0.009261344901477125,
+    "V2Safe_HotCD_Final": 0.009284899999999999,
+    "V2Safe_CleanDrift": 0.009284899999999999,
+    "HE_CleanDrift": 0.009331298742000676,
+    "TripleCombinedV2": 0.009357928919812875,
+    "HeatBalanceDispatchPolicy": 0.009465743523988216
+  },
+  "weighted_mean_comfort": {
+    "CleanDriftRecoveryFloor": {
+      "person_degree_hours": 1.015492990576673,
+      "outside_person_hours": 42.691953208746234
+    },
+    "V2Safe_HotCD_Final": {
+      "person_degree_hours": 1.5095203088089602,
+      "outside_person_hours": 87.16933522799859
+    },
+    "V2Safe_CleanDrift": {
+      "person_degree_hours": 4.970621408772734,
+      "outside_person_hours": 48.388039649837054
+    },
+    "HE_CleanDrift": {
+      "person_degree_hours": 6.9957936243467715,
+      "outside_person_hours": 45.20470441442197
+    },
+    "TripleCombinedV2": {
+      "person_degree_hours": 2.370699529532139,
+      "outside_person_hours": 55.69863768021909
+    },
+    "HeatBalanceDispatchPolicy": {
+      "person_degree_hours": 0.656257702284878,
+      "outside_person_hours": 9.19015373441121
+    }
+  },
+  "cases": [
+    {
+      "case": "building_train_7/atlanta_8",
+      "weight": 0.1445140853088417
+    },
+    {
+      "case": "random/building_rand_7158/denver_5",
+      "weight": 0.35
+    },
+    {
+      "case": "building_train_8/fairbanks_8",
+      "weight": 0.24826650952767848
+    },
+    {
+      "case": "building_train_2/phoenix_6",
+      "weight": 0.2072194051634799
+    },
+    {
+      "case": "building_train_2/singapore_1",
+      "weight": 0.05
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scenario": "albuquerque_winter",
+  "policy": "StableCoolingEconomizer",
+  "steps": 288,
+  "reward": -0.26560348430939484,
+  "score": 0.0009222343205187321,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 0.14275204250589013,
+    "natural_gas_energy_cost": 1.7401941642165184,
+    "normalized_productivity_regret": 0.0
+  },
+  "person_hours": 0.0,
+  "outside_person_hours": 0.0,
+  "person_degree_hours": 0.0,
+  "building": "building_972800",
+  "seed": 42,
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "7bc2e3a66be154befef21a91a6fad85db1263898b0fb66a90c12de285c76e411"
+}

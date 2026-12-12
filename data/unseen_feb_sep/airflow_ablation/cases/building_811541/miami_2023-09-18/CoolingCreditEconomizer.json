@@ -1,0 +1,18 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\unseen_feb_sep\\cases\\building_811541\\miami_2023-09-18",
+  "policy": "CoolingCreditEconomizer",
+  "steps": 864,
+  "reward": -3.6307874101621564,
+  "score": 0.004202300243243236,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 97.66379716899246,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.002194213775510434
+  },
+  "person_hours": 446.5833333333016,
+  "outside_person_hours": 0.16666666666666666,
+  "person_degree_hours": 0.002087910970052083,
+  "occupancy_sha256": "e459a2a484dd0baf5b6d85c5770a70bf9cfc6227ddc61f0a11b3ceea55c9ef1f",
+  "parent_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b"
+}

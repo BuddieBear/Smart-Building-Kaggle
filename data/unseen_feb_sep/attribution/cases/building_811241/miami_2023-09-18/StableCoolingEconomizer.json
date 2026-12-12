@@ -1,0 +1,44 @@
+{
+  "scenario": "C:\\0. My files\\3. Study\\A, Tr\u00ean l\u1edbp\\1, H\u1ecdc m\u00e1y\\0. Kaggle\\6. Data\\unseen_feb_sep\\cases\\building_811241\\miami_2023-09-18",
+  "policy": "StableCoolingEconomizer",
+  "steps": 864,
+  "reward": -4.055224659561645,
+  "score": 0.0046935470596778306,
+  "guarded": 0,
+  "components": {
+    "electricity_energy_cost": 81.88646607333794,
+    "natural_gas_energy_cost": 0.0,
+    "normalized_productivity_regret": -0.0001373291015625
+  },
+  "person_hours": 408.58333333331024,
+  "outside_person_hours": 0.08333333333333333,
+  "person_degree_hours": 0.00091552734375,
+  "phase": {
+    "empty_before_occupancy": {
+      "steps": 218.0,
+      "comfort": 0.0,
+      "energy": 0.00032059388895772404,
+      "carbon": 7.042404357608868e-05,
+      "gas_cost": 0.0,
+      "electric_cost": 6.256163865327835
+    },
+    "occupied": {
+      "steps": 463.0,
+      "comfort": 9.536743258801529e-08,
+      "energy": 0.0034903191303545743,
+      "carbon": 0.0008121145641695067,
+      "gas_cost": 0.0,
+      "electric_cost": 75.63030220801011
+    },
+    "empty_after_occupancy": {
+      "steps": 183.0,
+      "comfort": 0.0,
+      "energy": 0.0,
+      "carbon": 0.0,
+      "gas_cost": 0.0,
+      "electric_cost": 0.0
+    }
+  },
+  "notebook_sha256": "48959eb42a81fbe478634faab0ffcc5e5a69bcc4b36ea5f1bcf686ab77db566b",
+  "occupancy_sha256": "9d69cc3210b0282dfdeb870750ba729c59bc411b982f227d9e996a7b32352c1a"
+}
