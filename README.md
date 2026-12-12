@@ -37,6 +37,30 @@ All notebooks in `submissions/selected/` exclude the LB-regressing `CpuBHotWater
 
 ---
 
+## Validation Data (`data/`)
+
+- `expanded_panel/` & `export_expanded_panel.py` — Generated 36-training + 36-validation unseen OOD panel (`manifest_6x6.json`, `training/`, `validation/`, `results/`, `overlapguard_peer_comparisons.csv`).
+- `observed_weather_2023/` — External 2023 observed weather strips (`raw/`, `csv/`, `presets/`, `prepare.py`, `manifest.json`) and Colab runners for out-of-kit weather validation.
+- `remaining_occupant/` — Occupancy-attribution and `GuardedLikelyOccupant` test cases/comparisons across buildings `961900` and `972800`–`973300`.
+- `slowest_room_december/` — December cold/slow-building startup tests (`albuquerque_2023-12-01`, `boston_2023-12-01`, buildings `842622`, `842921`).
+- `unseen_feb_sep/` — Unseen February (`boston`) and September (`miami`) scenarios for cooling airflow (`airflow_ablation/`) and occupancy (`attribution/`) ablations.
+- `december_delay_dose/`, `short_heat_screen/`, `cooling_rate_screen/`, `cold_margin_hold/` — Targeted diagnostic and sensitivity screens.
+
+---
+
+## Provenance, Baselines Explored & Self-Built vs. Reused
+
+- **Baselines & Algorithms Surveyed (`baselines/` & `experiments/`):**
+  - `HeatBalanceDispatchPolicy` (`baselines/Heat-Balance Dispatch_Thermal Occupancy Sensing.ipynb`, adapted from `nmindui`'s Apache-2.0 notebook, LB `0.00953`) — **selected as our foundation** for its analytical AHU/VAV/coil dispatch and `guarded = 0` stability.
+  - Public community baselines tested for comparison & ideas: `alifeofavibecoder.ipynb` (`0.00946`), `smart-buildings-cpu-b-occupancy-explained.ipynb` (`0.00953`, whose `GatedRelease`/tank-cooling ideas were tested and rejected on LB), `smart-buildings-competition-beginner-friendly.ipynb` (`0.00963`), and `sbx-ctrl-y.ipynb` (`0.00981`).
+  - Explicit RC-identification + multi-step MPC prototype (`experiments/dispatch_experiments/rc_mpc_core.py`) — tested as an alternative core architecture before focusing on the faster, analytical `HeatBalanceDispatchPolicy` lineage.
+- **Reused Upstream vs. Team-Built Code:**
+  - **Reused upstream:** Official `smart-buildings-2026/starter-kit` simulator/inference wrapper and `Cell 2` (`HeatBalanceDispatchPolicy`, Apache-2.0) in the milestone notebooks.
+  - **Team-built:** All controller layers from `v1` through `v5` (`GroupPolicy`, `HeatingEconomy`, `TripleCombinedV2Safe`, `V2CD_SuperV3`, `StableCoolingEconomizer`, `ArrivalCapDualZeroMixin`, `PontryaginPreheatMixin`, `GainClampMixin`, `AfternoonCoolingMixin`, `BoilerTankDrainMixin`, `NarrowHalfHMixin`, `Pump1001Mixin`), plus the 30-day unseen OOD & `lb_canary_panel.json` evaluation harness and negative-result ablations.
+- **AI Tooling & Verification:** AI coding assistants helped refactor modular ablation scripts, automate parallel 30-day evaluations, and draft documentation. Every physical mechanism, hyperparameter, and submitted notebook was independently verified by the team via exact code-parity checks (`diff = 0.000e+00`), `verify_kaggle_notebook.py` (`guarded = 0`), 30-day unseen OOD + LB-Canary benchmarks, and live Kaggle Leaderboard grading.
+
+---
+
 ## Quick Verification
 
 ```powershell
