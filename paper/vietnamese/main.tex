@@ -1,0 +1,307 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage{amsmath,xcolor,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\abstractname}{Tóm tắt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\title{Khi nào cần sưởi, khi nào có thể nới giới hạn nhiệt độ?\\
+Heat-Balance Dispatch cho các tòa nhà chưa từng gặp}
+\author{Nhóm dự án Smart Buildings}
+\begin{document}
+\maketitle
+\begin{abstract}
+Trước giờ mở cửa, HVAC controller có thể giữ nhiệt độ phòng dưới ngưỡng comfort trong bao lâu mà vẫn kịp làm ấm phòng khi có người đến? Trong Smart Buildings Challenge, chúng tôi nghiên cứu câu hỏi này bằng một controller dựa trên heat balance, có khả năng ước lượng online đáp ứng nhiệt của từng phòng. Chúng tôi lưu riêng lịch sử khởi động sau các đợt nghỉ dài, suy luận người rời phòng từ biến động tải nhiệt và dồn một phần nhu cầu sưởi về gần giờ mở cửa. Điểm trên Public Leaderboard giảm từ 0.00953 xuống 0.00916, tương ứng mức giảm 3.88\% của composite loss. Cải tiến lớn nhất đến từ việc thay đổi cách theo dõi người rời phòng. Trên sáu kịch bản local, đặt cận dưới cho thermal gain giúp giảm mức khó chịu khi áp dụng riêng. Khi kết hợp với việc dời thời điểm sưởi, cùng cận dưới đó lại làm mức khó chịu tăng từ 21.81 lên 84.31 person-degree-hours. Hạ cận dưới giúp phòng kịp ấm trở lại. Trên cùng tập này, một phiên bản sau đạt 0.011882 so với 0.012012 của phiên bản có điểm công khai tốt nhất trong nghiên cứu. Nhóm chưa có điểm Leaderboard cho phiên bản mới.
+\end{abstract}
+
+\section{Giới thiệu}
+Một văn phòng trống vào sáng thứ Hai đặt ra hai bài toán điều khiển. Trước giờ mở cửa, tòa nhà có thể cần vài giờ để làm ấm trở lại sau đợt setback cuối tuần. Sau giờ mở cửa, căn phòng ấy có thể vẫn trống dù các phòng bên cạnh đã có người. Khởi động sớm toàn bộ hệ thống rồi giữ mọi phòng ở nhiệt độ dành cho giờ làm việc sẽ gây lãng phí trong cả hai trường hợp. Ngược lại, nếu controller nới giới hạn nhiệt độ ở nhầm phòng, người bên trong có thể bị lạnh.
+
+Trong Smart Buildings Challenge [1--3], controller chỉ biết tổng số người trong tòa nhà và nhận số đo nhiệt độ trễ một bước. Cứ năm phút, controller phải quyết định cách phân bổ gió và nhiệt cho nhiều zone dùng chung thiết bị. Hậu quả của một quyết định sai phụ thuộc cả vào thời tiết lẫn thời gian còn lại trước khi có người đến.
+
+Chúng tôi phát triển controller của nmindui [4] theo ba hướng. Thứ nhất, lưu riêng lịch sử khởi động sau các đợt nghỉ dài. Thứ hai, dựa vào biến động nhiệt để xác định người vừa rời phòng nào. Thứ ba, dời một phần nhu cầu sưởi buổi sáng về gần giờ mở cửa. Sau đó, chúng tôi kiểm tra xem thay đổi thứ ba còn hiệu quả hay không khi controller đồng thời điều chỉnh ước lượng về mức đáp ứng nhiệt của từng phòng.
+
+Điểm công khai tốt nhất giảm từ 0.00953 xuống 0.00916. Bước tiến lớn nhất xuất hiện sau khi thay đổi cách theo dõi occupancy. Tuy nhiên, trên sáu kịch bản local, hai thay đổi đều cải thiện điểm khi áp dụng riêng lại làm mức khó chịu tăng từ 17.54 lên 84.31 person-degree-hours khi kết hợp. Tương tác này định hướng việc thiết kế các phiên bản cuối.
+
+\section{Động lực nghiên cứu}
+\paragraph{Vì sao chọn physics-based dispatch?}
+Một policy học bằng reinforcement learning (RL) có thể học cách cân đối chi phí sưởi hiện tại với comfort trong tương lai. Ở bài toán này, số phòng, cách nối phòng với air handling unit và thời tiết thay đổi giữa các episode. Chúng tôi biểu diễn trực tiếp các kết nối đó và ước lượng online đáp ứng của từng phòng. Nhờ vậy, có thể truy lại ước lượng nào dẫn đến một quyết định cụ thể mà không cần thu thập các rollout thăm dò cho từng mặt bằng mới. Nghiên cứu chưa so sánh trực tiếp với RL trong cùng điều kiện.
+
+\paragraph{Lựa chọn baseline.}
+\texttt{HeatBalanceDispatchPolicy} tách riêng việc ước lượng trạng thái, đặt mục tiêu comfort và phát lệnh cho thiết bị. Ví dụ, ta có thể trì hoãn việc nâng nhiệt độ mục tiêu mà vẫn giữ nguyên cách tìm cấu hình cho AHU. Cấu trúc này giúp nghiên cứu tương tác giữa các thành phần và phân biệt hai nguyên nhân khiến phòng chưa đủ ấm. Controller có thể đặt mục tiêu quá thấp hoặc hệ thống không cung cấp đủ nhiệt theo yêu cầu.
+
+\paragraph{Giả thuyết trung tâm.}
+Chúng tôi kỳ vọng việc rút ngắn thời gian duy trì nhiệt độ dành cho phòng có người sẽ giảm loss, với hai điều kiện. Controller phải nhận biết được phòng trống và vẫn dành đủ thời gian để phòng ấm trở lại. Chúng tôi kiểm tra điều kiện thứ nhất bằng thermal occupancy sensing, điều kiện thứ hai bằng cách thay đổi cả lịch sưởi lẫn ước lượng đáp ứng nhiệt. Chúng tôi báo cáo riêng mức khó chịu khi có người vì loss tổng hợp có thể giảm ngay cả khi comfort xấu đi.
+
+\section{Phương pháp}
+\subsection{Heat-Balance Dispatch của nmindui}
+Xét một zone có nhiệt độ $T$, nhiệt độ gió cấp $T_s$ và lưu lượng gió $\dot V$. Công suất truyền nhiệt do chênh lệch nhiệt độ giữa gió cấp và phòng xấp xỉ $\rho c_p\dot V(T_s-T)$. Phương trình heat balance rút gọn cho một timestep là
+\begin{equation}
+ \widehat T_{t+1}=T_t+g_t\left[\rho c_p\dot V_t(T_{s,t}-T_t)+Q_{\mathrm{coil},t}+L_t\right].
+\end{equation}
+Ở đây, thermal gain $g_t$ chuyển công suất nhiệt thuần thành độ thay đổi nhiệt độ trong một timestep. $L_t$ gộp các tải nhiệt không đo trực tiếp, kể cả ảnh hưởng của việc chuyển chế độ vận hành. Zone Observer so sánh số đo trễ với dự đoán ứng với action đã tạo ra số đo đó, rồi cập nhật load và gain. Tiếp theo, nó dùng action gần nhất để ước lượng nhiệt độ hiện tại. Nếu ghép sai thời điểm, tác động của việc mở van có thể bị nhầm với thay đổi occupancy.
+
+Với mỗi air handling unit (AHU), baseline thử các tổ hợp static pressure, supply air temperature và recirculation ratio, đồng thời xét phương án tắt. Với mỗi tổ hợp, controller tính airflow và công suất reheat cần thiết tại từng đầu cuối variable air volume (VAV). Hàm chi phí nội bộ tính đến công suất điện của fan và chiller, công suất nhiệt của coil và độ lệch dự đoán so với khoảng mục tiêu. Cuộc thi dùng một metric riêng để đánh giá toàn bộ quá trình vận hành (Mục 4).
+
+Khi tổng số người giảm, baseline loại bỏ phần biến động nhiệt chung của các phòng dùng cùng AHU. Từ sai số nhiệt độ còn lại và mức tỏa nhiệt danh định 70 W/người, controller suy luận số người đã rời từng phòng. Khi số lượt rời phòng được ghi nhận đạt số người ước tính ban đầu, controller có thể nới comfort band cho zone đó. Ban đầu, baseline chia đều số người lúc cao điểm cho các phòng. Quy tắc này có thể khiến một phòng ít người vẫn được điều hòa dù đã trống.
+
+\subsection{Plant dispatch và long-setback memory}
+\paragraph{Quan sát và giả thuyết.}
+Cùng một nhiệt độ ngoài trời, tòa nhà có thể vừa trải qua một đêm hoặc nhiều ngày không sưởi. Nếu dùng chung một hệ số điều chỉnh thời gian khởi động, việc tăng hệ số sau một sáng thứ Hai khó làm ấm có thể gây lãng phí vào thứ Ba. Ngược lại, dữ liệu của các ngày làm việc bình thường có thể khiến controller quên rằng sáng thứ Hai cần nhiều thời gian hơn.
+
+\paragraph{Thay đổi và kết quả.}
+TripleCombinedV2Safe (v1) lưu riêng ước lượng thời gian khởi động sau kỳ nghỉ dài, với giới hạn sáu giờ so với ba giờ cho ngày thường. Một giờ sau khi mở cửa, v1 giảm một nửa heating margin. Phiên bản này hạ nhiệt độ nước nóng mục tiêu khi hoạt động từ 332 xuống 326 K, đồng thời giữ mức boost 350 K khi nhu cầu cao. Việc điều chỉnh áp suất vẫn bảo đảm lưu lượng cần thiết. Trong năm phút cuối trước giờ đóng cửa, hệ thống có thể tận dụng nhiệt tích trữ để giảm tải. Điểm v1 đạt 0.00949, bằng phiên bản HeatingEconomy trước đó. Ở độ chính xác hiển thị trên Public Leaderboard, chưa thấy lợi ích tăng thêm của hai thay đổi cuối.
+
+\begin{table}[ht]
+\caption{Quyết định chính ở mỗi phiên bản và dấu hiệu cần kiểm tra khi đánh giá.}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bản & Quyết định & Rủi ro cần kiểm tra\\\midrule
+v1 & Khi nào bắt đầu sưởi lại? & Phòng còn lạnh sau kỳ nghỉ dài\\
+v2 & Người vừa rời phòng nào? & Ghi nhận trùng một lượt rời phòng\\
+v3 & Có thể còn bao nhiêu người? & Bỏ sót người đến lúc mở cửa\\
+v4 & Khi nào nâng nhiệt độ mục tiêu? & Thiếu thời gian làm ấm phòng\\
+v5 & Phòng đáp ứng nhiệt ra sao? & Ước lượng đáp ứng quá cao\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CleanDrift thermal occupancy tracking}
+\paragraph{Quan sát và giả thuyết.}
+Khi một người rời phòng, ước lượng tải nhiệt đã làm trơn cần vài lần cập nhật mới ổn định. Với trọng số cập nhật 0.5, sau lần đầu vẫn còn một nửa biến động đột ngột chưa được giải thích. Vì vậy, controller có thể gán lần giảm headcount tiếp theo cho cùng phòng dù người thứ hai rời một phòng khác. Chúng tôi giả thuyết rằng dự đoán tải nhiệt tức thời từ xu hướng gần nhất sẽ giúp tách sự kiện mới khỏi phần dư này.
+
+\paragraph{Thay đổi.}
+Gọi $q_t$ là tải nhiệt tức thời suy ra từ biến động nhiệt độ và lượng nhiệt do thiết bị cung cấp theo mô hình. Với các quan sát đủ điều kiện, CleanDrift tính sai số dự đoán theo công thức dưới đây.
+\begin{equation}
+ r_t=q_t-(q_{t-1}+\widehat d_{t-1}),\qquad
+ \widehat d_t=0.8(q_t-q_{t-1})+0.2\widehat d_{t-1}.
+\end{equation}
+Biểu thức thứ hai áp dụng sau bước khởi tạo cho các lần cập nhật drift đủ điều kiện. Khi xu hướng tuyến tính ổn định và độ dốc được ước lượng chính xác, $r_t$ bằng 0. Khi một người rời phòng, tín hiệu xuất hiện một xung âm. CleanDrift bỏ qua các thời điểm công suất thiết bị thay đổi đột ngột, ước lượng tín hiệu nhiệt của một người từ cả lượt đến và lượt đi, đồng thời cho phép ghi nhận một phần lượt rời phòng khi tín hiệu đủ rõ. Observer phục vụ dispatch vẫn làm trơn ước lượng nhiễu riêng của nó.
+
+\paragraph{Kết quả.}
+Từ v1 đến v2, điểm công khai giảm 0.00021, chiếm khoảng 57\% tổng mức cải thiện từ v0 đến v4. Con số này phản ánh toàn bộ thay đổi ở v2 trong chuỗi thử nghiệm. Chỉ dựa vào điểm số, ta chưa thể xác định tần suất controller nới nhầm comfort band ở phòng còn người.
+
+\subsection{All-weather economizer và DualZero arrival capacity}
+\paragraph{Quan sát và giả thuyết.}
+Vào ngày thời tiết ôn hòa, gió ngoài trời có thể làm mát một phòng trong khi phòng khác dùng chung AHU vẫn cần sưởi. Thay đổi airflow cũng làm biến đổi tín hiệu nhiệt dùng để suy luận occupancy. Lúc mở cửa, những người đầu tiên có thể đến đúng lúc hệ thống chuyển chế độ theo lịch. Chúng tôi kỳ vọng một ước lượng nhiệt độc lập thứ hai sẽ giúp phân biệt các sự kiện này.
+
+\paragraph{Thay đổi và kết quả.}
+Nhánh SuperV3 điều chỉnh riêng thời gian khởi động sưởi và làm mát cho từng AHU, đồng thời loại các biến động nhiệt đột ngột do thiết bị khỏi tín hiệu theo dõi. StableCooling đánh giá các phương án trộn gió ngoài trời và chọn áp suất đường ống theo phòng có nhu cầu làm mát lớn nhất ở từng mức nhiệt độ gió cấp. DualZero đối chiếu CleanDrift với RoomHeatObserver. Observer thứ hai chỉ phân biệt các phòng khi tín hiệu của chúng tách biệt đủ rõ. DualZero xét riêng lần đầu headcount toàn tòa nhà tăng từ 0. Nếu chưa chắc chắn có người đến phòng nào, controller vẫn giữ ước lượng capacity thận trọng. Khi hai observer đồng thuận, controller có thể giảm số lượt rời phòng cần xác nhận trước khi nới comfort band, kể cả với phòng chưa ghi nhận ai đến.
+
+SuperV3, StableCooling và DualZero lần lượt đạt 0.00923, 0.00922 và 0.00920. Chúng tôi chọn DualZero làm v3. Tên DualZero mô tả quy tắc diễn giải tín hiệu người đến. Quy tắc này không bảo đảm mức khó chịu bằng 0.
+
+\subsection{Back-loaded Pontryagin morning preheat}
+Với hệ số truyền nhiệt tổng thể $U$ của lớp vỏ tòa nhà, nhiệt thất thoát trong giai đoạn làm ấm tỉ lệ với tích phân theo thời gian của $U(T-T_{\rm out})$. Nếu hệ thống còn dư công suất sưởi và nhiệt độ cần đạt lúc mở cửa được giữ cố định, việc tăng nhiệt độ muộn hơn sẽ giảm tích phân này. Từ đó, chúng tôi xây dựng một heuristic lập lịch lấy cảm hứng từ nguyên lý Pontryagin. Nghiên cứu chưa giải bài toán optimal control hay chứng minh tính tối ưu.
+
+Gọi $h$ là số giờ còn lại trước khi mở cửa và $B(h)$ là cận dưới nhiệt độ mục tiêu kế thừa từ v3. Khi đủ điều kiện preheat, v4 trừ khỏi $B(h)$ một lượng
+\begin{equation}
+ D(h)=\begin{cases}
+ 0.60\min(h-0.35,1.5)\ {\rm K}, & 0.35<h\leq 2.5,\\
+ 0, & \text{trong các trường hợp còn lại}.
+ \end{cases}
+\end{equation}
+Cận dưới sau điều chỉnh không được thấp hơn ngưỡng dưới của comfort band khi có người quá 10 K. Hai giờ trước khi mở cửa, mức giảm là 0.90 K. Khi còn một giờ, mức giảm là 0.39 K. Trong 21 phút cuối, controller dùng lại mục tiêu ban đầu. Với độ dốc cố định, v4 đạt 0.00916 trên Public Leaderboard, nhưng mức khó chịu trong các thử nghiệm local tăng lên (Bảng 3).
+
+\subsection{Các ứng viên của Version 5}
+Trong báo cáo này, v5 là cột mốc thứ năm của dự án. V10, V11 và V12 là mã các phiên bản phát triển thuộc nhóm này. Thử nghiệm trước đó mang tên \texttt{v5\_precharge\_clean} thuộc một nhánh đã bị loại.
+
+V10 bổ sung afternoon cooling vào v4 và giới hạn gain trong khoảng từ 0.60 đến 1.80 lần giá trị ban đầu $g_0$. V11 hạ cận dưới xuống $0.55g_0$, chỉ cho phép giảm nhiệt bình nước vào cuối ngày và ngoài giờ có người, đặt nhiệt độ nước nóng khi hoạt động ở 322 K, dùng độ dốc preheat 0.70 K/h và bước lưới làm mát 1 K. V12 Safe thu hẹp margin sau nửa giờ mở cửa và dùng hệ số bơm 1.005. Max đặt thêm hệ số margin bằng 1.8 và cho phép hạ cận dưới 8 K khi release zone. Alt60 dùng cùng thiết lập với Max nhưng đặt cận gain ở $0.60g_0$. Chúng tôi giữ cả ba để kiểm tra liệu cùng một cấu hình có dẫn đầu trong những điều kiện thời tiết khác nhau hay không.
+
+\section{Thí nghiệm}
+Starter kit [3] gán trọng số lần lượt là 0.6, 0.2 và 0.2 cho comfort, chi phí năng lượng và phát thải carbon. Với $n$ kịch bản, mỗi kịch bản kéo dài $H$ timestep và có reward $r_{it}$ không dương, điểm được tính theo công thức dưới đây.
+\begin{equation}
+ S=\frac{1}{n}\sum_{i=1}^n\left|\frac{1}{H}\sum_{t=1}^H r_{it}\right|.
+\end{equation}
+Điểm càng thấp càng tốt. Để tính person-degree-hours (PDH), chúng tôi nhân độ lệch nhiệt độ ra ngoài comfort band với số người chịu ảnh hưởng và thời gian tính bằng giờ, sau đó cộng trên tất cả các kịch bản. Điểm là giá trị trung bình, còn tổng PDH phụ thuộc số lượng và thời lượng kịch bản. Vì vậy, chúng tôi so sánh các controller trong cùng một panel. Các lần chạy local dùng seed 42.
+
+\begin{table}[ht]
+\caption{Các panel đánh giá local. OOD là các tổ hợp tòa nhà và thời tiết ngoài phân phối (out-of-distribution). Nhóm chọn canary dựa trên kết quả công khai trước đó.}
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Panel & Số ca & Số bước/ca & Mục đích\\\midrule
+OOD & 6 & 8,640 & Kiểm tra trên mặt bằng mới\\
+Fairbanks & 2 & 8,640 & Đánh giá khả năng sưởi khi trời lạnh\\
+Canary & 4 & 2,880 & Phát hiện lại các lỗi đã biết\\
+Expanded validation & 36 & 8,640 & So sánh các economizer trước đây\\\bottomrule
+\end{tabular}
+\end{table}
+
+Sáu tòa nhà OOD có mã 972800, 972901, 973000, 973103, 973200 và 973300. Panel lạnh dùng Fairbanks 1 và 8. Canary gồm Fairbanks 2, Atlanta 1, Denver 8 và Fairbanks 1. Do có kịch bản trùng với panel lạnh và được chọn sau khi biết kết quả, canary có giá trị hạn chế khi dùng làm bằng chứng độc lập.
+
+\subsection{Kết quả chính}
+\begin{table}[ht]
+\caption{Kết quả theo phiên bản. Mức thay đổi điểm công khai được tính so với v0. Số trong ngoặc là tổng PDH. Dấu gạch ngang chỉ trường hợp thiếu số liệu tương ứng.}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Phiên bản & Public LB & So với v0 & OOD & Fairbanks\\\midrule
+v0 Heat balance & 0.00953 & --- & --- & ---\\
+v1 TripleCombined & 0.00949 & $-0.42\%$ & --- & ---\\
+v2 CleanDrift & 0.00928 & $-2.62\%$ & --- & ---\\
+v3 DualZero & 0.00920 & $-3.46\%$ & 0.012071 (17.54) & 0.030648 (31.81)\\
+v4 Preheat06 & \textbf{0.00916} & $-3.88\%$ & 0.012012 (21.81) & 0.030615 (39.49)\\\bottomrule
+\end{tabular}
+\end{table}
+
+Mức cải thiện 0.00037 trên Public Leaderboard là mức giảm của composite loss. Không thể quy đổi trực tiếp con số này thành phần trăm năng lượng tiết kiệm được. Từ v3 sang v4, mức khó chịu tăng 4.27 PDH trên OOD và 7.68 PDH trên Fairbanks. Kaggle không công bố điểm thành phần nên chưa thể xác định liệu sự đánh đổi tương tự có xảy ra trên tập chấm hay không.
+
+\subsection{Theo dõi các lần nộp}
+Chuỗi thử nghiệm bắt đầu với long-setback memory (0.00951), tiếp theo là HeatingEconomy và v1 (cùng đạt 0.00949). Sau CleanDrift, một biến thể dùng recovery floor đạt 0.00925. SuperV3 tách nhánh từ v1 và thay đổi nhiều thành phần, nên chênh lệch so với v2 chỉ có ý nghĩa mô tả. GuardedDeparture và StableCooling cùng đạt 0.00922. Từ nhánh StableCooling, nhóm phát triển DualZero rồi Preheat06.
+
+Nhật ký dự án xếp năm ứng viên tiếp theo theo thứ tự ưu tiên nộp là Safe, Alt60, Max, V11 và V10. Nhật ký chưa ghi nhận điểm công khai của đợt này hay kết quả Private Leaderboard. Bốn controller đã có điểm dùng để hiệu chỉnh canary có cùng thứ tự từ kém đến tốt trên local và Public Leaderboard, lần lượt là SafeStack, DualZero, adaptive preheat và v4. Vì nhóm đã dùng các kết quả đó để chọn kịch bản, sự trùng khớp này chỉ cho thấy canary tái hiện được thứ tự đã biết.
+
+\subsection{Ablation và thay đổi thermal dynamics}
+\begin{table}[ht]
+\caption{Ablation trên Public Leaderboard và so sánh các nhánh. Chênh lệch tính so với phiên bản gốc ở cột đầu. Giá trị dương cho biết kết quả kém đi.}
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Bản gốc & Thay đổi & Điểm & Chênh lệch\\\midrule
+v3 & Chỉ GainClamp (cận 0.80) & 0.00919 & $-0.00001$\\
+v3 & Chỉ Preheat06 & \textbf{0.00916} & $-0.00004$\\
+v3 & Adaptive preheat & 0.00918 & $-0.00002$\\
+v3 & 0.40 K/h preheat kèm drain & 0.00918 & $-0.00002$\\
+v4 & Precharge và holiday rules & 0.00922 & $+0.00006$\\
+Adaptive preheat & Quy tắc plant của SafeStack & 0.00923 & $+0.00005$\\
+PrechargeClean & Afternoon cooling & 0.00924 & $0.00000$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Adaptive preheat và biến thể 0.40 K/h đều cải thiện điểm so với v3, nhưng chỉ đạt một nửa mức cải thiện của Preheat06. Kết quả hòa khi thêm afternoon cooling chưa đủ để kết luận về tác dụng của thành phần này. Với các nhánh thay đổi nhiều quy tắc cùng lúc, chênh lệch chỉ phản ánh tác động chung của cả nhánh.
+
+\begin{table}[ht]
+\caption{Tương tác GainClamp $\times$ Preheat06 trong 30 ngày. Cận dưới tính theo bội số của $g_0$. Dấu gạch ngang cho biết controller không áp dụng thêm GainClamp.}
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Preheat06 & Cận dưới & Điểm OOD & PDH OOD & Điểm Fairbanks & PDH Fairbanks\\\midrule
+Off & --- & 0.012071 & 17.54 & 0.030648 & 31.81\\
+Off & 0.80 & 0.011931 & 14.41 & 0.030542 & 24.00\\
+On & --- & 0.012012 & 21.81 & 0.030615 & 39.49\\
+On & 0.80 & 0.012232 & 84.31 & 0.030470 & 36.06\\
+On & 0.70 & 0.012055 & 52.71 & 0.030442 & 35.54\\
+On & 0.60 & 0.011907 & 18.33 & \textbf{0.030438} & 36.40\\
+On & 0.55 & \textbf{0.011900} & 18.45 & 0.030460 & 36.37\\\bottomrule
+\end{tabular}
+\end{table}
+
+Khi chưa dùng Preheat06, cận 0.80 làm mức khó chịu trên OOD giảm 3.13 PDH. Khi có Preheat06, cùng cận đó lại làm tăng 62.50 PDH. Chênh lệch giữa hai tác động là 65.63 PDH. Nhật ký thí nghiệm cho thấy phần lớn mức tăng đến từ tòa nhà 973300. Trên Fairbanks, khi có Preheat06, cùng thay đổi này lại làm giảm 3.43 PDH. Nếu chỉ nhìn vào kết quả trung bình trên panel lạnh, nhóm sẽ bỏ sót lỗi này.
+
+Một cách giải thích là cận dưới quá cao khiến mô hình không thể biểu diễn một phòng có đáp ứng nhiệt chậm. Với cùng công suất sưởi, controller dự đoán phòng sẽ ấm lên nhiều hơn thực tế. Việc dời thời điểm sưởi cũng rút ngắn thời gian sửa sai. Hạ cận dưới cho phép mô hình biểu diễn đáp ứng yếu hơn. Nhóm chưa đo trực tiếp gain thực để xác nhận cơ chế này.
+
+\begin{table}[ht]
+\caption{Các phiên bản trong nhóm v5. Mỗi ô ghi điểm trung bình và tổng PDH trong ngoặc. Chữ đậm đánh dấu điểm thấp nhất của mỗi panel ở độ chính xác hiển thị.}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Controller & OOD, 30 ngày & Fairbanks, 30 ngày & Canary, 10 ngày\\\midrule
+v4 đối chứng & 0.012012 (21.81) & 0.030615 (39.49) & 0.016846 (38.87)\\
+V10 Pure & 0.011906 (18.31) & 0.030438 (36.40) & 0.016780 (38.68)\\
+V11 Pure & 0.011888 (17.05) & 0.030436 (38.09) & 0.016755 (37.53)\\
+V12 Safe & \textbf{0.011882} (17.44) & 0.030411 (38.22) & 0.016746 (37.60)\\
+V12 Alt60 & 0.011884 (19.38) & \textbf{0.030375} (38.71) & \textbf{0.016743} (40.23)\\
+V12 Max & 0.011886 (19.28) & 0.030377 (39.08) & \textbf{0.016743} (40.44)\\\bottomrule
+\end{tabular}
+\end{table}
+
+So với v4, Safe giảm 1.08\% điểm OOD và giảm 4.37 PDH. Trong năm ứng viên, V11 có tổng PDH thấp nhất trên OOD. Cả năm đều cải thiện điểm so với v4 ở từng kịch bản canary, dù Alt60 và Max làm tổng PDH trên canary tăng. Khi chênh lệch điểm nhỏ và cần cân nhắc comfort trên cả ba panel, Safe là lựa chọn hợp lý để thử trước.
+
+\subsection{Validation trên các kịch bản mới tạo}
+Nghiên cứu economizer trước đây cho phép kiểm tra liệu kết quả chọn controller trên local có giữ được khi đổi tập đánh giá hay không. Ban đầu, nhóm chọn controller trên sáu kịch bản training dài một tháng mỗi kịch bản, rồi so sánh với SuperV3 trên sáu kịch bản validation cùng thời lượng. OverlapGuard thắng năm và hòa một. Điểm trung bình giảm từ 0.010651 xuống 0.010506, trong khi mức khó chịu tăng từ 13.66 lên 16.44 PDH.
+
+Nghiên cứu mở rộng kết hợp sáu mặt bằng validation với sáu hồ sơ thời tiết, bao gồm cả sáu kịch bản ban đầu. OverlapEconomizer đạt 0.008529 (469.59 PDH), OverlapGuard đạt 0.008540 (467.68 PDH) và StableCooling đạt 0.008566 (484.02 PDH). Trên Public Leaderboard, StableCooling đạt 0.00922, còn OverlapEconomizer đạt 0.00924. Thứ tự của hai controller này đảo ngược so với local. Thử nghiệm trên 36 kịch bản đánh giá cách chọn các controller đời trước và chưa bao gồm v5.
+
+\section{Các giả thuyết bị bác bỏ}
+\paragraph{Hạ nhiệt độ mục tiêu của bình nước khi tải thấp sẽ tiết kiệm nhiên liệu.}
+Với setpoint 310 K, bình nước nóng có thể nguội đi mà controller không được cộng điểm cho phần nhiệt rời khỏi bình. Nếu bình có nhiệt dung hiệu dụng $C_w$ và nguội đi $\Delta T$, hệ thống cần cấp lại khoảng $C_w\Delta T$ nhiệt lượng để khôi phục nhiệt độ ban đầu, chưa kể thất thoát trong lúc nạp lại. Đỉnh nạp lại gần giờ mở cửa có thể trùng với lúc các coil cần nhiều nhiệt nhất. Nếu controller thấy ít hoạt động trong nửa giờ đầu rồi suy luận đó là ngày nghỉ, quá trình làm ấm có thể bị trì hoãn thêm. Hiệu quả ròng phụ thuộc vào phần thất thoát nhiệt tránh được khi chờ và thời điểm nạp lại. Điểm công khai xấu đi phù hợp với cách giải thích này. Tuy nhiên, nhiều quy tắc đã thay đổi cùng lúc và nhóm không có dữ liệu nhiệt độ bình theo thời gian trên tập ẩn, nên chưa thể kết luận về quan hệ nhân quả.
+
+\paragraph{Giảm độ dốc preheat sẽ giúp các tòa nhà đáp ứng chậm.}
+Chia độ dốc cho \texttt{lead\_scale} làm giảm phần nhiệt độ bị trừ khỏi mục tiêu ở đầu giai đoạn preheat. Nhánh adaptive dùng độ dốc $0.65/\max(1,s)$ K/h với $s$ là hệ số điều chỉnh thời gian khởi động. Khi $s=2$, mức giảm tối đa từ 0.975 K còn khoảng 0.49 K. Tòa nhà đáp ứng chậm vốn đã bắt đầu sưởi sớm hơn. Quy tắc này còn giữ phòng ấm lâu hơn, có thể làm tăng thất thoát nhiệt qua lớp vỏ tòa nhà vào buổi sáng lạnh. Độ dốc nhỏ làm giảm mức độ dồn nhiệt về cuối giai đoạn preheat, dù thiết bị có thể phải chạy lâu hơn. Cần phân biệt độ dốc của nhiệt độ mục tiêu với công suất sưởi thực tế.
+
+\paragraph{Kết quả tốt trên panel local ngắn ngày sẽ lặp lại trên tập mới.}
+Thử nghiệm 3--5 ngày có thể bỏ qua buổi mở cửa đầu tiên sau cuối tuần hoặc chỉ bao phủ một khoảng hẹp của nhiệt độ ngoài trời. Controller cũng có thể kết thúc thử nghiệm khi bình đã mất phần lớn nhiệt tích trữ, khiến chi phí nạp lại vào sáng hôm sau nằm ngoài khoảng đánh giá. Các lần chạy dài hơn bao phủ nhiều chu kỳ làm ấm hơn, nhưng việc đảo thứ hạng ở Mục 4.4 cho thấy thành phần kịch bản vẫn quan trọng. Vì vậy, nhóm dùng thử nghiệm ngắn để sàng lọc và theo dõi cả comfort lẫn điểm số khi so sánh trên cả tháng.
+
+\section{Hạn chế, hướng phát triển và kết luận}
+Observer biểu diễn mỗi phòng bằng một mô hình nhiệt tập trung. Bức xạ mặt trời, chu kỳ bật tắt thiết bị và sự hiện diện của con người có thể tạo tín hiệu tương tự nhau. Sai số headcount có thể lan sang nhiều phòng. Nếu controller nới nhầm comfort band, một người có thể phải chịu nhiệt độ ngoài ngưỡng trong thời gian dài dù tổng PDH thấp. Khi triển khai thực tế, cần có giới hạn comfort độc lập, cho phép người trong phòng can thiệp và kiểm soát quyền truy cập dữ liệu occupancy suy luận được.
+
+Các nghiên cứu local dùng một seed và sử dụng lại nhiều panel. Chênh lệch nhỏ giữa các biến thể V12 chưa đủ để kết luận về ý nghĩa thống kê. Trong thử nghiệm tiếp theo, nhóm nên chốt ứng viên trước khi tạo mặt bằng và chuỗi thời tiết mới, chạy nhiều seed và ghi lại PDH của từng phòng trong giờ mở cửa, nhiệt độ bình, công suất nạp lại và nhiệt lượng còn lại cuối kỳ. So sánh theo cặp với cùng trạng thái tích nhiệt đầu và cuối kỳ sẽ kiểm tra trực tiếp giả thuyết về bình nước nóng.
+
+V4 đạt điểm công khai tốt nhất của nhóm là 0.00916. CleanDrift mang lại mức cải thiện lớn nhất giữa hai cột mốc liên tiếp. Phát hiện quan trọng nhất trên local là một cận dưới của gain có lợi khi dùng riêng lại có thể khiến phòng không kịp ấm khi dời thời điểm sưởi. V12 Safe đáng được đánh giá tiếp vì cải thiện cả điểm lẫn comfort so với v4 trên cả ba panel local.
+
+\clearpage
+\section{Tài liệu tham khảo}
+{\small
+\noindent[1] J. Goldfeder et al. (2026). \href{https://arxiv.org/abs/2610.18511}{\emph{The Smart Buildings Challenge: Learning Foundation Models for Real-World Optimization at Scale}}. arXiv:2610.18511.\par
+[2] J. Goldfeder et al. (2024). \href{https://arxiv.org/abs/2410.03756}{\emph{The Smart Buildings Control Suite: A Diverse Open Source Benchmark to Evaluate and Scale HVAC Control Policies for Sustainability}}. arXiv:2410.03756.\par
+[3] The Smart Buildings Competition Authors (2026). \href{https://github.com/smart-buildings-2026/starter-kit}{\emph{Smart Buildings Foundation Model Competition Starter Kit}}. Simulator, mã đánh giá và tài liệu chấm điểm.\par
+[4] nmindui (2026). \emph{Heat-Balance Dispatch / Thermal Occupancy Sensing}. Kaggle notebook, lưu trong \href{https://github.com/BuddieBear/Smart-Building-Kaggle/tree/Dung-PC/baselines}{thư mục baseline}.\par
+[5] Smart Buildings Project Team (2026). \emph{Experiment log, controller lineage and validation manifests}. Kho dự án, các thư mục \texttt{experiments/} và \texttt{docs/}.\par}
+
+\section{Mã nguồn, giấy phép và khai báo sử dụng AI}
+\paragraph{Mã nguồn và ghi nhận đóng góp.}
+Mã nguồn dự án được lưu tại \href{https://github.com/BuddieBear/Smart-Building-Kaggle}{BuddieBear/Smart-Building-Kaggle}. Nhóm phát triển từ controller của nmindui [4] và sử dụng starter kit [3]. Cả hai đều dùng giấy phép Apache-2.0. Starter kit có kèm giấy phép và thông báo ghi nhận tác giả. Dữ liệu đầu vào vẫn tuân theo điều khoản cuộc thi. Kho dự án [5] lưu riêng notebook của các cột mốc, ứng viên được chọn và các nhánh bị loại.
+
+\paragraph{Kaggle Private notebook.}
+Nhóm đã chia sẻ một Kaggle Private notebook với chị Kim Anh. Theo hồ sơ dự án, file có điểm công khai tốt nhất là \texttt{v4\_dualzero\_preheat06.ipynb}. Năm file được chọn gồm \texttt{v12\_safe.ipynb}, \texttt{v12\_alt60.ipynb}, \texttt{v12\_max.ipynb}, \texttt{v11\_pure.ipynb} và \texttt{v10\_pure.ipynb}. Hồ sơ chưa cho biết tên hiển thị của notebook đã chia sẻ tương ứng với file local nào.
+
+\paragraph{Hỗ trợ của AI và cách kiểm chứng.}
+Nhóm sử dụng trợ lý lập trình AI để tái cấu trúc các module thí nghiệm, tự động hóa việc chạy song song trên local và Colab, tóm tắt nhật ký và lập sơ đồ quan hệ giữa các controller. Codex hỗ trợ soạn báo cáo tiếng Anh, kiểm tra công thức, lập bảng và dịch sang tiếng Việt. Không có mô hình ngôn ngữ nào chọn HVAC action. Nhóm cho biết đã đối chiếu notebook xuất ra với mã dùng trong thí nghiệm. Với cả năm ứng viên, nhật ký ghi nhận sai khác bằng 0 và không có bước nào phải dùng fallback trong 288 bước trên tòa nhà 973300 với thời tiết Minneapolis. Nhóm cũng chạy kiểm tra 48 bước bằng \texttt{verify\_kaggle\_notebook.py}. Các kiểm tra này xác nhận sự trùng khớp trên những đầu vào đã thử. Điểm công khai lấy từ hồ sơ nộp bài của nhóm. Không có mô phỏng mới nào được chạy để viết báo cáo này.
+
+\clearpage
+\section*{NeurIPS Paper Checklist}
+\begin{enumerate}
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+\item[] Answer: \answerYes{}  Giải thích: Tóm tắt tách kết quả công khai khỏi so sánh local.
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+\item[] Answer: \answerYes{}  Giải thích: Mục 6 nêu hạn chế về mô hình, đo lường và đánh giá.
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+\item[] Answer: \answerNA{}  Giải thích: Các phương trình mô tả controller và cách tính điểm. Báo cáo không đưa ra định lý.
+    \item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+\item[] Answer: \answerNo{}  Giải thích: Các manifest local liệt kê kịch bản, nhưng nhóm không có tập chấm ẩn.
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+\item[] Answer: \answerNo{}  Giải thích: Không thể bảo đảm mọi độc giả đều truy cập được kho mã và dữ liệu cuộc thi.
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
+\item[] Answer: \answerYes{}  Giải thích: Mục 3 và 4 trình bày cấu hình, cách chọn và thời lượng đánh giá. Không có bước training policy offline.
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+\item[] Answer: \answerNo{}  Giải thích: Một seed không cho phép ước lượng biến thiên giữa các seed.
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+\item[] Answer: \answerNo{}  Giải thích: Hồ sơ chưa ghi đủ cấu hình phần cứng và thời gian chạy.
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+\item[] Answer: \answerNA{}  Giải thích: Nghiên cứu dùng mô phỏng. Chưa có đánh giá chính thức về tuân thủ đạo đức.
+\newpage
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+\item[] Answer: \answerYes{}  Giải thích: Mục 6 thảo luận rủi ro về comfort, quyền riêng tư và lợi ích tiết kiệm năng lượng.
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
+\item[] Answer: \answerNA{}  Giải thích: Nghiên cứu không công bố mô hình sinh hay hồ sơ nhạy cảm của người sử dụng.
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+\item[] Answer: \answerYes{}  Giải thích: Mục 8 ghi nguồn và giấy phép của baseline cùng starter kit.
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+\item[] Answer: \answerYes{}  Giải thích: Kho mã có notebook, sơ đồ phiên bản, manifest và nhật ký.
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)? 
+\item[] Answer: \answerNA{}  Giải thích: Nghiên cứu mô phỏng người sử dụng, không tuyển người tham gia.
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+\item[] Answer: \answerNA{}  Giải thích: Không thực hiện nghiên cứu trên người.
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
+\item[] Answer: \answerYes{}  Giải thích: Mục 8 khai báo việc dùng AI cho phần mềm, thí nghiệm và báo cáo.
+\end{enumerate}
+\end{document}
+

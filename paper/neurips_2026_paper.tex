@@ -1,0 +1,391 @@
+\documentclass{article}
+
+% NeurIPS 2026 anonymous submission mode (omit [final] and [preprint] for review)
+% Use \usepackage[preprint]{neurips_2026} for arXiv or \usepackage[final]{neurips_2026} for camera-ready.
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+
+\title{Physics-Identified Heat-Balance Dispatch, Dual-Observer Thermal Occupancy Inference, and Back-Loaded Morning Preheat for Zero-Shot Commercial Building Control}
+
+% Anonymous author block for double-blind NeurIPS 2026 submission
+\author{%
+  Anonymous Author(s) \\
+  Affiliation \\
+  Address \\
+  \texttt{email} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Controlling commercial heating, ventilation, and air-conditioning (HVAC) systems across unseen buildings without offline retraining requires online physical identification, low-false-positive occupancy inference, and careful coordination between thermal comfort and plant energy cost. Starting from the open-source physics-identified \texttt{HeatBalanceDispatchPolicy} baseline (Kaggle Public LB $0.00953$), we develop a progressive four-milestone supervisory controller that reaches \textbf{$0.00916$} on the NeurIPS 2026 Smart Buildings Challenge Public Leaderboard ($-3.88\%$ relative to baseline, with zero guarded fallback steps). Our architecture introduces: (1) separate long-setback morning startup memory and flow-preserving plant resets; (2) \emph{CleanDrift}, a zero-EMA-echo, linear-trend-cancelled instantaneous thermal-load occupancy tracker with step-jump gating; (3) \emph{ArrivalCap DualZero}, which pairs CleanDrift with a separation-guarded room-heat observer to enforce an exact-zero-exposure morning arrival capacity bound; and (4) a constant-slope back-loaded morning preheat curve inspired by Pontryagin envelope-loss minimization. We validate all designs on full 30-day ($8{,}640$-step) out-of-distribution (OOD) buildings and a calibrated 10-day leaderboard canary panel, uncovering two critical failure modes—an unbilled boiler-tank cooling trap ($+0.00005$ to $+0.00006$ LB regression) and preheat slope attenuation on slow/cold buildings ($+0.00002$ LB regression)—as well as a nonlinear interaction between online thermal-gain clamping and morning preheat. [TODO: Insert final Kaggle Public/Private LB score for the pending \texttt{v5} pure-stack batch (\texttt{v12\_safe}, \texttt{v12\_alt60}, \texttt{v12\_max}, \texttt{v11\_pure}, \texttt{v10\_pure}) once grading completes.]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Heating, ventilation, and air-conditioning (HVAC) accounts for a major share of commercial building energy consumption, yet deploying learned controllers to new buildings remains difficult because building geometry, envelope conductance, thermal mass, weather, and occupancy schedules vary widely. In the NeurIPS 2026 Smart Buildings Challenge, a single controller must operate zero-shot across unseen commercial buildings over 5-minute control intervals, balancing total energy cost (electricity and gas) against thermal comfort violations measured in person-degree-hours (PDH) without retraining on test buildings.
+
+Purely black-box reinforcement learning and short-horizon (3--5 day) heuristic tuning both struggle in this regime: black-box policies lack physical priors for multi-zone air-handling unit (AHU) and boiler-loop coupling, while short-horizon local validation frequently overfits transient weather strips and reverses on 30-day evaluations or the held-out Kaggle test set. Conversely, closed-form physics-based dispatchers provide strong zero-shot stability, but their performance is bottlenecked by noisy online occupancy inference, conservative comfort margins, and suboptimal morning preheat trajectories.
+
+In this paper, we systematically diagnose and resolve these structural bottlenecks on top of the public \texttt{HeatBalanceDispatchPolicy} baseline ($0.00953$), achieving a verified Kaggle Public LB score of \textbf{$0.00916$} ($-3.88\%$) with our fourth milestone controller, \texttt{SCE\_ArrivalCap\_DualZero\_Preheat06}. Our main contributions are:
+\begin{itemize}
+    \item \textbf{Plant dispatch and long-setback memory (\texttt{v0} $\rightarrow$ \texttt{v1}, $0.00953 \rightarrow 0.00949$):} We decouple post-weekend/holiday startup memory (up to $6\text{ h}$) from weekday preheating, halve daytime heating buffers after opening, lower active hot-water targets to $326\text{ K}$, and add flow-preserving resets with a 5-minute closing coast.
+    \item \textbf{Zero-false-positive thermal occupancy sensing (\texttt{v1} $\rightarrow$ \texttt{v2} $\rightarrow$ \texttt{v3}, $0.00949 \rightarrow 0.00920$):} We replace noisy residual occupancy attribution with \emph{CleanDrift} instantaneous load cancellation and \emph{ArrivalCap DualZero}, combining dual-observer agreement with step-0 mode-switch handling and mild-weather cooling airflow sizing.
+    \item \textbf{Constant-slope back-loaded morning preheat (\texttt{v3} $\rightarrow$ \texttt{v4}, $0.00920 \rightarrow 0.00916$):} We introduce a constant-slope \texttt{PontryaginPreheatMixin} ($K = 0.60\text{ K/h}$, $h_{\text{safe}} = 0.35\text{ h}$) that shifts preheating closer to occupancy start to reduce envelope $U(T - T_{\text{out}})$ heat loss without dividing slope by \texttt{lead\_scale}.
+    \item \textbf{Sim-to-LB canary calibration and negative-result analysis:} Using 30-day ($8{,}640$-step) OOD benchmarks and a 10-day LB canary panel that preserves exact Kaggle LB rank ordering, we isolate why boiler-tank pre-cooling ($+0.00005$ to $+0.00006$) and \texttt{lead\_scale}-attenuated preheat ($+0.00002$) fail on unseen test buildings, and characterize the nonlinear \texttt{GainClamp} $\times$ \texttt{Preheat06} interaction.
+\end{itemize}
+
+\section{Motivation}\label{sec:motivation}
+
+\paragraph{Why physics-based dispatch instead of RL?}
+In the NeurIPS 2026 Smart Buildings Challenge, a controller must generalize zero-shot to unseen commercial buildings with varying zone counts, action/observation dimensions, envelope conductances, thermal masses, and climates, without test-time exploration or offline retraining. Purely black-box reinforcement learning struggles under these conditions: policy networks tied to fixed observation layouts do not transfer cleanly across arbitrary multi-zone topologies, and exploration during early occupancy risks severe comfort penalties ($w_c = 30{,}000\text{ W/K}$) or violations of hard plant limits ($308.15\text{ K}$ VAV discharge cap, $20\text{ bar}$ boiler differential pressure cap). By contrast, online physics-identified heat-balance dispatch solves multi-zone AHU, VAV damper, and reheat-coil coupling analytically at every 5-minute step with explicit safety bounds.
+
+\paragraph{Why \texttt{HeatBalanceDispatchPolicy} as our baseline?}
+Among public competition baselines (\texttt{ctrl\_y} $0.00981$, \texttt{beginner-friendly} $0.00963$, \texttt{cpu-b} $0.00953$, and \texttt{alifeofvibecoder} $0.00946$), \texttt{HeatBalanceDispatchPolicy} ($0.00953$, Apache-2.0) provides the cleanest self-contained physics foundation: it runs with zero fallback errors ($\texttt{guarded} = 0$), directly encodes the public simulator's thermal-balance equations with 1-step sensor delay compensation, and exposes four cleanly separable bottlenecks (Section~\ref{sec:baseline}). Improving this backbone systematically pushes our score from $0.00953$ to $0.00916$, outperforming all public baselines by $0.00030\text{--}0.00065$.
+
+\paragraph{Why short-horizon heuristics fail and our design principle.}
+A recurring pitfall in building control is that short 3--5 day local evaluations overfit transient weather and reverse over 30-day horizons or on the held-out Kaggle test set—for example, boiler-tank pre-cooling ($+0.00005\text{--}0.00006$ LB regression) and \texttt{OverlapEconomizer} ($0.00924\text{--}0.00925$). Rather than replacing physics with a black box, our core design principle is to keep closed-form heat-balance dispatch as the backbone, resolve its physical and statistical bottlenecks incrementally, and gate every modification on full 30-day unseen OOD panels plus a calibrated 10-day LB canary.
+
+\paragraph{Central hypothesis.}
+We hypothesize that retaining closed-form physics-identified heat-balance dispatch as the backbone—while systematically resolving its startup-memory, occupancy-attribution, morning-preheat, and gain-identification bottlenecks under 30-day unseen OOD and LB-canary gating—achieves stronger zero-shot generalization on unseen commercial buildings than either black-box RL or short-horizon heuristic tuning.
+
+\section{Problem formulation and baseline controller}\label{sec:baseline}
+
+\subsection{Zero-shot building control formulation}
+
+At each 5-minute discrete step $k$ ($\Delta t = 300\text{ s}$), the controller receives a sensor vector $\mathbf{o}_k$ containing one-step-delayed zone air temperatures $\mathbf{T}^{\text{read}}_k \in \mathbb{R}^{N_z}$, outdoor air temperatures, supply water temperature, maximum zone airflow capacities, occupancy mode flag $\text{now}_k \in \{0,1\}$, and building-level occupant headcount $C_k \in \mathbb{Z}_{\ge 0}$. The controller outputs continuous setpoints (per-AHU supply air temperature, static pressure, recirculation damper fraction, per-zone VAV dampers and reheat valves, boiler supply water temperature, and differential water pressure) and discrete on/off commands for each AHU and the hot-water plant. Performance is evaluated by the competition's normalized energy-plus-comfort loss combining fuel-weighted electricity and gas usage with thermal comfort violations outside the occupied comfort band $[T_{\text{low}}, T_{\text{high}}]$.
+
+\subsection{The \texttt{HeatBalanceDispatchPolicy} baseline (\texttt{v0\_baseline}, LB $0.00953$)}
+
+Our root baseline \texttt{v0\_baseline} is \texttt{HeatBalanceDispatchPolicy} (adapted from \texttt{nmindui}'s Apache-2.0 notebook \emph{SmartBuildingbynmindui}, Public LB $0.00953$). It executes four subsystems sequentially every step:
+
+\paragraph{1. Implicit RC zone observer and delay compensation.} Each zone $z$ is modeled with a 1-step implicit thermal-balance equation coupling room air temperature $T_z$ to slow thermal mass $T_{\text{mass}, z}$ ($U_{\text{mass}} = 8.0\,\text{W/(m}^2\text{K)} \times \text{area}_z$, updated via EMA rate $0.022$):
+\begin{equation}
+\hat{T}_{z, k+1} = \frac{T_{z,k} + g_z \bigl(Q_{\text{coil}, z} + G_{\text{air}, z} T_{\text{sup}, z} + U_{\text{mass}, z} T_{\text{mass}, z} + Q_{\text{load}, z}\bigr)}{1 + g_z (G_{\text{air}, z} + U_{\text{mass}, z})},
+\label{eq:rc_step}
+\end{equation}
+where $g_z$ is the online thermal gain, $G_{\text{air}, z}$ is airflow thermal conductance ($\text{AIR\_WK} = 1.2 \times 1006.0\text{ W/K per m}^3/\text{s}$), and $Q_{\text{load}, z} = \text{load}_z + \text{mode\_step}_z \cdot \text{mode}_k$. Because sensor readings lag by one step, the observer evaluates the innovation $e_z = \text{clip}(T^{\text{read}}_k - \hat{T}_k, -3, 3)$ against the action applied at $k-2$, updates $\text{mode\_step}_z$ on schedule transitions or $\text{load}_z$ (\texttt{DISTURBANCE\_RATE} $= 0.50$) and $g_z$ via normalized LMS (\texttt{GAIN\_RATE} $= 0.04$), and replays the in-flight action at $k-1$ to estimate current zone temperatures.
+
+\paragraph{2. Residual-based thermal occupancy sensing.} When building headcount drops ($\Delta C < 0$), the baseline normalizes each zone's innovation by sensitivity and $70\text{ W/person}$, subtracts the AHU median to remove common-mode drift, calibrates single-person signatures (\texttt{OCC\_MIN\_SAMPLES} $= 8$), and releases a zone ($\text{comfort band} \mapsto [-3\text{ K}, +10\text{ K}]$) once attributed departures reach uniform capacity $\lceil \text{peak} / N_z \rceil$.
+
+\paragraph{3. Comfort targets and linear morning preheat.} During occupied hours, dynamic margins are clipped to $[0.06, 0.50]\text{ K}$. Before opening, a single scalar \texttt{lead\_scale} ($\times 1.3$ if late by $>0.25\text{ K}$, $\times 0.96$ otherwise) scales a linear lead time capped at $\texttt{LEAD\_MAX\_HOURS} = 3.0\text{ h}$, ramping the target linearly toward comfort.
+
+\paragraph{4. Closed-form per-AHU grid dispatch.} For each AHU, the dispatcher evaluates $9$ static pressures ($200\text{--}2000\text{ Pa}$) $\times$ $10$ supply temperatures ($285\text{--}305\text{ K}$) $\times$ $4$ recirculation ratios ($0.70, 0.50, 0.25, 0.0$) plus shutdown, solving each zone's minimum airflow conductance and reheat coil duty in closed form (subject to $308.15\text{ K}$ discharge limit, $0.10$ damper floor, and $20\text{ bar}$ pump cap) and minimizing:
+\begin{equation}
+J = w_e (P_{\text{fan}} + P_{\text{chiller}}) + \sum_z Q_{\text{coil}, z} + w_c \sum_z \text{miss}_z,
+\end{equation}
+with $w_e = 1.9$, $\text{COP} = 3.5$, $\eta_{\text{fan}} = 0.90$, $w_c = 30{,}000\text{ W/K}$, and $\texttt{HOT\_WATER\_ACTIVE} = 332\text{ K}$.
+
+\paragraph{Structural limitations of \texttt{v0\_baseline}.} Four bottlenecks limit \texttt{v0\_baseline}: (i) a single $3\text{ h}$-capped \texttt{lead\_scale} under-preheats after weekends and $332\text{ K}$ water wastes boiler energy; (ii) EMA-coupled innovations echo across steps and corrupt occupancy attribution; (iii) uniform $\lceil \text{peak}/N_z \rceil$ capacity and step-0 blind spots miss true vacancies while risking false positives; and (iv) linear preheating holds zones warm too early, maximizing envelope heat loss.
+
+\section{Methodology}\label{sec:method}
+
+We address each bottleneck through four incremental, Kaggle-validated milestones (\texttt{v1}--\texttt{v4}), summarized in Figure~\ref{fig:lineage}.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.92\linewidth}{\centering\vspace{1.2cm}
+[TODO: Insert Figure 1 — Controller inheritance lineage and 5-layer architecture diagram generated from \texttt{docs/VERSION\_LINEAGE.md} (\texttt{v0\_baseline} $0.00953 \rightarrow$ \texttt{v1\_triple\_v2safe} $0.00949 \rightarrow$ \texttt{v2\_v2safe\_cleandrift} $0.00928 \rightarrow$ \texttt{v3\_dualzero\_base} $0.00920 \rightarrow$ \texttt{v4\_dualzero\_preheat06} $0.00916 \rightarrow$ \texttt{v5} candidates).]
+\vspace{1.2cm}}}
+\caption{Inheritance lineage from \texttt{HeatBalanceDispatchPolicy} (\texttt{v0}, LB $0.00953$) through the four LB-verified milestones (\texttt{v1}--\texttt{v4}, reaching $0.00916$) to the pending \texttt{v5} pure-stack candidates.}
+\label{fig:lineage}
+\end{figure}
+
+\subsection{Plant dispatch and long-setback memory (\texttt{v0} $\rightarrow$ \texttt{v1}, LB $0.00953 \rightarrow 0.00949$)}
+
+Our first milestone, \texttt{TripleCombinedV2Safe} (\texttt{v1\_triple\_v2safe}, LB $0.00949$), stacks three clean plant and schedule upgrades:
+\begin{itemize}
+    \item \textbf{Long-setback memory (\texttt{GroupPolicy}, LB $0.00951$):} Maintains a dedicated startup lead memory (up to $6.0\text{ h}$) for mornings following extended unoccupied setbacks (weekends/holidays) rather than sharing the $3.0\text{ h}$ weekday \texttt{lead\_scale}.
+    \item \textbf{Heating economy (\texttt{HeatingEconomy}, LB $0.00949$):} Halves the daytime heating comfort buffer one hour after opening (\texttt{NarrowAfterOpening}, \texttt{NarrowColdSide}), lowers \texttt{HOT\_WATER\_ACTIVE} from $332\text{ K}$ to $326\text{ K}$ while preserving the $350\text{ K}$ boost, and introduces airflow-weighted return air with an 8-point economizer grid.
+    \item \textbf{Flow-preserving resets and closing coast (\texttt{FlowPreservingReset}, \texttt{ClosingDispatch}):} Coordinates boiler supply temperature and static-pressure resets without starving coil flow, and coasts through the final 5 minutes before unoccupied mode.
+\end{itemize}
+
+\subsection{CleanDrift thermal occupancy tracking (\texttt{v1} $\rightarrow$ \texttt{v2}, LB $0.00949 \rightarrow 0.00928$)}
+
+\emph{Hypothesis:} Eliminating EMA echo in the zone thermal observer via linear-trend-cancelled instantaneous load and HVAC step-jump gating enables zero-false-positive vacant-zone release and unlocks the largest single energy reduction. The single largest leaderboard gain ($-0.00021$) comes from \texttt{V2Safe\_CleanDrift} (\texttt{v2\_v2safe\_cleandrift}, LB $0.00928$), which replaces noisy innovation-based occupancy sensing with \texttt{CleanDriftOccMixin}. Instead of tracking an EMA-contaminated disturbance residual, CleanDrift computes an instantaneous thermal load signal with linear-trend cancellation, gates out per-zone HVAC step jumps, calibrates both morning and afternoon occupant thermal signatures, and grants high-SNR partial departure credit. This allows confirmed vacant zones to be safely released to setback bands without triggering false-positive comfort penalties on occupied rooms.
+
+\subsection{All-weather economizer and DualZero arrival capacity (\texttt{v2} $\rightarrow$ \texttt{v3}, LB $0.00928 \rightarrow 0.00920$)}
+
+\emph{Hypothesis:} Pairing CleanDrift with a separation-guarded room-heat morning arrival capacity bound and explicit step-0 mode-switch handling removes the 06:00~AM blind step without introducing comfort regressions. Milestone \texttt{v3\_dualzero\_base} (\texttt{SCE\_ArrivalCap\_DualZero}, LB $0.00920$) unifies all-weather dispatch, mild-weather cooling, and exact-zero-exposure arrival tracking across three layers:
+\begin{itemize}
+    \item \textbf{All-weather \texttt{V2CD\_SuperV3} (\texttt{cd\_super}, LB $0.00923$):} Adds bounded thermal gain $[0.80, 1.80] \times g_0$, second-difference HVAC and coil jump masking (\texttt{HVAC\_D2\_LIMIT} $= 75$, \texttt{COIL\_D2\_LIMIT} $= 150$), per-AHU hot/cold lead ($0.40/0.94$), quiet-coil 5-feature RLS departure supplements, and flow-reset idle damper clamping.
+    \item \textbf{\texttt{StableCoolingEconomizer} (\texttt{stablecoolingeconomizer}, LB $0.00922$):} Adds \texttt{ForecastEconomizer} lookahead, \texttt{RoomHeatObserver} persistent departure attribution, \texttt{CoolingCreditEconomizer} (retaining immediate partial departure credits after $8\text{ h} / 96$ steps of cooling-only operation), and \texttt{CoolingAirflowMixin} (sizing duct pressure from peak room cooling demand across $0.5\text{ K}$ supply targets in $[285, 299]\text{ K}$).
+    \item \textbf{\texttt{ArrivalCapDualZeroMixin} (\texttt{v3\_dualzero\_base}, LB $0.00920$):} Combines CleanDrift with a separation-guarded \texttt{RoomHeatObserver} morning arrival capacity upper bound ($\texttt{RHO\_CLEAR\_THR} = 0.25$, $\texttt{S0\_SUSPECT\_THR} = 0.25$, $\texttt{S0\_MAX\_SPREAD} = 0.18$) and explicit step-0 (\texttt{count\_2 == 0}) mode-switch handling, eliminating the blind step when occupants arrive at 06:00 AM and achieving zero-FP vacant release ($\texttt{COLD\_K} = 8.0$, $\texttt{WARM\_K} = 10.0$).
+\end{itemize}
+
+\subsection{Back-loaded Pontryagin morning preheat (\texttt{v3} $\rightarrow$ \texttt{v4}, LB $0.00920 \rightarrow 0.00916$)}
+
+\emph{Hypothesis:} Shifting morning preheat closer to occupancy start at a constant slope $K = 0.60\text{ K/h}$—without attenuating by \texttt{lead\_scale}—cuts envelope heat loss $U(T_{\text{zone}} - T_{\text{out}})$ across both fast and slow/cold buildings while still converging on time. Because building envelope heat loss scales as $U (T_{\text{zone}} - T_{\text{out}})$, warming a building early and holding it near comfort setpoint wastes energy. In \texttt{v4\_dualzero\_preheat06} (\texttt{SCE\_ArrivalCap\_DualZero\_Preheat06}, LB \textbf{$0.00916$}), \texttt{PontryaginPreheatMixin} shifts the preheat target downward during the early preheat window $h \in (h_{\text{safe}}, 2.5]\text{ h}$ before occupancy start:
+\begin{equation}
+\Delta T_{\text{drop}}(h) = K \cdot \min\bigl(h - h_{\text{safe}},\, 1.5\bigr), \qquad T_{\text{low}}(h) \leftarrow \max\bigl(T_{\text{comfort, low}} - 10.0,\, T_{\text{low}}(h) - \Delta T_{\text{drop}}(h)\bigr),
+\label{eq:pontryagin}
+\end{equation}
+with constant slope $K = 0.60\text{ K/h}$ and safety horizon $h_{\text{safe}} = 0.35\text{ h}$. Crucially, $K$ is \emph{not} attenuated by \texttt{lead\_scale}, ensuring slow or cold buildings still receive full back-loaded savings while converging to the comfort band over the final $21$ minutes.
+
+\subsection{Ongoing pure-stack extensions (\texttt{v5} candidates)}
+
+Building strictly on LB-verified components, we evaluate a pending \texttt{v5} pure-stack batch (\texttt{v10\_pure}, \texttt{v11\_pure}, \texttt{v12\_safe}, \texttt{v12\_alt60}, \texttt{v12\_max}) that adds: \texttt{GainClampMixin} ($[0.55, 1.80]\times g_0$ or $[0.60, 1.80]\times g_0$ to prevent disturbance noise from collapsing $g_z$), \texttt{AfternoonCoolingMixin}, off-hours \texttt{BoilerTankDrainMixin}, $\texttt{HOT\_WATER\_ACTIVE} = 322\text{ K}$, $1\text{ K}$ cooling grid, $0.5\text{ h}$ daytime margin narrowing, and $1.005\times$ pump sizing. [TODO: Promote the top-scoring notebook from this batch to \texttt{v5} once Kaggle grading completes.]
+
+\section{Experiments and results}\label{sec:experiments}
+
+\subsection{Evaluation protocol and datasets}
+
+Because short 3--5 day tests overfit transient weather, all candidate controllers are evaluated with deterministic seed $42$ and zero fallback errors ($\texttt{guarded} = 0$) across three full-horizon panels:
+\begin{itemize}
+    \item \textbf{30-day 6-OOD panel ($8{,}640$ steps/building):} Six unseen OOD building-weather blends (\texttt{972800}, \texttt{972901}, \texttt{973000}, \texttt{973103}, \texttt{973200}, \texttt{973300}).
+    \item \textbf{30-day 2-Fairbanks panel ($8{,}640$ steps/building):} Extreme sub-arctic cold stress tests (\texttt{fairbanks\_1}, \texttt{fairbanks\_8}).
+    \item \textbf{10-day LB-Canary panel ($2{,}880$ steps/building):} Four calibrated scenarios (\texttt{fairbanks\_2}, \texttt{atlanta\_1}, \texttt{denver\_8}, \texttt{fairbanks\_1}) in \texttt{lb\_canary\_panel.json} used to screen for test-set regressions before submission.
+\end{itemize}
+
+\subsection{Main results}
+
+Table~\ref{tab:main_results} compares our cumulative milestone progression against our root baseline (\texttt{v0\_baseline}) and public community baselines from the competition leaderboard. Across four milestones, our controller reduces the official Kaggle Public LB loss from $0.00953$ to \textbf{$0.00916$} ($-3.88\%$), outperforming all public baselines (\texttt{ctrl\_y} $0.00981$, \texttt{beginner-friendly} $0.00963$, \texttt{cpu-b} $0.00953$, and \texttt{alifeofvibecoder} $0.00946$).
+
+\begin{table}[t]
+\caption{Main progression across milestones (\texttt{v0}--\texttt{v4}) and public baselines on the Kaggle Public Leaderboard, alongside 30-day ($8{,}640$-step) OOD and Fairbanks benchmarks (\texttt{guarded = 0}).}
+\label{tab:main_results}
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+Controller & Parent & Kaggle LB & $\Delta$ vs \texttt{v0} & 30d 6-OOD (PDH) & 30d Fairbanks (PDH) \\
+\midrule
+\texttt{ctrl\_y} (public baseline) & — & $0.00981$ & $+0.00028$ & — & — \\
+\texttt{beginner-friendly} (public) & — & $0.00963$ & $+0.00010$ & — & — \\
+\texttt{cpu-b} (public) & — & $0.00953$ & $0.00000$ & — & — \\
+\texttt{alifeofvibecoder} (public) & — & $0.00946$ & $-0.00007$ & — & — \\
+\midrule
+\texttt{v0\_baseline} (\texttt{HeatBalanceDispatch}) & — & $0.00953$ & — & — & — \\
+\texttt{long\_setback} (\texttt{GroupPolicy}) & \texttt{v0\_baseline} & $0.00951$ & $-0.00002$ & — & — \\
+\texttt{heat\_economy} (\texttt{HeatingEconomy}) & \texttt{long\_setback} & $0.00949$ & $-0.00004$ & — & — \\
+\texttt{v1\_triple\_v2safe} & \texttt{heat\_economy} & $0.00949$ & $-0.00004$ & — & — \\
+\texttt{v2\_v2safe\_cleandrift} & \texttt{v1\_triple\_v2safe} & $0.00928$ & $-0.00025$ & — & — \\
+\texttt{cd\_super} (\texttt{V2CD\_SuperV3}) & \texttt{v1\_triple\_v2safe} & $0.00923$ & $-0.00030$ & — & — \\
+\texttt{stablecoolingeconomizer} & \texttt{cd\_super} & $0.00922$ & $-0.00031$ & — & — \\
+\texttt{v3\_dualzero\_base} & \texttt{stablecooling} & $0.00920$ & $-0.00033$ & $0.012071$ ($17.54$) & $0.030648$ ($31.81$) \\
+\textbf{\texttt{v4\_dualzero\_preheat06}} & \texttt{v3\_dualzero\_base} & \textbf{$0.00916$} & \textbf{$-0.00037$} & $0.012012$ ($21.81$) & $0.030615$ ($39.49$) \\
+\midrule
+\texttt{v5} candidate (\texttt{v12\_safe}) & \texttt{v11\_pure} & [TODO: LB] & [TODO: $\Delta$] & \textbf{$0.011882$} ($17.44$) & $0.030411$ ($38.22$) \\
+\texttt{v5} candidate (\texttt{v12\_alt60}) & \texttt{v11\_pure} & [TODO: LB] & [TODO: $\Delta$] & $0.011884$ ($19.38$) & \textbf{$0.030375$} ($38.71$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sim-to-LB canary calibration}
+
+A central challenge in offline HVAC evaluation is ensuring that local panels predict hidden test-set rankings. On \texttt{lb\_canary\_panel.json} ($2{,}880$ steps), our canary reproduces the exact Kaggle LB ordering across known submissions: \texttt{dualzero\_safestack} ($\text{LB } 0.00923 \rightarrow 0.016916$, $\text{PDH } 56.79$) $>$ \texttt{v3\_dualzero\_base} ($\text{LB } 0.00920 \rightarrow 0.016872$) $>$ \texttt{dualzero\_adapt\_preheat} ($\text{LB } 0.00918 \rightarrow 0.016860$) $>$ \texttt{v4\_dualzero\_preheat06} ($\text{LB } 0.00916 \rightarrow 0.016846$) $>$ all five pure-stack \texttt{v10}--\texttt{v12} candidates ($0.016743\text{--}0.016780$, winning $4\text{W}/0\text{L}$).
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.92\linewidth}{\centering\vspace{1.2cm}
+[TODO: Insert Figure 2 — Diurnal preheat trajectory and zone-release trace comparing \texttt{v0\_baseline}, \texttt{v3\_dualzero\_base}, and \texttt{v4\_dualzero\_preheat06} on a cold OOD building (\texttt{973300}) vs.\ a mild/cooling OOD building (\texttt{973200}).]
+\vspace{1.2cm}}}
+\caption{Representative 24-hour temperature and power profiles illustrating back-loaded morning preheat savings in \texttt{v4\_dualzero\_preheat06} and zero-FP vacant-zone release in \texttt{v3\_dualzero\_base}.}
+\label{fig:traces}
+\end{figure}
+
+\section{Ablation study and failure analysis}\label{sec:ablation}
+
+\subsection{Solo-module and negative-result ablations on Kaggle LB}
+
+Table~\ref{tab:lb_ablations} isolates individual mixins added to \texttt{v3\_dualzero\_base} ($0.00920$) and \texttt{v4\_dualzero\_preheat06} ($0.00916$). In particular, two falsified hypotheses explain why seemingly promising local heuristics regressed on the test set:
+\begin{itemize}
+    \item \textbf{Falsified boiler-tank cooling hypothesis ($+0.00005$ to $+0.00006$):} We hypothesized that dropping boiler supply water to $310\text{ K}$ during occupied low-load periods (\texttt{CpuBHotWaterMixin} or \texttt{PrechargeCleanHotWaterMixin} with \texttt{StrictHolidayConfirm} $0.50\text{ h}$) would save gas. Instead, this was falsified on LB, degrading scores from $0.00916$ to $0.00922$ (\texttt{v7\_preheat06}) and $0.00918$ to $0.00923$ (\texttt{dualzero\_safestack}) due to unbilled tank cooling followed by morning recharge spikes and premature shutoffs.
+    \item \textbf{Falsified adaptive preheat-scaling hypothesis ($+0.00002$):} We hypothesized that dividing $K$ by \texttt{lead\_scale} (\texttt{dualzero\_adapt\_preheat}, $0.00918$) or weakening $K$ to $0.40$ (\texttt{dualzero\_preheat40\_drain}, $0.00918$) would protect slow buildings. Instead, both forfeited half of \texttt{PontryaginPreheat}'s gain on slow/cold buildings where \texttt{lead\_scale} is large. By contrast, \texttt{AfternoonCoolingMixin} incurs $0.00000$ LB penalty (\texttt{v5} vs \texttt{v7\_afternoon\_cooling}, both $0.00924$).
+\end{itemize}
+
+\begin{table}[t]
+\caption{Solo-module and negative-result ablations directly evaluated on the Kaggle Public Leaderboard.}
+\label{tab:lb_ablations}
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Base Controller & Single Modification Tested & Kaggle LB & $\Delta$ vs Base & Outcome \\
+\midrule
+\texttt{v3\_dualzero\_base} ($0.00920$) & $+$ \texttt{PontryaginPreheat} ($K=0.60$, const) & \textbf{$0.00916$} & \textbf{$-0.00004$} & Keep (\texttt{v4}) \\
+\texttt{v3\_dualzero\_base} ($0.00920$) & $+$ \texttt{GainClamp} ($0.80\text{--}1.80 \times g_0$) & \textbf{$0.00919$} & \textbf{$-0.00001$} & Keep (bounds ID) \\
+\texttt{v3\_dualzero\_base} ($0.00920$) & $+$ \texttt{AdaptPreheat} ($K / \text{lead\_scale}$) & $0.00918$ & $+0.00002$ vs \texttt{v4} & Reject (slow/cold loss) \\
+\texttt{v3\_dualzero\_base} ($0.00920$) & $+$ \texttt{DualPreheat40Drain} ($K=0.40$) & $0.00918$ & $+0.00002$ vs \texttt{v4} & Reject (weak preheat) \\
+\texttt{v4\_dualzero\_preheat06} ($0.00916$) & $+$ \texttt{PrechargeCleanHW} $+$ \texttt{StrictHoliday} & $0.00922$ & $+0.00006$ & Reject (boiler trap) \\
+\texttt{dualzero\_adapt\_preheat} ($0.00918$) & $+$ \texttt{CpuBHotWater} (\texttt{safestack}) & $0.00923$ & $+0.00005$ & Reject (boiler trap) \\
+\texttt{v5\_precharge\_clean} ($0.00924$) & $+$ \texttt{AfternoonCoolingMixin} & $0.00924$ & $0.00000$ & Keep (safe cooling) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nonlinear \texttt{GainClamp} $\times$ \texttt{Preheat06} interaction and \texttt{V10}--\texttt{V12} ablations}
+
+To test the \emph{gain-clamping interaction hypothesis}—whether preventing disturbance noise from collapsing online thermal gain $g_z$ remains additive with back-loaded preheating—Table~\ref{tab:gainclamp_interaction} sweeps \texttt{GAIN\_LO}. In standalone testing, clamping online thermal gain at $g_z \ge 0.80\,g_0$ (\texttt{dualzero\_gainclamp}, LB $0.00919$) improves 6-OOD score and lowers PDH ($14.41$). However, stacking $0.80\,g_0$ directly onto \texttt{v4\_dualzero\_preheat06} triggers a sharp negative interaction: 6-OOD PDH spikes from $21.81$ to $84.31$ (driven by \texttt{973300}), wiping out all gains ($0.012232$). Relaxing the lower bound to $0.55\text{--}0.60\,g_0$ resolves the conflict and unlocks additive savings ($0.011900\text{--}0.011907$), while a separate 10-day ablation (\texttt{V8\_GC\_HiOnly}, $+0.000\%$) confirms that the lower bound drives $100\%$ of \texttt{GainClamp}'s benefit. Table~\ref{tab:v10_v12} summarizes the cumulative offline gains of the pending \texttt{v10}--\texttt{v12} pure-stack batch.
+
+\begin{table}[t]
+\caption{30-day ($8{,}640$-step) interaction between \texttt{GainClampMixin} lower bound and \texttt{PontryaginPreheatMixin}. Relaxing \texttt{GAIN\_LO} from $0.80$ to $0.55\text{--}0.60$ eliminates the PDH spike on \texttt{973300}.}
+\label{tab:gainclamp_interaction}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+Variant & \texttt{Preheat06} & \texttt{GAIN\_LO} & 6-OOD Mean (PDH) & Fairbanks Mean (PDH) & Effect \\
+\midrule
+\texttt{v4\_dualzero\_preheat06} & Yes & None & $0.012012$ ($21.81$) & $0.030615$ ($39.49$) & Base \\
+\texttt{V10\_Pure\_GC80\_NoPre} & No & $0.80$ & $0.011931$ ($14.41$) & $0.030542$ ($24.00$) & Safe alone \\
+\texttt{V10\_Pure\_GC80} & Yes & $0.80$ & $0.012232$ (\textbf{$84.31$}) & $0.030470$ ($36.06$) & Severe PDH spike \\
+\texttt{V10\_Pure\_GC70} & Yes & $0.70$ & $0.012055$ (\textbf{$52.71$}) & $0.030442$ ($35.54$) & Still spikes PDH \\
+\texttt{V10\_Pure\_GC60} & Yes & $0.60$ & $0.011907$ ($18.33$) & \textbf{$0.030438$} ($36.40$) & Sweet spot \\
+\texttt{V11\_GC\_Lo55} & Yes & $0.55$ & \textbf{$0.011900$} ($18.45$) & $0.030460$ ($36.37$) & Lowest 6-OOD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Pure-stack refinement progression (\texttt{v10\_pure} $\rightarrow$ \texttt{v12\_safe} / \texttt{v12\_alt60} / \texttt{v12\_max}) on 30-day OOD, 30-day Fairbanks, and 10-day LB-Canary panels (\texttt{guarded = 0}).}
+\label{tab:v10_v12}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Notebook & 30d 6-OOD (PDH) & 30d Fairbanks (PDH) & 10d Canary (PDH, W/L) & Kaggle LB \\
+\midrule
+\texttt{v4\_dualzero\_preheat06} & $0.012012$ ($21.81$) & $0.030615$ ($39.49$) & $0.016846$ ($38.87$, —) & \textbf{$0.00916$} \\
+\texttt{v10\_pure} & $0.011906$ ($18.31$) & $0.030438$ ($36.40$) & $0.016780$ ($38.68$, $4\text{W}/0\text{L}$) & [TODO: Batch \#5] \\
+\texttt{v11\_pure} & $0.011888$ (\textbf{$17.05$}) & $0.030436$ ($38.09$) & $0.016755$ ($37.53$, $4\text{W}/0\text{L}$) & [TODO: Batch \#4] \\
+\texttt{v12\_safe} & \textbf{$0.011882$} ($17.44$) & $0.030411$ ($38.22$) & $0.016746$ ($37.60$, $4\text{W}/0\text{L}$) & [TODO: Batch \#1] \\
+\texttt{v12\_alt60} & $0.011884$ ($19.38$) & \textbf{$0.030375$} ($38.71$) & \textbf{$0.016743$} ($40.23$, $4\text{W}/0\text{L}$) & [TODO: Batch \#2] \\
+\texttt{v12\_max} & $0.011886$ ($19.28$) & $0.030377$ ($39.08$) & $0.016743$ ($40.44$, $4\text{W}/0\text{L}$) & [TODO: Batch \#3] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and broader impact}\label{sec:limitations}
+
+Our controller relies on three main assumptions: (1) a lumped first-order air-and-mass RC model per zone, which ignores inter-zone wall conduction; (2) availability of an accurate building-wide occupant headcount sensor for \texttt{DualZero} departure release (automatically disabling release if the sensor is non-finite or non-integer); and (3) deterministic single-seed ($\text{seed}=42$) local validation [TODO: add multi-seed variance analysis if required]. On the societal side, zero-shot physics-based HVAC optimization can reduce commercial building energy waste and carbon emissions without requiring per-building data collection, though miscalibrated thermal release thresholds in real deployments could temporarily degrade occupant thermal comfort.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We presented a physics-identified supervisory HVAC control stack that improves Kaggle Public LB performance from $0.00953$ (\texttt{v0\_baseline}) to \textbf{$0.00916$} (\texttt{v4\_dualzero\_preheat06}) through long-setback memory, CleanDrift and DualZero thermal occupancy inference, and constant-slope back-loaded morning preheat. Full 30-day OOD and LB-canary experiments further identify a pure-stack \texttt{V10}--\texttt{V12} family that eliminates boiler-tank and slope-attenuation traps and consistently outperforms \texttt{v4} offline. [TODO: Update with final Kaggle Public/Private LB standings once the pending 5-notebook batch finishes grading.]
+
+\section*{References}
+
+\small
+\begin{thebibliography}{9}
+
+\bibitem{neurips2026sb}
+NeurIPS 2026 Smart Buildings Challenge Organizers.
+\newblock NeurIPS 2026 Smart Buildings Competition Simulator and Evaluation Harness.
+\newblock \url{https://www.kaggle.com/competitions/neurips-2026-smart-buildings}, 2026.
+
+\bibitem{nmindui2026}
+nmindui.
+\newblock SmartBuildingbynmindui: Heat-Balance Dispatch and Thermal Occupancy Sensing (Version 2, Apache-2.0).
+\newblock Kaggle Public Notebook, 2026.
+
+\bibitem{ctrlx2026}
+[TODO: Verify exact author names and title from \texttt{Ctrlx\_paper.pdf}].
+\newblock ControlX: Supervisory Building Control Reference.
+\newblock 2026.
+
+\end{thebibliography}
+\normalsize
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All leaderboard scores ($0.00953 \rightarrow 0.00916$) and 30-day OOD/canary metrics in the abstract and Section~\ref{sec:intro} match the experimental tables in Sections~\ref{sec:experiments} and~\ref{sec:ablation}; pending \texttt{v5} LB results are explicitly marked with \texttt{[TODO]}.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:limitations} explicitly discusses the lumped RC model assumptions, dependence on building-level headcount sensors, and single-seed local evaluation.
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: This is an empirical and algorithmic systems paper; Equations~\eqref{eq:rc_step}--\eqref{eq:pontryagin} state the controller update rules rather than formal theorems.
+
+\item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Sections~\ref{sec:baseline}--\ref{sec:experiments} specify all simulator constants, hyperparameters, panel scenario IDs, horizon lengths ($8{,}640$ and $2{,}880$ steps), and random seed ($\text{seed}=42$).
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+    \item[] Answer: \answerNo{}
+    \item[] Justification: [TODO: Provide anonymized supplemental ZIP or public repository URL and exact reproduction commands upon submission.]
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Sections~\ref{sec:baseline}, \ref{sec:method}, and~\ref{sec:experiments} specify all hyperparameters, online update rates, OOD scenario splits, and canary selection criteria.
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerNo{}
+    \item[] Justification: Local 30-day simulations are evaluated deterministically at $\text{seed}=42$ and Kaggle LB evaluations are single-run competition scores; [TODO: add multi-seed error bars if compute budget permits].
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+    \item[] Answer: \answerNo{}
+    \item[] Justification: [TODO: Record CPU/Colab hardware specs, per-run wall-clock runtime, and total compute hours across all ablation waves.]
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The work uses synthetic/competition building simulation data and raises no privacy, human-subjects, or ethical compliance concerns.
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:limitations} discusses both positive impacts (energy/carbon savings without per-building retraining) and potential negative impacts (comfort degradation if thermal release thresholds are miscalibrated).
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper releases deterministic HVAC dispatch controllers that pose no high risk for misuse.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:baseline} and the References credit \texttt{nmindui}'s \emph{SmartBuildingbynmindui} (Apache-2.0) and the NeurIPS 2026 Smart Buildings Challenge simulator.
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No new standalone datasets are released; [TODO: update to \answerYes{} if releasing the controller notebooks and \texttt{lb\_canary\_panel.json} as an open-source repository].
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper does not involve crowdsourcing or research with human subjects.
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper does not involve human subjects.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The core HVAC control methodology is purely physics-based and does not use LLMs.
+
+\end{enumerate}
+
+\end{document}

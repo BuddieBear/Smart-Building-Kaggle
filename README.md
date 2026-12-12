@@ -6,9 +6,9 @@ Physics-identified HVAC dispatch, online thermal occupancy inference, back-loade
 
 ## Repository Layout
 
-- `submissions/selected/` — Final 5-notebook pure-stack submission batch (`v12_safe.ipynb`, `v12_alt60.ipynb`, `v12_max.ipynb`, `v11_pure.ipynb`, `v10_pure.ipynb`), `dualzero_gainclamp.ipynb` (`0.00919`), and the selected core ancestors (`long_setback.ipynb` `0.00951`, `heat_economy.ipynb` `0.00949`, `cd_super.ipynb` `0.00923`, `stablecoolingeconomizer.ipynb` `0.00922`).
-- `submissions/milestones/` — Main LB progression milestones (`v0_baseline.ipynb` `0.00953` -> `v1_triple_v2safe.ipynb` `0.00949` -> `v2_v2safe_cleandrift.ipynb` `0.00928` -> `v3_dualzero_base.ipynb` `0.00920` -> `v4_dualzero_preheat06.ipynb` `0.00916`).
-- `submissions/rejected/` — Non-milestone intermediate checkpoints (`fan_reset_base.ipynb`, `v2safe_hotcd.ipynb`, `cleandrift_recovery_floor.ipynb`, `guarded_departure.ipynb`), negative-result ablations, and retired branches, preserved for reproducibility.
+- `submissions/milestones/` — Main LB progression milestones (`v0_baseline.ipynb` `0.00953` -> `v1_triple_v2safe.ipynb` `0.00949` -> `v2_v2safe_cleandrift.ipynb` `0.00928` -> `v3_dualzero_base.ipynb` `0.00920` -> `v4_dualzero_preheat06.ipynb` `0.00916` -> `v5_v12_safe.ipynb` **`0.00913`**).
+- `submissions/selected/` — LB-winning pure parent (`v11_pure.ipynb` **`0.00915`**), `dualzero_gainclamp.ipynb` (`0.00919`), and the selected core ancestors (`long_setback.ipynb` `0.00951`, `heat_economy.ipynb` `0.00949`, `cd_super.ipynb` `0.00923`, `stablecoolingeconomizer.ipynb` `0.00922`).
+- `submissions/rejected/` — Non-milestone intermediate checkpoints, negative-result ablations (`v10_pure.ipynb` `0.00918`, `v12_alt60.ipynb` `0.00925`, `v12_max.ipynb`, `dualzero_adapt_preheat.ipynb` `0.00918`, `dualzero_safestack.ipynb` `0.00923`, `v5_precharge_clean.ipynb`, `v7_*`), and retired branches, preserved for reproducibility.
 - `baselines/` — Public reference notebooks (`Heat-Balance Dispatch_Thermal Occupancy Sensing.ipynb`, `sbx-ctrl-y.ipynb`, `alifeofavibecoder.ipynb`, `smart-buildings-cpu-b-occupancy-explained.ipynb`, `smart-buildings-competition-beginner-friendly.ipynb`).
 - `experiments/` — Shared experiment log (`EXPERIMENT_LOG.md`), controller source modules (`dispatch_experiments/core_v5..v12.py`, `rc_mpc_core.py`, `breakthrough_experiments.py`, `combined_experiments.py`), `lb_canary_panel.json`, verification harness (`verify_kaggle_notebook.py`), and cached 30-day / 10-day evaluation JSONs (`dispatch_experiments/breakthrough_results_ood/`).
 - `experiments/colab/` — Google Colab parallel experiment runner and bundler.
@@ -24,11 +24,8 @@ All notebooks in `submissions/selected/` exclude the LB-regressing `CpuBHotWater
 
 | Notebook (`submissions/selected/` & `submissions/milestones/`) | 30d 6-OOD (PDH) | 30d 2-Fairbanks (PDH) | 10d LB-Canary (PDH) | Kaggle Public LB |
 | :--- | :---: | :---: | :---: | :---: |
-| `v12_safe.ipynb` | **`0.011882`** (`17.44`) | `0.030411` (`38.22`) | `0.016746` (`37.60`, `4W/0L`) | *Batch #1* |
-| `v12_alt60.ipynb` | `0.011884` (`19.38`) | **`0.030375`** (`38.71`) | **`0.016743`** (`40.23`, `4W/0L`) | *Batch #2* |
-| `v12_max.ipynb` | `0.011886` (`19.28`) | `0.030377` (`39.08`) | `0.016743` (`40.44`, `4W/0L`) | *Batch #3* |
-| `v11_pure.ipynb` | `0.011888` (**`17.05`**) | `0.030436` (`38.09`) | `0.016755` (`37.53`, `4W/0L`) | *Batch #4* |
-| `v10_pure.ipynb` | `0.011906` (`18.31`) | `0.030438` (`36.40`) | `0.016780` (`38.68`, `4W/0L`) | *Batch #5* |
+| **`v5_v12_safe.ipynb`** (`milestones/`) | **`0.011882`** (`17.44`) | `0.030411` (`38.22`) | `0.016746` (`37.60`, `4W/0L`) | **`0.00913`** |
+| `v11_pure.ipynb` (`selected/`) | `0.011888` (**`17.05`**) | `0.030436` (`38.09`) | `0.016755` (`37.53`, `4W/0L`) | **`0.00915`** |
 | `v4_dualzero_preheat06.ipynb` (`milestones/`) | `0.012012` (`21.81`) | `0.030615` (`39.49`) | `0.016846` (`38.87`) | **`0.00916`** |
 | `dualzero_gainclamp.ipynb` (`selected/`) | `0.011931` (`14.41`) | `0.030542` (`24.00`) | — | **`0.00919`** |
 | `v3_dualzero_base.ipynb` (`milestones/`) | `0.012071` (`17.54`) | `0.030648` (`31.81`) | `0.016872` (`28.80`) | **`0.00920`** |
@@ -44,5 +41,5 @@ All notebooks in `submissions/selected/` exclude the LB-regressing `CpuBHotWater
 
 ```powershell
 & "2. Simulator kit\starter-kit-main\.venv\Scripts\python.exe" -c "import sys; sys.path.insert(0, 'experiments/dispatch_experiments'); import core_v12; print(list(core_v12.build_policies().keys()))"
-& "2. Simulator kit\starter-kit-main\.venv\Scripts\python.exe" "experiments\dispatch_experiments\verify_kaggle_notebook.py" "submissions\selected\v12_safe.ipynb" --steps 48
+& "2. Simulator kit\starter-kit-main\.venv\Scripts\python.exe" "experiments\dispatch_experiments\verify_kaggle_notebook.py" "submissions\milestones\v5_v12_safe.ipynb" --steps 48
 ```

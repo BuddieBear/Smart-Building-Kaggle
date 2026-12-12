@@ -1,6 +1,6 @@
 # Controller Version Lineage
 
-Inheritance hierarchy and 5-layer architecture from `[version 0]` (`v0_baseline`, `LB 0.00953`) through `[version 4]` (`v4_dualzero_preheat06`, `LB 0.00916`) to the final pure-stack batch (`v12_safe.ipynb`, `v12_alt60.ipynb`, `v12_max.ipynb`, `v11_pure.ipynb`, `v10_pure.ipynb`).
+Inheritance hierarchy and 5-layer architecture from `[version 0]` (`v0_baseline`, `LB 0.00953`) through `[version 4]` (`v4_dualzero_preheat06`, `LB 0.00916`) to `[version 5]` (`v5_v12_safe`, `LB 0.00913`).
 
 ## Inheritance Mindmap
 
@@ -53,24 +53,25 @@ flowchart TD
     P06 --> V7P
 
     %% Pure LB-Proven Stack (Final 5-Notebook Batch)
-    V10["v10_pure (Batch #5 | OOD 0.011906)"]
-    V11["v11_pure (Batch #4 | OOD 0.011888 | PDH 17.05)"]
-    V12S["v12_safe (Batch #1 | OOD 0.011882 #1)"]
-    V12A["v12_alt60 (Batch #2 | FB 0.030375 #1 / Canary #1)"]
-    V12M["v12_max (Batch #3 | OOD 0.011886)"]
+    V10["v10_pure (0.00918 | GC 0.60)"]
+    V11["v11_pure (0.00915 | GC 0.55 + Plant)"]
+    V12S["[v5] v5_v12_safe (0.00913 LB Champion)"]
+    V12A["v12_alt60 (0.00925 | MARGIN_SIGMA=1.8)"]
+    V12M["v12_max (retired)"]
 
-    P06 --> V10 --> V11
+    P06 --> V10
+    P06 --> V11
     V11 --> V12S
     V11 --> V12A
     V11 --> V12M
 
     style P06 fill:#d4edda,stroke:#28a745,stroke-width:2px
     style GC fill:#d4edda,stroke:#28a745
-    style V10 fill:#cce5ff,stroke:#004085,stroke-width:2px
-    style V11 fill:#cce5ff,stroke:#004085,stroke-width:2px
+    style V10 fill:#f8d7da,stroke:#dc3545
+    style V11 fill:#d4edda,stroke:#28a745,stroke-width:2px
     style V12S fill:#b8daff,stroke:#004085,stroke-width:3px
-    style V12A fill:#b8daff,stroke:#004085,stroke-width:3px
-    style V12M fill:#cce5ff,stroke:#004085,stroke-width:2px
+    style V12A fill:#f8d7da,stroke:#dc3545
+    style V12M fill:#f8d7da,stroke:#dc3545
     style SS fill:#f8d7da,stroke:#dc3545
     style V5 fill:#f8d7da,stroke:#dc3545
     style V7P fill:#f8d7da,stroke:#dc3545
@@ -85,5 +86,5 @@ flowchart TD
 - **Layer 1 — Heat-Balance Dispatch Core** (`v0_baseline` → `v1_triple_v2safe`, `0.00953 → 0.00949`): Online RC observer, closed-form AHU/VAV dispatch, fan static-pressure reset, 8-point economizer, and 5-min closing coast.
 - **Layer 2 — Thermal Occupancy Inference** (`v2_v2safe_cleandrift` → `cd_super` → `stablecoolingeconomizer` → `v3_dualzero_base`, `0.00928 → 0.00920`): CleanDrift + separation-guarded RoomHeatObserver departure attribution, mild-weather cooling airflow sizing, and exact-zero-FP morning arrival capacity bounds.
 - **Layer 3 — Back-Loaded Morning Preheat** (`v4_dualzero_preheat06`, `0.00920 → 0.00916`): Constant-slope `PontryaginPreheatMixin` (`K = 0.60–0.70, SAFE_H = 0.35`) cutting early-morning envelope heat loss.
-- **Layer 4 — Bounded Online Gain Identification** (`dualzero_gainclamp`, `0.00920 → 0.00919`): `GainClampMixin` prevents disturbance noise from dragging `self.gain` down to `0.35 * gain0` (`0.55–0.60 * gain0` floor in `V10`/`V11`/`V12`).
-- **Layer 5 — Pure-Stack Plant & Margin Refinements** (`v10_pure` → `v12_safe` / `v12_alt60` / `v12_max`): `AfternoonCoolingMixin`, `BoilerTankDrainMixin` (off-hours/closing only), `HOT_WATER_ACTIVE = 322 K`, `1 K` cooling grid, `0.5 h` daytime margin narrowing (`NarrowHalfHMixin`), and `1.005x` pump sizing (`Pump1001Mixin`).
+- **Layer 4 — Bounded Online Gain Identification** (`dualzero_gainclamp`, `0.00920 → 0.00919`): `GainClampMixin` prevents disturbance noise from dragging `self.gain` down to `0.35 * gain0` (`0.55 * gain0` floor in `v11_pure` and `v5_v12_safe`).
+- **Layer 5 — Pure-Stack Plant & Margin Refinements** (`v11_pure` `0.00915` → `v5_v12_safe` `0.00913`): `AfternoonCoolingMixin`, `BoilerTankDrainMixin` (off-hours/closing only), `HOT_WATER_ACTIVE = 322 K`, `1 K` cooling grid, `0.5 h` daytime margin narrowing (`NarrowHalfHMixin`), and `1.005x` pump sizing (`Pump1001Mixin`).
